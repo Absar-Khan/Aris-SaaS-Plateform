@@ -116,7 +116,7 @@ Example setup:
 return [
     'id' => 'GTM-XXXXXX',
     'enabled' => env('APP_ENV') === 'production',
-    'macroPath => app_path('Services/GoogleTagManager/Macros.php'),
+    'macroPath' => app_path('Services/GoogleTagManager/Macros.php'),
 ];
 ```
 
@@ -294,11 +294,11 @@ Please see [CHANGELOG](CHANGELOG.md) for more information what has changed recen
 
 ## Contributing
 
-Please see [CONTRIBUTING](CONTRIBUTING.md) for details.
+Please see [CONTRIBUTING](https://github.com/spatie/.github/blob/main/CONTRIBUTING.md) for details.
 
 ## Security
 
-If you discover any security related issues, please email freek@spatie.be instead of using the issue tracker.
+If you've found a bug regarding security please mail [security@spatie.be](mailto:security@spatie.be) instead of using the issue tracker.
 
 ## Postcardware
 

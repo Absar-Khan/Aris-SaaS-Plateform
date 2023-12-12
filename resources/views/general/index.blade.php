@@ -1,17 +1,11 @@
 @extends('layouts.app', ['title' => __($title)])
 
-
 @section('content')
     <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8 mt--4">
        @isset($breadcrumbs)
            @include('general.breadcrumbs')
        @endisset
     </div>
-
-
-
-
-
     <div class="container-fluid mt--7">
         @yield('customheading')
         <div class="row">
@@ -22,18 +16,18 @@
                             <div class="col-8">
                                 <h3 class="mb-0">{{ __($title) }}</h3>
                             </div>
-                            
+
                                 <div class="col-4 text-right">
                                     @isset($action_link)
                                         <a href="{{ $action_link }}" class="btn btn-sm btn-primary">{{ __($action_name) }}</a>
                                     @endisset
-                                    @isset($action_link2) 
+                                    @isset($action_link2)
                                             <a href="{{ $action_link2 }}" class="btn btn-sm btn-primary">{{ __($action_name2) }}</a>
                                     @endisset
-                                    @isset($action_link3) 
+                                    @isset($action_link3)
                                             <a href="{{ $action_link3 }}" class="btn btn-sm btn-primary">{{ __($action_name3) }}</a>
                                     @endisset
-                                    @isset($action_link4) 
+                                    @isset($action_link4)
                                             <a href="{{ $action_link4 }}" class="btn btn-sm btn-primary">{{ __($action_name4) }}</a>
                                     @endisset
                                     @isset($usefilter)
@@ -67,15 +61,12 @@
                                         @if(isset($fields))
                                             @foreach ($fields as $field)
                                                 <th>{{ __( $field['name'] ) }}</th>
-                                            @endforeach 
+                                            @endforeach
                                             <th>{{ __('crud.actions') }}</th>
                                         @else
                                             @yield('thead')
                                         @endif
                                     @endif
-                                   
-                                   
-                                       
                                 </thead>
                                 <tbody>
                                     @yield('tbody')
@@ -93,8 +84,6 @@
                         @endif
                     </div>
                    @endif
-
-
                 </div>
             </div>
         </div>

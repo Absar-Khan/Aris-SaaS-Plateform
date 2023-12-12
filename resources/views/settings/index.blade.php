@@ -52,9 +52,9 @@
 
                     @if (session('results'))
                         <div class="alert alert-success" role="alert">
-                            
+
                             <?php print_r(session('results')); ?>
-                            
+
                             <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
@@ -86,7 +86,7 @@
                                         <a class="nav-link mb-sm-3 mb-md-0" id="tabs-icons-text-2-tab" data-toggle="tab" href="#cssjs" role="tab" aria-controls="tabs-icons-text-2" aria-selected="false"><i class="ni ni-palette mr-2"></i>{{ __ ('CSS & JS') }}</a>
                                     </li>
 
-                                   
+
 
 
 
@@ -105,7 +105,7 @@
                                             @include('partials.input',['id'=>'delivery','name'=>'Delivery cost - fixed','placeholder'=>'Fixed delivery','value'=>$settings->delivery, 'required'=>false])
 
 
-                                            
+
                                             <h6 class="heading-small text-muted mb-4">{{ __('Mobile App') }}</h6>
                                             @include('partials.input',['id'=>'mobile_info_title','name'=>'Info Title','placeholder'=>'Info Title text here ...','value'=>$settings->mobile_info_title, 'required'=>false])
                                             @include('partials.input',['id'=>'mobile_info_subtitle','name'=>'Info Subtitle','placeholder'=>'Info Subtitle text here ...','value'=>$settings->mobile_info_subtitle, 'required'=>false])
@@ -120,7 +120,7 @@
                                             @include('partials.input',['id'=>'facebook','name'=>'Facebook','placeholder'=>'Facebook link here ...','value'=>$settings->facebook, 'required'=>false])
                                             @include('partials.input',['id'=>'instagram','name'=>'Instagram','placeholder'=>'Instagram link here ...','value'=>$settings->instagram, 'required'=>false])
                                             <br/>
-                                            
+
                                     </div>
                                     <div class="tab-pane fade" id="tabs-icons-text-2" role="tabpanel" aria-labelledby="tabs-icons-text-2-tab">
                                         <div class="row">
@@ -152,7 +152,7 @@
 
                                                 if(config('app.isqrexact')){
                                                     array_splice($images, 1, 0, [['name'=>'site_logo_dark','label'=>__('Site Logo Dark'),'value'=>config('global.site_logo_dark'),'style'=>'width: 200px;']] );
-                                                  
+
 
                                                     array_push($images,['help'=>"512x512px",'name'=>'qrdemo','label'=>__('Front QR'),'value'=>'/impactfront/img/qrdemo.jpg','style'=>'width: 120px; height: 120px;']);
 
@@ -191,7 +191,7 @@
 
                                     @foreach ($envConfigs as $groupConfig)
                                         <div class="tab-pane fade" id="{{ $groupConfig['slug'] }}" role="tabpanel" aria-labelledby="{{ $groupConfig['slug'] }}">
-                                            
+
                                             <div class="">
                                                 @include('partials.fields',['fields'=>$groupConfig['fields']])
                                                 @if ($groupConfig['slug']=="setup")

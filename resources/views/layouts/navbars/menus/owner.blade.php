@@ -51,6 +51,21 @@
             </a>
         </li>
     @endif
+    <li class="nav-item">
+        <a class="nav-link" href="#navbar-supplier" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="navbar-maps">
+            <i class="fas fa-users text-primary"></i>
+            <span class="nav-link-text">{{ __('Supplier') }}</span>
+        </a>
+        <div class="collapse" id="navbar-supplier" style="">
+            <ul class="nav nav-sm flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('settings.index') }}">
+                        <i class="fas fa-arrow-right"></i> {{ __('Supplier List') }}
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </li>
     @if(config('app.isft'))
         <li class="nav-item">
             <a class="nav-link" href="{{ route('clients.index') }}">
@@ -149,11 +164,6 @@
                 </a>
             </li>
         @endif
-
-
-
-
-
     @if (!config('settings.is_pos_cloud_mode')&&!config('app.issd'))
         <li class="nav-item">
             <a class="nav-link" href="{{ route('share.menu') }}">

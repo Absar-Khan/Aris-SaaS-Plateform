@@ -1,7 +1,7 @@
 @section('js')
     <script src="{{ asset('custom') }}/js/liveorders.js"></script>
 @endsection
- 
+
 @section('admin_title')
     {{__('Live orders')}}
 @endsection
@@ -14,19 +14,15 @@
         <div class="row">
             <div class="col-md-12 {{ $class ?? '' }}">
                 <h1 style="display:inline"  class="display-2 text-white">{{ __("Live orders") }}</h1>
-
-
-
             </div>
         </div>
     </div>
-
     </div>
 
     <div class="container-fluid mt--7">
     <div id="liveorders" class="row">
-        
-        
+
+
         <div class="col-xl-4">
           <!-- Members list group card -->
           <div class="card">
@@ -40,9 +36,9 @@
               <!-- List group -->
               <ul class="list-group list-group-flush list my--3">
 
-              
+
                 <li v-for="item in neworders" class="list-group-item px-0">
-                    
+
                     @include('orders.partials.liveitem')
                 </li>
 
@@ -63,12 +59,12 @@
               <div class="card-body">
                 <!-- List group -->
                 <ul class="list-group list-group-flush list my--3">
-  
-                
+
+
                   <li v-for="item in accepted" class="list-group-item px-0">
                     @include('orders.partials.liveitem')
                   </li>
-  
+
                 </ul>
               </div>
             </div>
@@ -88,20 +84,18 @@
               <div class="card-body">
                 <!-- List group -->
                 <ul class="list-group list-group-flush list my--3">
-  
-                
+
+
                   <li v-for="item in done" class="list-group-item px-0">
                       @include('orders.partials.liveitem')
                   </li>
-  
+
                 </ul>
               </div>
             </div>
         </div>
-
-          
       </div>
-      
+
 
 
         @include('layouts.footers.auth')
@@ -217,10 +211,6 @@
 
             </div>
             </div>
-
-
-
-
             </div>
 
             <div class="modal-footer">
