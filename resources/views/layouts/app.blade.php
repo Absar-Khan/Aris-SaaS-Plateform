@@ -1,28 +1,27 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="UTF-8">
-        <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    @yield('title')
+    <title>{{ config('app.name', 'FoodTiger') }}</title>
 
-        @yield('title')
-        <title>{{ config('app.name', 'FoodTiger') }}</title>
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 
-        <!-- Favicon -->
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <!-- Fonts -->
+    <link href="{{ asset('css') }}/gfonts.css" rel="stylesheet">
 
-        <!-- Fonts -->
-        <link href="{{ asset('css') }}/gfonts.css" rel="stylesheet">
-        
-        <!-- Icons -->
-        <link href="{{ asset('argon') }}/vendor/nucleo/css/nucleo.css" rel="stylesheet">
-        <link href="{{ asset('argon') }}/vendor/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <!-- Icons -->
+    <link href="{{ asset('argon') }}/vendor/nucleo/css/nucleo.css" rel="stylesheet">
+    <link href="{{ asset('argon') }}/vendor/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
         <!-- Argon CSS -->
         <link type="text/css" href="{{ asset('argon') }}/css/argon.css?v=1.0.0" rel="stylesheet">
         <!-- Argon CSS -->
@@ -37,6 +36,7 @@
 
          <!-- Font Awesome Icons -->
         <link href="{{ asset('argonfront') }}/css/font-awesome.css" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha384-mQ93GR66B00ZXjt0YO5KlohRA5SY7B2c0pZw6B8PVIa/1qI4lyL/G5S25MpqG5u" crossorigin="anonymous">
 
         <!-- Lottie -->
         <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
@@ -52,16 +52,13 @@
         <!-- Custom CSS defined by admin -->
         <link type="text/css" href="{{ asset('byadmin') }}/back.css" rel="stylesheet">
 
-
-
-
     </head>
     <body class="{{ $class ?? '' }}">
         @auth()
             <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
                 @csrf
             </form>
-            @if(\Request::route()->getName() != "order.success"&&(\Request::route()->getName() != "selectpay"))
+            @if (\Request::route()->getName() != 'order.success' && \Request::route()->getName() != 'selectpay')
                 @include('layouts.navbars.sidebar')
             @endif
         @endauth
@@ -84,10 +81,10 @@
         @yield('topjs')
 
         <script>
-            var t="<?php echo 'translations'.App::getLocale() ?>";
-           window.translations = {!! Cache::get('translations'.App::getLocale(),"[]") !!};
-           
-           
+            var t="<?php echo 'translations' . App::getLocale(); ?>";
+           window.translations = {!! Cache::get('translations' . App::getLocale(), '[]') !!};
+
+
         </script>
 
         <!-- Navtabs -->
@@ -116,7 +113,7 @@
         <script type="text/javascript" src="{{ asset('vendor') }}/daterangepicker/daterangepicker.min.js"></script>
 
         <!-- All in one -->
-        <script src="{{ asset('custom') }}/js/js.js?id={{ config('config.version')}}"></script>
+        <script src="{{ asset('custom') }}/js/js.js?id={{ config('config.version') }}"></script>
 
         <!-- Argon JS -->
         <script src="{{ asset('argon') }}/js/argon.js?v=1.0.0"></script>
@@ -139,20 +136,21 @@
 
         <script>
             var ONESIGNAL_APP_ID = "{{ config('settings.onesignal_app_id') }}";
-            var USER_ID = '{{  auth()->user()&&auth()->user()?auth()->user()->id:"" }}';
+            var USER_ID = '{{ auth()->user() && auth()->user() ? auth()->user()->id : '' }}';
             var PUSHER_APP_KEY = "{{ config('broadcasting.connections.pusher.key') }}";
             var PUSHER_APP_CLUSTER = "{{ config('broadcasting.connections.pusher.options.cluster') }}";
         </script>
-        @if (auth()->user()!=null&&auth()->user()->hasRole('staff'))
+        @if (auth()->user() != null &&
+                auth()->user()->hasRole('staff'))
             <script>
                 //When staff, use the owner
-                USER_ID = '{{  auth()->user()->restaurant->user_id }}';
+                USER_ID = '{{ auth()->user()->restaurant->user_id }}';
             </script>
         @endif
-       
+
 
         <!-- OneSignal -->
-        @if(strlen( config('settings.onesignal_app_id'))>4)
+        @if (strlen(config('settings.onesignal_app_id')) > 4)
             <script src="{{ asset('vendor') }}/OneSignalSDK/OneSignalSDK.js" async=""></script>
             <script src="{{ asset('custom') }}/js/onesignal.js"></script>
         @endif
@@ -163,12 +161,11 @@
         <script src="{{ asset('custom') }}/js/rmap.js"></script>
 
          <!-- Pusher -->
-         @if(strlen( config('broadcasting.connections.pusher.app_id'))>2)
+         @if (strlen(config('broadcasting.connections.pusher.app_id')) > 2)
             <script src="https://js.pusher.com/7.0/pusher.min.js"></script>
-            <script src="{{ asset('custom') }}/js/pusher.js"></script>
-        @endif
+            <script src="{{ asset('custom') }}/js/pusher.js"></script> @endif
 
         <!-- Custom JS defined by admin -->
-        <?php echo file_get_contents(base_path('public/byadmin/back.js')) ?>
+        <?php echo file_get_contents(base_path('public/byadmin/back.js')); ?>
     </body>
 </html>
