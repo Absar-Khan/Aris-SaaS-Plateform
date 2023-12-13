@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ViewVariantController;
 use App\Http\Controllers\LiveStockManagementController;
 
 /*
@@ -355,6 +356,6 @@ Route::get('onboarding', 'FrontEndController@onboarding')->name('sd.onboarding')
 
 //Code for livestock management dashboard page
 Route::get('/livestockmanagement',[LiveStockManagementController::class,'index'])->name('livestockmanagement.index');
-// Route::resource('livestock', LiveStockManagementController::class,'index');
+Route::get('/viewvariant',[ViewVariantController::class,'index'])->name('livestockmanagement.viewvariant');
 
 Route::get('/{alias}', 'FrontEndController@restorant')->where('alias', '.*')->name('vendrobyalias');
