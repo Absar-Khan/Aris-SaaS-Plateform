@@ -5,24 +5,22 @@ namespace League\Glide\Manipulators;
 use Intervention\Image\Image;
 
 /**
- * @property string      $dpr
- * @property string|null $fit
- * @property string      $h
- * @property string      $w
+ * @property string $dpr
+ * @property string $fit
+ * @property string $h
+ * @property string $w
  */
-class Size extends BaseManipulator
+class Size extends Manipulator
 {
     /**
      * Maximum image size in pixels.
-     *
-     * @var int|null
+     * @var integer|null
      */
     protected $maxImageSize;
 
     /**
      * Create Size instance.
-     *
-     * @param int|null $maxImageSize Maximum image size in pixels.
+     * @param integer|null $maxImageSize Maximum image size in pixels.
      */
     public function __construct($maxImageSize = null)
     {
@@ -31,8 +29,7 @@ class Size extends BaseManipulator
 
     /**
      * Set the maximum image size.
-     *
-     * @param int|null Maximum image size in pixels.
+     * @param integer|null Maximum image size in pixels.
      */
     public function setMaxImageSize($maxImageSize)
     {
@@ -41,8 +38,7 @@ class Size extends BaseManipulator
 
     /**
      * Get the maximum image size.
-     *
-     * @return int|null Maximum image size in pixels.
+     * @return integer|null Maximum image size in pixels.
      */
     public function getMaxImageSize()
     {
@@ -51,9 +47,7 @@ class Size extends BaseManipulator
 
     /**
      * Perform size image manipulation.
-     *
-     * @param Image $image The source image.
-     *
+     * @param  Image $image The source image.
      * @return Image The manipulated image.
      */
     public function run(Image $image)
@@ -67,7 +61,7 @@ class Size extends BaseManipulator
         list($width, $height) = $this->applyDpr($width, $height, $dpr);
         list($width, $height) = $this->limitImageSize($width, $height);
 
-        if ((int) $width !== (int) $image->width() || (int) $height !== (int) $image->height() || 1.0 !== $this->getCrop()[2]) {
+        if ((int) $width !== (int) $image->width() or (int) $height !== (int) $image->height()) {
             $image = $this->runResize($image, $fit, (int) $width, (int) $height);
         }
 
@@ -76,8 +70,7 @@ class Size extends BaseManipulator
 
     /**
      * Resolve width.
-     *
-     * @return int|null The resolved width.
+     * @return integer|null The resolved width.
      */
     public function getWidth()
     {
@@ -94,8 +87,7 @@ class Size extends BaseManipulator
 
     /**
      * Resolve height.
-     *
-     * @return int|null The resolved height.
+     * @return integer|null The resolved height.
      */
     public function getHeight()
     {
@@ -112,20 +104,15 @@ class Size extends BaseManipulator
 
     /**
      * Resolve fit.
-     *
      * @return string The resolved fit.
      */
     public function getFit()
     {
-        if (null === $this->fit) {
-            return 'contain';
-        }
-
         if (in_array($this->fit, ['contain', 'fill', 'max', 'stretch'], true)) {
             return $this->fit;
         }
 
-        if (preg_match('/^(crop)(-top-left|-top|-top-right|-left|-center|-right|-bottom-left|-bottom|-bottom-right|-[\d]{1,3}-[\d]{1,3}(?:-[\d]{1,3}(?:\.\d+)?)?)*$/', $this->fit)) {
+        if (preg_match('/^(crop)(-top-left|-top|-top-right|-left|-center|-right|-bottom-left|-bottom|-bottom-right|-[\d]{1,3}-[\d]{1,3})*$/', $this->fit)) {
             return 'crop';
         }
 
@@ -134,8 +121,7 @@ class Size extends BaseManipulator
 
     /**
      * Resolve the device pixel ratio.
-     *
-     * @return float The device pixel ratio.
+     * @return double The device pixel ratio.
      */
     public function getDpr()
     {
@@ -147,17 +133,15 @@ class Size extends BaseManipulator
             return 1.0;
         }
 
-        return (float) $this->dpr;
+        return (double) $this->dpr;
     }
 
     /**
      * Resolve missing image dimensions.
-     *
-     * @param Image    $image  The source image.
-     * @param int|null $width  The image width.
-     * @param int|null $height The image height.
-     *
-     * @return int[] The resolved width and height.
+     * @param  Image        $image  The source image.
+     * @param  integer|null $width  The image width.
+     * @param  integer|null $height The image height.
+     * @return integer[]    The resolved width and height.
      */
     public function resolveMissingDimensions(Image $image, $width, $height)
     {
@@ -166,14 +150,12 @@ class Size extends BaseManipulator
             $height = $image->height();
         }
 
-        if (is_null($width) || is_null($height)) {
-            $size = (new \Intervention\Image\Size($image->width(), $image->height()))
-              ->resize($width, $height, function ($constraint) {
-                  $constraint->aspectRatio();
-              });
+        if (is_null($width)) {
+            $width = $height * ($image->width() / $image->height());
+        }
 
-            $width = $size->getWidth();
-            $height = $size->getHeight();
+        if (is_null($height)) {
+            $height = $width / ($image->width() / $image->height());
         }
 
         return [
@@ -184,12 +166,10 @@ class Size extends BaseManipulator
 
     /**
      * Apply the device pixel ratio.
-     *
-     * @param int $width  The target image width.
-     * @param int $height The target image height.
-     * @param int $dpr    The device pixel ratio.
-     *
-     * @return int[] The modified width and height.
+     * @param  integer   $width  The target image width.
+     * @param  integer   $height The target image height.
+     * @param  integer   $dpr    The device pixel ratio.
+     * @return integer[] The modified width and height.
      */
     public function applyDpr($width, $height, $dpr)
     {
@@ -204,15 +184,13 @@ class Size extends BaseManipulator
 
     /**
      * Limit image size to maximum allowed image size.
-     *
-     * @param int $width  The image width.
-     * @param int $height The image height.
-     *
-     * @return int[] The limited width and height.
+     * @param  integer   $width  The image width.
+     * @param  integer   $height The image height.
+     * @return integer[] The limited width and height.
      */
     public function limitImageSize($width, $height)
     {
-        if (null !== $this->maxImageSize) {
+        if ($this->maxImageSize !== null) {
             $imageSize = $width * $height;
 
             if ($imageSize > $this->maxImageSize) {
@@ -229,33 +207,31 @@ class Size extends BaseManipulator
 
     /**
      * Perform resize image manipulation.
-     *
-     * @param Image  $image  The source image.
-     * @param string $fit    The fit.
-     * @param int    $width  The width.
-     * @param int    $height The height.
-     *
-     * @return Image The manipulated image.
+     * @param  Image   $image  The source image.
+     * @param  string  $fit    The fit.
+     * @param  integer $width  The width.
+     * @param  integer $height The height.
+     * @return Image   The manipulated image.
      */
     public function runResize(Image $image, $fit, $width, $height)
     {
-        if ('contain' === $fit) {
+        if ($fit === 'contain') {
             return $this->runContainResize($image, $width, $height);
         }
 
-        if ('fill' === $fit) {
+        if ($fit === 'fill') {
             return $this->runFillResize($image, $width, $height);
         }
 
-        if ('max' === $fit) {
+        if ($fit === 'max') {
             return $this->runMaxResize($image, $width, $height);
         }
 
-        if ('stretch' === $fit) {
+        if ($fit === 'stretch') {
             return $this->runStretchResize($image, $width, $height);
         }
 
-        if ('crop' === $fit) {
+        if ($fit === 'crop') {
             return $this->runCropResize($image, $width, $height);
         }
 
@@ -264,12 +240,10 @@ class Size extends BaseManipulator
 
     /**
      * Perform contain resize image manipulation.
-     *
-     * @param Image $image  The source image.
-     * @param int   $width  The width.
-     * @param int   $height The height.
-     *
-     * @return Image The manipulated image.
+     * @param  Image   $image  The source image.
+     * @param  integer $width  The width.
+     * @param  integer $height The height.
+     * @return Image   The manipulated image.
      */
     public function runContainResize(Image $image, $width, $height)
     {
@@ -280,12 +254,10 @@ class Size extends BaseManipulator
 
     /**
      * Perform max resize image manipulation.
-     *
-     * @param Image $image  The source image.
-     * @param int   $width  The width.
-     * @param int   $height The height.
-     *
-     * @return Image The manipulated image.
+     * @param  Image   $image  The source image.
+     * @param  integer $width  The width.
+     * @param  integer $height The height.
+     * @return Image   The manipulated image.
      */
     public function runMaxResize(Image $image, $width, $height)
     {
@@ -297,12 +269,10 @@ class Size extends BaseManipulator
 
     /**
      * Perform fill resize image manipulation.
-     *
-     * @param Image $image  The source image.
-     * @param int   $width  The width.
-     * @param int   $height The height.
-     *
-     * @return Image The manipulated image.
+     * @param  Image   $image  The source image.
+     * @param  integer $width  The width.
+     * @param  integer $height The height.
+     * @return Image   The manipulated image.
      */
     public function runFillResize($image, $width, $height)
     {
@@ -313,12 +283,10 @@ class Size extends BaseManipulator
 
     /**
      * Perform stretch resize image manipulation.
-     *
-     * @param Image $image  The source image.
-     * @param int   $width  The width.
-     * @param int   $height The height.
-     *
-     * @return Image The manipulated image.
+     * @param  Image   $image  The source image.
+     * @param  integer $width  The width.
+     * @param  integer $height The height.
+     * @return Image   The manipulated image.
      */
     public function runStretchResize(Image $image, $width, $height)
     {
@@ -327,20 +295,16 @@ class Size extends BaseManipulator
 
     /**
      * Perform crop resize image manipulation.
-     *
-     * @param Image $image  The source image.
-     * @param int   $width  The width.
-     * @param int   $height The height.
-     *
-     * @return Image The manipulated image.
+     * @param  Image   $image  The source image.
+     * @param  integer $width  The width.
+     * @param  integer $height The height.
+     * @return Image   The manipulated image.
      */
     public function runCropResize(Image $image, $width, $height)
     {
         list($resize_width, $resize_height) = $this->resolveCropResizeDimensions($image, $width, $height);
 
-        $zoom = $this->getCrop()[2];
-
-        $image->resize($resize_width * $zoom, $resize_height * $zoom, function ($constraint) {
+        $image->resize($resize_width, $resize_height, function ($constraint) {
             $constraint->aspectRatio();
         });
 
@@ -351,12 +315,10 @@ class Size extends BaseManipulator
 
     /**
      * Resolve the crop resize dimensions.
-     *
-     * @param Image $image  The source image.
-     * @param int   $width  The width.
-     * @param int   $height The height.
-     *
-     * @return array The resize dimensions.
+     * @param  Image   $image  The source image.
+     * @param  integer $width  The width.
+     * @param  integer $height The height.
+     * @return array   The resize dimensions.
      */
     public function resolveCropResizeDimensions(Image $image, $width, $height)
     {
@@ -369,12 +331,10 @@ class Size extends BaseManipulator
 
     /**
      * Resolve the crop offset.
-     *
-     * @param Image $image  The source image.
-     * @param int   $width  The width.
-     * @param int   $height The height.
-     *
-     * @return array The crop offset.
+     * @param  Image   $image  The source image.
+     * @param  integer $width  The width.
+     * @param  integer $height The height.
+     * @return array   The crop offset.
      */
     public function resolveCropOffset(Image $image, $width, $height)
     {
@@ -406,46 +366,38 @@ class Size extends BaseManipulator
     }
 
     /**
-     * Resolve crop with zoom.
-     *
-     * @return int[] The resolved crop.
+     * Resolve crop.
+     * @return integer[] The resolved crop.
      */
     public function getCrop()
     {
-        if (null === $this->fit) {
-            return [50, 50, 1.0];
-        }
-
         $cropMethods = [
-            'crop-top-left' => [0, 0, 1.0],
-            'crop-top' => [50, 0, 1.0],
-            'crop-top-right' => [100, 0, 1.0],
-            'crop-left' => [0, 50, 1.0],
-            'crop-center' => [50, 50, 1.0],
-            'crop-right' => [100, 50, 1.0],
-            'crop-bottom-left' => [0, 100, 1.0],
-            'crop-bottom' => [50, 100, 1.0],
-            'crop-bottom-right' => [100, 100, 1.0],
+            'crop-top-left' => [0, 0],
+            'crop-top' => [50, 0],
+            'crop-top-right' => [100, 0],
+            'crop-left' => [0, 50],
+            'crop-center' => [50, 50],
+            'crop-right' => [100, 50],
+            'crop-bottom-left' => [0, 100],
+            'crop-bottom' => [50, 100],
+            'crop-bottom-right' => [100, 100],
         ];
 
         if (array_key_exists($this->fit, $cropMethods)) {
             return $cropMethods[$this->fit];
         }
 
-        if (preg_match('/^crop-([\d]{1,3})-([\d]{1,3})(?:-([\d]{1,3}(?:\.\d+)?))*$/', $this->fit, $matches)) {
-            $matches[3] = isset($matches[3]) ? $matches[3] : 1;
-
-            if ($matches[1] > 100 or $matches[2] > 100 or $matches[3] > 100) {
-                return [50, 50, 1.0];
+        if (preg_match('/^crop-([\d]{1,3})-([\d]{1,3})*$/', $this->fit, $matches)) {
+            if ($matches[1] > 100 or $matches[2] > 100) {
+                return [50, 50];
             }
 
             return [
                 (int) $matches[1],
                 (int) $matches[2],
-                (float) $matches[3],
             ];
         }
 
-        return [50, 50, 1.0];
+        return [50, 50];
     }
 }

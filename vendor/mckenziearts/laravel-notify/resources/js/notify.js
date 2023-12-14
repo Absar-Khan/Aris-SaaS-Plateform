@@ -1,12 +1,9 @@
-import Alpine from 'alpinejs'
+import 'alpinejs';
 
-const notification = document.querySelector('div.notify')
+const notification = document.querySelector('div.notify');
 
 if (notification) {
   setTimeout(() => {
-    notification.remove()
-  }, notify.timeout )
+    notification.remove();
+  }, notify.timeout ); // 5 secs
 }
-
-window.Alpine = Alpine
-Alpine.start()

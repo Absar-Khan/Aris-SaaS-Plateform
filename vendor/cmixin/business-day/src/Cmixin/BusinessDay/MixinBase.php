@@ -67,8 +67,8 @@ abstract class MixinBase
          *
          * @return array the new pair of variables
          */
-        return static function ($target, $date, $defaultValue) {
-            if (self::this()->isDateTimeInstance($target)) {
+        return function ($target, $date, $defaultValue) {
+            if (static::isDateTimeInstance($target)) {
                 $date = static::instance($target);
                 $target = $defaultValue;
             }

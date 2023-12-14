@@ -6,7 +6,7 @@ use InvalidArgumentException;
 
 class RobotsHeaders
 {
-    protected array $robotHeadersProperties = [];
+    protected $robotHeadersProperties = [];
 
     public static function readFrom(string $source): self
     {
@@ -31,12 +31,12 @@ class RobotsHeaders
 
     public function mayIndex(string $userAgent = '*'): bool
     {
-        return $this->none($userAgent) ? false : ! $this->noindex($userAgent);
+        return ! $this->noindex($userAgent);
     }
 
     public function mayFollow(string $userAgent = '*'): bool
     {
-        return  $this->none($userAgent) ? false : ! $this->nofollow($userAgent);
+        return ! $this->nofollow($userAgent);
     }
 
     public function noindex(string $userAgent = '*'): bool
@@ -52,14 +52,6 @@ class RobotsHeaders
         return
             $this->robotHeadersProperties[$userAgent]['nofollow']
             ?? $this->robotHeadersProperties['*']['nofollow']
-            ?? false;
-    }
-
-    public function none(string $userAgent = '*'): bool
-    {
-        return 
-            $this->robotHeadersProperties[$userAgent]['none']
-            ?? $this->robotHeadersProperties['*']['none']
             ?? false;
     }
 
@@ -81,7 +73,6 @@ class RobotsHeaders
             $parsedHeaders[$userAgent] = [
                 'noindex' => strpos(strtolower($options), 'noindex') !== false,
                 'nofollow' => strpos(strtolower($options), 'nofollow') !== false,
-                'none' => strpos(strtolower($options), 'none') !== false,
             ];
 
             return $parsedHeaders;

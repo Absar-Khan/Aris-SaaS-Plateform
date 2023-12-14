@@ -7,20 +7,18 @@ use Intervention\Image\Image;
 /**
  * @property string $sharp
  */
-class Sharpen extends BaseManipulator
+class Sharpen extends Manipulator
 {
     /**
      * Perform sharpen image manipulation.
-     *
-     * @param Image $image The source image.
-     *
+     * @param  Image $image The source image.
      * @return Image The manipulated image.
      */
     public function run(Image $image)
     {
         $sharpen = $this->getSharpen();
 
-        if (null !== $sharpen) {
+        if ($sharpen !== null) {
             $image->sharpen($sharpen);
         }
 
@@ -29,7 +27,6 @@ class Sharpen extends BaseManipulator
 
     /**
      * Resolve sharpen amount.
-     *
      * @return string The resolved sharpen amount.
      */
     public function getSharpen()

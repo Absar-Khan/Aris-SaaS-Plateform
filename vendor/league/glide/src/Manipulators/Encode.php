@@ -8,13 +8,11 @@ use Intervention\Image\Image;
  * @property string $fm
  * @property string $q
  */
-class Encode extends BaseManipulator
+class Encode extends Manipulator
 {
     /**
      * Perform output image manipulation.
-     *
-     * @param Image $image The source image.
-     *
+     * @param  Image $image The source image.
      * @return Image The manipulated image.
      */
     public function run(Image $image)
@@ -28,7 +26,7 @@ class Encode extends BaseManipulator
                            ->insert($image, 'top-left', 0, 0);
         }
 
-        if ('pjpg' === $format) {
+        if ($format === 'pjpg') {
             $image->interlace();
             $format = 'jpg';
         }
@@ -38,9 +36,7 @@ class Encode extends BaseManipulator
 
     /**
      * Resolve format.
-     *
-     * @param Image $image The source image.
-     *
+     * @param  Image  $image The source image.
      * @return string The resolved format.
      */
     public function getFormat(Image $image)
@@ -50,7 +46,6 @@ class Encode extends BaseManipulator
             'jpg' => 'image/jpeg',
             'pjpg' => 'image/jpeg',
             'png' => 'image/png',
-            'webp' => 'image/webp',
         ];
 
         if (array_key_exists($this->fm, $allowed)) {
@@ -66,7 +61,6 @@ class Encode extends BaseManipulator
 
     /**
      * Resolve quality.
-     *
      * @return string The resolved quality.
      */
     public function getQuality()

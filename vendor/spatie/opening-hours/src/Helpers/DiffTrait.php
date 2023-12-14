@@ -18,12 +18,11 @@ trait DiffTrait
 
         while ($date < $endDate) {
             if ($this->$stateCheckMethod($date)) {
-                $date = $this->$skipDateMethod($date, null, $endDate);
-
+                $date = $this->$skipDateMethod($date);
                 continue;
             }
 
-            $nextDate = min($endDate, $this->$nextDateMethod($date, null, $endDate));
+            $nextDate = min($endDate, $this->$nextDateMethod($date));
             $time += floatval($nextDate->format('U.u')) - floatval($date->format('U.u'));
             $date = $nextDate;
         }

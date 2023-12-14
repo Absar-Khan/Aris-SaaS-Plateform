@@ -5,22 +5,20 @@ namespace League\Glide\Manipulators;
 use Intervention\Image\Image;
 
 /**
- * @property string|null $con
+ * @property string $con
  */
-class Contrast extends BaseManipulator
+class Contrast extends Manipulator
 {
     /**
      * Perform contrast image manipulation.
-     *
-     * @param Image $image The source image.
-     *
+     * @param  Image $image The source image.
      * @return Image The manipulated image.
      */
     public function run(Image $image)
     {
         $contrast = $this->getContrast();
 
-        if (null !== $contrast) {
+        if ($contrast !== null) {
             $image->contrast($contrast);
         }
 
@@ -29,12 +27,11 @@ class Contrast extends BaseManipulator
 
     /**
      * Resolve contrast amount.
-     *
      * @return string The resolved contrast amount.
      */
     public function getContrast()
     {
-        if (null === $this->con || !preg_match('/^-*[0-9]+$/', $this->con)) {
+        if (!preg_match('/^-*[0-9]+$/', $this->con)) {
             return;
         }
 

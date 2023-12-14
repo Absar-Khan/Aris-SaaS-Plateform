@@ -5,15 +5,13 @@ namespace League\Glide\Manipulators;
 use Intervention\Image\Image;
 
 /**
- * @property string|null $gam
+ * @property string $gam
  */
-class Gamma extends BaseManipulator
+class Gamma extends Manipulator
 {
     /**
      * Perform gamma image manipulation.
-     *
-     * @param Image $image The source image.
-     *
+     * @param  Image $image The source image.
      * @return Image The manipulated image.
      */
     public function run(Image $image)
@@ -29,12 +27,11 @@ class Gamma extends BaseManipulator
 
     /**
      * Resolve gamma amount.
-     *
      * @return string The resolved gamma amount.
      */
     public function getGamma()
     {
-        if (null === $this->gam || !preg_match('/^[0-9]\.*[0-9]*$/', $this->gam)) {
+        if (!preg_match('/^[0-9]\.*[0-9]*$/', $this->gam)) {
             return;
         }
 
@@ -42,6 +39,6 @@ class Gamma extends BaseManipulator
             return;
         }
 
-        return (float) $this->gam;
+        return (double) $this->gam;
     }
 }
