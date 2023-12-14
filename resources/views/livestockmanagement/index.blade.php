@@ -194,7 +194,7 @@
                                         data-target="#exampleModal">
                                         <i class="fas fa-plus"></i> Add Variant
                                     </button>
-                                    <a href="/viewvariant" class="btn text-white" style="background-color: #17A2BB;">
+                                    <a href="#" class="btn text-white" style="background-color: #17A2BB;">
                                         <i class="fas fa-eye"></i> View Variant
                                     </a>
                                 </div>

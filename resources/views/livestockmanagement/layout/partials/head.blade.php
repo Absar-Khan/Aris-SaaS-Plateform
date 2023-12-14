@@ -29,7 +29,7 @@
 <title>Agris</title>
 
 <!-- vendor css -->
-<link href="{{ asset('livestockdashboard/lib/@fortawesome/fontawesome-free/css/all.min.css') }}" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
 <link href="{{ asset('livestockdashboard/lib/ionicons/css/ionicons.min.css') }}" rel="stylesheet">
 <link href="{{ asset('livestockdashboard/lib/rickshaw/rickshaw.min.css') }}" rel="stylesheet">
 <link href="{{ asset('livestockdashboard/lib/select2/css/select2.min.css') }}" rel="stylesheet">

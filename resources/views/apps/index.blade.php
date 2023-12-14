@@ -150,9 +150,6 @@
                                         @if (isset($app->ppfolder))
                                             <a target="_blank"  href="{{$app->ppfolder}}" class="mt-1 btn btn-sm btn-outline-primary"><span class="btn-inner--icon"><i class="fas fa-download"></i></span>  {{ __('Download update') }}</a>  
                                         @endif
-
-                                        
-                                        
                                     @endif
                                
                                 @endif

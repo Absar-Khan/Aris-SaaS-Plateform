@@ -10,4 +10,10 @@ class LiveStockManagementController extends Controller
     {
         return view('livestockmanagement.index');
     }
+
+    public function livestock()
+
+    {
+        dd(123);
+    }
 }
