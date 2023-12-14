@@ -259,6 +259,16 @@ Route::group(['middleware' => ['auth','impersonate']], function () {
 
     Route::get('/share/menu', 'RestorantController@shareMenu')->name('share.menu');
     Route::get('/downloadqr', 'RestorantController@downloadQR')->name('download.menu');
+
+    // livestock management dashboard
+
+    Route::prefix('livestock')
+    ->as('livestock.')
+    ->group(function () {
+        Route::get('', [LiveStockManagementController::class, 'index'])->name('index');
+        Route::get('livestock', [LiveStockManagementController::class, 'livestock'])->name('livestock');
+    });
+
 });
 
 if (config('app.isqrsaas')) {
@@ -355,7 +365,6 @@ Route::post('/fb-order', 'OrderController@fbOrderMsg')->name('fb.order');
 Route::get('onboarding', 'FrontEndController@onboarding')->name('sd.onboarding');
 
 //Code for livestock management dashboard page
-Route::get('/livestockmanagement',[LiveStockManagementController::class,'index'])->name('livestockmanagement.index');
-Route::get('/viewvariant',[ViewVariantController::class,'index'])->name('livestockmanagement.viewvariant');
+// Route::get('/viewvariant',[ViewVariantController::class,'index'])->name('livestockmanagement.viewvariant');
 
 Route::get('/{alias}', 'FrontEndController@restorant')->where('alias', '.*')->name('vendrobyalias');
