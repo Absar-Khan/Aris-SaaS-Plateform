@@ -73,7 +73,7 @@ trait HolidayData
                 return null;
             }
 
-            return $self->getHolidayDataById($holidayId);
+            return static::getHolidayDataById($holidayId);
         };
     }
 

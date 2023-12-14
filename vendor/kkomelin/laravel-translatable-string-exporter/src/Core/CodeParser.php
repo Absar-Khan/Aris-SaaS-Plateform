@@ -14,73 +14,48 @@ class CodeParser
     protected $functions;
 
     /**
-     * Base search pattern.
+     * Translation function pattern.
      *
      * @var string
      */
-    protected $basePattern = '/([FUNCTIONS])\(\s*([\'"])(?P<string>(?:(?![^\\\]\2).)+.)\2\s*[\),]/u';
-
-    /**
-     * Function-specific search patterns.
-     *
-     * @var array
-     */
-    protected $patterns = [];
+    protected $pattern = '/([FUNCTIONS])\(\s*([\'"])(?P<string>(?:(?![^\\\]\2).)+.)\2\s*[\),]/u';
 
     /**
      * Parser constructor.
-     *
-     * @return void
      */
     public function __construct()
     {
         $this->functions = config(
             'laravel-translatable-string-exporter.functions',
             [
-                '__',
-                '_t',
-                '@lang',
-            ]
+               '__',
+               '_t',
+               '@lang',
+           ]
         );
+        $this->pattern = str_replace('[FUNCTIONS]', implode('|', $this->functions), $this->pattern);
 
-        foreach ($this->functions as $key => $value) {
-            if (\is_numeric($key)) {
-                $func = $value;
-                $callable = null;
-            } else {
-                $func = $key;
-                $callable = $value;
-            }
-
-            $pattern_key = str_replace('[FUNCTIONS]', $func, $this->basePattern);
-            if (config('laravel-translatable-string-exporter.allow-newlines', false)) {
-                $pattern_key .= 's';
-            }
-
-            $this->patterns[$pattern_key] = $callable;
+        if (config('laravel-translatable-string-exporter.allow-newlines', false)) {
+            $this->pattern .= 's';
         }
     }
 
     /**
      * Parse a file in order to find translatable strings.
      *
-     * @param  \Symfony\Component\Finder\SplFileInfo  $file
+     * @param SplFileInfo $file
      * @return array
      */
     public function parse(SplFileInfo $file)
     {
         $strings = [];
 
-        foreach ($this->patterns as $pattern => $func) {
-            preg_match_all($pattern, $file->getContents(), $matches);
+        if (! preg_match_all($this->pattern, $file->getContents(), $matches)) {
+            return $this->clean($strings);
+        }
 
-            foreach ($matches['string'] as $string) {
-                if (\is_null($func)) {
-                    $strings[] = $string;
-                } elseif (\is_callable($func)) {
-                    $strings[] = call_user_func($func, $string);
-                }
-            }
+        foreach ($matches['string'] as $string) {
+            $strings[] = $string;
         }
 
         // Remove duplicates.

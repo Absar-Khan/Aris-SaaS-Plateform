@@ -9,35 +9,27 @@ use SplObjectStorage;
 
 final class MixinConfigPropagator
 {
-    private const BUSINESS_DAY_CHECKER = 'businessDayChecker';
-
-    private const HOLIDAY_GETTER = 'holidayGetter';
-
-    private const WORKDAY_GETTER = 'workdayGetter';
-
-    private const STRATEGY_MACRO_PREFIX = '__bd_strategy_';
-
     private static $storage = [];
 
-    public static function propagate($from, $to): void
+    public static function propagate(BusinessCalendar $mixin, $from, $to): void
     {
         foreach ([
-            self::BUSINESS_DAY_CHECKER,
-            self::HOLIDAY_GETTER,
-            self::WORKDAY_GETTER,
+            $mixin->businessDayCheckers,
+            $mixin->holidayGetters,
+            $mixin->workdayGetters,
         ] as $config) {
-            if (isset(self::$storage[$config][$from])) {
-                self::$storage[$config][$to] = self::$storage[$config][$from];
+            if ($config && isset($config[$from])) {
+                $config[$to] = $config[$from];
             }
         }
     }
 
-    public static function apply($date, $method)
+    public static function apply(BusinessCalendar $mixin, $date, $method)
     {
         $result = $date->$method();
 
         if (!($date instanceof DateTime)) {
-            self::propagate($date, $result);
+            self::propagate($mixin, $date, $result);
         }
 
         return $result;
@@ -45,62 +37,58 @@ final class MixinConfigPropagator
 
     public static function setBusinessDayChecker(BusinessCalendar $mixin, $date, ?callable $checkCallback)
     {
-        return self::setStrategy(self::BUSINESS_DAY_CHECKER, $mixin, $date, $checkCallback);
+        return self::setStrategy('businessDayChecker', $mixin, $date, $checkCallback);
     }
 
     public static function getBusinessDayChecker(BusinessCalendar $mixin, $date): ?callable
     {
-        return self::getStrategy(self::BUSINESS_DAY_CHECKER, $mixin, $date);
+        return self::getStrategy('businessDayChecker', $mixin, $date);
     }
 
     public static function setHolidayGetter(BusinessCalendar $mixin, $date, ?callable $holidayGetter)
     {
-        return self::setStrategy(self::HOLIDAY_GETTER, $mixin, $date, $holidayGetter);
+        return self::setStrategy('holidayGetter', $mixin, $date, $holidayGetter);
     }
 
     public static function getHolidayGetter(BusinessCalendar $mixin, $date): ?callable
     {
-        return self::getStrategy(self::HOLIDAY_GETTER, $mixin, $date);
+        return self::getStrategy('holidayGetter', $mixin, $date);
     }
 
     public static function setExtraWorkdayGetter(BusinessCalendar $mixin, $date, ?callable $holidayGetter)
     {
-        return self::setStrategy(self::WORKDAY_GETTER, $mixin, $date, $holidayGetter);
+        return self::setStrategy('workdayGetter', $mixin, $date, $holidayGetter);
     }
 
     public static function getExtraWorkdayGetter(BusinessCalendar $mixin, $date): ?callable
     {
-        return self::getStrategy(self::WORKDAY_GETTER, $mixin, $date);
+        return self::getStrategy('workdayGetter', $mixin, $date);
     }
 
     private static function setStrategy(string $strategy, BusinessCalendar $mixin, $date, ?callable $callback)
     {
         if ($date instanceof CarbonInterface) {
             return $date->settings(['macros' => [
-                self::STRATEGY_MACRO_PREFIX.$strategy => $callback,
+                '__bd_strategy_'.$strategy => $callback,
             ]]);
         }
 
-        if (!isset(self::$storage[$strategy])) {
-            self::$storage[$strategy] = new SplObjectStorage();
+        if (!isset(static::$storage[$strategy])) {
+            static::$storage[$strategy] = new SplObjectStorage();
         }
 
-        self::$storage[$strategy]->offsetSet($date ?? $mixin, $callback);
+        static::$storage[$strategy]->offsetSet($date ?? $mixin, $callback);
 
         return $date;
     }
 
     private static function getStrategy(string $strategy, BusinessCalendar $mixin, $date): ?callable
     {
-        $callback = ($date instanceof CarbonInterface)
-            ? $date->getLocalMacro(self::STRATEGY_MACRO_PREFIX.$strategy)
-            : null;
-
-        if ($callback) {
+        if ($date instanceof CarbonInterface && ($callback = $date->getLocalMacro('__bd_strategy_'.$strategy))) {
             return $callback;
         }
 
-        $storage = self::$storage[$strategy] ?? null;
+        $storage = static::$storage[$strategy] ?? null;
 
         if (!$storage) {
             return null;

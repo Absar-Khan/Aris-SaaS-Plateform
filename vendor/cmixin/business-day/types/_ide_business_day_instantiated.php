@@ -155,7 +155,7 @@ namespace Carbon
          */
         public function nextBusinessDay()
         {
-            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:86
+            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:88
         }
 
         /**
@@ -167,7 +167,7 @@ namespace Carbon
          */
         public function currentOrNextBusinessDay()
         {
-            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:112
+            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:114
         }
 
         /**
@@ -179,7 +179,7 @@ namespace Carbon
          */
         public function previousBusinessDay()
         {
-            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:86
+            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:88
         }
 
         /**
@@ -191,7 +191,7 @@ namespace Carbon
          */
         public function currentOrPreviousBusinessDay()
         {
-            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:112
+            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:114
         }
 
         /**
@@ -489,7 +489,7 @@ namespace Carbon
          */
         public function getYearHolidays($year = null, $type = null, string $getDays = 'getHolidays')
         {
-            // Content, see src/Cmixin/BusinessDay/YearCrawler.php:26
+            // Content, see src/Cmixin/BusinessDay/YearCrawler.php:25
         }
 
         /**
@@ -505,7 +505,7 @@ namespace Carbon
          */
         public function getYearHolidaysNextFunction($year = null, $type = null, string $getDays = 'getHolidays')
         {
-            // Content, see src/Cmixin/BusinessDay/YearCrawler.php:57
+            // Content, see src/Cmixin/BusinessDay/YearCrawler.php:56
         }
 
         /**
@@ -1028,7 +1028,7 @@ namespace Carbon
          */
         public function nextBusinessDay()
         {
-            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:86
+            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:88
         }
 
         /**
@@ -1040,7 +1040,7 @@ namespace Carbon
          */
         public function currentOrNextBusinessDay()
         {
-            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:112
+            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:114
         }
 
         /**
@@ -1052,7 +1052,7 @@ namespace Carbon
          */
         public function previousBusinessDay()
         {
-            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:86
+            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:88
         }
 
         /**
@@ -1064,7 +1064,7 @@ namespace Carbon
          */
         public function currentOrPreviousBusinessDay()
         {
-            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:112
+            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:114
         }
 
         /**
@@ -1362,7 +1362,7 @@ namespace Carbon
          */
         public function getYearHolidays($year = null, $type = null, string $getDays = 'getHolidays')
         {
-            // Content, see src/Cmixin/BusinessDay/YearCrawler.php:26
+            // Content, see src/Cmixin/BusinessDay/YearCrawler.php:25
         }
 
         /**
@@ -1378,7 +1378,7 @@ namespace Carbon
          */
         public function getYearHolidaysNextFunction($year = null, $type = null, string $getDays = 'getHolidays')
         {
-            // Content, see src/Cmixin/BusinessDay/YearCrawler.php:57
+            // Content, see src/Cmixin/BusinessDay/YearCrawler.php:56
         }
 
         /**
@@ -1901,7 +1901,7 @@ namespace Illuminate\Support
          */
         public function nextBusinessDay()
         {
-            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:86
+            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:88
         }
 
         /**
@@ -1913,7 +1913,7 @@ namespace Illuminate\Support
          */
         public function currentOrNextBusinessDay()
         {
-            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:112
+            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:114
         }
 
         /**
@@ -1925,7 +1925,7 @@ namespace Illuminate\Support
          */
         public function previousBusinessDay()
         {
-            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:86
+            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:88
         }
 
         /**
@@ -1937,7 +1937,7 @@ namespace Illuminate\Support
          */
         public function currentOrPreviousBusinessDay()
         {
-            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:112
+            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:114
         }
 
         /**
@@ -2235,7 +2235,7 @@ namespace Illuminate\Support
          */
         public function getYearHolidays($year = null, $type = null, string $getDays = 'getHolidays')
         {
-            // Content, see src/Cmixin/BusinessDay/YearCrawler.php:26
+            // Content, see src/Cmixin/BusinessDay/YearCrawler.php:25
         }
 
         /**
@@ -2251,7 +2251,7 @@ namespace Illuminate\Support
          */
         public function getYearHolidaysNextFunction($year = null, $type = null, string $getDays = 'getHolidays')
         {
-            // Content, see src/Cmixin/BusinessDay/YearCrawler.php:57
+            // Content, see src/Cmixin/BusinessDay/YearCrawler.php:56
         }
 
         /**
@@ -2774,7 +2774,7 @@ namespace Illuminate\Support\Facades
          */
         public function nextBusinessDay()
         {
-            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:86
+            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:88
         }
 
         /**
@@ -2786,7 +2786,7 @@ namespace Illuminate\Support\Facades
          */
         public function currentOrNextBusinessDay()
         {
-            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:112
+            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:114
         }
 
         /**
@@ -2798,7 +2798,7 @@ namespace Illuminate\Support\Facades
          */
         public function previousBusinessDay()
         {
-            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:86
+            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:88
         }
 
         /**
@@ -2810,7 +2810,7 @@ namespace Illuminate\Support\Facades
          */
         public function currentOrPreviousBusinessDay()
         {
-            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:112
+            // Content, see src/Cmixin/BusinessDay/BusinessCalendar.php:114
         }
 
         /**
@@ -3108,7 +3108,7 @@ namespace Illuminate\Support\Facades
          */
         public function getYearHolidays($year = null, $type = null, string $getDays = 'getHolidays')
         {
-            // Content, see src/Cmixin/BusinessDay/YearCrawler.php:26
+            // Content, see src/Cmixin/BusinessDay/YearCrawler.php:25
         }
 
         /**
@@ -3124,7 +3124,7 @@ namespace Illuminate\Support\Facades
          */
         public function getYearHolidaysNextFunction($year = null, $type = null, string $getDays = 'getHolidays')
         {
-            // Content, see src/Cmixin/BusinessDay/YearCrawler.php:57
+            // Content, see src/Cmixin/BusinessDay/YearCrawler.php:56
         }
 
         /**

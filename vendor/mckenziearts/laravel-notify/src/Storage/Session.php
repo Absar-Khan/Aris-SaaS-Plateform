@@ -4,8 +4,13 @@ namespace Mckenziearts\Notify\Storage;
 
 use Illuminate\Session\Store;
 
-final class Session
+class Session
 {
+    /**
+     * Session storage.
+     *
+     * @var \Illuminate\Session\Store
+     */
     protected Store $session;
 
     public function __construct(Store $session)
@@ -13,7 +18,13 @@ final class Session
         $this->session = $session;
     }
 
-    public function flash(string $key, array $data = []): void
+    /**
+     * Set a session key and value.
+     *
+     * @param  string  $key
+     * @param  array  $data
+     */
+    public function flash(string $key, array $data = [])
     {
         $this->session->flash($key, $data);
     }

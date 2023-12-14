@@ -1,3 +1,6 @@
+
+[<img src="https://github-ads.s3.eu-central-1.amazonaws.com/support-ukraine.svg?t=1" />](https://supportukrainenow.org)
+
 # Geocode addresses to coordinates
 
 [![Latest Version](https://img.shields.io/github/release/spatie/geocoder.svg?style=flat-square)](https://github.com/spatie/geocoder/releases)
@@ -154,17 +157,25 @@ $geocoder->getCoordinatesForAddress('Infinite Loop 1, Cupertino');
 You can get the result back in a specific language.
 
 ```php
-$geocoder->setLanguage('it');
-
-$geocoder->getCoordinatesForAddress('Infinite Loop 1, Cupertino');
+$geocoder
+   ->getCoordinatesForAddress('Infinite Loop 1, Cupertino')
+   ->setLanguage('it');
 
 /*
   This function returns an array with keys
-  "lat" => 37,3318598
-  "lng" => -122,0302485
+  "lat" =>  37.331741000000001
+  "lng" => -122.0303329
   "accuracy" => "ROOFTOP"
-  "formatted_address" => "Infinite Loop 1, 1 Infinite Loop, Cupertino, CA 95014, Stati Uniti"
-  ...
+  "viewport" => [
+    "northeast" => [
+      "lat" => 37.3330546802915,
+      "lng" => -122.0294342197085
+    ],
+    "southwest" => [
+      "lat" => 37.3303567197085,
+      "lng" => -122.0321321802915
+    ]
+  ]
 */
 ```
 

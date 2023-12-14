@@ -5,22 +5,20 @@ namespace League\Glide\Manipulators;
 use Intervention\Image\Image;
 
 /**
- * @property string|null $bri
+ * @property string $bri
  */
-class Brightness extends BaseManipulator
+class Brightness extends Manipulator
 {
     /**
      * Perform brightness image manipulation.
-     *
-     * @param Image $image The source image.
-     *
+     * @param  Image $image The source image.
      * @return Image The manipulated image.
      */
     public function run(Image $image)
     {
         $brightness = $this->getBrightness();
 
-        if (null !== $brightness) {
+        if ($brightness !== null) {
             $image->brightness($brightness);
         }
 
@@ -29,12 +27,11 @@ class Brightness extends BaseManipulator
 
     /**
      * Resolve brightness amount.
-     *
      * @return string The resolved brightness amount.
      */
     public function getBrightness()
     {
-        if (null === $this->bri || !preg_match('/^-*[0-9]+$/', $this->bri)) {
+        if (!preg_match('/^-*[0-9]+$/', $this->bri)) {
             return;
         }
 

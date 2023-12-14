@@ -2,7 +2,6 @@
 
 namespace Spatie\ImageOptimizer;
 
-use Spatie\ImageOptimizer\Optimizers\Avifenc;
 use Spatie\ImageOptimizer\Optimizers\Cwebp;
 use Spatie\ImageOptimizer\Optimizers\Gifsicle;
 use Spatie\ImageOptimizer\Optimizers\Jpegoptim;
@@ -16,13 +15,9 @@ class OptimizerChainFactory
     {
         $jpegQuality = '--max=85';
         $pngQuality = '--quality=85';
-        $webpQuality = '-q 80';
-        $avifQuality = '-a cq-level=23';
         if (isset($config['quality'])) {
             $jpegQuality = '--max='.$config['quality'];
             $pngQuality = '--quality='.$config['quality'];
-            $webpQuality = '-q '.$config['quality'];
-            $avifQuality = '-a cq-level='.round(63 - $config['quality'] * 0.63);
         }
 
         return (new OptimizerChain())
@@ -45,7 +40,7 @@ class OptimizerChainFactory
             ]))
 
             ->addOptimizer(new Svgo([
-                '--config=svgo.config.js',
+                '--disable={cleanupIDs,removeViewBox}',
             ]))
 
             ->addOptimizer(new Gifsicle([
@@ -53,20 +48,10 @@ class OptimizerChainFactory
                 '-O3',
             ]))
             ->addOptimizer(new Cwebp([
-                $webpQuality,
                 '-m 6',
                 '-pass 10',
                 '-mt',
-            ]))
-            ->addOptimizer(new Avifenc([
-                $avifQuality,
-                '-j all',
-                '--min 0',
-                '--max 63',
-                '--minalpha 0',
-                '--maxalpha 63',
-                '-a end-usage=q',
-                '-a tune=ssim',
+                '-q 80',
             ]));
     }
 }

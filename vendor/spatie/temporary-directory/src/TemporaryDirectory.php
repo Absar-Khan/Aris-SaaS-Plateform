@@ -2,29 +2,24 @@
 
 namespace Spatie\TemporaryDirectory;
 
+use Exception;
 use FilesystemIterator;
-use Spatie\TemporaryDirectory\Exceptions\InvalidDirectoryName;
-use Spatie\TemporaryDirectory\Exceptions\PathAlreadyExists;
-use Throwable;
+use InvalidArgumentException;
 
 class TemporaryDirectory
 {
-    protected string $location;
+    /** @var string */
+    protected $location;
 
-    protected string $name = '';
+    /** @var string */
+    protected $name;
 
-    protected bool $forceCreate = false;
-
-    protected bool $deleteWhenDestroyed = false;
+    /** @var bool */
+    protected $forceCreate = false;
 
     public function __construct(string $location = '')
     {
         $this->location = $this->sanitizePath($location);
-    }
-
-    public static function make(string $location = ''): self
-    {
-        return (new self($location))->create();
     }
 
     public function create(): self
@@ -41,8 +36,8 @@ class TemporaryDirectory
             $this->deleteDirectory($this->getFullPath());
         }
 
-        if ($this->exists()) {
-            throw PathAlreadyExists::create($this->getFullPath());
+        if (file_exists($this->getFullPath())) {
+            throw new InvalidArgumentException("Path `{$this->getFullPath()}` already exists.");
         }
 
         mkdir($this->getFullPath(), 0777, true);
@@ -91,7 +86,6 @@ class TemporaryDirectory
     public function empty(): self
     {
         $this->deleteDirectory($this->getFullPath());
-
         mkdir($this->getFullPath(), 0777, true);
 
         return $this;
@@ -102,14 +96,9 @@ class TemporaryDirectory
         return $this->deleteDirectory($this->getFullPath());
     }
 
-    public function exists(): bool
-    {
-        return file_exists($this->getFullPath());
-    }
-
     protected function getFullPath(): string
     {
-        return $this->location.(! empty($this->name) ? DIRECTORY_SEPARATOR.$this->name : '');
+        return $this->location.($this->name ? DIRECTORY_SEPARATOR.$this->name : '');
     }
 
     protected function isValidDirectoryName(string $directoryName): bool
@@ -132,7 +121,7 @@ class TemporaryDirectory
     protected function sanitizeName(string $name): string
     {
         if (! $this->isValidDirectoryName($name)) {
-            throw InvalidDirectoryName::create($name);
+            throw new Exception("The directory name `$name` contains invalid characters.");
         }
 
         return trim($name);
@@ -149,53 +138,35 @@ class TemporaryDirectory
 
     protected function isFilePath(string $path): bool
     {
-        return str_contains($path, '.');
+        return strpos($path, '.') !== false;
     }
 
     protected function deleteDirectory(string $path): bool
     {
-        try {
-            if (is_link($path)) {
-                return unlink($path);
-            }
-
-            if (! file_exists($path)) {
-                return true;
-            }
-
-            if (! is_dir($path)) {
-                return unlink($path);
-            }
-
-            foreach (new FilesystemIterator($path) as $item) {
-                if (! $this->deleteDirectory($item)) {
-                    return false;
-                }
-            }
-
-            /*
-             * By forcing a php garbage collection cycle using gc_collect_cycles() we can ensure
-             * that the rmdir does not fail due to files still being reserved in memory.
-             */
-            gc_collect_cycles();
-
-            return rmdir($path);
-        } catch (Throwable) {
-            return false;
+        if (is_link($path)) {
+            return unlink($path);
         }
-    }
 
-    public function deleteWhenDestroyed(bool $deleteWhenDestroyed = true): self
-    {
-        $this->deleteWhenDestroyed = $deleteWhenDestroyed;
-
-        return $this;
-    }
-
-    public function __destruct()
-    {
-        if ($this->deleteWhenDestroyed) {
-            $this->delete();
+        if (! file_exists($path)) {
+            return true;
         }
+
+        if (! is_dir($path)) {
+            return unlink($path);
+        }
+
+        foreach (new FilesystemIterator($path) as $item) {
+            if (! $this->deleteDirectory($item)) {
+                return false;
+            }
+        }
+
+        /*
+         * By forcing a php garbage collection cycle using gc_collect_cycles() we can ensure
+         * that the rmdir does not fail due to files still being reserved in memory.
+         */
+        gc_collect_cycles();
+
+        return rmdir($path);
     }
 }
