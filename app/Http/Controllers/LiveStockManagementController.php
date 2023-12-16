@@ -14,6 +14,6 @@ class LiveStockManagementController extends Controller
     public function livestock()
 
     {
-        dd(123);
+
     }
 }

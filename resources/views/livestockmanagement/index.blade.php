@@ -11,7 +11,7 @@
         <div class="br-pagetitle d-flex justify-content-between">
             <div>
                 <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
-                    <i class="fas fa-plus"></i> Add New Livestock
+                    <i class="fas fa-plus"></i> Add New Supplier
                 </button>
                                 <!-- Modal -->
                                 <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog"
@@ -36,7 +36,7 @@
                                     </div>
                                 </div>
                                 </div>
-                                {{-- Modal 1 End --}}                
+                                {{-- Modal 1 End --}}
             </div>
             <div class="d-flex">
                 <div class="mx-1">
@@ -194,7 +194,7 @@
                                         data-target="#exampleModal">
                                         <i class="fas fa-plus"></i> Add Variant
                                     </button>
-                                    <a href="#" class="btn text-white" style="background-color: #17A2BB;">
+                                    <a href="/viewvariant" class="btn text-white" style="background-color: #17A2BB;">
                                         <i class="fas fa-eye"></i> View Variant
                                     </a>
                                 </div>
