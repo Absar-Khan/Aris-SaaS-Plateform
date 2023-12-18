@@ -7,6 +7,7 @@
         </li>
     @endif
 
+<<<<<<< HEAD
         @if(!config('app.issd'))
         <li class="nav-item">
             <a class="nav-link" href="{{ route('livestock.index') }}">
@@ -21,6 +22,15 @@
             </a>
         </li>
     @endif
+=======
+    @if(!config('app.issd'))
+    <li class="nav-item">
+        <a class="nav-link" href="{{ route('livestock.index') }}">
+            <i class="ni ni-settings text-success"></i> {{ __('Supplier') }}
+        </a>
+    </li>
+@endif
+>>>>>>> d1e7a61cc00452538d4c23590df3a364000377df
 
     @if(config('app.ordering')&&!config('settings.makePureSaaS',false))
         <li class="nav-item">

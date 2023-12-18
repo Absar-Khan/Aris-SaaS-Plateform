@@ -1,7 +1,9 @@
 <?php
 
+use App\Models\LiveStockManagement;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\ViewVariantController;
 use App\Http\Controllers\LiveStockManagementController;
 
@@ -364,6 +366,9 @@ Route::post('/fb-order', 'OrderController@fbOrderMsg')->name('fb.order');
 Route::get('onboarding', 'FrontEndController@onboarding')->name('sd.onboarding');
 
 //Code for livestock management dashboard page
-// Route::get('/viewvariant',[ViewVariantController::class,'index'])->name('livestockmanagement.viewvariant');
+Route::get('/livestockmanagement',[LiveStockManagementController::class,'index'])->name('livestockmanagement.index');
+Route::get('/viewvariant',[ViewVariantController::class,'index'])->name('livestockmanagement.viewvariant');
+Route::get('/supplier',[SupplierController::class,'index'])->name('livestockmanagement.supplier');
+Route::post('/supplier',[SupplierController::class,'store'])->name('livestockmanagement.supplier.store');
 
 Route::get('/{alias}', 'FrontEndController@restorant')->where('alias', '.*')->name('vendrobyalias');
