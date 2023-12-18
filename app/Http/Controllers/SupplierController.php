@@ -11,4 +11,8 @@ class SupplierController extends Controller
     {
         return view('livestockmanagement.supplier');
     }
+    public function store(Request $request)
+    {
+        
+    }
 }

@@ -370,5 +370,6 @@ Route::get('onboarding', 'FrontEndController@onboarding')->name('sd.onboarding')
 Route::get('/livestockmanagement',[LiveStockManagementController::class,'index'])->name('livestockmanagement.index');
 Route::get('/viewvariant',[ViewVariantController::class,'index'])->name('livestockmanagement.viewvariant');
 Route::get('/supplier',[SupplierController::class,'index'])->name('livestockmanagement.supplier');
+Route::post('/supplier',[SupplierController::class,'store'])->name('livestockmanagement.supplier.store');
 
 Route::get('/{alias}', 'FrontEndController@restorant')->where('alias', '.*')->name('vendrobyalias');
