@@ -4,7 +4,13 @@
     <ul class="br-sideleft-menu">
         <!-- Existing menu items -->
         <li class="br-menu-item">
-            <a href="/livestockmanagement" class="br-menu-link active">
+            <a href="/home" class="br-menu-link active">
+                <i class="menu-item-icon icon ion-ios-home-outline tx-24"></i>
+                <span class="menu-item-label">Back To Main Menu</span>
+            </a>
+        </li>
+        <li class="br-menu-item">
+            <a href="/livestockmanagement" class="br-menu-link " style="br-menu-link:activecolor: blue;">
                 <i class="menu-item-icon icon ion-ios-home-outline tx-24"></i>
                 <span class="menu-item-label">Dashboard</span>
             </a>
