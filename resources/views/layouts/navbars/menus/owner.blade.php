@@ -7,24 +7,18 @@
         </li>
     @endif
 
-        {{-- @if(!config('app.issd'))
+        @if(!config('app.issd'))
         <li class="nav-item">
             <a class="nav-link" href="{{ route('livestock.index') }}">
                 <i class="ni ni-settings text-success"></i> {{ __('Manage LiveStock') }}
             </a>
         </li>
-    @endif --}}
+    @endif
 
     @if(config('app.ordering')&&!config('settings.makePureSaaS',false))
         <li class="nav-item">
             <a class="nav-link" href="{{ route('home') }}">
                 <i class="ni ni-tv-2 text-primary"></i> {{ __('Dashboard') }}
-            </a>
-        </li>
-
-        <li class="nav-item">
-            <a class="nav-link" href="{{ route('live-stock.index') }}">
-                <i class="ni ni-tv-2 text-primary"></i> {{ __('Livestock') }}
             </a>
         </li>
 
