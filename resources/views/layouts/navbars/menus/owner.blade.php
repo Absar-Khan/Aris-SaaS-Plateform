@@ -14,6 +14,13 @@
             </a>
         </li>
     @endif
+    @if(!config('app.issd'))
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('livestock.index') }}">
+                <i class="ni ni-settings text-success"></i> {{ __('Manage LiveStock') }}
+            </a>
+        </li>
+    @endif
 
     @if(config('app.ordering')&&!config('settings.makePureSaaS',false))
         <li class="nav-item">
