@@ -14,5 +14,5 @@ use Modules\LiveStock\Http\Controllers\LiveStockController;
 */
 
 Route::prefix('live-stock')->group(function() {
-    Route::get('/', [LiveStockController::class, 'index']);
+    Route::get('/', [LiveStockController::class, 'index'])->name('live-stock.index');
 });
