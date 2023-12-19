@@ -13,6 +13,20 @@ use Modules\LiveStock\Http\Controllers\LiveStockController;
 |
 */
 
-Route::prefix('live-stock')->group(function() {
-    Route::get('/', [LiveStockController::class, 'index'])->name('live-stock.index');
+// Route::prefix('live-stock')->middleware(['auth', 'impersonate'])->group(function () {
+//     Route::get('/', [LiveStockController::class, 'index'])->name('live-stock.index');
+// });
+
+
+Route::group([
+    'middleware' => ['web','impersonate'],
+    'namespace' => 'Modules\LiveStock\Http\Controllers'
+], function () {
+    Route::prefix('live-stock')->group(function() {
+        Route::get('/', 'LiveStockController@index')->name('live-stock.index');
+        Route::post('/store', 'LiveStockController@store')->name('live-stock.store');
+        Route::get('/destroy/{id}', 'LiveStockController@destroy')->name('live-stock.destroy');
+        Route::get('/edit/{livestock}', 'LiveStockController@edit')->name('live-stock.edit');
+    });
 });
+

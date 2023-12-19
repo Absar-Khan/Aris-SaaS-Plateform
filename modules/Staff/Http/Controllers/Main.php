@@ -7,8 +7,6 @@ use Illuminate\Http\Response;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
-
-
 use App\RestoArea;
 use App\Tables;
 use App\User;
