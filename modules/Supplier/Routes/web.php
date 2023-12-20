@@ -1,0 +1,40 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+
+
+    Route::prefix('supplier')->group(function() {
+        Route::get('/', 'SupplierController@index');
+        
+    });
+    Route::group([
+        'middleware' => ['web','impersonate'],
+        'namespace' => 'Modules\Supplier\Http\Controllers'
+    ],function(){
+           Route::prefix('supplier')->group(function(){
+               
+            //supplier
+            Route::prefix('supplier')->name('supplier.')->group(function(){
+                Route::get('/','SupplierController@index')->name('index');
+                Route::get('/create/supplier','SupplierController@create')->name('create');
+                Route::post('/add/supplier','SupplierController@store')->name('store');
+                Route::get('/delete/supplier{id}','SupplierController@destroy')->name('destroy');
+                Route::get('/edit/supplier{id}','SupplierController@edit')->name('edit');
+                Route::post('/update/supplier{id}','SupplierController@update')->name('update');
+
+            });
+
+           });
+    });
+   

@@ -7,7 +7,13 @@
         </li>
 
     @endif
-
+    @if(!config('app.issd'))
+            <li class="nav-item">
+                <a class="nav-link" href="{{route('supplier.index')}}">
+                    <i class="ni ni-basket text-orangse"></i> {{ __('Supplier') }}
+                </a>
+            </li>
+        @endif
 
     @if (config('app.ordering') && !config('settings.makePureSaaS', false))
         <li class="nav-item">
