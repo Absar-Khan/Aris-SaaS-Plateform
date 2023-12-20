@@ -47,17 +47,33 @@ class LiveStockController extends Controller
         return view('live-stock::show');
     }
 
-    public function edit(LiveStockModel $livestock)
+    public function edit($id)
 
     {
+        $livestock = LiveStockModel::find($id);
         return response()->json($livestock);
-        // return view('live-stock::edit');
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request)
 
     {
-        //
+        $request->validate([
+            'name' => 'required|string',
+            'description' => 'required|string',
+        ]);
+
+        $livestock = LiveStockModel::find($request->input('id'));
+
+        if (!$livestock) {
+            return response()->json(['error' => 'Livestock not found'], 404);
+        }
+
+        $livestock->update([
+            'name' => $request->input('name'),
+            'description' => $request->input('description'),
+        ]);
+
+        return back()->with(['message' => 'Livestock updated successfully', 'livestock' => $livestock]);
     }
 
     public function destroy($id)
@@ -66,5 +82,18 @@ class LiveStockController extends Controller
         LiveStockModel::find($id)
             ->delete();
         return back()->with('message', 'Data deleted successfully!');
+    }
+
+    public function createVariant($id)
+
+    {
+        $variant = LiveStockModel::find($id);
+        return response()->json($variant);
+    }
+
+    public function saveVariant(Request $request)
+
+    {
+        dd($request->all());
     }
 }

@@ -127,23 +127,27 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @if(isset($livestocks))
-                                @foreach ($livestocks as $livestock)
-                                <tr>
-                                    <td>{{ $livestock->id }}</td>
-                                    <td>{{ $livestock->name }}</td>
-                                    <td>2</td>
-                                    <td>1</td>
-                                    <td>{{ $livestock->description }}</td>
+                                @if (isset($livestocks))
+                                    @foreach ($livestocks as $livestock)
+                                        <tr>
+                                            <td>{{ $livestock->id }}</td>
+                                            <td>{{ $livestock->name }}</td>
+                                            <td>2</td>
+                                            <td>1</td>
+                                            <td>{{ $livestock->description }}</td>
 
-                                    <td>
-                                        <a href="#"
-                                            class="btn btn-primary btn-sm">Edit</a>
-                                        <a href="{{ route('live-stock.destroy', $livestock->id) }}"
-                                            class="btn btn-danger btn-sm">Delete</a>
-                                    </td>
-                                </tr>
-                                @endforeach
+                                            <td>
+                                                <button class="btn btn-warning btn-sm btn-edit"
+                                                    data-id="{{ $livestock->id }}">Edit</button>
+                                                <a href="{{ route('live-stock.destroy', $livestock->id) }}"
+                                                    class="btn btn-danger btn-sm">Delete</a>
+                                                    <button class="btn btn-primary btn-sm btn-addvariant"
+                                                    data-id="{{ $livestock->id }}">Add Variant</button>
+                                                    <button class="btn btn-info btn-sm btn-edit"
+                                                    data-id="{{ $livestock->id }}">View Variant</button>
+                                            </td>
+                                        </tr>
+                                    @endforeach
                                 @endif
                             </tbody>
                         </table>
@@ -207,5 +211,138 @@
         </div>
     </div>
 
+    <!-- Livestock Modal -->
+    <div class="modal fade" id="livestockEditModal" tabindex="-1" role="dialog"
+        aria-labelledby="livestockEditModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="livestockEditModalLabel">Edit Livestock</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="editLivestockForm" action="{{ route('live-stock.update') }}" method="post">
+                        @csrf
+                        @method('PUT')
+
+                        <input type="hidden" name="id" id="livestockEditId">
+
+                        <div class="form-group">
+                            <label for="livestockEditName">Name:</label>
+                            <input type="text" class="form-control" name="name" id="livestockEditName"
+                                placeholder="Enter Livestock Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="livestockEditDescription">Description:</label>
+                            <textarea class="form-control" id="livestockEditDescription" name="description"
+                                placeholder="Enter Livestock Description"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Livestock</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Variant Modal -->
+    <div class="modal fade" id="variantModal" tabindex="-1" role="dialog"
+        aria-labelledby="variantModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="variantModalLabel">Edit Livestock</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="editLivestockForm" action="{{ route('live-stock.variant.save') }}" method="post">
+                        @csrf
+                        @method('PUT')
+
+                        <input type="hidden" name="id" id="livestockVariantId">
+                        <div class="col-xs-12">
+                            <table class="table table-striped table-hover table-bordered">
+                                <tbody>
+                                    <tr>
+                                        <td width="50%">Livestock Name: </td>
+                                        <td width="50%">
+                                            <input type="text" class="form-control" name="name" id="livestockEditName" readonly>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="livestockEditName">Name:</label>
+                            <input type="text" class="form-control" name="name"
+                                placeholder="Enter Variant Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="livestockEditDescription">Description:</label>
+                            <textarea class="form-control" name="description"
+                                placeholder="Enter Variant Description"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Livestock</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
     @include('layouts.footers.auth')
 @endsection
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    $(document).ready(function() {
+        $('.btn-edit').click(function() {
+            var livestockId = $(this).data('id');
+
+            $.ajax({
+                url: '/live-stock/edit/' + livestockId,
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    $('#livestockEditId').val(data.id);
+                    $('#livestockEditName').val(data.name);
+                    $('#livestockEditDescription').val(data.description);
+
+                    $('#livestockEditModal').modal('show');
+                },
+                error: function(error) {
+                    console.log('Error fetching Livestock data: ' + JSON.stringify(error));
+                }
+            });
+        });
+    });
+
+    $(document).ready(function () {
+    $('.btn-addvariant').click(function () {
+        var livestockId = $(this).data('id');
+        $.ajax({
+            url: '/live-stock/variant/create/' + livestockId,
+            type: 'GET',
+            dataType: 'json', // Change the dataType to 'json'
+            success: function (data) {
+                $('#livestockVariantId').val(data.id);
+                $('#livestockVariantName').val(data.name);
+
+                // Open the modal
+                $('#variantModal').modal('show');
+            },
+            error: function (error) {
+                console.log('Error fetching data: ' + JSON.stringify(error));
+            }
+        });
+    });
+});
+
+
+</script>
