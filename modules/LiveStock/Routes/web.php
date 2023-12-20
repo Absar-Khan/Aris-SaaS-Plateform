@@ -27,6 +27,9 @@ Route::group([
         Route::post('/store', 'LiveStockController@store')->name('live-stock.store');
         Route::get('/destroy/{id}', 'LiveStockController@destroy')->name('live-stock.destroy');
         Route::get('/edit/{livestock}', 'LiveStockController@edit')->name('live-stock.edit');
+        Route::put('update', 'LiveStockController@update')->name('live-stock.update');
+        Route::get('variant/create/{livestock}', 'LiveStockController@createVariant')->name('live-stock.variant.create');
+        Route::put('variant/save', 'LiveStockController@saveVariant')->name('live-stock.variant.save');
     });
 });
 
