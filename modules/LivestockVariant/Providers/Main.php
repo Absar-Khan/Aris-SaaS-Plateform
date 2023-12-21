@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\CreateLivestockVariantTable\Providers;
+namespace Modules\LivestockVariant\Providers;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider as Provider;
@@ -40,7 +40,7 @@ class Main extends Provider
     protected function loadConfig()
     {
         $this->mergeConfigFrom(
-            __DIR__ . '/../Config/config.php', 'create_livestock_variant_table'
+            __DIR__ . '/../Config/config.php', 'livestock-variant'
         );
     }
 
@@ -52,7 +52,7 @@ class Main extends Provider
     protected function publishConfig()
     {
         $this->publishes([
-            __DIR__ . '/../Config/config.php' => config_path('create_livestock_variant_table.php'),
+            __DIR__ . '/../Config/config.php' => config_path('livestock-variant.php'),
         ], 'config');
     }
 
@@ -63,7 +63,7 @@ class Main extends Provider
      */
     public function loadViews()
     {
-        $viewPath = resource_path('views/modules/create_livestock_variant_table');
+        $viewPath = resource_path('views/modules/livestock-variant');
 
         $sourcePath = __DIR__ . '/../Resources/views';
 
@@ -72,8 +72,8 @@ class Main extends Provider
         ],'views');
 
         $this->loadViewsFrom(array_merge(array_map(function ($path) {
-            return $path . '/modules/create_livestock_variant_table';
-        }, \Config::get('view.paths')), [$sourcePath]), 'create_livestock_variant_table');
+            return $path . '/modules/livestock-variant';
+        }, \Config::get('view.paths')), [$sourcePath]), 'livestock-variant');
     }
 
     /**
@@ -83,7 +83,7 @@ class Main extends Provider
      */
     public function loadViewComponents()
     {
-        Blade::componentNamespace('Modules\CreateLivestockVariantTable\View\Components', 'create_livestock_variant_table');
+        Blade::componentNamespace('Modules\LivestockVariant\View\Components', 'livestock-variant');
     }
 
     /**
@@ -93,12 +93,12 @@ class Main extends Provider
      */
     public function loadTranslations()
     {
-        $langPath = resource_path('lang/modules/create_livestock_variant_table');
+        $langPath = resource_path('lang/modules/livestock-variant');
 
         if (is_dir($langPath)) {
-            $this->loadTranslationsFrom($langPath, 'create_livestock_variant_table');
+            $this->loadTranslationsFrom($langPath, 'livestock-variant');
         } else {
-            $this->loadTranslationsFrom(__DIR__ . '/../Resources/lang/en', 'create_livestock_variant_table');
+            $this->loadTranslationsFrom(__DIR__ . '/../Resources/lang/en', 'livestock-variant');
         }
     }
 

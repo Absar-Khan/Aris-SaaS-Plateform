@@ -13,6 +13,6 @@ use Illuminate\Http\Request;
 |
 */
 
-Route::middleware('auth:api')->get('/create_livestock_variant_table', function (Request $request) {
-    return $request->user();
-});
+// Route::middleware('auth:api')->get('/livestock-variant', function (Request $request) {
+//     return $request->user();
+// });

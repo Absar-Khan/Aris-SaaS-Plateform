@@ -1,5 +1,5 @@
 {
-    "name": "akaunting/create_livestock_variant_table",
+    "name": "akaunting/livestock-variant",
     "description": "",
     "authors": [
         {
@@ -9,7 +9,7 @@
     ],
     "autoload": {
         "psr-4": {
-            "Modules\\CreateLivestockVariantTable\\": ""
+            "Modules\\LivestockVariant\\": ""
         }
     }
 }
