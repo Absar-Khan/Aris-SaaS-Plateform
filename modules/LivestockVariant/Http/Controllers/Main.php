@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\CreateLivestockVariantTable\Http\Controllers;
+namespace Modules\LivestockVariant\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -14,7 +14,7 @@ class Main extends Controller
      */
     public function index()
     {
-        return view('create_livestock_variant_table::index');
+        return view('livestock-variant::index');
     }
 
     /**
@@ -23,7 +23,7 @@ class Main extends Controller
      */
     public function create()
     {
-        return view('create_livestock_variant_table::create');
+        return view('livestock-variant::create');
     }
 
     /**
@@ -43,7 +43,7 @@ class Main extends Controller
      */
     public function show($id)
     {
-        return view('create_livestock_variant_table::show');
+        return view('livestock-variant::show');
     }
 
     /**
@@ -53,7 +53,7 @@ class Main extends Controller
      */
     public function edit($id)
     {
-        return view('create_livestock_variant_table::edit');
+        return view('livestock-variant::edit');
     }
 
     /**

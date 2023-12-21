@@ -2,7 +2,7 @@
 
 return [
 
-    'name'              => 'CreateLivestockVariantTable',
+    'name'              => 'LivestockVariant',
     'description'       => 'This is my awesome module',
 
 ];

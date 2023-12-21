@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\CreateLivestockVariantTable\Database\Seeds;
+namespace Modules\LivestockVariant\Database\Seeds;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 
-class CreateLivestockVariantTableDatabaseSeeder extends Seeder
+class LivestockVariantDatabaseSeeder extends Seeder
 {
     /**
      * Run the database seeds.

@@ -38,7 +38,7 @@ class LiveStockController extends Controller
 
         $liveStock->save();
 
-        return back()->with('message', 'Data added successfully!');
+        return back()->with('message', 'Data stored successfully!');
     }
 
     public function show($id)
@@ -82,18 +82,5 @@ class LiveStockController extends Controller
         LiveStockModel::find($id)
             ->delete();
         return back()->with('message', 'Data deleted successfully!');
-    }
-
-    public function createVariant($id)
-
-    {
-        $variant = LiveStockModel::find($id);
-        return response()->json($variant);
-    }
-
-    public function saveVariant(Request $request)
-
-    {
-        dd($request->all());
     }
 }

@@ -143,8 +143,8 @@
                                                     class="btn btn-danger btn-sm">Delete</a>
                                                     <button class="btn btn-primary btn-sm btn-addvariant"
                                                     data-id="{{ $livestock->id }}">Add Variant</button>
-                                                    <button class="btn btn-info btn-sm btn-edit"
-                                                    data-id="{{ $livestock->id }}">View Variant</button>
+                                                    <a href="{{ route('livestock-variant.index', $livestock->id) }}"
+                                                        class="btn btn-info btn-sm">View Variant</a>
                                             </td>
                                         </tr>
                                     @endforeach
@@ -197,12 +197,12 @@
                         <div class="form-group">
                             <label for="livestockName">Name:</label>
                             <input type="text" class="form-control" name="name" id="livestockName"
-                                placeholder="Enter Livestock Name">
+                                placeholder="Enter Name">
                         </div>
                         <div class="form-group">
                             <label for="livestockDescription">Description:</label>
                             <textarea class="form-control" id="livestockDescription" name="description"
-                                placeholder="Enter Livestock Description"></textarea>
+                                placeholder="Enter Description"></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary">Add Livestock</button>
                     </form>
@@ -232,12 +232,12 @@
                         <div class="form-group">
                             <label for="livestockEditName">Name:</label>
                             <input type="text" class="form-control" name="name" id="livestockEditName"
-                                placeholder="Enter Livestock Name">
+                                placeholder="Enter Name">
                         </div>
                         <div class="form-group">
                             <label for="livestockEditDescription">Description:</label>
                             <textarea class="form-control" id="livestockEditDescription" name="description"
-                                placeholder="Enter Livestock Description"></textarea>
+                                placeholder="Enter Description"></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary">Update Livestock</button>
                     </form>
@@ -258,7 +258,7 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <form id="editLivestockForm" action="{{ route('live-stock.variant.save') }}" method="post">
+                    <form id="editLivestockForm" action="{{ route('livestock-variant.save') }}" method="post">
                         @csrf
                         @method('PUT')
 
@@ -269,7 +269,7 @@
                                     <tr>
                                         <td width="50%">Livestock Name: </td>
                                         <td width="50%">
-                                            <input type="text" class="form-control" name="name" id="livestockEditName" readonly>
+                                            <input type="text" class="form-control" name="name" id="livestockVariantName" readonly>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -277,16 +277,16 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="livestockEditName">Name:</label>
-                            <input type="text" class="form-control" name="name"
-                                placeholder="Enter Variant Name">
+                            <label for="livestockEditName">Title:</label>
+                            <input type="text" class="form-control" name="title"
+                                placeholder="Enter Title">
                         </div>
                         <div class="form-group">
                             <label for="livestockEditDescription">Description:</label>
                             <textarea class="form-control" name="description"
-                                placeholder="Enter Variant Description"></textarea>
+                                placeholder="Enter Description"></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary">Update Livestock</button>
+                        <button type="submit" class="btn btn-primary">Save Variant</button>
                     </form>
                 </div>
             </div>
@@ -327,7 +327,7 @@
     $('.btn-addvariant').click(function () {
         var livestockId = $(this).data('id');
         $.ajax({
-            url: '/live-stock/variant/create/' + livestockId,
+            url: '/livestock-variant/create/' + livestockId,
             type: 'GET',
             dataType: 'json', // Change the dataType to 'json'
             success: function (data) {

@@ -28,12 +28,6 @@
             </a>
         </li>
 
-        <li class="nav-item">
-            <a class="nav-link" href="{{ route('live-stock.index') }}">
-                <i class="ni ni-settings text-success"></i> {{ __('Supplier') }}
-            </a>
-        </li>
-
         @if (!config('app.issd'))
             <li class="nav-item">
                 <a class="nav-link" href="/live">

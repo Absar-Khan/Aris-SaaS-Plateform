@@ -1,11 +1,11 @@
 {
-    "alias": "create_livestock_variant_table",
+    "alias": "livestock-variant",
     "description": "",
     "keywords": [],
     "active": 1,
     "order": 0,
     "providers": [
-        "Modules\\CreateLivestockVariantTable\\Providers\\Main"
+        "Modules\\LivestockVariant\\Providers\\Main"
     ],
     "aliases": {},
     "files": [],
