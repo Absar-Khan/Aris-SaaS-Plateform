@@ -17,7 +17,6 @@ use App\Http\Controllers\LiveStockManagementController;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
 Route::get('/', 'FrontEndController@index')->name('front');
 Route::get('/' . config('settings.url_route') . '/{alias}', 'FrontEndController@restorant')->name('vendor');
 Route::get('/city/{city}', 'FrontEndController@showStores')->name('show.stores');
