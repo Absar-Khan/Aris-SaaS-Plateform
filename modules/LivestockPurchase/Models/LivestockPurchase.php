@@ -12,6 +12,7 @@ class LivestockPurchase extends Model
     protected $table = 'livestock_purchases';
 
     protected $fillable = [
+        'stock_id',
         'livestock_id',
         'livestock_variant_id',
         'supplier_id',
@@ -19,9 +20,9 @@ class LivestockPurchase extends Model
         'bill_no',
         'note',
         'unit_price',
+        'quantity',
         'discount',
         'total',
-        'status'
     ];
 
 

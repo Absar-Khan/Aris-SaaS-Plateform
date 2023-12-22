@@ -280,10 +280,6 @@ class RestorantController extends Controller
             array_push($hoursRange, $to);
         }
 
-        
-
-        
-
         //Languages
         $available_languages=[];
         $default_language=null;
@@ -300,8 +296,6 @@ class RestorantController extends Controller
         } catch (\Throwable $th) {
         }
         
-        
-
         //currency
         if(strlen($restaurant->currency)>1){
             $currency= $restaurant->currency;
