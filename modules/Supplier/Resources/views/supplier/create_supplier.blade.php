@@ -768,8 +768,8 @@
 
                         <div class="card-body">
                             <form action="{{route('supplier.store')}}" method="POST"
-                                enctype="multipart/form-data">
-                                <input type="hidden" name="_token" value="dBPsKwEeOdSZQr77Gn3nbmG7DpGOEK2amN2TJC1h">
+                                enctype="multipart/form-data"
+                                @csrf
                                 <div class="row">
                                     <div id="form-group-date" class="form-group col-md-4">
                                         <label class="form-control-label" for="name">Name</label>
@@ -804,7 +804,7 @@
                                             class="form-control form-control   " placeholder="image" value=""
                                             required="">
                                     </div>
-                                    
+
                                 </div>
                                 <button type="submit" class="btn btn-primary">Insert</button>
                             </form>
