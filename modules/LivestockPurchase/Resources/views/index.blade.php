@@ -130,28 +130,26 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                {{-- @if (isset($livestocks))
-                                    @foreach ($livestocks as $livestock)
+                                @if (isset($livestock_purchases))
+                                    @foreach ($livestock_purchases as $purchase)
                                         <tr>
-                                            <td>{{ $livestock->id }}</td>
-                                            <td>{{ $livestock->name }}</td>
-                                            <td>2</td>
-                                            <td>1</td>
-                                            <td>{{ $livestock->description }}</td>
+                                            <td>{{ $purchase->id }}</td>
+                                            <td>{{ $purchase->bill_no }}</td>
+                                            <td>{{ \Carbon\Carbon::parse($purchase->purchased_date)->format('d/m/Y')}}</td>
+                                            <td>{{ optional($purchase->suppliers)->name }}</td>
+                                            <td>{{ $purchase->total }}</td>
 
                                             <td>
-                                                <button class="btn btn-warning btn-sm btn-edit"
-                                                    data-id="{{ $livestock->id }}">Edit</button>
-                                                <a href="{{ route('live-stock.destroy', $livestock->id) }}"
+                                                <button class="btn btn-info btn-sm btn-addvariant"
+                                                    data-id="{{ $purchase->id }}">Invoice</button>
+                                                    <a href="{{ route('livestock-purchase.edit', $purchase->id) }}"
+                                                        class="btn btn-warning btn-sm">Edit</a>
+                                                <a href="{{ route('livestock-purchase.destroy', $purchase->id) }}"
                                                     class="btn btn-danger btn-sm">Delete</a>
-                                                    <button class="btn btn-primary btn-sm btn-addvariant"
-                                                    data-id="{{ $livestock->id }}">Add Variant</button>
-                                                    <a href="{{ route('livestock-variant.index', $livestock->id) }}"
-                                                        class="btn btn-info btn-sm">View Variant</a>
                                             </td>
                                         </tr>
                                     @endforeach
-                                @endif --}}
+                                @endif
                             </tbody>
                         </table>
                     </div>

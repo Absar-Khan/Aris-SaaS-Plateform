@@ -2,6 +2,7 @@
 
 namespace Modules\LivestockPurchase\Models;
 
+use App\Models\Supplier;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -24,6 +25,12 @@ class LivestockPurchase extends Model
         'discount',
         'total',
     ];
+
+    public function suppliers()
+
+    {
+        return $this->hasOne(Supplier::class, 'id','supplier_id');
+    }
 
 
 

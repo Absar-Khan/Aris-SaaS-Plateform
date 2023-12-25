@@ -15,7 +15,8 @@ class LivestockPurchaseController extends Controller
     public function index()
 
     {
-        return view('livestock-purchase::index');
+        $livestock_purchases = LivestockPurchase::latest()->get();
+        return view('livestock-purchase::index', compact('livestock_purchases'));
     }
 
 
@@ -70,16 +71,11 @@ class LivestockPurchaseController extends Controller
         $latestRecord = LivestockPurchase::latest()->first();
 
         if ($latestRecord) {
-            // Extract the numeric part of the last bill number
             $numericPart = preg_replace('/[^0-9]/', '', $latestRecord->bill_no);
-
-            // Increment the numeric part
             $nextNumericPart = $numericPart + 1;
 
-            // Create the next bill number by combining the non-numeric part and the incremented numeric part
             $nextBillNumber = preg_replace('/\d+/', $nextNumericPart, $latestRecord->bill_no);
         } else {
-            // Default value if no record is found
             $nextBillNumber = 'BILL1';
         }
 
@@ -107,9 +103,26 @@ class LivestockPurchaseController extends Controller
 
             $updateRecord->update();
 
-            return response()->json(['success' => true, 'message' => 'Record saved successfully']);
+            return response()->json(['success' => true, 'message' => 'Record Saved Successfully']);
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => 'Error saving record: ' . $e->getMessage()]);
+        }
+    }
+
+    public function deleteLivestock($id)
+
+    {
+        try {
+            // Find the Livestock record by ID
+            $livestock = LivestockPurchase::findOrFail($id);
+
+            // Delete the Livestock record
+            $livestock->delete();
+
+            return response()->json(['success' => true, 'message' => 'Livestock purchase record deleted successfully']);
+        } catch (\Exception $e) {
+            // Handle any exceptions (e.g., record not found)
+            return response()->json(['success' => false, 'message' => 'Failed to delete Livestock purchase record']);
         }
     }
 
@@ -124,20 +137,73 @@ class LivestockPurchaseController extends Controller
     public function edit($id)
 
     {
-        return view('livestock-purchase::edit');
+        $livestocks = LiveStockModel::latest()->get();
+        $suppliers = Supplier::latest()->get();
+        $editLivestockPurchase = LivestockPurchase::find($id);
+        return view('livestock-purchase::edit', compact('editLivestockPurchase', 'livestocks', 'suppliers'));
     }
 
 
     public function update(Request $request, $id)
 
     {
-        //
+        try {
+            $validatedData = $request->validate([
+                'livestock_id' => 'required|numeric',
+                'livestock_variant_id' => 'required|numeric',
+                'unit_price' => 'required|numeric',
+                'quantity' => 'required|numeric',
+                'discount' => 'required|numeric',
+                'total' => 'required|numeric',
+            ]);
+
+            $livestockPurchase = LivestockPurchase::updateOrCreate(
+                ['id' => $id],
+                $validatedData
+            );
+
+            return response()->json(['success' => true, 'message' => 'Livestock purchase saved successfully', 'data' => $livestockPurchase], 200);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Error saving livestock purchase', 'error' => $e->getMessage()], 500);
+        }
     }
+
 
 
     public function destroy($id)
 
     {
-        //
+        LivestockPurchase::find($id)->delete();
+        return back()->with('message', 'Data Deleted Successfully!');
+    }
+
+    public function getDetails($id)
+
+    {
+        try {
+            $livestockPurchase = LivestockPurchase::findOrFail($id);
+            $data = [
+                'id' => $livestockPurchase->id,
+                'livestock_id' => $livestockPurchase->livestock_id ?? '',
+                'livestock_variant_id' => $livestockPurchase->livestock_variant_id ?? '',
+                'unit_price' => $livestockPurchase->unit_price ?? '',
+                'quantity' => $livestockPurchase->quantity ?? '',
+                'discount' => $livestockPurchase->discount ?? '',
+                'total' => $livestockPurchase->total ?? '',
+                'purchased_date' => $livestockPurchase->purchased_date ?? '',
+                'bill_no' => $livestockPurchase->bill_no ?? '',
+                'note' => $livestockPurchase->note ?? '',
+            ];
+
+            return response()->json(['success' => true, 'data' => $data]);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()]);
+        }
+    }
+
+    public function finalUpdate(Request $request, $id)
+
+    {
+        dd($id);
     }
 }

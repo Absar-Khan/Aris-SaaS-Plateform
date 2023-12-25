@@ -78,10 +78,11 @@
 
         <!-- Table and form row -->
         <div class="row mt-5">
-            <div class="col-md-8">
+            <div class="col-md-9">
                 <table id="livestockTable" class="table">
                     <thead>
                         <tr>
+                            <th scope="col">ID</th>
                             <th scope="col">Livestock Name</th>
                             <th scope="col">Variant Name</th>
                             <th scope="col">Unit Price</th>
@@ -98,7 +99,7 @@
                     </tbody>
                 </table>
             </div>
-            <div class="col-md-4 mt-5">
+            <div class="col-md-3 mt-5">
                 <form id="finalPurchaseForm">
                     <div class="form-group">
                         <label for="input3">Supplier <span class="text-danger">*</span></label>
@@ -151,6 +152,14 @@
         document.getElementById('addLivestockPurchase').addEventListener('click', function() {
             saveLivestockPurchase();
         });
+
+        $(document).on('click', '#livestockTable .btn-danger', function() {
+            var row = $(this).closest('tr');
+
+            var id = row.find('td:first').text();
+            deleteLivestockRecord(row, id);
+        });
+
     });
 
     function saveLivestockPurchase() {
@@ -172,6 +181,7 @@
                 console.log(response);
 
                 var newRow = '<tr>' +
+                    '<td>' + response.data.id + '</td>' +
                     '<td>' + response.data.livestock_id + '</td>' +
                     '<td>' + response.data.livestock_variant_id + '</td>' +
                     '<td>' + response.data.unit_price + '</td>' +
@@ -186,6 +196,28 @@
                 $('#livestockTable tbody').append(newRow);
 
                 $('#livestockPurchaseForm')[0].reset();
+
+                if (response.success) {
+                    $('#successMessage').html(response.message).fadeIn();
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error(xhr.responseText);
+            }
+        });
+    }
+
+
+    function deleteLivestockRecord(row, id) {
+        $.ajax({
+            url: '/livestock-purchase/delete/' + id,
+            type: 'DELETE',
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                console.log(response);
+                row.remove();
 
                 if (response.success) {
                     $('#successMessage').html(response.message).fadeIn();
