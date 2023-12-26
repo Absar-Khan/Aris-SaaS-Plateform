@@ -4,6 +4,7 @@ namespace Modules\LivestockVariant\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\LiveStock\Models\LiveStockModel;
 
 class LivestockVariant extends Model
 {
@@ -13,8 +14,9 @@ class LivestockVariant extends Model
 
     protected $fillable = ['livestock_id','title','description'];
 
-    // protected static function newFactory()
-    // {
-    //     return \Modules\LivestockVariant\Database\Factories\LivestockVariant::new();
-    // }
+    public function livestock()
+
+    {
+        return $this->belongsTo(LiveStockModel::class, 'id','livestock_id');
+    }
 }

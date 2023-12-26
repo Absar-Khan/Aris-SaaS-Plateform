@@ -15,6 +15,7 @@ class CreateLivestockVariantsTable extends Migration
     {
         Schema::create('livestock_variants', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('stock_id')->nullable();
             $table->unsignedBigInteger('livestock_id');
             $table->string('title');
             $table->text('description');

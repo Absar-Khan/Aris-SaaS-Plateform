@@ -7,15 +7,15 @@ var js = {
       js.datepicker();
       js.select();
       js.modal();
-      
+
     },
-    
+
     cookieDialog(){
       setTimeout(function(){$('#allow_cookies').fadeIn(400);}, 3000);
     },
     trans(originalKey, replace = {})
     {
-    
+
         key="custom."+originalKey;
         let translation = key.split('.').reduce((t, i) => t&&t[i] || null, window.translations);
 
@@ -42,7 +42,7 @@ var js = {
             IsplaceChange = true;
         });
       }
-      
+
     },
     notify:function(text, type){
       var color="#4fd69c";
@@ -87,15 +87,15 @@ var js = {
       );
     },
     initStripe: function(STRIPE_KEY,FORM_NAME){
-      
+
       /**
        * STRIPE_KEY -- The stripe key
        * FORM_NAME -- The form name--  ex. 'stripe-payment-form'
-       *  
+       *
        */
 
 
-      
+
 
       // Create a Stripe client.
       var stripe = Stripe(STRIPE_KEY);
@@ -161,7 +161,7 @@ var js = {
                 hiddenInput.setAttribute('name', 'stripePaymentId');
                 hiddenInput.setAttribute('value', paymentMethod.id);
                 form.appendChild(hiddenInput);
-        
+
                 // Submit the form
                 form.submit();
             }
@@ -174,7 +174,7 @@ var js = {
         minWidth: 300
       });
       $('.modal-dialog').draggable();
-  
+
       $('#myModal').on('show.bs.modal', function() {
         $(this).find('.modal-body').css({
           'max-height': '100%'
@@ -187,10 +187,10 @@ var js = {
         if (!$this.hasClass("select2init")){
           $settings = {};
           $this.addClass("select2init");
-          
+
           $('.select2').addClass('form-control');
           $('.select2-selection').css('border','0');
-          $('.select2').css('width','265px');
+        //   $('.select2').css('width','265px');
           $('.select2-selection__arrow').css('top','10px');
           $('.select2-selection__rendered').css('color','#8898aa');
 
@@ -198,12 +198,12 @@ var js = {
           if (typeof $ajax !== typeof undefined && $ajax !== false){
             $settings.ajax = { url : $ajax, dataType: 'json' }
           }
-  
+
           if (typeof($this.attr("placeholder")) != "undefined"){
             $settings.placeholder = $this.attr("placeholder");
             $settings.id = "-1";
           }
-  
+
           $this.select2($settings);
         }
       });
@@ -211,7 +211,7 @@ var js = {
 
 
     datepicker : function(){
-       
+
         $(".daterange").each(function(){
           var $this = $(this);
           var $end = moment();

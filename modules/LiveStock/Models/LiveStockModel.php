@@ -4,6 +4,7 @@ namespace Modules\LiveStock\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\LivestockVariant\Models\LivestockVariant;
 
 class LiveStockModel extends Model
 {
@@ -13,13 +14,10 @@ class LiveStockModel extends Model
 
     protected $fillable = ['stock_id','type_id','name','description'];
 
-    /**
-     * Create a new factory instance for the model.
-     *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory
-     */
-    // protected static function newFactory()
-    // {
-    //     return \Modules\LiveStock\Database\Factories\LiveStockModel::new();
-    // }
+    public function variants()
+
+    {
+        return $this->hasMany(LivestockVariant::class, 'livestock_id','id');
+    }
+
 }

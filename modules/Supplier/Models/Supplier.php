@@ -11,13 +11,9 @@ class Supplier extends Model
 
     protected $fillable = ['name','email','phone','address','description','image'];
 
-    /**
-     * Create a new factory instance for the model.
-     *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory
-     */
-    protected static function newFactory()
-    {
-        return \Modules\Supplier\Database\Factories\Supplier::new();
-    }
+
+    // protected static function newFactory()
+    // {
+    //     return \Modules\Supplier\Database\Factories\Supplier::new();
+    // }
 }
