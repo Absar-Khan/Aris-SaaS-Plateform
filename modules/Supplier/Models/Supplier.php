@@ -16,8 +16,8 @@ class Supplier extends Model
      *
      * @return \Illuminate\Database\Eloquent\Factories\Factory
      */
-    protected static function newFactory()
-    {
-        return \Modules\Supplier\Database\Factories\Supplier::new();
-    }
+    // protected static function newFactory()
+    // {
+    //     return \Modules\Supplier\Database\Factories\Supplier::new();
+    // }
 }
