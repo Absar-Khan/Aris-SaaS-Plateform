@@ -17,10 +17,10 @@
 
             <div class="row d-flex justify-content-end">
                 <div class="col-md-4">
-                    <div class="form-select">
+                    <div>
                         <label for="livestock_id">Livestock Name: <span class="text-danger">*</span></label>
                         <select class="form-select input-width" id="livestock_id" name="livestock_id"
-                            aria-label="Livestock id">
+                            aria-label="Livestock id" style="width: 343px;">
                             <option selected>Select</option>
                             @if (isset($livestocks))
                                 @foreach ($livestocks as $livestock)
@@ -31,10 +31,10 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="form-select">
+                    <div>
                         <label for="livestock_variant_id">Livestock Variant: <span class="text-danger">*</span></label>
                         <select class="form-select input-width" id="livestock_variant_id" name="livestock_variant_id"
-                            aria-label="Livestock id">
+                            aria-label="Livestock id" style="width: 343px;">
                             <option selected>Select</option>
                         </select>
                     </div>
@@ -69,7 +69,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <button type="button" class="btn btn-primary" id="addLivestockPurchase" style="margin-left: 260px;">
+                    <button type="button" class="btn btn-primary" id="addLivestockPurchase" style="margin-left: 250px;">
                         <i class="fas fa-plus-circle"></i> Add
                     </button>
                 </div>
@@ -77,70 +77,72 @@
         </form>
 
         <!-- Table and form row -->
-        <div class="row mt-5">
-            <div class="col-md-9">
-                <table id="livestockTable" class="table">
-                    <thead>
-                        <tr>
-                            <th scope="col">ID</th>
-                            <th scope="col">Livestock Name</th>
-                            <th scope="col">Variant Name</th>
-                            <th scope="col">Unit Price</th>
-                            <th scope="col">Quantity</th>
-                            <th scope="col">Discount</th>
-                            <th scope="col">Total</th>
-                            <th scope="col">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
+        <div class="container border border-2">
+            <div class="row mt-5">
+                <div class="col-md-9">
+                    <table id="livestockTable" class="table">
+                        <thead class="table-success">
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Livestock Name</th>
+                                <th scope="col">Variant Name</th>
+                                <th scope="col">Unit Price</th>
+                                <th scope="col">Quantity</th>
+                                <th scope="col">Discount</th>
+                                <th scope="col">Total</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
 
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="col-md-3 mt-5">
-                <form id="finalPurchaseForm">
-                    <div class="form-group">
-                        <label for="input3">Supplier <span class="text-danger">*</span></label>
-                        <select class="form-select" name="supplier_id" aria-label="select">
-                            <option selected>Select</option>
-                            @if (isset($suppliers))
-                                @foreach ($suppliers as $supplier)
-                                    <option value="{{ $supplier->id }}">{{ $supplier->name }}</option>
-                                @endforeach
-                            @endif
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="purchase_date">Purchase Date <span class="text-danger">*</span></label>
-                        <input type="date" class="form-control" name="purchased_date" id="purchase_date">
-                    </div>
-                    <div class="row col-12">
-                        <div class="form-group col-6">
-                            <label for="subTotal">Sub Total <span class="text-danger">*</span></label>
-                            <input type="number" class="form-control" name="subtotal" id="subTotal" readonly>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-3 mt-5">
+                    <form id="finalPurchaseForm">
+                        <div class="form-group">
+                            <label for="input3">Supplier <span class="text-danger">*</span></label>
+                            <select class="form-select w-100" name="supplier_id" aria-label="select">
+                                <option selected>Select</option>
+                                @if (isset($suppliers))
+                                    @foreach ($suppliers as $supplier)
+                                        <option value="{{ $supplier->id }}">{{ $supplier->name }}</option>
+                                    @endforeach
+                                @endif
+                            </select>
                         </div>
-                        <div class="form-group col-6">
-                            <label for="bill_no">Bill No <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" name="bill_no" id="bill_no">
+                        <div class="form-group">
+                            <label for="purchase_date">Purchase Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" name="purchased_date" id="purchase_date">
                         </div>
-                    </div>
-                    <div class="form-group">
-                        <div class="button bg-primary-light" style="width: 100%;">
-                            <input type="checkbox" id="paymentCheckBox" name="paymentCheckBox">
-                            <label for="paymentCheckBox">Click here to payment now.</label>
+                        <div class="row col-12">
+                            <div class="form-group col-6">
+                                <label for="subTotal">Sub Total</label>
+                                <input type="number" class="form-control" name="subtotal" id="subTotal" readonly>
+                            </div>
+                            <div class="form-group col-6">
+                                <label for="bill_no">Bill No <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="bill_no" id="bill_no" readonly>
+                            </div>
                         </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="note">Note <span class="text-danger">*</span></label>
-                        <textarea name="note" id="" cols="36" rows="7"></textarea>
-                    </div>
-                    <button type="button" class="btn btn-info">Submit</button>
-                </form>
+                        <div class="form-group">
+                            <div class="button bg-primary-light" style="width: 100%;">
+                                <input type="checkbox" id="paymentCheckBox" name="paymentCheckBox">
+                                <label for="paymentCheckBox">Click here to payment now.</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="note">Note <span class="text-danger">*</span></label>
+                            <textarea name="note" id="" cols="23" rows="7"></textarea>
+                        </div>
+                        <button type="button" class="btn btn-info">Submit</button>
+                    </form>
+                </div>
             </div>
         </div>
-    </div>
+
     @include('layouts.footers.auth')
 @endsection
 

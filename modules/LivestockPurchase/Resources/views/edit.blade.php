@@ -20,7 +20,7 @@
                     <div class="form-select">
                         <label for="livestock_id">Livestock Name: <span class="text-danger">*</span></label>
                         <select class="form-select input-width" id="livestock_id" name="livestock_id"
-                            aria-label="Livestock id">
+                            aria-label="Livestock id" style="width: 343px;">
                             <option selected>Select</option>
                             @if (isset($livestocks))
                                 @foreach ($livestocks as $livestock)
@@ -34,7 +34,7 @@
                     <div class="form-select">
                         <label for="livestock_variant_id">Livestock Variant: <span class="text-danger">*</span></label>
                         <select class="form-select input-width" id="livestock_variant_id" name="livestock_variant_id"
-                            aria-label="Livestock id">
+                            aria-label="Livestock id" style="width: 343px;">
                             <option selected>Select</option>
                         </select>
                     </div>
@@ -77,76 +77,71 @@
         </form>
 
         <!-- Table and form row -->
-        <div class="row mt-5">
-            <div class="col-md-9">
-                <table id="livestockTable" class="table">
-                    <thead>
-                        <tr>
-                            <th scope="col">ID</th>
-                            <th scope="col">Livestock Name</th>
-                            <th scope="col">Variant Name</th>
-                            <th scope="col">Unit Price</th>
-                            <th scope="col">Quantity</th>
-                            <th scope="col">Discount</th>
-                            <th scope="col">Total</th>
-                            <th scope="col">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
+        <div class="container border border-2">
+            <div class="row mt-5">
+                <div class="col-md-9">
+                    <table id="livestockTable" class="table">
+                        <thead class="table-success">
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Livestock Name</th>
+                                <th scope="col">Variant Name</th>
+                                <th scope="col">Unit Price</th>
+                                <th scope="col">Quantity</th>
+                                <th scope="col">Discount</th>
+                                <th scope="col">Total</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
 
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="col-md-3 mt-5">
-                <form id="updatefinalPurchaseForm">
-                    <div class="form-group">
-                        <label for="input3">Supplier <span class="text-danger">*</span></label>
-                        <select class="form-select" name="supplier_id" aria-label="select">
-                            <option selected>Select</option>
-                            @if (isset($suppliers) && isset($editLivestockPurchase))
-                                @foreach ($suppliers as $supplier)
-                                    <option value="{{ $supplier->id }}"
-                                        {{ $supplier->id == $editLivestockPurchase->supplier_id ? 'selected' : '' }}>
-                                        {{ $supplier->name }}
-                                    </option>
-                                @endforeach
-                            @endif
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="purchase_date">Purchase Date <span class="text-danger">*</span></label>
-                        <input type="date" class="form-control" name="purchased_date" id="purchase_date"
-                            value="{{ optional($editLivestockPurchase)->purchased_date }}">
-                    </div>
-                    <div class="row col-12">
-                        <div class="form-group col-6">
-                            <label for="subTotal">Sub Total </label>
-                            <input type="number" class="form-control" name="subtotal" id="subTotal"
-                                value="{{ optional($editLivestockPurchase)->total }}" readonly>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-3 mt-5">
+                    <form id="updatefinalPurchaseForm">
+                        <div class="form-group">
+                            <label for="input3">Supplier <span class="text-danger">*</span></label>
+                            <select class="form-select w-100" name="supplier_id" aria-label="select">
+                                <option selected>Select</option>
+                                @if (isset($suppliers))
+                                    @foreach ($suppliers as $supplier)
+                                        <option value="{{ $supplier->id }}">{{ $supplier->name }}</option>
+                                    @endforeach
+                                @endif
+                            </select>
                         </div>
-                        <div class="form-group col-6">
-                            <label for="bill_no">Bill No <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" name="bill_no"
-                                value="{{ optional($editLivestockPurchase)->bill_no }}">
+                        <div class="form-group">
+                            <label for="purchase_date">Purchase Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" name="purchased_date" id="purchase_date">
                         </div>
-                    </div>
-                    <div class="form-group">
-                        <div class="button bg-primary-light" style="width: 100%;">
-                            <input type="checkbox" id="paymentCheckBox" name="paymentCheckBox">
-                            <label for="paymentCheckBox">Click here to payment now.</label>
+                        <div class="row col-12">
+                            <div class="form-group col-6">
+                                <label for="subTotal">Sub Total</label>
+                                <input type="number" class="form-control" name="subtotal" id="subTotal" readonly>
+                            </div>
+                            <div class="form-group col-6">
+                                <label for="bill_no">Bill No <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="bill_no" id="bill_no" readonly>
+                            </div>
                         </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="note">Note <span class="text-danger">*</span></label>
-                        <textarea name="note" id="note" cols="36" rows="7">{{ optional($editLivestockPurchase)->note }}</textarea>
-                    </div>
-                    <button type="button" class="btn btn-info">Submit</button>
-                </form>
+                        <div class="form-group">
+                            <div class="button bg-primary-light" style="width: 100%;">
+                                <input type="checkbox" id="paymentCheckBox" name="paymentCheckBox">
+                                <label for="paymentCheckBox">Click here to payment now.</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="note">Note <span class="text-danger">*</span></label>
+                            <textarea name="note" id="" cols="23" rows="7"></textarea>
+                        </div>
+                        <button type="button" class="btn btn-info">Submit</button>
+                    </form>
+                </div>
             </div>
         </div>
-    </div>
     @if ($editLivestockPurchase)
         <input type="hidden" value="{{ $editLivestockPurchase->id }}" name="editLivestockPurchaseId"
             id="editLivestockPurchaseId">
