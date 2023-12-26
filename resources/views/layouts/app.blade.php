@@ -44,6 +44,8 @@
 
         <!-- Range datepicker -->
         <link rel="stylesheet" type="text/css" href="{{ asset('vendor') }}/daterangepicker/daterangepicker.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+        {{-- <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css"> --}}
 
         @yield('head')
         @laravelPWA
@@ -85,6 +87,10 @@
            window.translations = {!! Cache::get('translations' . App::getLocale(), '[]') !!};
 
 
+        </script>
+
+        <script>
+            new DataTable('#example');
         </script>
 
         <!-- Navtabs -->
@@ -132,6 +138,10 @@
 
          <!-- Cart custom sidemenu -->
         <script src="{{ asset('custom') }}/js/cartSideMenu.js"></script>
+
+        {{-- <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+        <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script> --}}
+
 
 
         <script>

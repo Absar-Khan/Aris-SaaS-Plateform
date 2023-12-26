@@ -10,18 +10,6 @@
 
 
     @if (config('app.ordering') && !config('settings.makePureSaaS', false))
-    <li class="nav-item">
-        <a class="nav-link" href="{{ route('home') }}">
-            <i class="ni ni-tv-2 text-primary"></i> {{ __('Dashboard') }}
-        </a>
-    </li>
-    @if(!config('app.issd'))
-    <li class="nav-item">
-        <a class="nav-link" href="{{route('supplier.index')}}">
-            <i class="ni ni-basket text-orangse"></i> {{ __('Supplier') }}
-        </a>
-    </li>
-    @endif
 
     <li class="nav-item">
         <a class="nav-link" href="{{ route('live-stock.index') }}">
