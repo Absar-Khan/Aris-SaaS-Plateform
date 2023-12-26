@@ -4,24 +4,9 @@ namespace Modules\Staff\Providers;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider as Provider;
-use Illuminate\Database\Eloquent\Factory;
 
 class Main extends Provider
 {
-    /**
-     * Boot the application events.
-     *
-     * @return void
-     */
-    public function boot()
-    {
-        $this->loadConfig();
-        $this->loadViews();
-        $this->loadViewComponents();
-        $this->loadTranslations();
-        $this->loadMigrations();
-    }
-
     /**
      * Register the service provider.
      *
@@ -29,7 +14,22 @@ class Main extends Provider
      */
     public function register()
     {
+        $this->loadConfig();
         $this->loadRoutes();
+    }
+
+    /**
+     * Boot the application events.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        $this->publishConfig();
+        $this->loadViews();
+        $this->loadViewComponents();
+        $this->loadTranslations();
+        $this->loadMigrations();
     }
 
     /**
@@ -39,13 +39,21 @@ class Main extends Provider
      */
     protected function loadConfig()
     {
-        $this->publishes([
-            __DIR__ . '/../Config/config.php' => config_path('staff.php'),
-        ], 'config');
-
         $this->mergeConfigFrom(
             __DIR__ . '/../Config/config.php', 'staff'
         );
+    }
+
+    /**
+     * Publish config.
+     *
+     * @return void
+     */
+    protected function publishConfig()
+    {
+        $this->publishes([
+            __DIR__ . '/../Config/config.php' => config_path('staff.php'),
+        ], 'config');
     }
 
     /**
