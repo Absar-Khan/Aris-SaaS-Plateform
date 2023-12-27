@@ -16,10 +16,10 @@ class CreateShedsTable extends Migration
         Schema::create('sheds', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('stock_id')->nullable();
-            $table->string('sh_no');
             $table->string('title');
-            $table->string('type');
-            $table->date('date');
+            $table->string('sh_no');
+            $table->string('type')->nullable();
+            $table->date('date')->nullable();
             $table->longText('description')->nullable();
             $table->enum('status',[0,1])->default(1);
             $table->timestamps();

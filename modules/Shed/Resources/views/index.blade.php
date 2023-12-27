@@ -4,6 +4,18 @@
     {{ __('Shed Lists') }}
 @endsection
 
+<style>
+    .bg-success-light {
+        color: #155724;
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+    }
+
+    .btn-danger {
+        color: white;
+    }
+</style>
+
 @section('content')
     <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
     </div>
@@ -99,11 +111,12 @@
                     <div class="card-header border-0">
                         <div class="row align-items-center">
                             <div class="col-6">
-                                <h3 class="mb-0">Livestock Purchase List</h3>
+                                <h3 class="mb-0">Sheds List</h3>
                             </div>
 
                             <div class="col-6 text-right">
-                                <a href="{{ route('livestock-purchase.create') }}" class="btn btn-sm btn-primary">
+                                <a href="#" class="btn btn-sm btn-primary" data-toggle="modal"
+                                    data-target="#ShedModal">
                                     Add new Shed
                                 </a>
                             </div>
@@ -118,34 +131,116 @@
                             <thead class="thead-light">
                                 <tr>
                                     <th>SL.NO</th>
-                                    <th>Purchase Bill</th>
-                                    <th>Purchase Date</th>
-                                    <th>Supplier</th>
-                                    <th>Total purchased (P)</th>
+                                    <th>Shed Title</th>
+                                    <th>Shed No</th>
+                                    <th>Total Assigned (P)</th>
+                                    <th>Sold (P)</th>
+                                    <th>Death (P)</th>
+                                    <th>In stock (P)</th>
+                                    <th>Batch Running</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                {{-- @if (isset($livestock_purchases))
-                                    @foreach ($livestock_purchases as $purchase)
+                                @if (isset($sheds))
+                                    @foreach ($sheds as $shed)
                                         <tr>
-                                            <td>{{ $purchase->id }}</td>
-                                            <td>{{ $purchase->bill_no }}</td>
-                                            <td>{{ \Carbon\Carbon::parse($purchase->purchased_date)->format('d/m/Y')}}</td>
-                                            <td>{{ optional($purchase->suppliers)->name }}</td>
-                                            <td>{{ $purchase->total }}</td>
+                                            <td>{{ $shed->id }}</td>
+                                            <td>{{ $shed->title }}</td>
+                                            <td>{{ $shed->sh_no }}</td>
+                                            <td>60</td>
+                                            <td>54</td>
+                                            <td>5</td>
+                                            <td>1</td>
+                                            <td class="table_text_middle ">
+                                                <span class="button bg-success-light"> 1</span>
+                                            </td>
 
                                             <td>
                                                 <button class="btn btn-info btn-sm btn-addvariant"
-                                                    data-id="{{ $purchase->id }}">Invoice</button>
-                                                    <a href="{{ route('livestock-purchase.edit', $purchase->id) }}"
-                                                        class="btn btn-warning btn-sm">Edit</a>
-                                                <a href="{{ route('livestock-purchase.destroy', $purchase->id) }}"
-                                                    class="btn btn-danger btn-sm">Delete</a>
+                                                    data-id="{{ $shed->id }}">View Details</button>
+                                                <a href="#" class="btn btn-warning btn-sm" data-toggle="modal"
+                                                    data-target="#EditShedModal_{{ $shed->id }}">Edit</a>
+
+                                                <!-- Edit Shed Modal -->
+                                                <div class="modal fade" id="EditShedModal_{{ $shed->id }}" tabindex="-1" role="dialog"
+                                                    aria-labelledby="EditShedModalLabel" aria-hidden="true">
+                                                    <div class="modal-dialog" role="document">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="EditShedModalLabel">UpdateShed
+                                                                </h5>
+                                                                <button type="button" class="close"
+                                                                    data-bs-dismiss="modal" aria-label="Close">
+                                                                    <span aria-hidden="true">&times;</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <form action="{{ route('shed.update', $shed->id) }}" method="post">
+                                                                    @csrf
+                                                                    <div class="form-group">
+                                                                        <label for="livestockName">Shed Title:</label>
+                                                                        <input type="text" class="form-control"
+                                                                            name="title" id="shedTitle"
+                                                                            placeholder="Enter Title" value="{{ $shed->title }}">
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label for="livestockName">Shed No:</label>
+                                                                        <input type="text" class="form-control"
+                                                                            name="shed_no" id="shedNo"
+                                                                            placeholder="Enter No" value="{{ $shed->title }}">
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label
+                                                                            for="livestockDescription">Description:</label>
+                                                                        <textarea class="form-control" id="shedDescription" name="description" placeholder="Enter Description">{{ $shed->description }}</textarea>
+                                                                    </div>
+                                                                    <button type="submit" class="btn btn-primary">Update
+                                                                        Shed</button>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
+                                                    data-bs-target="#confirmDeleteModal_{{ $shed->id }}">Delete</a>
                                             </td>
+
+                                            <div class="modal fade" id="confirmDeleteModal_{{ $shed->id }}"
+                                                tabindex="-1" aria-labelledby="confirmDeleteModalLabel"
+                                                aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <form action="{{ route('shed.destroy', $shed->id) }}" method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="confirmDeleteModalLabel">
+                                                                    Confirm Delete
+                                                                </h5>
+                                                                <button type="button" class="close"
+                                                                    data-bs-dismiss="modal" aria-label="Close">
+                                                                    <span aria-hidden="true">&times;</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                Are you sure you want to delete this
+                                                                user?
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <button type="button" class="btn btn-secondary"
+                                                                    data-bs-dismiss="modal">Cancel</button>
+                                                                <button type="submit"
+                                                                    class="btn btn-danger">Delete</button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
                                         </tr>
                                     @endforeach
-                                @endif --}}
+                                @endif
                             </tbody>
                         </table>
                     </div>
@@ -177,113 +272,35 @@
         </div>
     </div>
 
-    <!-- Livestock Modal -->
-    <div class="modal fade" id="livestockModal" tabindex="-1" role="dialog" aria-labelledby="livestockModalLabel"
+    <!-- Shed Modal -->
+    <div class="modal fade" id="ShedModal" tabindex="-1" role="dialog" aria-labelledby="ShedModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="livestockModalLabel">Add new Livestock</h5>
+                    <h5 class="modal-title" id="ShedModalLabel">Add new Shed</h5>
                     <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ route('live-stock.store') }}" method="post">
+                    <form action="{{ route('shed.store') }}" method="post">
                         @csrf
                         <div class="form-group">
-                            <label for="livestockName">Name:</label>
-                            <input type="text" class="form-control" name="name" id="livestockName"
-                                placeholder="Enter Name">
-                        </div>
-                        <div class="form-group">
-                            <label for="livestockDescription">Description:</label>
-                            <textarea class="form-control" id="livestockDescription" name="description"
-                                placeholder="Enter Description"></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Add Livestock</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Livestock Modal -->
-    <div class="modal fade" id="livestockEditModal" tabindex="-1" role="dialog"
-        aria-labelledby="livestockEditModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="livestockEditModalLabel">Edit Livestock</h5>
-                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form id="editLivestockForm" action="{{ route('live-stock.update') }}" method="post">
-                        @csrf
-                        @method('PUT')
-
-                        <input type="hidden" name="id" id="livestockEditId">
-
-                        <div class="form-group">
-                            <label for="livestockEditName">Name:</label>
-                            <input type="text" class="form-control" name="name" id="livestockEditName"
-                                placeholder="Enter Name">
-                        </div>
-                        <div class="form-group">
-                            <label for="livestockEditDescription">Description:</label>
-                            <textarea class="form-control" id="livestockEditDescription" name="description"
-                                placeholder="Enter Description"></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Update Livestock</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Variant Modal -->
-    <div class="modal fade" id="variantModal" tabindex="-1" role="dialog"
-        aria-labelledby="variantModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="variantModalLabel">Edit Livestock</h5>
-                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form id="editLivestockForm" action="{{ route('livestock-variant.save') }}" method="post">
-                        @csrf
-                        @method('PUT')
-
-                        <input type="hidden" name="id" id="livestockVariantId">
-                        <div class="col-xs-12">
-                            <table class="table table-striped table-hover table-bordered">
-                                <tbody>
-                                    <tr>
-                                        <td width="50%">Livestock Name: </td>
-                                        <td width="50%">
-                                            <input type="text" class="form-control" name="name" id="livestockVariantName" readonly>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="livestockEditName">Title:</label>
-                            <input type="text" class="form-control" name="title"
+                            <label for="livestockName">Shed Title:</label>
+                            <input type="text" class="form-control" name="title" id="shedTitle"
                                 placeholder="Enter Title">
                         </div>
                         <div class="form-group">
-                            <label for="livestockEditDescription">Description:</label>
-                            <textarea class="form-control" name="description"
-                                placeholder="Enter Description"></textarea>
+                            <label for="livestockName">Shed No:</label>
+                            <input type="text" class="form-control" name="shed_no" id="shedNo"
+                                placeholder="Enter No">
                         </div>
-                        <button type="submit" class="btn btn-primary">Save Variant</button>
+                        <div class="form-group">
+                            <label for="livestockDescription">Description:</label>
+                            <textarea class="form-control" id="shedDescription" name="description" placeholder="Enter Description"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Shed</button>
                     </form>
                 </div>
             </div>
@@ -293,55 +310,3 @@
 
     @include('layouts.footers.auth')
 @endsection
-
-<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-<script>
-    $(document).ready(function() {
-        $('.btn-edit').click(function() {
-            var livestockId = $(this).data('id');
-
-            $.ajax({
-                url: '/live-stock/edit/' + livestockId,
-                type: 'GET',
-                dataType: 'json',
-                success: function(data) {
-                    $('#livestockEditId').val(data.id);
-                    $('#livestockEditName').val(data.name);
-                    $('#livestockEditDescription').val(data.description);
-
-                    $('#livestockEditModal').modal('show');
-                },
-                error: function(error) {
-                    console.log('Error fetching Livestock data: ' + JSON.stringify(error));
-                }
-            });
-        });
-    });
-
-    $(document).ready(function () {
-    $('.btn-addvariant').click(function () {
-        var livestockId = $(this).data('id');
-        $.ajax({
-            url: '/livestock-variant/create/' + livestockId,
-            type: 'GET',
-            dataType: 'json', // Change the dataType to 'json'
-            success: function (data) {
-                $('#livestockVariantId').val(data.id);
-                $('#livestockVariantName').val(data.name);
-
-                // Open the modal
-                $('#variantModal').modal('show');
-            },
-            error: function (error) {
-                console.log('Error fetching data: ' + JSON.stringify(error));
-            }
-        });
-    });
-});
-
-
-</script>
-
-

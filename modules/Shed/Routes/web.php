@@ -19,6 +19,8 @@ Route::group([
 ], function () {
     Route::prefix('shed')->group(function() {
         Route::get('/', 'ShedController@index')->name('shed.index');
-        Route::get('/create', 'ShedController@create')->name('livestock-purchase.create');
+        Route::post('/store', 'ShedController@store')->name('shed.store');
+        Route::delete('/destroy/{id}', 'ShedController@destroy')->name('shed.destroy');
+        Route::post('/update/{id}', 'ShedController@update')->name('shed.update');
     });
 });

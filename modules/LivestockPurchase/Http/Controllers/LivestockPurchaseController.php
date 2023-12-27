@@ -43,6 +43,7 @@ class LivestockPurchaseController extends Controller
             ]);
 
             $livestockPurchase = LivestockPurchase::create($validatedData);
+            $livestockPurchase->load(['livestock', 'variant']);
 
             return response()->json(['success' => true, 'message' => 'Livestock purchase saved successfully', 'data' => $livestockPurchase], 200);
         } catch (\Exception $e) {
@@ -162,6 +163,8 @@ class LivestockPurchaseController extends Controller
                 $validatedData
             );
 
+            $livestockPurchase->load(['livestock', 'variant']);
+
             return response()->json(['success' => true, 'message' => 'Livestock purchase saved successfully', 'data' => $livestockPurchase], 200);
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => 'Error saving livestock purchase', 'error' => $e->getMessage()], 500);
@@ -181,11 +184,11 @@ class LivestockPurchaseController extends Controller
 
     {
         try {
-            $livestockPurchase = LivestockPurchase::findOrFail($id);
+            $livestockPurchase = LivestockPurchase::with(['livestock', 'variant'])->findOrFail($id);
             $data = [
                 'id' => $livestockPurchase->id,
-                'livestock_id' => $livestockPurchase->livestock_id ?? '',
-                'livestock_variant_id' => $livestockPurchase->livestock_variant_id ?? '',
+                'livestock_name' => $livestockPurchase->livestock->name ?? '',
+                'livestock_variant_title' => $livestockPurchase->variant->title ?? '',
                 'unit_price' => $livestockPurchase->unit_price ?? '',
                 'quantity' => $livestockPurchase->quantity ?? '',
                 'discount' => $livestockPurchase->discount ?? '',
@@ -201,9 +204,33 @@ class LivestockPurchaseController extends Controller
         }
     }
 
+    // public function finalUpdate(Request $request, $id)
+
+    // {
+    //     dd($id);
+    // }
+
     public function finalUpdate(Request $request, $id)
 
     {
-        dd($id);
+        try {
+            $purchaseRecord = LivestockPurchase::find($id);
+
+            // Check if a record is found
+            if ($purchaseRecord) {
+                // Update the found record
+                $purchaseRecord->update([
+                    'supplier_id' => $request->supplier_id,
+                    'purchased_date' => $request->purchased_date,
+                    'note' => $request->note,
+                ]);
+
+                return response()->json(['success' => true, 'message' => 'Record Updated Successfully']);
+            } else {
+                return response()->json(['success' => false, 'message' => 'No records found to update']);
+            }
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Error updating record: ' . $e->getMessage()]);
+        }
     }
 }
