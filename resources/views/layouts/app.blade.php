@@ -41,6 +41,7 @@
         <!-- Lottie -->
         <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 
+       
 
         <!-- Range datepicker -->
         <link rel="stylesheet" type="text/css" href="{{ asset('vendor') }}/daterangepicker/daterangepicker.css" />
@@ -50,6 +51,7 @@
         @yield('head')
         @laravelPWA
         @include('layouts.rtl')
+        @stack('styles')
 
         <!-- Custom CSS defined by admin -->
         <link type="text/css" href="{{ asset('byadmin') }}/back.css" rel="stylesheet">

@@ -42,6 +42,7 @@ class StaffController extends Controller
         $stf->email=$request->email;
         $stf->phone=$request->phone;
         $stf->address=$request->address;
+        $stf->receivable_amount=$request->receivable_amount;
         $stf->description=$request->description;
         if($request->hasFile('image'))
         {
@@ -117,8 +118,44 @@ class StaffController extends Controller
     }
     public function report()
     {
-        $payment=StaffPayment::all();
+       
+        $payment = StaffPayment::all();
         $todayDate = StaffPayment::whereDate('created_at', Carbon::now())->get();
-        return view('staff::staff.staff_report',compact('payment','todayDate'));
+
+        $currentYear = Carbon::now()->year;
+        $yearlyData = StaffPayment::with('staff')
+            ->whereYear('created_at', $currentYear)
+            ->get();
+        $monthlyTotals = [];
+        for ($month = 1; $month <= 12; $month++) {
+            $monthlyData = $yearlyData->filter(function ($item) use ($month) {
+                return Carbon::parse($item->created_at)->month == $month;
+            });
+            $receivableAmount = $monthlyData->sum('staff.receivable_amount');
+            $receivedAmount = $monthlyData->sum('recieve_amount');
+            $monthlyTotals[$month] = [
+                'receivable' => $receivableAmount,
+                'received' => $receivedAmount,
+            ];
+        }
+    
+        return view('staff::staff.staff_report', compact('payment', 'todayDate', 'monthlyTotals'));
+    }
+    
+    public function search(Request $request)
+    {
+        $year = $request->input('year');
+        $month = $request->input('month');
+        $staff = StaffPayment::with('staff')->whereYear('created_at', '=', $year)
+                ->whereMonth('created_at', '=', $month)
+                ->get();
+        return response()->json($staff);
+    }
+    public function DateToDate(Request $request)
+    {
+        $startdate=$request->input('startdate');
+        $enddate=$request->input('enddate');
+        $payment=StaffPayment::with('staff')->whereBetween('created_at',[$startdate,$enddate])->get();
+        return response()->json($payment);
     }
 }

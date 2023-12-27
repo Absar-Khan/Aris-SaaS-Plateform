@@ -30,6 +30,8 @@ Route::group([
            Route::post('/update/staff/{id}','StaffController@update')->name('update');
            Route::get('/show/payment/{id}','StaffController@show')->name('show');
            Route::get('/staff/report','StaffController@report')->name('report');
+           Route::post('/search/report','StaffController@search')->name('search');
+           Route::get('/search/datetodate','StaffController@DateToDate')->name('datatodate');
     });
     Route::prefix('staff')->name('staff.staffpayment.')->group(function(){
 
