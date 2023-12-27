@@ -35,6 +35,7 @@
                                 <th>Email</th>
                                 <th>Phone</th>
                                 <th>Address</th>
+                                <th>Receivable Amount</th>
                                 <th>Description</th>
                                 <th>Image</th>
                                 <th>Actions</th>
@@ -43,15 +44,11 @@
                         <tbody>
                            @foreach($stf as $staff)
                             <tr>
-
                                 <td>{{$staff->name}}</td>
-
                                 <td>{{$staff->email}}</td>
-
                                 <td>{{$staff->phone}}</td>
-
                                 <td>{{$staff->address}}</td>
-
+                                <td>{{$staff->receivable_amount}}</td>
                                 <td>{{$staff->description}}</td>
                                 <td><img  height="50px" width="50px" src="/StaffPhotos/{{$staff->image}}"></td>
 

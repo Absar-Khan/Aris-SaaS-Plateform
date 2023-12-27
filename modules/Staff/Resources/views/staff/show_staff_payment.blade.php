@@ -79,7 +79,7 @@
     <tr>
         <th>Name</th>
         <th>Payment Date</th>
-        <th>Amount</th>
+        <th>Receive Amount</th>
         <th>Paid By</th>
         <th>Cheque No</th>
         <th>Reference</th>

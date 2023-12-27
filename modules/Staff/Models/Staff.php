@@ -9,7 +9,7 @@ class Staff extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name','email','phone','address','description','image'];
+    protected $fillable = ['name','email','phone','address','receivable_amount','description','image'];
 
     /**
      * Create a new factory instance for the model.

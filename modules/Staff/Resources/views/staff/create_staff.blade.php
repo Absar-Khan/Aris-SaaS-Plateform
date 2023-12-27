@@ -57,11 +57,18 @@
                                             required="" fdprocessedid="ikjs6">
                                     </div>
                                     <div id="form-group-reference" class="form-group col-md-4">
+                                        <label class="form-control-label" for="reference">Receivable Amount</label>
+                                        <input step=".01" type="number" name="receivable_amount" id="reference"
+                                            class="form-control form-control   " placeholder="Receivable Amount" value=""
+                                            required="" fdprocessedid="ikjs6">
+                                    </div>
+                                    <div id="form-group-reference" class="form-group col-md-4">
                                         <label class="form-control-label" for="reference">Description</label>
                                         <input step=".01" type="text" name="description" id="reference"
                                             class="form-control form-control   " placeholder="description" value=""
                                             required="" fdprocessedid="ikjs6">
                                     </div>
+                                    
                                     <div id="form-group-reference" class="form-group col-md-4">
                                         <label class="form-control-label" for="reference">Image</label>
                                         <input step=".01" type="file" name="image" id="reference"
