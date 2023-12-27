@@ -184,8 +184,8 @@
 
                 var newRow = '<tr>' +
                     '<td>' + response.data.id + '</td>' +
-                    '<td>' + response.data.livestock_id + '</td>' +
-                    '<td>' + response.data.livestock_variant_id + '</td>' +
+                    '<td>' + response.data.livestock.name + '</td>' +
+                    '<td>' + response.data.variant.title + '</td>' +
                     '<td>' + response.data.unit_price + '</td>' +
                     '<td>' + response.data.quantity + '</td>' +
                     '<td>' + response.data.discount + '</td>' +

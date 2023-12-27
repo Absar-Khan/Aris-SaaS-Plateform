@@ -32,6 +32,40 @@
             <i class="ni ni-settings text-success"></i> {{ __('Livestock Purchase') }}
         </a>
     </li>
+
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="#navbar-system" data-toggle="collapse" role="button" aria-expanded="false"
+            aria-controls="navbar-maps">
+            <i class="fa fa-home text-primary"></i>
+            <span class="nav-link-text">Shed</span>
+        </a>
+        <div class="collapse" id="navbar-system">
+            <ul class="nav nav-sm flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('shed.index')}}">
+                        <i class="fa fa-arrow-right"></i> Shed List
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="fa fa-arrow-right"></i> Assign to Shed
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('staff.report')}}">
+                        <i class="fa fa-arrow-right"></i> Death List
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="fa fa-arrow-right"></i> Transfer Shed
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </li>
+
     <li class="nav-item">
         <a class="nav-link" href="{{ route('supplier.index') }}">
             <i class="ni ni-settings text-success"></i> {{ __('Supplier') }}
@@ -49,34 +83,34 @@
             <i class="ni ni-basket text-orangse"></i> {{ __('Staff') }}
         </a>
     </li>
-    @endif
-    @if(!config('app.issd'))
+
     <li class="nav-item">
-        <a class="nav-link collapsed" href="#navbar-system" data-toggle="collapse" role="button" aria-expanded="false"
+        <a class="nav-link collapsed" href="#navbar-report" data-toggle="collapse" role="button" aria-expanded="false"
             aria-controls="navbar-maps">
-            <i class="ni ni-settings text-primary"></i>
+            <i class="fa fa-file text-primary"></i>
             <span class="nav-link-text">Report</span>
         </a>
-        <div class="collapse" id="navbar-system">
+        <div class="collapse" id="navbar-report">
             <ul class="nav nav-sm flex-column">
                 <li class="nav-item">
                     <a class="nav-link" href="{{route('staff.report')}}">
-                        <i class="fa fa-users"></i> Staff
+                        <i class="fa fa-arrow-right"></i> Staff
                     </a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="#">
-                        <i class="fa fa-users"></i> Client
+                        <i class="fa fa-arrow-right"></i> Client
                     </a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="#">
-                        <i class="ni ni-basket text-orangse"></i> Supplier
+                        <i class="fa fa-arrow-right"></i> Supplier
                     </a>
                 </li>
             </ul>
         </div>
     </li>
+
     @endif
 
 

@@ -5,6 +5,8 @@ namespace Modules\LivestockPurchase\Models;
 use App\Models\Supplier;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\LiveStock\Models\LiveStockModel;
+use Modules\LivestockVariant\Models\LivestockVariant;
 
 class LivestockPurchase extends Model
 {
@@ -32,10 +34,15 @@ class LivestockPurchase extends Model
         return $this->hasOne(Supplier::class, 'id','supplier_id');
     }
 
+    public function livestock()
 
+    {
+        return $this->hasOne(LiveStockModel::class, 'id','livestock_id');
+    }
 
-    // protected static function newFactory()
-    // {
-    //     return \Modules\LivestockPurchase\Database\Factories\LivestockPurchase::new();
-    // }
+    public function variant()
+
+    {
+        return $this->hasOne(LivestockVariant::class, 'id','livestock_variant_id');
+    }
 }
