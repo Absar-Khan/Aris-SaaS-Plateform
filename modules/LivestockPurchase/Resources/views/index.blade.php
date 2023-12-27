@@ -4,6 +4,13 @@
     {{ __('Livestock Purchase') }}
 @endsection
 
+<style>
+    .btn-danger {
+        color: white;
+    }
+</style>
+
+
 @section('content')
     <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
     </div>
@@ -144,9 +151,39 @@
                                                     data-id="{{ $purchase->id }}">Invoice</button>
                                                     <a href="{{ route('livestock-purchase.edit', $purchase->id) }}"
                                                         class="btn btn-warning btn-sm">Edit</a>
-                                                <a href="{{ route('livestock-purchase.destroy', $purchase->id) }}"
-                                                    class="btn btn-danger btn-sm">Delete</a>
-                                            </td>
+                                                        <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
+                                                        data-bs-target="#confirmDeleteModal_{{ $purchase->id }}">Delete</a>
+                                                </td>
+
+                                                <div class="modal fade" id="confirmDeleteModal_{{ $purchase->id }}"
+                                                    tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+                                                    <div class="modal-dialog">
+                                                        <form action="{{ route('livestock-purchase.destroy', $purchase->id) }}" method="POST">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title" id="confirmDeleteModalLabel">
+                                                                        Confirm Delete
+                                                                    </h5>
+                                                                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                                                                        <span aria-hidden="true">&times;</span>
+                                                                    </button>
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    Are you sure you want to delete this
+                                                                    data?
+                                                                </div>
+                                                                <div class="modal-footer">
+                                                                    <button type="button" class="btn btn-secondary"
+                                                                        data-bs-dismiss="modal">Cancel</button>
+                                                                    <button type="submit"
+                                                                        class="btn btn-danger">Delete</button>
+                                                                </div>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                </div>
                                         </tr>
                                     @endforeach
                                 @endif
