@@ -3,7 +3,6 @@
 namespace Modules\LivestockPurchase\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\LiveStock\Models\LiveStockModel;
 use Modules\LivestockPurchase\Models\LivestockPurchase;
@@ -69,27 +68,26 @@ class LivestockPurchaseController extends Controller
     public function getPreviousBillNumber()
 
     {
-        $latestRecord = LivestockPurchase::latest()->first();
+        $latestRecord = LivestockPurchase::whereNotNull('bill_no')->latest()->first();
 
         if ($latestRecord) {
             $numericPart = preg_replace('/[^0-9]/', '', $latestRecord->bill_no);
             $nextNumericPart = $numericPart + 1;
-
-            $nextBillNumber = preg_replace('/\d+/', $nextNumericPart, $latestRecord->bill_no);
+            $nextBillNumber = preg_replace('/\d+/', $nextNumericPart, $latestRecord->bill_no, 1);
         } else {
-            $nextBillNumber = 'BILL1';
+            $nextBillNumber = 1;
         }
+
 
         return response()->json(['nextBillNumber' => $nextBillNumber, 'previousBillNumber' => $latestRecord ? $latestRecord->bill_no : null]);
     }
 
+
     public function finalStore(Request $request)
 
     {
-        // Validate the form data
         // $request->validate([
         //     'purchase_date' => 'required|date',
-        //     'subTotal' => 'required|numeric',
         //     'bill_no' => 'required|numeric',
         //     'note' => 'required|string',
         // ]);
@@ -114,15 +112,12 @@ class LivestockPurchaseController extends Controller
 
     {
         try {
-            // Find the Livestock record by ID
             $livestock = LivestockPurchase::findOrFail($id);
 
-            // Delete the Livestock record
             $livestock->delete();
 
             return response()->json(['success' => true, 'message' => 'Livestock purchase record deleted successfully']);
         } catch (\Exception $e) {
-            // Handle any exceptions (e.g., record not found)
             return response()->json(['success' => false, 'message' => 'Failed to delete Livestock purchase record']);
         }
     }
@@ -204,31 +199,31 @@ class LivestockPurchaseController extends Controller
         }
     }
 
-    // public function finalUpdate(Request $request, $id)
-
-    // {
-    //     dd($id);
-    // }
-
     public function finalUpdate(Request $request, $id)
 
     {
         try {
             $purchaseRecord = LivestockPurchase::find($id);
 
-            // Check if a record is found
-            if ($purchaseRecord) {
-                // Update the found record
-                $purchaseRecord->update([
-                    'supplier_id' => $request->supplier_id,
-                    'purchased_date' => $request->purchased_date,
-                    'note' => $request->note,
-                ]);
-
-                return response()->json(['success' => true, 'message' => 'Record Updated Successfully']);
-            } else {
+            if (!$purchaseRecord) {
                 return response()->json(['success' => false, 'message' => 'No records found to update']);
             }
+
+            // $rules = [
+            //     'supplier_id' => 'required|integer',
+            //     'purchased_date' => 'required|date',
+            //     'note' => 'nullable|string',
+            // ];
+
+            // $request->validate($rules);
+
+            $purchaseRecord->update([
+                'supplier_id' => $request->supplier_id,
+                'purchased_date' => $request->purchased_date,
+                'note' => $request->note,
+            ]);
+
+            return response()->json(['success' => true, 'message' => 'Record Updated Successfully']);
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => 'Error updating record: ' . $e->getMessage()]);
         }
