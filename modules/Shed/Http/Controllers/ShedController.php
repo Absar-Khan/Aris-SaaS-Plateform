@@ -107,4 +107,11 @@ class ShedController extends Controller
             return back()->with('error', 'Error deleting data. Please try again.');
         }
     }
+
+    public function list()
+
+    {
+        dd('ok');
+        // return view('shed.assign_shed::index');
+    }
 }

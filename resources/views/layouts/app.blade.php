@@ -90,9 +90,9 @@
 
         </script>
 
-        <script>
+        {{-- <script>
             new DataTable('#example');
-        </script>
+        </script> --}}
 
         <!-- Navtabs -->
         <script src="{{ asset('argonfront') }}/js/core/jquery.min.js" type="text/javascript"></script>

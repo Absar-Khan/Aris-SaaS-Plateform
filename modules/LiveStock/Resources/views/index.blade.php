@@ -143,12 +143,10 @@
                                             <td>{{ $livestock->description }}</td>
 
                                             <td>
+                                                <button class="btn btn-primary btn-sm btn-addvariant"
+                                                    data-id="{{ $livestock->id }}">Add Variant</button>
                                                 <button class="btn btn-warning btn-sm btn-edit"
                                                     data-id="{{ $livestock->id }}">Edit</button>
-                                                <a href="{{ route('live-stock.destroy', $livestock->id) }}"
-                                                    class="btn btn-danger btn-sm">Delete</a>
-                                                    <button class="btn btn-primary btn-sm btn-addvariant"
-                                                    data-id="{{ $livestock->id }}">Add Variant</button>
                                                     <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
                                                     data-bs-target="#confirmDeleteModal_{{ $livestock->id }}">Delete</a>
                                             </td>
