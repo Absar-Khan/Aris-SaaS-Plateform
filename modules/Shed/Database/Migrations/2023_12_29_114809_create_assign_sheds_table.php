@@ -1,0 +1,43 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreateAssignShedsTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('assign_sheds', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('stock_id')->nullable();
+            $table->unsignedBigInteger('livestock_id');
+            $table->unsignedBigInteger('livestock_variant_id');
+            $table->unsignedBigInteger('shed_id');
+            $table->string('batch_no');
+            $table->string('batch_title');
+            $table->string('assigned_quantity');
+            $table->string('assigned_date');
+            $table->longText('description');
+            $table->timestamps();
+            $table->foreign('livestock_id')->references('id')->on('livestocks')->onDelete('cascade');
+            $table->foreign('livestock_variant_id')->references('id')->on('livestock_variants')->onDelete('cascade');
+            $table->foreign('shed_id')->references('id')->on('sheds')->onDelete('cascade');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('assign_sheds');
+    }
+}
