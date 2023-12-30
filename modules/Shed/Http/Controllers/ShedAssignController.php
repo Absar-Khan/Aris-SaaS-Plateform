@@ -3,6 +3,7 @@
 namespace Modules\Shed\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Modules\Shed\Models\Shed;
 use Illuminate\Routing\Controller;
 use Modules\LiveStock\Models\LiveStockModel;
 
@@ -12,7 +13,8 @@ class ShedAssignController extends Controller
 
     {
         $livestocks = LiveStockModel::with('variants')->get();
-        return view('shed::assign_shed.index', compact('livestocks'));
+        $sheds = Shed::latest()->get();
+        return view('shed::assign_shed.index', compact('livestocks','sheds'));
     }
 
 
