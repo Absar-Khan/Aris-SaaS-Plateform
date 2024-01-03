@@ -58,6 +58,11 @@
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link" href="">
+                        <i class="fa fa-arrow-right"></i> Setting
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" href="#">
                         <i class="fa fa-arrow-right"></i> Transfer Shed
                     </a>
@@ -160,6 +165,78 @@
     </li>
 
     @endif
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="#navbar-setting" data-toggle="collapse" role="button" aria-expanded="false"
+            aria-controls="navbar-maps">
+            <i class="ni ni-settings text-primary"></i>
+            <span class="nav-link-text">Setting</span>
+        </a>
+        <div class="collapse" id="navbar-setting">
+            <ul class="nav nav-sm flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('setting.create')}}">
+                        <i class="fa fa-arrow-right"></i> Setting
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('setting.unit.create') }}">
+                        <i class="fa fa-arrow-right"></i> Unit Setup
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('setting.language.create') }}">
+                        <i class="fa fa-arrow-right"></i> Language
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('setting.backup.create') }}">
+                        <i class="fa fa-arrow-right"></i> Backups
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="#navbar-food" data-toggle="collapse" role="button" aria-expanded="false"
+            aria-controls="navbar-maps">
+            <i class="ni ni-settings text-primary"></i>
+            <span class="nav-link-text">Food History</span>
+        </a>
+        <div class="collapse" id="navbar-food">
+            <ul class="nav nav-sm flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('food.create') }}">
+                        <i class="fa fa-arrow-right"></i> Food List
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('stock.create') }}">
+                        <i class="fa fa-arrow-right"></i> Food Stock List
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('purchase.create') }}">
+                        <i class="fa fa-arrow-right"></i> Food Purchase List
+                    </a>
+                </li>
+                {{-- <li class="nav-item">
+                    <a class="nav-link" href="{{ route('setting.backup.create') }}">
+                        <i class="fa fa-arrow-right"></i> Backups
+                    </a>
+                </li> --}}
+            </ul>
+        </div>
+    </li>
+
+    @endif
+    @if(!config('app.issd'))
+    <li class="nav-item">
+        <a class="nav-link" href="{{route('staff.index')}}">
+            <i class="ni ni-basket text-orangse"></i> {{ __('Staff') }}
+        </a>
+    </li>
+
 
 
     @if (!config('app.issd'))
