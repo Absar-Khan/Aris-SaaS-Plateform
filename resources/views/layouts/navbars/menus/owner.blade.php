@@ -83,7 +83,55 @@
             <i class="ni ni-basket text-orangse"></i> {{ __('Staff') }}
         </a>
     </li>
-
+   
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="#navbar-expense" data-toggle="collapse" role="button" aria-expanded="false"
+            aria-controls="navbar-maps">
+            <i class="fa fa-file text-primary"></i>
+            <span class="nav-link-text">Expense</span>
+        </a>
+        <div class="collapse" id="navbar-expense">
+            <ul class="nav nav-sm flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('expense.allexpenselist')}}">
+                        <i class="fa fa-arrow-right"></i> Expenses List
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('expense.index')}}">
+                        <i class="fa fa-arrow-right"></i> Category
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="#navbar-production" data-toggle="collapse" role="button" aria-expanded="false"
+            aria-controls="navbar-maps">
+            <i class="fa fa-file text-primary"></i>
+            <span class="nav-link-text">Production</span>
+        </a>
+        <div class="collapse" id="navbar-production">
+            <ul class="nav nav-sm flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('productionlist.alllist')}}">
+                        <i class="fa fa-arrow-right"></i>Production List
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('production.index')}}">
+                        <i class="fa fa-arrow-right"></i>Production Category
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="fa fa-arrow-right"></i>Reproduction List
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </li>
+   
     <li class="nav-item">
         <a class="nav-link collapsed" href="#navbar-report" data-toggle="collapse" role="button" aria-expanded="false"
             aria-controls="navbar-maps">

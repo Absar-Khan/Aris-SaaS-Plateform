@@ -1,0 +1,37 @@
+<?php
+use Illuminate\Support\Facades\Route;
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+// Route::prefix('production')->group(function() {
+//     Route::get('/', 'ProductionController@index');
+// });
+Route::group([
+    'middleware' => ['web','impersonate'],
+    'namespace' => 'Modules\Production\Http\Controllers'
+],function(){
+
+    // Production category
+           Route::prefix('production')->name('production.')->group(function(){
+            Route::get('/', 'ProductionController@index')->name('index');
+            Route::get('/create/category', 'ProductionController@create')->name('create');
+            Route::post('/add/category', 'ProductionController@store')->name('store');
+            Route::get('/edit/category/{id}', 'ProductionController@edit')->name('edit');
+            Route::post('/update/category/{id}', 'ProductionController@update')->name('update');
+            Route::delete('/delete/category/{id}', 'ProductionController@destroy')->name('destroy');
+           });
+
+    //production List
+    Route::prefix('production')->name('productionlist.')->group(function(){
+        Route::get('/all/list', 'ProductionListController@AllList')->name('alllist');
+        Route::get('/create/product', 'ProductionListController@create')->name('create');
+    });
+});
