@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Modules\Shed\Models\Shed;
 use Illuminate\Routing\Controller;
 use Modules\LiveStock\Models\LiveStockModel;
+use Modules\Shed\Models\ShedAssign;
 
 class ShedAssignController extends Controller
 {
@@ -14,8 +15,24 @@ class ShedAssignController extends Controller
     {
         $livestocks = LiveStockModel::with('variants')->get();
         $sheds = Shed::latest()->get();
-        return view('shed::assign_shed.index', compact('livestocks','sheds'));
+        return view('shed::assign_shed.index', compact('livestocks', 'sheds'));
     }
+
+    public function getNextBatchNumber($shedId)
+
+    {
+        $nextBatchNumber = ShedAssign::where('shed_id', $shedId)->count() + 1;
+        $shed = Shed::find($shedId);
+
+        $prefix = strtoupper(implode('', array_map(function ($word) {
+            return substr($word, 0, 1);
+        }, explode(' ', $shed->title))));
+        return response()->json([
+            'prefix' => $prefix,
+            'nextBatchNumber' => $nextBatchNumber,
+        ]);
+    }
+
 
 
     public function create()
