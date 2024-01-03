@@ -26,8 +26,8 @@
             <div class="card shadow">
                 <div class="card-header border-0">
                     <div class="row align-items-center">
-                        <div class="col-8">
-                            <h3 class="mb-0 ">Today Report</h3>
+                        <div class="col-12">
+                            <h3 class="mb-0 text-center">Today Report</h3>
                         </div>
                     </div>
                 </div>
@@ -85,8 +85,8 @@
             <div class="card shadow">
                 <div class="card-header border-0">
                     <div class="row align-items-center">
-                        <div class="col-8">
-                            <h3 class="mb-0">Total Report</h3>
+                        <div class="col-12">
+                            <h3 class="mb-0 text-center">Total Report</h3>
                         </div>
                     </div>
                 </div>
@@ -158,18 +158,17 @@
 <div class="row">
         <div class="col-md-6">
             <div class="card shadow">
-                <div class="card-header border-0">
-                    <div class="row align-items-center">
-                    <div class="col-12">
-                            <h3 class="mb-0 ">Month wise report  
-                            </h3>
-</div>
-<form id="filterForm">
+            <div class="card-header border-0">
+    <div class="row align-items-center">
+        <div class="col-12">
+            <h3 class="mb-0 text-center">Month Wise Report</h3>
 
-                            <div class="col-4">
-                            <select name="year" id="selectYear">
-                                <option value="" selected disabled>Select Year</option>
-                                    <option value="2010">2010</option>
+            <form id="filterForm" class="row mt-3" style="padding-left:30px;">
+               
+                <div class="col-md-4">
+                    <select name="year" id="selectYear" class="form-select">
+                        <option value="" selected disabled>Select Year</option>
+                        <option value="2010">2010</option>
                                     <option value="2011">2011</option>
                                     <option value="2012">2012</option>
                                     <option value="2013">2013</option>
@@ -183,13 +182,13 @@
                                     <option value="2021">2021</option>
                                     <option value="2022">2022</option>
                                     <option value="2023">2023</option>
-                                </select>
-                                
-                        </div>
-                        <div class="col-4">
-                        <select name="month" id="selectMonth">
-                                <option value="" selected disabled>Select Month</option>
-                                    <option value="01">January</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <select name="month" id="selectMonth" class="form-select">
+                        <option value="" selected disabled>Select Month</option>
+                        <option value="01">January</option>
                                     <option value="02">February</option>
                                     <option value="03">March</option>
                                     <option value="04">April</option>
@@ -201,15 +200,17 @@
                                     <option value="10">October</option>
                                     <option value="11">November</option>
                                     <option value="12">December</option>
-                                </select>
-                        </div>
-                        <div class="col-4">
-                         <a class="btn btn-primary" id="searchButton">Search</a>
-                        </div>
-</form>
-
-                    </div>
+                    </select>
                 </div>
+
+                <div class="col-md-4">
+                    <button type="button" class="btn btn-primary" id="searchButton">Search</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
                 
                 <div class="table-responsive">
                     <table class="table align-items-center table-flush" id="searchResults">
@@ -261,11 +262,11 @@
             <div class="card shadow">
                 <div class="card-header border-0">
                     <div class="row align-items-center">
-                        <div class="col-12">
-                            <h3 class="mb-0">Date to date report
+                        <div class="col-12" style="padding-left:50px;">
+                            <h3 class="mb-0 text-center">Date to date report
                             </h3>
-                        </div>
-                        <form id=filterform>
+                       
+                        <form id=filterform class="row mt-3">
                         <div class="col-4">
                             <!-- <h3 class="mb-0">From date</h3> -->
                             <input type="date" id="startdate" class="form-control">
@@ -275,9 +276,10 @@
                          <input type="date" id="enddate"  class="form-control">
                         </div>
                         <div class="col-4">
-                          <a class="btn btn-primary" id="searchbtn">Search</a>
+                          <a class="btn btn-primary text-white" id="searchbtn">Search</a>
                         </div>
                         </form>
+                        </div>
                     </div>
                 </div>
                 
@@ -341,10 +343,11 @@
             <div class="card shadow">
                 <div class="card-header border-0">
                     <div class="row align-items-center">
-                        <div class="col-4">
-                            <h3 class="mb-0 ">Yearly Report</h3>
+                        <div class="col-12">
+                            <h3 class="mb-0 text-center">Yearly Report</h3>
                         </div>
-                        <div class="col-6">
+                        <div class="col-7"></div>
+                        <div class="col-3">
                             <select id="selct" name="year">
                                 <option value="" selected disabled>Select Year</option>
                                     <option value="2010">2010</option>
@@ -364,7 +367,7 @@
                                 </select>
                         </div>
                         <div class="col-2">
-                            <a class="btn btn-primary">Sreach</a>
+                            <a class="btn btn-primary text-white">Sreach</a>
                         </div>
                         <div>
 
@@ -459,8 +462,8 @@
                         });
                     } else {
                         $('#searchResults tbody').append(
-                            '<tr><td colspan="3">No results found</td></tr>'
-                        );
+    '<tr><td colspan="3" class="text-center">No results found</td></tr>'
+);
                     }
                 },
                 error: function(xhr) {
@@ -500,7 +503,7 @@
                         });
                     } else {
                         $('#datatable tbody').append(
-                            '<tr><td colspan="3">No results found</td></tr>'
+                            '<tr><td colspan="3" class="text-center">No results found</td></tr>'
                         );
                     }
                 },
