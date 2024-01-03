@@ -31,14 +31,14 @@ class HomeController extends Controller
 
              //Today paid orders
             $today=Order::where(['driver_id'=>$driver->id])->where('payment_status','paid')->where('created_at', '>=', Carbon::today());
-        
+
             //Week paid orders
             $week=Order::where(['driver_id'=>$driver->id])->where('payment_status','paid')->where('created_at', '>=', Carbon::now()->startOfWeek());
 
             //This month paid orders
             $month=Order::where(['driver_id'=>$driver->id])->where('payment_status','paid')->where('created_at', '>=', Carbon::now()->startOfMonth());
 
-            //Previous month paid orders 
+            //Previous month paid orders
             $previousmonth=Order::where(['driver_id'=>$driver->id])->where('payment_status','paid')->where('created_at', '>=',  Carbon::now()->subMonth(1)->startOfMonth())->where('created_at', '<',  Carbon::now()->subMonth(1)->endOfMonth());
 
 
@@ -87,12 +87,12 @@ class HomeController extends Controller
         $dataToDisplay=[];
         foreach (config('global.modulesWithDashboardInfo') as $moduleWithDashboardInfo){
             $generatedClass=Module::get($moduleWithDashboardInfo)->get('nameSpace')."\Http\Controllers\DashboardController";
-            $dataToDisplay[$moduleWithDashboardInfo]=(new $generatedClass())->index();  
+            $dataToDisplay[$moduleWithDashboardInfo]=(new $generatedClass())->index();
         }
         //dd($dataToDisplay);
 
-      
-        
+
+
         $response = new \Illuminate\Http\Response(view('dashboard_pure', $dataToDisplay));
         $response->withCookie(cookie('lang', $locale, 120));
         App::setLocale(strtolower($locale));
@@ -115,23 +115,23 @@ class HomeController extends Controller
         if ($lang!=null) {
             //this is language route
             $locale = $lang;
-            
+
         }
         if($locale!="android-chrome-256x256.png"){
             App::setLocale(strtolower($locale));
             session(['applocale_change' => strtolower($locale)]);
         }
-       
+
         if (auth()->user()->hasRole('owner')||auth()->user()->hasRole('staff')) {
             \App\Services\ConfChanger::switchCurrency(auth()->user()->restorant);
         }
-        
+
 
         $last30days=Carbon::now()->subDays(30);
 
         //Driver
         if (auth()->user()->hasRole('driver')) {
-            return $this->driverInfo();            
+            return $this->driverInfo();
         }elseif (auth()->user()->hasRole('client')) {
             //Redirect to pure client dashboard
             return $this->pureSaaSIndex($lang);
@@ -152,7 +152,7 @@ class HomeController extends Controller
             $last30daysTotalFee = 0;
         }
 
-        
+
 
         $doWeHaveExpensesApp=false; // Be default for other don't enable expenses
 
@@ -164,7 +164,7 @@ class HomeController extends Controller
                  //Redirect to Orders
                 return redirect()->route('orders.index');
             }
-           
+
         }
         if (auth()->user()->hasRole('manager')) {
             return redirect()->route('admin.restaurants.index');
@@ -198,7 +198,7 @@ class HomeController extends Controller
             11 => __('Nov'),
             12 => __('Dec'),
         ];
-        
+
         $last30daysOrders = Order::where('created_at', '>', $last30days)->count();
         $last30daysOrdersValue = Order::where('created_at', '>', $last30days)
         ->where('payment_status','paid')
@@ -248,7 +248,7 @@ class HomeController extends Controller
                 array_push($last30daysCostPerGroupLabels,$category->category->name);
                 array_push($last30daysCostPerGroupValues,$category->amount);
             }
-        
+
             //Cost per vedor
             $last30daysCostPerVendor = Expenses::where([['created_at', '>', $last30days]])
             ->groupBy('expenses_vendor_id')
@@ -268,7 +268,7 @@ class HomeController extends Controller
                 'last30daysCostPerGroupValues'=>$last30daysCostPerGroupValues,
                 'last30daysCostPerVendorLabels'=>$last30daysCostPerVendorLabels,
                 'last30daysCostPerVendorValues'=>$last30daysCostPerVendorValues,
-            ];   
+            ];
         }
 
         $monthList=[];
@@ -309,7 +309,7 @@ class HomeController extends Controller
             'last30daysDynamicFee' =>  $last30daysDynamicFee,
             'last30daysTotalFee' =>  $last30daysTotalFee
         ];
-        
+
         $response = new \Illuminate\Http\Response(view('dashboard', $dataToDisplay));
         $response->withCookie(cookie('lang', $locale, 120));
         App::setLocale(strtolower($locale));
