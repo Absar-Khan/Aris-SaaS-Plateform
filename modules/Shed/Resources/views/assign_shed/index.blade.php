@@ -14,299 +14,380 @@
     .btn-danger {
         color: white;
     }
+
+    .card-body.hoverable:hover {
+        background-color: #f8f9fa;
+        /* Change the background color on hover */
+    }
 </style>
 
 @section('content')
     <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
-    </div>
-    <div class="container-fluid mt--7">
-        <div class="row mb-4">
-            <div class="col">
-                <!-- Order Cards -->
-                <div class="row">
-                    <div class="col-xl-3 col-lg-6 mb-4">
-                        <div class="card card-stats mb-4 mb-xl-0">
-                            <div class="card-body">
-                                <div class="row">
-                                    <div class="col">
-                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
-                                        <span class="h2 font-weight-bold mb-0">0</span>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
-                                            <i class="fas fa-shopping-basket"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+
+                        <div class="card-body hoverable">
+                            <table class="table">
+                                <tbody>
+                                    <tr>
+                                        <td>Total Purchased (P)</td>
+                                        <td>12913</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Reproduction Quantity (P)</td>
+                                        <td>3334439</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Assigned to Shed (P)</td>
+                                        <td>3347240</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Total Unassigned (P)</td>
+                                        <td>112</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <br>
+
+                        <div class="card-body">
+                            <table class="table table-responsive">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Livestock Name</th>
+                                        <th scope="col">Livestock Variant</th>
+                                        <th scope="col">Quantity</th>
+                                        <th scope="col">Assigned to Shed</th>
+                                        <th scope="col">Available</th>
+                                        <th scope="col">Options</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    @if (isset($livestocks))
+                                        @foreach ($livestocks as $livestock)
+                                            @if ($livestock->variants->count() > 0)
+                                                @foreach ($livestock->variants as $variant)
+                                                    <tr>
+                                                        @if ($loop->first)
+                                                            <td rowspan="{{ $livestock->variants->count() }}">
+                                                                {{ $livestock->name }}
+                                                            </td>
+                                                        @endif
+                                                        <td>{{ $variant->title }}</td>
+
+                                                        {{-- Total Quantity --}}
+                                                        <td>
+                                                            @php
+                                                                $totalQuantity = $variant->purchased->sum('quantity');
+                                                            @endphp
+
+                                                            @if ($totalQuantity > 0)
+                                                                {{ $totalQuantity }}
+                                                            @else
+                                                                -
+                                                            @endif
+                                                        </td>
+
+                                                        {{-- Total Assigned Quantity --}}
+                                                        <td>
+                                                            @php
+                                                                $totalAssignedQuantity = $variant->assigned->sum('quantity');
+                                                            @endphp
+
+                                                            @if ($totalAssignedQuantity > 0)
+                                                                {{ $totalAssignedQuantity }}
+                                                            @else
+                                                                0
+                                                            @endif
+                                                        </td>
+
+                                                        {{-- Available Quantity --}}
+                                                        <td>
+                                                            @php
+                                                                $availableQuantity = $totalQuantity - $totalAssignedQuantity;
+                                                            @endphp
+
+                                                            @if ($availableQuantity > 0)
+                                                                {{ $availableQuantity }}
+                                                            @else
+                                                                0
+                                                            @endif
+                                                        </td>
+
+                                                        {{-- Options --}}
+                                                        <td>
+                                                            @if ($availableQuantity > 0)
+                                                                <a href="#" class="btn btn-info btn-sm"
+                                                                    data-toggle="modal"
+                                                                    data-target="#EditShedModal_{{ $variant->id }}"><i
+                                                                        class="fa fa-paper-plane" aria-hidden="true"></i>
+                                                                    Assign
+                                                                </a>
+
+                                                                <!-- Edit Shed Modal -->
+                                                                <div class="modal fade"
+                                                                    id="EditShedModal_{{ $variant->id }}" tabindex="-1"
+                                                                    role="dialog" aria-labelledby="EditShedModalLabel"
+                                                                    aria-hidden="true">
+                                                                    <div class="modal-dialog" style="width:1250px;"
+                                                                        role="document">
+                                                                        <div class="modal-content" style="width:750px;">
+                                                                            <div class="modal-header bg-info">
+                                                                                <div class="col-8">
+                                                                                    <h4 class="modal-title"><strong><i
+                                                                                                class="fas fa-plus-circle"></i>
+                                                                                            Assign to Shed</strong></h4>
+                                                                                </div>
+                                                                                <div class="col-4 text-right">
+                                                                                    <button type="button" class="close"
+                                                                                        data-dismiss="modal"
+                                                                                        aria-hidden="true">×</button>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="modal-body">
+                                                                                <table
+                                                                                    class="table table-bordered table-hover table-sm">
+                                                                                    <tbody>
+                                                                                        <tr>
+                                                                                            <td width="50%">Livestock
+                                                                                                Name: </td>
+                                                                                            <td id="livestock_name"
+                                                                                                width="50%">
+                                                                                                {{ $livestock->name }}
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td>Livestock Variant:</td>
+                                                                                            <td id="livestock_type">
+                                                                                                {{ $variant->title }}</td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td>Total Quantity (P):</td>
+                                                                                            <td
+                                                                                                id="livestock_quantity_value">
+                                                                                                {{ $totalQuantity }}</td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td>Available Quantity (P):
+                                                                                            </td>
+                                                                                            <td id="available_quantity">
+                                                                                                {{ $availableQuantity }}
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td>Batch No.(Auto Generated)
+                                                                                            </td>
+                                                                                            <td
+                                                                                                id="batch_no_auto">
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    </tbody>
+                                                                                </table>
+
+                                                                                <table class="table mt-3 table-responsive">
+                                                                                    <thead>
+                                                                                        <tr>
+                                                                                            <th scope="col">Purchase Bill
+                                                                                                No.</th>
+                                                                                            <th scope="col">Purchase
+                                                                                                Quantity</th>
+                                                                                            <th scope="col">Assigned
+                                                                                                Quantity</th>
+                                                                                            <th scope="col">Available to
+                                                                                                Quantity</th>
+                                                                                            <th scope="col">Assign to
+                                                                                                quantity</th>
+                                                                                            <th scope="col">Don't want to
+                                                                                                assign now? </th>
+                                                                                        </tr>
+                                                                                    </thead>
+                                                                                    <tbody>
+                                                                                        <tr>
+                                                                                            <td scope="row">
+                                                                                                {{ optional($variant->purchased)->bill_no ?? 'N/A' }}
+                                                                                            </td>
+                                                                                            <td>{{ $totalQuantity }}</td>
+                                                                                            <td>{{ $totalAssignedQuantity }}
+                                                                                            </td>
+                                                                                            <td>{{ $availableQuantity }}
+                                                                                            </td>
+                                                                                            <td>
+                                                                                                <input class="form-select"
+                                                                                                    type="number"
+                                                                                                    name=""
+                                                                                                    id="">
+                                                                                            </td>
+                                                                                            <td>
+                                                                                                <button type="button"
+                                                                                                    class="btn btn-danger btn-sm">
+                                                                                                    <i
+                                                                                                        class="fas fa-trash"></i>
+                                                                                                    Remove
+                                                                                                </button>
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    </tbody>
+                                                                                </table>
+                                                                                <div class="form-check mt-3">
+                                                                                    <input class="form-check-input"
+                                                                                        type="checkbox" value=""
+                                                                                        id="flexCheckChecked">
+                                                                                    <label class="form-check-label"
+                                                                                        for="flexCheckChecked">
+                                                                                        Do you want to assign it to an
+                                                                                        existing batch?
+                                                                                    </label>
+                                                                                </div>
+
+                                                                                <div class="row mt-3">
+                                                                                    <div class="col-md-6">
+                                                                                        <div
+                                                                                            class="mb-3 d-flex flex-column align-items-start">
+                                                                                            <label for="shed_id"
+                                                                                                class="form-label">Sheds:</label>
+                                                                                            <select class="form-select"
+                                                                                                name="sheds"
+                                                                                                id="shed_id"
+                                                                                                aria-label="Sheds"
+                                                                                                style="width: 343px;">
+                                                                                                <option value="">
+                                                                                                    Select</option>
+                                                                                                @foreach ($sheds as $shed)
+                                                                                                    <option
+                                                                                                        value="{{ $shed->id }}"
+                                                                                                        data-shed-id="{{ $shed->id }}">
+                                                                                                        {{ $shed->sh_no }}.
+                                                                                                        {{ $shed->title }}
+                                                                                                    </option>
+                                                                                                @endforeach
+                                                                                            </select>
+                                                                                        </div>
+                                                                                    </div>
+
+                                                                                    <div class="col-md-6">
+                                                                                        <div
+                                                                                            class="mb-3 d-flex flex-column align-items-start">
+                                                                                            <label for="new_batch_title"
+                                                                                                class="form-label">New Batch
+                                                                                                Title:</label>
+                                                                                            <input type="text"
+                                                                                                name="new_batch_title"
+                                                                                                id="new_batch_title"
+                                                                                                class="form-control"
+                                                                                                readonly>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+
+
+                                                                                <div class="form-group mt-3">
+                                                                                    <label for="exampleInputEmail1">Assign
+                                                                                        Date:</label>
+                                                                                    <input class="form-control"
+                                                                                        type="date" name=""
+                                                                                        id="">
+                                                                                </div>
+
+                                                                                <div class="bg-light text-white mt-3">
+                                                                                    <strong class="text-danger">
+                                                                                        Note: </strong>
+                                                                                    <h4>All vaccination dates will be added
+                                                                                        under this date. So, you can change
+                                                                                        this date now if necessary</h4>
+                                                                                </div>
+                                                                                <div class="form-group mt-3">
+                                                                                    <label
+                                                                                        for="exampleInputEmail1">Description:</label>
+                                                                                    <textarea name="lsh_description" class="form-control" id="" rows="5" placeholder="Enter Description"
+                                                                                        style="height: auto !important;"></textarea>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            @else
+                                                                <button class="btn btn-success btn-sm"
+                                                                    disabled>Done</button>
+                                                            @endif
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                            @else
+                                                <tr>
+                                                    <td>{{ $livestock->name }}</td>
+                                                    <td>-</td>
+                                                    <td>-</td>
+                                                    <td>-</td>
+                                                    <td>-</td>
+                                                    <td>-</td>
+                                                </tr>
+                                            @endif
+                                        @endforeach
+                                    @endif
+                                </tbody>
+
+                            </table>
                         </div>
                     </div>
-                    <div class="col-xl-3 col-lg-6 mb-4">
-                        <div class="card card-stats mb-4 mb-xl-0">
-                            <div class="card-body">
-                                <div class="row">
-                                    <div class="col">
-                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
-                                        <span class="h2 font-weight-bold mb-0">0</span>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
-                                            <i class="fas fa-shopping-basket"></i>
-                                        </div>
-                                    </div>
-                                </div>
+                </div>
 
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-lg-6 mb-4">
-                        <div class="card card-stats mb-4 mb-xl-0">
-                            <div class="card-body">
-                                <div class="row">
-                                    <div class="col">
-                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
-                                        <span class="h2 font-weight-bold mb-0">0</span>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
-                                            <i class="fas fa-shopping-basket"></i>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-lg-6 mb-4">
-                        <div class="card card-stats mb-4 mb-xl-0">
-                            <div class="card-body">
-                                <div class="row">
-                                    <div class="col">
-                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
-                                        <span class="h2 font-weight-bold mb-0">0</span>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
-                                            <i class="fas fa-shopping-basket"></i>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <table class="table table-responsive">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">SL. No.SL.</th>
+                                        <th scope="col">Assigned Date</th>
+                                        <th scope="col">Livestocks</th>
+                                        <th scope="col">Variant</th>
+                                        <th scope="col">Assigned Quantity</th>
+                                        <th scope="col">Shed</th>
+                                        <th scope="col">Batch</th>
+                                        <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Table content for the right column -->
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-
-        @if (session()->has('message'))
-            <div class="alert alert-success">
-                {{ session()->get('message') }}
-            </div>
-        @endif
-
-        <div class="row">
-            <div class="col">
-                <div class="card shadow">
-                    <div class="card-header border-0">
-                        <div class="row align-items-center">
-                            <div class="col-6">
-                                <h3 class="mb-0">Sheds List</h3>
-                            </div>
-
-                            <div class="col-6 text-right">
-                                <a href="#" class="btn btn-sm btn-primary" data-toggle="modal"
-                                    data-target="#ShedModal">
-                                    Add new Shed
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-12">
-                    </div>
-
-                    <div id="example" class="table-responsive table table-striped">
-                        <table class="table align-items-center table-flush">
-                            <thead class="thead-light">
-                                <tr>
-                                    <th>SL.NO</th>
-                                    <th>Shed Title</th>
-                                    <th>Shed No</th>
-                                    <th>Total Assigned (P)</th>
-                                    <th>Sold (P)</th>
-                                    <th>Death (P)</th>
-                                    <th>In stock (P)</th>
-                                    <th>Batch Running</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {{-- @if (isset($sheds))
-                                    @foreach ($sheds as $shed)
-                                        <tr>
-                                            <td>{{ $shed->id }}</td>
-                                            <td>{{ $shed->title }}</td>
-                                            <td>{{ $shed->sh_no }}</td>
-                                            <td>60</td>
-                                            <td>54</td>
-                                            <td>5</td>
-                                            <td>1</td>
-                                            <td class="table_text_middle ">
-                                                <span class="button bg-success-light"> 1</span>
-                                            </td>
-
-                                            <td>
-                                                <button class="btn btn-info btn-sm btn-addvariant"
-                                                    data-id="{{ $shed->id }}">View Details</button>
-                                                <a href="#" class="btn btn-warning btn-sm" data-toggle="modal"
-                                                    data-target="#EditShedModal_{{ $shed->id }}">Edit</a>
-
-                                                <!-- Edit Shed Modal -->
-                                                <div class="modal fade" id="EditShedModal_{{ $shed->id }}" tabindex="-1" role="dialog"
-                                                    aria-labelledby="EditShedModalLabel" aria-hidden="true">
-                                                    <div class="modal-dialog" role="document">
-                                                        <div class="modal-content">
-                                                            <div class="modal-header">
-                                                                <h5 class="modal-title" id="EditShedModalLabel">UpdateShed
-                                                                </h5>
-                                                                <button type="button" class="close"
-                                                                    data-bs-dismiss="modal" aria-label="Close">
-                                                                    <span aria-hidden="true">&times;</span>
-                                                                </button>
-                                                            </div>
-                                                            <div class="modal-body">
-                                                                <form action="{{ route('shed.update', $shed->id) }}" method="post">
-                                                                    @csrf
-                                                                    <div class="form-group">
-                                                                        <label for="livestockName">Shed Title:</label>
-                                                                        <input type="text" class="form-control"
-                                                                            name="title" id="shedTitle"
-                                                                            placeholder="Enter Title" value="{{ $shed->title }}">
-                                                                    </div>
-                                                                    <div class="form-group">
-                                                                        <label for="livestockName">Shed No:</label>
-                                                                        <input type="text" class="form-control"
-                                                                            name="shed_no" id="shedNo"
-                                                                            placeholder="Enter No" value="{{ $shed->title }}">
-                                                                    </div>
-                                                                    <div class="form-group">
-                                                                        <label
-                                                                            for="livestockDescription">Description:</label>
-                                                                        <textarea class="form-control" id="shedDescription" name="description" placeholder="Enter Description">{{ $shed->description }}</textarea>
-                                                                    </div>
-                                                                    <button type="submit" class="btn btn-primary">Update
-                                                                        Shed</button>
-                                                                </form>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
-                                                    data-bs-target="#confirmDeleteModal_{{ $shed->id }}">Delete</a>
-                                            </td>
-
-                                            <div class="modal fade" id="confirmDeleteModal_{{ $shed->id }}"
-                                                tabindex="-1" aria-labelledby="confirmDeleteModalLabel"
-                                                aria-hidden="true">
-                                                <div class="modal-dialog">
-                                                    <form action="{{ route('shed.destroy', $shed->id) }}" method="POST">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <div class="modal-content">
-                                                            <div class="modal-header">
-                                                                <h5 class="modal-title" id="confirmDeleteModalLabel">
-                                                                    Confirm Delete
-                                                                </h5>
-                                                                <button type="button" class="close"
-                                                                    data-bs-dismiss="modal" aria-label="Close">
-                                                                    <span aria-hidden="true">&times;</span>
-                                                                </button>
-                                                            </div>
-                                                            <div class="modal-body">
-                                                                Are you sure you want to delete this
-                                                                data?
-                                                            </div>
-                                                            <div class="modal-footer">
-                                                                <button type="button" class="btn btn-secondary"
-                                                                    data-bs-dismiss="modal">Cancel</button>
-                                                                <button type="submit"
-                                                                    class="btn btn-danger">Delete</button>
-                                                            </div>
-                                                        </div>
-                                                    </form>
-                                                </div>
-                                            </div>
-                                        </tr>
-                                    @endforeach
-                                @endif --}}
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="card-footer py-4">
-                        <nav class="d-flex justify-content-end" aria-label="...">
-                            <nav>
-                                <ul class="pagination">
-
-                                    <li class="page-item disabled" aria-disabled="true" aria-label="pagination.previous">
-                                        <span class="page-link" aria-hidden="true">‹</span>
-                                    </li>
-                                    <li class="page-item active" aria-current="page"><span class="page-link">1</span>
-                                    </li>
-                                    <li class="page-item"><a class="page-link"
-                                            href="http://127.0.0.1:8000/expenses/expenses?page=2">2</a></li>
-
-
-                                    <li class="page-item">
-                                        <a class="page-link" href="http://127.0.0.1:8000/expenses/expenses?page=2"
-                                            rel="next" aria-label="pagination.next">›</a>
-                                    </li>
-                                </ul>
-                            </nav>
-
-                        </nav>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
-
-    <!-- Shed Modal -->
-    <div class="modal fade" id="ShedModal" tabindex="-1" role="dialog" aria-labelledby="ShedModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="ShedModalLabel">Add new Shed</h5>
-                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form action="{{ route('shed.store') }}" method="post">
-                        @csrf
-                        <div class="form-group">
-                            <label for="livestockName">Shed Title:</label>
-                            <input type="text" class="form-control" name="title" id="shedTitle"
-                                placeholder="Enter Title">
-                        </div>
-                        <div class="form-group">
-                            <label for="livestockName">Shed No:</label>
-                            <input type="text" class="form-control" name="shed_no" id="shedNo"
-                                placeholder="Enter No">
-                        </div>
-                        <div class="form-group">
-                            <label for="livestockDescription">Description:</label>
-                            <textarea class="form-control" id="shedDescription" name="description" placeholder="Enter Description"></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Add Shed</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
 
     @include('layouts.footers.auth')
 @endsection
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+    var shedsSelect = document.getElementById("shed_id");
+    var newBatchTitleInput = document.getElementById("new_batch_title");
+    var batchNoAuto = document.getElementById("batch_no_auto");
+
+    shedsSelect.addEventListener("change", function () {
+        var selectedOption = shedsSelect.options[shedsSelect.selectedIndex];
+        var shedId = selectedOption.getAttribute("data-shed-id");
+        console.log("Selected Shed ID:", shedId);
+
+        fetch(`/shed/assign/get-next-batch-number/${shedId}`)
+            .then(response => response.json())
+            .then(data => {
+                console.log("Response Data:", data);
+                // Set the new batch title in the desired format
+                newBatchTitleInput.value = `${data.prefix}-${data.nextBatchNumber}`;
+                // Set the batch number in the table cell
+                batchNoAuto.textContent = `${data.nextBatchNumber}`;
+            })
+            .catch(error => {
+                console.error('Error fetching next batch number:', error);
+            });
+    });
+});
+
+</script>

@@ -108,10 +108,4 @@ class ShedController extends Controller
         }
     }
 
-    public function list()
-
-    {
-        dd('ok');
-        // return view('shed.assign_shed::index');
-    }
 }
