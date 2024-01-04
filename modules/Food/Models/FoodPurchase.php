@@ -9,7 +9,7 @@ class FoodPurchase extends Model
 {
     use HasFactory;
 
-    protected $fillable = [];
+    protected $fillable = ['foodlist_id','unit_price','quantity','discount','total','supplier_id'];
 
     /**
      * Create a new factory instance for the model.

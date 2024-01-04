@@ -2,8 +2,12 @@
 
 namespace Modules\Food\Http\Controllers;
 
+// use PDF;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+// use Barryvdh\Dompdf\Facade\Pdf;
+use Illuminate\Support\Carbon;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Modules\Food\Models\FoodList;
 use Illuminate\Routing\Controller;
 use Modules\Food\Models\FoodPurchase;
@@ -34,7 +38,7 @@ class FoodPurchaseController extends Controller
     {
         $foodlists=FoodList::all();
         $food=FoodPurchase::all();
-        $suppliers=Supplier::all();
+        $suppliers=FoodSupplier::all();
         return view('food::purchase.newpurchase',compact('foodlists','food','suppliers'));
     }
 
@@ -45,12 +49,14 @@ class FoodPurchaseController extends Controller
      */
     public function store(Request $request)
     {
+        // dd('test');
         $data=new FoodPurchase();
         $data->foodlist_id=$request->foodlist_id;
         $data->unit_price=$request->unit_price;
         $data->quantity=$request->quantity;
         $data->discount=$request->discount;
         $data->total=$request->total;
+        $data->supplier_id=$request->supplier_id;
         $data->save();
         return redirect()->back();
     }
@@ -134,5 +140,26 @@ class FoodPurchaseController extends Controller
         $data->save();
         return redirect(route('purchase.create'))->with('success','Payment updated Successfully!');
     }
+    public function invoiceview($id)
+    {
+        // dd($id);
+        $foodpurchase=FoodPurchase::where('supplier_id',$id)->first();
+        // dd($foodpurchase);
+        return view('food::purchase.invoice',compact('foodpurchase'));
+    }
+//     public function downloadinvoice($id)
+// {
 
+//     $foodpurchase = FoodPurchase::where('supplier_id',$id)->first();
+//     // dd($foodpurchase);
+//     if (!$foodpurchase) {
+//         // Handle the case where the FoodPurchase with the given $id is not found
+//         abort(404);
+//     }
+
+//     $data = ['foodpurchase' => $foodpurchase];
+//     $pdf = Pdf::loadview('food::purchase.invoice', $data);
+//     $todaydate = Carbon::now()->format('d-m-y');
+//     return $pdf->download('purchase_invoice_' . $todaydate . '.pdf');
+// }
 }

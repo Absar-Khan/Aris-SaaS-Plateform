@@ -4,6 +4,7 @@ namespace Modules\Food\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Modules\Shed\Models\Shed;
 use Modules\Setting\Models\Unit;
 use Modules\Food\Models\FoodList;
 use Illuminate\Routing\Controller;
@@ -29,7 +30,14 @@ class FoodController extends Controller
     {
         $foods=FoodList::all();
         $purchase=Unit::all();
-        return view('food::foodlist.create',compact('foods','purchase'));
+        $sheds=Shed::all();
+        return view('food::foodlist.create',compact('foods','purchase','sheds'));
+    }
+    public function view($id)
+    {
+        $foods=FoodList::find($id);
+        $batch=AssignBatch::all();
+        return view('food::foodlist.fooddetail',compact('foods','batch'));
     }
 
     /**
@@ -94,6 +102,7 @@ class FoodController extends Controller
         return redirect()->back();
     }
     public function assignbatch(Request $request){
+        // dd($request->shed);
         $batch=FoodList::where('id',$request->id)->first();
         $value=$batch->batch+1;
         $batch->batch=$value;
@@ -106,5 +115,19 @@ class FoodController extends Controller
         $data->description=$request->description;
         $data->save();
         return redirect()->back()->with('success','Batch Assigned Successfully!');
+    }
+    public function detailupdate(Request $request,$id){
+
+        $data=AssignBatch::find($id);
+        $data->demand=$request->demand;
+        $data->shed=$request->shed;
+        $data->batch=$request->batch;
+        $data->description=$request->description;
+        $data->save();
+        return redirect()->back()->with('success','Batch Updated Successfully!');
+    }
+    public function detaildelete($id){
+        AssignBatch::destroy($id);
+        return redirect()->back()->with('success','Batch Deleted!');
     }
 }

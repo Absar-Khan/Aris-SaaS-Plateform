@@ -9,7 +9,7 @@ class FoodList extends Model
 {
     use HasFactory;
 
-    protected $fillable = [];
+    protected $fillable = ['name','unit','description'];
 
     /**
      * Create a new factory instance for the model.
@@ -23,4 +23,5 @@ class FoodList extends Model
     public function foodpurchase(){
         return $this->hasMany(FoodPurchase::class);
     }
+
 }

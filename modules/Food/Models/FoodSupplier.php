@@ -10,7 +10,7 @@ class FoodSupplier extends Model
 {
     use HasFactory;
 
-    protected $fillable = [];
+    protected $fillable = ['supplier_id','date','sub_total','paid_amount','paid_by','ref_no','description','note'];
 
     /**
      * Create a new factory instance for the model.

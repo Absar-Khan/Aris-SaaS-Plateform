@@ -34,6 +34,7 @@
         "php": "^7.3|^8.0",
         "akaunting/module": "^2.0",
         "akaunting/money": "^1.1",
+        "barryvdh/laravel-dompdf": "^2.0",
         "biscolab/laravel-recaptcha": "^5.0",
         "cmixin/business-time": "^1.11",
         "codedge/laravel-selfupdater": "@dev",

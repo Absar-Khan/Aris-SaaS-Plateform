@@ -9,7 +9,7 @@ class AssignBatch extends Model
 {
     use HasFactory;
 
-    protected $fillable = [];
+    protected $fillable = ['demand','shed','batch','description'];
 
     /**
      * Create a new factory instance for the model.
