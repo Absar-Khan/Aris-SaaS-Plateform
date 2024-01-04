@@ -54,11 +54,12 @@
                                     <td>.....</td>
                                     {{-- <td>{{ $food->batch }}</td> --}}
                                     <td>
-                                        <button button type="button" class="btn btn-primary" data-toggle="modal"
-                                            data-target=".bd-example-modal-lg_{{ $food->id }}">Distribute Food</button>
-                                        <a href="{{ route('stock.view') }}"><button class="btn btn-secondary">Distribute Reports</button></a>
-                                        <button class="btn btn-success">Wasted Food</button>
-                                        <button class="btn btn-secondary">Wasted Reports</button>
+                                        <button type="button" class="btn btn-primary" style="padding: 5px 10px; font-size: 12px;"
+    data-toggle="modal" data-target=".bd-example-modal-lg_{{ $food->id }}">Distribute Food</button>
+
+                                        <a href="{{ route('stock.view') }}"><button class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;">Distribute Reports</button></a>
+                                        <button class="btn btn-success" style="padding: 5px 10px; font-size: 12px;">Wasted Food</button>
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;">Wasted Reports</button>
                                     </td>
                                 </tr>
 

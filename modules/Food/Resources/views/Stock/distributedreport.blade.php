@@ -28,14 +28,10 @@
                         </div>
                         <thead class="thead-light">
                             <tr>
-                                <th>Sl.No.</th>
-                                <th>Food Name</th>
-                                <th>Assigned Shed and Batch</th>
-                                <th>Total Purchased</th>
-                                <th>Distribute</th>
-                                <th>Total Wasted</th>
-                                <th>In Stock</th>
-                                <th>Action</th>
+                                <th>Total Food Quantity</th>
+                                <th>Distributed Quantity</th>
+                                <th>Wasted Quantity</th>
+                                <th>In stock</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -69,45 +65,22 @@
             </div>
         </div>
     </div>
-    <footer class="footer">
-        <div class="row align-items-center justify-content-xl-between">
-        </div>
-    </footer>
-    </div>
-    </div>
-                         <!-- Large modal -->
-{{-- <div class="modal fade bd-example-modal-lg_{{ $food->id }}" id="Modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="row">
-                <div class="col-md-5 ml-5">
-                    <label for="foodName" class="text-success">Food Name</label>
-                </div>
-                <div class="col-md-5">
-                    <label for="quantity" class="text-success">Quantity</label>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-5 ml-5">
-                    <label for="foodName" class="text-success">{{ $food->foodlist->name }}</label>
-                </div>
-                <div class="col-md-5">
-                    <label for="quantity" class="text-success">{{-- value from in stock --}}</label>
-                </div>
-            </div>
+</div>
 
             <!-- Table section -->
-            {{-- <div class="row mt-3">
+            <div class="row mt-3">
                 <div class="col-md-12">
                     <table class="table table-bordered">
                         <thead>
                             <tr>
+                                <th>SL.No.</th>
+                                <th>Date</th>
                                 <th>Shed</th>
                                 <th>Batch</th>
-                                <th>Everyday Need</th>
-                                <th>Distribute</th>
-                                <th>Note</th>
-                                <th>Don't want to feed Now?</th>
+                                <th>To be delivered</th>
+                                <th>Distributed Quantity</th>
+                                <th>Description</th>
+                                <th>Options</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -115,31 +88,25 @@
                                 <td>.........</td>
                                 <td>.........</td>
                                 <td>.........</td>
-                                <td>
-                                    <form action="" method="post">
-                                        <input type="text" class="form-control">
-                                </td>
-                                <td><input type="text" class="form-control"></td>
-                                <td>
-                                    <button class="btn btn-danger">Remove</button>
-                                </td>
-
+                                <td>.........</td>
+                                <td>.........</td>
+                                <td>.........</td>
                             </tr>
-
                         </tbody>
                     </table>
-                    <div class="row mt-3">
-                        <div class="col-md-12 text-end">
-                            <button type="submit" class="btn btn-success" style="margin-left: 700px;">Submit</button>
-                        </div>
-                    </div>
+
                 </form>
                 </div>
-            </div> --}}
+            </div>
             <!-- End of Table section -->
 
         </div>
     </div>
+</div>
+<footer class="footer">
+    <div class="row align-items-center justify-content-xl-between">
+    </div>
+</footer>
 </div>
     {{-- <script>
         $(document).ready(function() {
