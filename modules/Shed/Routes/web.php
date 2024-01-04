@@ -27,6 +27,7 @@ Route::group([
         Route::prefix('assign')->group(function() {
             Route::get('', 'ShedAssignController@index')->name('shed.assign.index');
             Route::get('/get-next-batch-number/{shedId}', 'ShedAssignController@getNextBatchNumber');
+            Route::post('/livestock-to-shed/{id}', 'ShedAssignController@store')->name('shed.assign.store');
         });
     });
 });

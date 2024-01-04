@@ -58,11 +58,6 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="">
-                        <i class="fa fa-arrow-right"></i> Setting
-                    </a>
-                </li>
-                <li class="nav-item">
                     <a class="nav-link" href="#">
                         <i class="fa fa-arrow-right"></i> Transfer Shed
                     </a>
@@ -88,7 +83,7 @@
             <i class="ni ni-basket text-orangse"></i> {{ __('Staff') }}
         </a>
     </li>
-   
+
     <li class="nav-item">
         <a class="nav-link collapsed" href="#navbar-expense" data-toggle="collapse" role="button" aria-expanded="false"
             aria-controls="navbar-maps">
@@ -136,7 +131,7 @@
             </ul>
         </div>
     </li>
-   
+
     <li class="nav-item">
         <a class="nav-link collapsed" href="#navbar-report" data-toggle="collapse" role="button" aria-expanded="false"
             aria-controls="navbar-maps">
