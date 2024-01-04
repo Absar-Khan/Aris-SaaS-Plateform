@@ -34,7 +34,6 @@ class ShedAssignController extends Controller
     }
 
 
-
     public function create()
 
     {
@@ -43,23 +42,29 @@ class ShedAssignController extends Controller
 
 
     public function store(Request $request, $id)
+
     {
-        dd($request->all());
-        // Validate the form data
         $request->validate([
             'assigned_quantity' => 'required|numeric',
             'variant_id' => 'required|numeric',
             'shed' => 'required|exists:sheds,id',
             'assign_date' => 'required|date',
             'lsh_description' => 'nullable|string',
+            'new_batch_title' => 'required_if:assigned_quantity,>0|string',
         ]);
 
-        // Extract the necessary data from the request
+        $batchTitle = $request->input('new_batch_title');
+        $batchNo = '';
+
+        $titleParts = explode('-', $batchTitle);
+        if (count($titleParts) === 2 && is_numeric($titleParts[1])) {
+            $batchNo = $titleParts[1];
+        }
+
         $livestockId = $id;
         $livestockVariantId = $request->input('variant_id');
         $shedId = $request->input('shed');
         $assignedQuantity = $request->input('assigned_quantity');
-        $batchTitle = $request->input('new_batch_title');
         $assignDate = $request->input('assign_date');
         $description = $request->input('lsh_description');
 
@@ -70,14 +75,13 @@ class ShedAssignController extends Controller
             'shed_id' => $shedId,
             'assigned_quantity' => $assignedQuantity,
             'batch_title' => $batchTitle,
+            'batch_no' => $batchNo,
             'assigned_date' => $assignDate,
             'description' => $description,
         ]);
 
-        // Save the instance to the database
         $shedAssign->save();
 
-        // Redirect or do something else after successful submission
         return redirect()->back()->with('message', 'Livestock Assign to Shed Successfully!');
     }
 
