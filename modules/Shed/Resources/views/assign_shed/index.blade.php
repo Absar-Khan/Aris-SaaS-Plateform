@@ -283,7 +283,10 @@
                                                                                                 class="mb-3 d-flex flex-column align-items-start">
                                                                                                 <label for="shed_id_{{ $variant->id }}"
                                                                                                     class="form-label">Sheds:</label>
+<<<<<<< HEAD
                                                                                                 <select class="form-select noselecttwo shed-select"
+=======
+>>>>>>> dc4435bcf00beefd14a25f73b762d34393c6005e
                                                                                                     name="shed"
                                                                                                     id="shed_id_{{ $variant->id }}"
                                                                                                     aria-label="Sheds"

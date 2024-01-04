@@ -20,4 +20,8 @@ class ProductionCategory extends Model
     {
         return ProductionCategory::new();
     }
+    public function product()
+    {
+        return $this->hasMany(Product::class);
+    }
 }

@@ -33,5 +33,14 @@ Route::group([
     Route::prefix('production')->name('productionlist.')->group(function(){
         Route::get('/all/list', 'ProductionListController@AllList')->name('alllist');
         Route::get('/create/product', 'ProductionListController@create')->name('create');
+        Route::post('/add/product', 'ProductionListController@store')->name('store');
+        Route::delete('/delete/product/{id}', 'ProductionListController@destroy')->name('destroy');
+        Route::get('/edit/product/{id}', 'ProductionListController@edit')->name('edit');
+        Route::post('/update/product/{id}', 'ProductionListController@update')->name('update');
+        Route::get('/aasign/product/{id}', 'ProductionListController@AssignProduct')->name('assignproduct');
+        Route::get('/product/details/{id}', 'ProductionListController@ProductDetail')->name('detail');
+        Route::post('/fetch-batch-titles', 'ProductionListController@fetchBatchTitles')->name('batch.titles');
+        Route::post('/add/assignproduct', 'ProductionListController@AddAssignProduct')->name('assign');
+
     });
 });

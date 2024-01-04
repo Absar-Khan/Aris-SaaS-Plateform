@@ -4,6 +4,7 @@ namespace Modules\Setting\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\Production\Models\Product;
 
 class Unit extends Model
 {
@@ -18,6 +19,10 @@ class Unit extends Model
      */
     protected static function newFactory()
     {
-        return \Modules\Setting\Database\Factories\Unit::new();
+        // return \Modules\Setting\Database\Factories\Unit::new();
+    }
+    public function product()
+    {
+        return $this->hasMany(Product::class);
     }
 }

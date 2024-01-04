@@ -14,11 +14,11 @@
                 <div class="card-header border-0">
                     <div class="row align-items-center">
                         <div class="col-8">
-                            <h3 class="mb-0">Add New Expense Payment</h3>
+                            <h3 class="mb-0">Add New Product</h3>
                         </div>
 
                         <div class="col-4 text-right">
-                            <a href="#" class="btn btn-sm btn-primary">Back</a>
+                            <a href="{{route('productionlist.alllist')}}" class="btn btn-sm btn-primary">Back</a>
                         </div>
                     </div>
                 </div>
@@ -27,47 +27,44 @@
                 </div>
 
                 <div class="card-body">
-                    <form action="#" method="POST" enctype="multipart/form-data">
+                    <form action="{{route('productionlist.store')}}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="row">
                             <div id="form-group-date" class="form-group col-md-4">
                                 <label class="form-control-label" for="date">Name</label>
                                 <input step=".01" type="text" name="name" id="reference"
-                                    class="form-control form-control" placeholder="Enter Expense Amount" value=""
+                                    class="form-control form-control" placeholder="Enter Product Name" value=""
                                     required="">
                             </div>
                             <div id="form-group-date" class="form-group col-md-4">
                                 <label class="form-control-label" for="date">Product Category</label>
-                                <input step=".01" type="text" name="paid_amount" id="reference"
-                                    class="form-control form-control" placeholder="Enter Expense Amount" value=""
-                                    required="">
+                                <select class="form-select input-width" name="productioncategory_id"
+                                    aria-label="Livestock id" style="width: 310px;">
+                                    <option value="" selected disabled>Select</option>
+                                    @foreach($category as $item)
+                                    <option value="{{$item->id}}">{{$item->name}}</option>
+                                    @endforeach
+                                </select>
                             </div>
                             <div id="form-group-amount" class="form-group col-md-4">
                                 <label class="form-control-label" for="reference">Product Unit</label>
-                                <select class="form-select input-width" name="paid_by"
+                                <select class="form-select input-width" name="unit_id"
                                     aria-label="Livestock id" style="width: 310px;">
                                     <option value="" selected disabled>Select</option>
-                                    <option value="cash">Cash</option>
-                                    <option value="cheque">Cheque</option>
-                                    <option value="other">Other</option>
+                                   @foreach($unit as $units)
+                                    <option value="{{$units->id}}">{{$units->name}}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div id="form-group-date" class="form-group col-md-4">
-                                <label class="form-control-label" for="date">Cheque No</label>
-                                <input step=".01" type="number" name="cheque_no" id="reference"
-                                    class="form-control form-control" placeholder="Enter cheque number" value=""
+                                <label class="form-control-label" for="date">Approx Selling Price Per Quantity*</label>
+                                <input step=".01" type="number" name="selling_price" id="reference"
+                                    class="form-control form-control" placeholder="Enter selling price" value=""
                                     required="">
-                            </div>
-                            <div id="form-group-reference" class="form-group col-md-4">
-                                <label class="form-control-label" for="reference">Date</label>
-                                <input step=".01" type="date" name="date" id="reference"
-                                    class="form-control form-control" placeholder="" value="" required="">
                             </div>
                             <div id="form-group-reference" class="form-group col-md-4">
                                 <label class="form-control-label" for="reference">Description</label>
-                                <input step=".01" type="text" name="description" id="reference"
-                                    class="form-control form-control" placeholder="Enter Description" value=""
-                                    required="">
+                                <textarea name="description" id="reference" class="form-control" placeholder="Enter Description" required=""></textarea>
                             </div>
                         </div>
                         <button type="submit" class="btn btn-primary text-white">Add Product</button>
