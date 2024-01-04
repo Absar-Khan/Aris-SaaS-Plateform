@@ -26,7 +26,14 @@
 </style>
 
 @section('content')
-    <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
+<div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
+
+        @if (session()->has('message'))
+            <div class="alert alert-success">
+                {{ session()->get('message') }}
+            </div>
+        @endif
+
         <div class="container-fluid">
             <div class="row">
                 <div class="col-md-6 mb-4">
@@ -136,7 +143,7 @@
                                                                     id="EditShedModal_{{ $variant->id }}" tabindex="-1"
                                                                     role="dialog" aria-labelledby="EditShedModalLabel"
                                                                     aria-hidden="true">
-                                                                    <div class="modal-dialog" style="width:1250px;"
+                                                                    <div class="modal-dialog modal-dialog-scrollable" style="width:1250px;"
                                                                         role="document">
                                                                         <div class="modal-content" style="width:750px;">
                                                                             <div class="modal-header bg-info">
@@ -193,8 +200,10 @@
                                                                                                 <td>Batch No.(Auto
                                                                                                     Generated)
                                                                                                 </td>
-                                                                                                <td id="batch_no_auto_{{ $variant->id }}">
-                                                                                                    <input type="hidden" name="batch_no" >
+                                                                                                <td
+                                                                                                    id="batch_no_auto_{{ $variant->id }}">
+                                                                                                    <input type="hidden"
+                                                                                                        name="batch_no">
                                                                                                 </td>
                                                                                             </tr>
                                                                                         </tbody>
@@ -239,7 +248,9 @@
                                                                                                         name="assigned_quantity"
                                                                                                         id="assigned_quantity"
                                                                                                         data-available-quantity={{ $availableQuantity }}>
-                                                                                                        <input type="hidden" name="variant_id" value="{{ $variant->id }}">
+                                                                                                    <input type="hidden"
+                                                                                                        name="variant_id"
+                                                                                                        value="{{ $variant->id }}">
 
                                                                                                 </td>
                                                                                                 <td>
@@ -270,21 +281,21 @@
                                                                                         <div class="col-md-6">
                                                                                             <div
                                                                                                 class="mb-3 d-flex flex-column align-items-start">
-                                                                                                <label for="shed_id"
+                                                                                                <label for="shed_id_{{ $variant->id }}"
                                                                                                     class="form-label">Sheds:</label>
-                                                                                                <select class="form-select"
+                                                                                                <select class="form-select noselecttwo shed-select"
                                                                                                     name="shed"
-                                                                                                    id="shed_id"
+                                                                                                    id="shed_id_{{ $variant->id }}"
                                                                                                     aria-label="Sheds"
-                                                                                                    style="width: 343px;">
+                                                                                                    style="width: 343px;"
+                                                                                                    data-livestock="{{ $variant->id }}">
                                                                                                     <option value="">
                                                                                                         Select</option>
                                                                                                     @foreach ($sheds as $shed)
                                                                                                         <option
                                                                                                             value="{{ $shed->id }}"
                                                                                                             data-shed-id="{{ $shed->id }}">
-                                                                                                            {{ $shed->sh_no }}.
-                                                                                                            {{ $shed->title }}
+                                                                                                            {{ $shed->sh_no . '.' . $shed->title }}
                                                                                                         </option>
                                                                                                     @endforeach
                                                                                                 </select>
@@ -294,13 +305,13 @@
                                                                                         <div class="col-md-6">
                                                                                             <div
                                                                                                 class="mb-3 d-flex flex-column align-items-start">
-                                                                                                <label for="new_batch_title"
+                                                                                                <label for="new_batch_title_{{ $variant->id }}"
                                                                                                     class="form-label">New
                                                                                                     Batch
                                                                                                     Title:</label>
                                                                                                 <input type="text"
                                                                                                     name="new_batch_title"
-                                                                                                    id="new_batch_title"
+                                                                                                    id="new_batch_title_{{ $variant->id }}"
                                                                                                     class="form-control"
                                                                                                     readonly>
                                                                                             </div>
@@ -336,9 +347,10 @@
                                                                                             style="height: auto !important;"></textarea>
                                                                                     </div>
                                                                                 </div>
-                                                                                <section class="text-right">
-                                                                                    <button type="submit" class="btn btn-primary">Submit</button>
-                                                                                </section>
+                                                                                <div class="form-group mt-2 mr-3 text-right">
+                                                                                    <button type="submit"
+                                                                                        class="btn btn-primary">Submit</button>
+                                                                                </div>
 
                                                                             </form>
 
@@ -404,19 +416,21 @@
 @push('js')
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            const shedsSelect = document.getElementById("shed_id");
-            const newBatchTitleInput = document.getElementById("new_batch_title");
+            const shedsSelects = document.querySelectorAll('.shed-select');
+            // const newBatchTitleInput = document.getElementById("new_batch_title");
             // const batchNoAuto = document.getElementById("batch_no_auto");
             const assignedQuantityInputs = document.querySelectorAll("[name='assigned_quantity']");
             // const batchNoInput = document.querySelector("[name='batch_no']");
 
-            shedsSelect.addEventListener("change", function() {
+            shedsSelects.forEach(shedsSelect => {
+                shedsSelect.addEventListener("change", function() {
+                const variantId = shedsSelect.getAttribute('data-livestock');
+                const newBatchTitleInput = document.getElementById(`new_batch_title_${variantId}`);
+                const batchNoAuto = document.getElementById(`batch_no_auto_${variantId}`);
                 const selectedOption = shedsSelect.options[shedsSelect.selectedIndex];
                 const shedId = selectedOption.getAttribute("data-shed-id");
-            const batchNoAuto = document.getElementById(`batch_no_auto_${shedId}`);
-            const batchNoInput = document.querySelector(`#batch_no_auto_${shedId} input`);
 
-                console.log("Selected Shed ID:", shedId, batchNoInput);
+                console.log("Selected Shed ID:", shedId);
 
                 fetch(`/shed/assign/get-next-batch-number/${shedId}`)
                     .then(response => response.json())
@@ -430,6 +444,7 @@
                         console.error('Error fetching next batch number:', error);
                     });
             });
+            })
 
             assignedQuantityInputs.forEach(assignedQuantityInput => {
                 assignedQuantityInput.addEventListener("input", function() {
