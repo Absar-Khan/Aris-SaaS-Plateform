@@ -7,6 +7,19 @@
 @section('content')
 <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8 mt--4">
 </div>
+     <!-- <footer class="footer">
+        <div class="row align-items-center justify-content-xl-between">
+        </div>
+    </footer>
+    <footer class="footer">
+        <div class="row align-items-center justify-content-xl-between">
+        </div>
+    </footer> -->
+@if (session()->has('message'))
+            <div class="alert alert-success">
+                {{ session()->get('message') }}
+            </div>
+        @endif
 <div class="container-fluid mt--7">
     <div class="row">
         <div class="col-md-7">
@@ -16,8 +29,6 @@
                             <div class="col-6">
                                 <h3 class="mb-0">Assign product Lists</h3>
                             </div>
-
-                            
                         </div>
                 </div>
                 
@@ -47,10 +58,6 @@
                                 <li class="page-item disabled" aria-disabled="true" aria-label="pagination.previous">
                                     <span class="page-link" aria-hidden="true">‹</span>
                                 </li>
-
-
-
-
 
                                 <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
                                 <li class="page-item"><a class="page-link"
@@ -68,6 +75,9 @@
                 </div>
             </div>
         </div>
+
+        
+
         <div class="col-md-5" >
             <div class="card shadow">
                 <div class="card-header border-0">
@@ -80,7 +90,7 @@
                              <a class="btn btn-primary btn-sm" href="{{route('productionlist.create')}}">Add new Product</a>
                             </div>
                             <div class="col-4 text-right">
-                             <a class="btn btn-primary btn-sm" href="#">Product Sale</a>
+                             <a class="btn btn-success btn-sm" href="#">Product Sale</a>
                             </div>
                         </div>
                 </div>
@@ -90,20 +100,56 @@
                         <thead class="thead-light">
                             <tr>
                                 <th>Name</th>
-                                <th>Amount</th>
-                                <th>Date</th>
+                                <th>Product category</th>
+                                <th>Product unit</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
 
-                     
+                     @foreach($product as $items)
                             <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
+                                <td>{{$items->name}}</td>
+                                <td>{{$items->productioncategory->name}}</td>
+                                <td>{{$items->unit->name}}</td>
+                                <td>
+                                <a class="btn btn-warning btn-sm" href="{{route('productionlist.edit',$items->id)}}">Edit</a>
+                                <a class="btn btn-danger btn-sm text-white"
+                                    data-bs-toggle="modal" data-bs-target="#confirmDeleteModal_{{$items->id}}">Delete</a>
+                                 <a class="btn btn-primary btn-sm" href="{{route('productionlist.assignproduct',$items->id)}}">Assign Product</a>
+                                 <a class="btn btn-success btn-sm" href="{{route('productionlist.detail',$items->id)}}">Details</a>
+                                </td>
                             </tr>
-                     
+                            <div class="modal fade" id="confirmDeleteModal_{{$items->id}}"
+                                                tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <form action="{{route('productionlist.destroy',$items->id)}}" method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="confirmDeleteModalLabel">
+                                                                    Confirm Delete
+                                                                </h5>
+                                                                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                                                                    <span aria-hidden="true">&times;</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                Are you sure you want to delete this
+                                                                data?
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <button type="button" class="btn btn-secondary"
+                                                                    data-bs-dismiss="modal">Cancel</button>
+                                                                <button type="submit"
+                                                                    class="btn btn-danger">Delete</button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                     @endforeach
 
                         </tbody>
                     </table>
@@ -116,10 +162,6 @@
                                 <li class="page-item disabled" aria-disabled="true" aria-label="pagination.previous">
                                     <span class="page-link" aria-hidden="true">‹</span>
                                 </li>
-
-
-
-
 
                                 <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
                                 <li class="page-item"><a class="page-link"

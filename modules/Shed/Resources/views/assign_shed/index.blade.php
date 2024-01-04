@@ -272,7 +272,7 @@
                                                                                                 class="mb-3 d-flex flex-column align-items-start">
                                                                                                 <label for="shed_id"
                                                                                                     class="form-label">Sheds:</label>
-                                                                                                <select class="form-select"
+                                                                                                <select class="form-select noselecttwo"
                                                                                                     name="shed"
                                                                                                     id="shed_id"
                                                                                                     aria-label="Sheds"

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Production\Models\ProductionCategory;
+use Modules\Shed\Models\ShedAssign;
 
 class ProductionController extends Controller
 {
@@ -71,7 +72,7 @@ class ProductionController extends Controller
      */
     public function update(Request $request, $id)
     {
-        
+
         $category=ProductionCategory::find($id);
         $category->name=$request->name;
         $category->description=$request->description;
