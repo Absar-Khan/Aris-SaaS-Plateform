@@ -42,10 +42,43 @@ class ShedAssignController extends Controller
     }
 
 
-    public function store(Request $request)
-
+    public function store(Request $request, $id)
     {
-        //
+        dd($request->all());
+        // Validate the form data
+        $request->validate([
+            'assigned_quantity' => 'required|numeric',
+            'variant_id' => 'required|numeric',
+            'shed' => 'required|exists:sheds,id',
+            'assign_date' => 'required|date',
+            'lsh_description' => 'nullable|string',
+        ]);
+
+        // Extract the necessary data from the request
+        $livestockId = $id;
+        $livestockVariantId = $request->input('variant_id');
+        $shedId = $request->input('shed');
+        $assignedQuantity = $request->input('assigned_quantity');
+        $batchTitle = $request->input('new_batch_title');
+        $assignDate = $request->input('assign_date');
+        $description = $request->input('lsh_description');
+
+        // Create a new ShedAssign instance
+        $shedAssign = new ShedAssign([
+            'livestock_id' => $livestockId,
+            'livestock_variant_id' => $livestockVariantId,
+            'shed_id' => $shedId,
+            'assigned_quantity' => $assignedQuantity,
+            'batch_title' => $batchTitle,
+            'assigned_date' => $assignDate,
+            'description' => $description,
+        ]);
+
+        // Save the instance to the database
+        $shedAssign->save();
+
+        // Redirect or do something else after successful submission
+        return redirect()->back()->with('message', 'Livestock Assign to Shed Successfully!');
     }
 
 
