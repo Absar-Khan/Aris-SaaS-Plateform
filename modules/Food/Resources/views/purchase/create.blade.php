@@ -18,15 +18,13 @@
                             </div>
 
                         </div>
-                        <a href="{{ route('purchase.view') }}"><button class="btn btn-primary mt-3">Add New Purchase</button></a>
+                        <a href="{{ route('purchase.view') }}"><button class="btn btn-primary mt-3">Add New
+                                Purchase</button></a>
 
                     </div>
 
                     <div class="col-12">
                     </div>
-                    {{-- @if (session()->has('success'))
-                        <div class="alert alert-success">{{ session('success') }}</div>
-                    @endif --}}
                     <div class="card-body">
                         <div class="table-responsive">
                             <table class="table align-items-center table-flush">
@@ -43,19 +41,22 @@
                             @forelse($suppliers as $supplier)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
-                                <td>{{ $supplier->created_at }}</td>
-                                <td>{{ $supplier->supplier->name }}</td>
-                                <td>
-                                    <button class="btn btn-success">Invoice</button>
-                                    <a href="{{ route('purchase.edit',$supplier->id) }}"><button class="btn btn-secondary">Edit</button></a>
-                                    <button class="btn btn-danger" data-toggle="modal"
-                                    data-target="#DeleteFoodModal_{{ $supplier->id }}">Delete</button>
-                                </td>
+                                    <td>{{ $supplier->created_at }}</td>
+                                    <td>{{ $supplier->supplier->name }}</td>
+                                    <td>
+                                        <a href="{{ route('purchase.invoice', $supplier->id) }}"><button
+                                                class="btn btn-success">Invoice</button></a>
+                                        <a href="{{ route('purchase.edit', $supplier->id) }}"><button
+                                                class="btn btn-secondary">Edit</button></a>
+                                        <button class="btn btn-danger" data-toggle="modal"
+                                            data-target="#DeleteFoodModal_{{ $supplier->id }}">Delete</button>
+                                    </td>
                                 </tr>
-                                <div class="modal fade" id="DeleteFoodModal_{{ $supplier->id }}"
-                                    tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+                                <div class="modal fade" id="DeleteFoodModal_{{ $supplier->id }}" tabindex="-1"
+                                    aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
                                     <div class="modal-dialog">
-                                        <form action="{{ route('purchase.supplier.delete', $supplier->id) }}" method="POST">
+                                        <form action="{{ route('purchase.supplier.delete', $supplier->id) }}"
+                                            method="POST">
                                             @csrf
                                             @method('DELETE')
                                             <div class="modal-content">
@@ -63,7 +64,8 @@
                                                     <h5 class="modal-title" id="confirmDeleteModalLabel">
                                                         Confirm Delete
                                                     </h5>
-                                                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                                                    <button type="button" class="close" data-bs-dismiss="modal"
+                                                        aria-label="Close">
                                                         <span aria-hidden="true">&times;</span>
                                                     </button>
                                                 </div>
@@ -72,28 +74,14 @@
                                                     data?
                                                 </div>
                                                 <div class="modal-footer">
-                                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                                                    <button type="submit"
-                                                        class="btn btn-danger">Delete</button>
+                                                    <button type="button" class="btn btn-secondary"
+                                                        data-dismiss="modal">Cancel</button>
+                                                    <button type="submit" class="btn btn-danger">Delete</button>
                                                 </div>
                                             </div>
                                         </form>
                                     </div>
                                 </div>
                             @empty
-
                             @endforelse
-                            {{-- <tr> --}}
-                                {{-- <td>{{ $loop->iteration }}</td>
-                                <td>{{ $food->name }}</td>
-                                <td>{{ $food->packet }}</td>
-                                <td>{{ $food->batch }}</td> --}}
-
-
-                            {{-- </tr> --}}
-    {{-- <script>
-        $(document).ready(function() {
-            $('.selectpicker').selectpicker();
-        });
-    </script> --}}
-@endsection
+                        @endsection

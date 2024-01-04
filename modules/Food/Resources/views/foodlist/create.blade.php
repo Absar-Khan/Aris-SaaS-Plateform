@@ -18,10 +18,11 @@
                             </div>
 
                         </div>
-                        <button class="btn btn-primary mt-3" data-toggle="modal"
-                        data-target="#EditUnitModal">Add New Food</button>
+                        <button class="btn btn-primary mt-3" data-toggle="modal" data-target="#EditUnitModal">Add New
+                            Food</button>
                         <button class="btn btn-secondary mt-3">View Stock</button>
-                        <a href="{{ route('setting.unit.create') }}"><button class="btn btn-success mt-3">Product Unit Setup</button></a>
+                        <a href="{{ route('setting.unit.create') }}"><button class="btn btn-success mt-3">Product Unit
+                                Setup</button></a>
                     </div>
 
                     <div class="col-12">
@@ -45,194 +46,210 @@
                         </thead>
                         <tbody>
                             @forelse($foods as $food)
-                            <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td>{{ $food->name }}</td>
-                                <td>{{ $food->packet }}</td>
-                                <td>{{ $food->batch }}</td>
-                                <td>
-                                    <button class="btn btn-secondary" data-toggle="modal"
-                                    data-target="#EditFoodModal_{{ $food->id }}">Edit</button>
-                                    <button class="btn btn-danger" data-toggle="modal"
-                                    data-target="#DeleteFoodModal_{{ $food->id }}">Delete</button>
-                                    <button class="btn btn-success" data-toggle="modal"
-                                    data-target="#BatchFoodModal_{{ $food->id }}">Assign Batch</button>
-                                    <button class="btn btn-primary">Food Details</button>
-                                </td>
-                            </tr>
-                            <div class="modal fade" id="DeleteFoodModal_{{ $food->id }}"
-                                tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <form action="{{ route('food.delete', $food->id) }}" method="POST">
-                                        @csrf
-                                        @method('DELETE')
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $food->name }}</td>
+                                    <td>{{ $food->packet }}</td>
+                                    <td>{{ $food->batch }}</td>
+                                    <td>
+                                        <button class="btn btn-secondary" data-toggle="modal"
+                                            data-target="#EditFoodModal_{{ $food->id }}">Edit</button>
+                                        <button class="btn btn-danger" data-toggle="modal"
+                                            data-target="#DeleteFoodModal_{{ $food->id }}">Delete</button>
+                                        <button class="btn btn-success" data-toggle="modal"
+                                            data-target="#BatchFoodModal_{{ $food->id }}">Assign Batch</button>
+                                        <a href="{{ route('food.view', $food->id) }}"><button class="btn btn-primary">Food
+                                                Details</button></a>
+                                    </td>
+                                </tr>
+                                <div class="modal fade" id="DeleteFoodModal_{{ $food->id }}" tabindex="-1"
+                                    aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <form action="{{ route('food.delete', $food->id) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="confirmDeleteModalLabel">
+                                                        Confirm Delete
+                                                    </h5>
+                                                    <button type="button" class="close" data-bs-dismiss="modal"
+                                                        aria-label="Close">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    Are you sure you want to delete this
+                                                    data?
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary"
+                                                        data-dismiss="modal">Cancel</button>
+                                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                                <div class="modal fade" id="BatchFoodModal_{{ $food->id }}" tabindex="-1"
+                                    role="dialog" aria-labelledby="AddUnitModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
                                         <div class="modal-content">
                                             <div class="modal-header">
-                                                <h5 class="modal-title" id="confirmDeleteModalLabel">
-                                                    Confirm Delete
-                                                </h5>
-                                                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                                                <h5 class="modal-title" id="AddUnitModalLabel">Add Food</h5>
+                                                <button type="button" class="close" data-bs-dismiss="modal"
+                                                    aria-label="Close">
                                                     <span aria-hidden="true">&times;</span>
                                                 </button>
                                             </div>
                                             <div class="modal-body">
-                                                Are you sure you want to delete this
-                                                data?
+                                                <form action="{{ route('batch.create') }}" method="post">
+                                                    @csrf
+                                                    <input type="Hidden" name="id" value="{{ $food->id }}">
+                                                    <div class="form-group">
+                                                        <label for="livestockName">Food Name:</label>
+                                                        <input type="text" class="form-control text-success"
+                                                            name="name" id="livestockName" readonly
+                                                            value="{{ $food->name }}">
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="livestockName">Everyday Demand:</label>
+                                                        <input type="text" class="form-control" name="demand"
+                                                            id="livestockName" placeholder="Everyday Demand" value="">
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-6">
+                                                            <div class="form-group"
+                                                                style="position: relative; z-index: 1051;">
+                                                                <label for="foodUnit">Shed:</label><br>
+                                                                <select class="form-control" name="shed" id="foodUnit"
+                                                                    style="width:225px;">
+                                                                    @forelse($sheds as $shed)
+                                                                        <option value="{{ $shed->id }}">
+                                                                            {{ $shed->title }}</option>
+                                                                    @empty
+                                                                    @endforelse
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group"
+                                                            style="position: relative; z-index: 1051;">
+                                                            <label for="foodUnit">Batch:</label><br>
+                                                            <select class="form-control" name="batch" id="foodUnit"
+                                                                style="width:225px;">
+                                                                <option>1</option>
+                                                                <option>2</option>
+                                                                <option>3</option>
+                                                                <option>4</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <label for="livestockDescription">Description:</label>
+                                                        <textarea class="form-control" id="livestockDescription" name="description" placeholder="Enter Description"></textarea>
+                                                    </div>
+
+                                                    <button type="submit" class="btn btn-primary">Save</button>
+                                                </form>
                                             </div>
-                                            <div class="modal-footer">
-                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                                                <button type="submit"
-                                                    class="btn btn-danger">Delete</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal fade" id="EditUnitModal" tabindex="-1" role="dialog"
+                                    aria-labelledby="AddUnitModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="AddUnitModalLabel">Add Food</h5>
+                                                <button type="button" class="close" data-bs-dismiss="modal"
+                                                    aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <form action="{{ route('food.store') }}" method="post">
+                                                    @csrf
+
+                                                    <div class="form-group">
+                                                        <label for="livestockName">Food Name:</label>
+                                                        <input type="text" class="form-control" name="name"
+                                                            id="livestockName" placeholder="Enter Name" value="">
+                                                    </div>
+
+                                                    <div class="form-group" style="position: relative; z-index: 1051;">
+                                                        <label for="foodUnit">Units:</label><br>
+                                                        <select class="form-control" name="packet" id="foodUnit"
+                                                            style="width:450px;">
+                                                            @foreach ($purchase as $key)
+                                                                <option>{{ $key->name }}</option>
+                                                            @endforeach
+
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <label for="livestockDescription">Description:</label>
+                                                        <textarea class="form-control" id="livestockDescription" name="description" placeholder="Enter Description"></textarea>
+                                                    </div>
+
+                                                    <button type="submit" class="btn btn-primary">Save</button>
+                                                </form>
                                             </div>
                                         </div>
-                                    </form>
+                                    </div>
                                 </div>
-                            </div>
-                             <div class="modal fade" id="BatchFoodModal_{{ $food->id }}" tabindex="-1" role="dialog" aria-labelledby="AddUnitModalLabel" aria-hidden="true">
-                                <div class="modal-dialog" role="document">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="AddUnitModalLabel">Add Food</h5>
-                                            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                                                <span aria-hidden="true">&times;</span>
-                                            </button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <form action="{{ route('batch.create') }}" method="post">
-                                                @csrf
-                                                {{-- @method('put') --}}
-                                                <input type="Hidden" name="id" value="{{$food->id}}">
-                                                <div class="form-group">
-                                                    <label for="livestockName">Food Name:</label>
-                                                    <input type="text" class="form-control text-success" name="name" id="livestockName" readonly value="{{ $food->name }}">
-                                                </div>
-                                                <div class="form-group">
-                                                    <label for="livestockName">Everyday Demand:</label>
-                                                    <input type="text" class="form-control" name="demand" id="livestockName" placeholder="Everyday Demand" value="">
-                                                </div>
-<div class="row">
-    <div class="col-6">
-                                                <div class="form-group" style="position: relative; z-index: 1051;">
-                                                    <label for="foodUnit">Shed:</label><br>
-                                                    <select class="form-control" name="shed" id="foodUnit" style="width:225px;">
-                                                        <option >KG</option>
-                                                        <option >ML</option>
-                                                        <option >MG</option>
-                                                        <option >Packet</option>
-                                                    </select>
-                                                </div>
-    </div>
-                                                <div class="form-group" style="position: relative; z-index: 1051;">
-                                                    <label for="foodUnit">Batch:</label><br>
-                                                    <select class="form-control" name="batch" id="foodUnit" style="width:225px;">
-                                                        <option >1</option>
-                                                        <option >2</option>
-                                                        <option >3</option>
-                                                        <option >4</option>
-                                                    </select>
-                                                </div>
-</div>
+                                <div class="modal fade" id="EditFoodModal_{{ $food->id }}" tabindex="-1"
+                                    role="dialog" aria-labelledby="AddUnitModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="AddUnitModalLabel">Add Food</h5>
+                                                <button type="button" class="close" data-bs-dismiss="modal"
+                                                    aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <form action="{{ route('food.update', $food->id) }}" method="post">
+                                                    @csrf
+                                                    @method('put')
+                                                    <div class="form-group">
+                                                        <label for="livestockName">Food Name:</label>
+                                                        <input type="text" class="form-control" name="name"
+                                                            id="livestockName" placeholder="Enter Name"
+                                                            value="{{ $food->name }}">
+                                                    </div>
 
-                                                <div class="form-group">
-                                                    <label for="livestockDescription">Description:</label>
-                                                    <textarea class="form-control" id="livestockDescription" name="description" placeholder="Enter Description"></textarea>
-                                                </div>
+                                                    <div class="form-group" style="position: relative; z-index: 1051;">
+                                                        <label for="foodUnit">Units:</label><br>
+                                                        <select class="form-control" name="packet"
+                                                            value="{{ $food->packet }}" id="foodUnit"
+                                                            style="width:450px;">
+                                                            <option>KG</option>
+                                                            <option>ML</option>
+                                                            <option>MG</option>
+                                                            <option>Packet</option>
+                                                        </select>
+                                                    </div>
 
-                                                <button type="submit" class="btn btn-primary">Save</button>
-                                            </form>
+                                                    <div class="form-group">
+                                                        <label for="livestockDescription">Description:</label>
+                                                        <textarea class="form-control" id="livestockDescription" name="description" placeholder="Enter Description">{{ $food->description }}</textarea>
+                                                    </div>
+
+                                                    <button type="submit" class="btn btn-primary">Save</button>
+                                                </form>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="modal fade" id="EditUnitModal" tabindex="-1" role="dialog" aria-labelledby="AddUnitModalLabel" aria-hidden="true">
-                                <div class="modal-dialog" role="document">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="AddUnitModalLabel">Add Food</h5>
-                                            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                                                <span aria-hidden="true">&times;</span>
-                                            </button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <form action="{{ route('food.store') }}" method="post">
-                                                @csrf
-                                                {{-- @method('put') --}}
-                                                <div class="form-group">
-                                                    <label for="livestockName">Food Name:</label>
-                                                    <input type="text" class="form-control" name="name" id="livestockName" placeholder="Enter Name" value="">
-                                                </div>
-
-                                                <div class="form-group" style="position: relative; z-index: 1051;">
-                                                    <label for="foodUnit">Units:</label><br>
-                                                    <select class="form-control" name="packet" id="foodUnit" style="width:450px;">
-                                                    @foreach($purchase as $key)
-
-                                                        <option >{{ $key->name }}</option>
-                                                    @endforeach
-
-                                                        {{-- <option >ML</option>
-                                                        <option >MG</option>
-                                                        <option >Packet</option> --}}
-                                                    </select>
-                                                </div>
-
-                                                <div class="form-group">
-                                                    <label for="livestockDescription">Description:</label>
-                                                    <textarea class="form-control" id="livestockDescription" name="description" placeholder="Enter Description"></textarea>
-                                                </div>
-
-                                                <button type="submit" class="btn btn-primary">Save</button>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="modal fade" id="EditFoodModal_{{ $food->id }}" tabindex="-1" role="dialog" aria-labelledby="AddUnitModalLabel" aria-hidden="true">
-                                <div class="modal-dialog" role="document">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="AddUnitModalLabel">Add Food</h5>
-                                            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                                                <span aria-hidden="true">&times;</span>
-                                            </button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <form action="{{ route('food.update',$food->id) }}" method="post">
-                                                @csrf
-                                                @method('put')
-                                                <div class="form-group">
-                                                    <label for="livestockName">Food Name:</label>
-                                                    <input type="text" class="form-control" name="name" id="livestockName" placeholder="Enter Name" value="{{ $food->name }}">
-                                                </div>
-
-                                                <div class="form-group" style="position: relative; z-index: 1051;">
-                                                    <label for="foodUnit">Units:</label><br>
-                                                    <select class="form-control" name="packet" value="{{ $food->packet }}" id="foodUnit" style="width:450px;">
-                                                        <option >KG</option>
-                                                        <option >ML</option>
-                                                        <option >MG</option>
-                                                        <option >Packet</option>
-                                                    </select>
-                                                </div>
-
-                                                <div class="form-group">
-                                                    <label for="livestockDescription">Description:</label>
-                                                    <textarea class="form-control" id="livestockDescription" name="description" placeholder="Enter Description">{{ $food->description }}</textarea>
-                                                </div>
-
-                                                <button type="submit" class="btn btn-primary">Save</button>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
                             @empty
-
                             @endforelse
 
 
                         </tbody>
-                    </table>
+                        </table>
                     </div>
                 </div>
             </div>
@@ -243,12 +260,5 @@
             </div>
         </footer>
     </div>
-
-
-</div>
-    {{-- <script>
-        $(document).ready(function() {
-            $('.selectpicker').selectpicker();
-        });
-    </script> --}}
+    </div>
 @endsection

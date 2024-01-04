@@ -118,7 +118,7 @@ class StaffController extends Controller
     }
     public function report()
     {
-       
+
         $payment = StaffPayment::all();
         $todayDate = StaffPayment::whereDate('created_at', Carbon::now())->get();
 
@@ -138,10 +138,10 @@ class StaffController extends Controller
                 'received' => $receivedAmount,
             ];
         }
-    
+
         return view('staff::staff.staff_report', compact('payment', 'todayDate', 'monthlyTotals'));
     }
-    
+
     public function search(Request $request)
     {
         $year = $request->input('year');
