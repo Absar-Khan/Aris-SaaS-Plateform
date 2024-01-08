@@ -57,6 +57,9 @@
 
             </div>
             <div class="table-responsive">
+                @if(session()->has('success'))
+                <div class="alert alert-success">{{ session('success') }} </div>
+                @endif
 
                 <table class="table align-items-center table-flush">
                     <div class="col-8">
@@ -89,15 +92,97 @@
                     <td>{{$clp->date}}</td>
                     <td>{{$clp->description}}</td>
                     <td>{{$clp->status}}</td>
-                 <td>  
-                    <a href="{{route('client.clientpayment.create')}}"
-                     class="btn btn-primary btn-sm">Add Payment</a>
-                </td>
-                <td>  
-                    <a href="#"
+                 <td>
+                    <a href=""
+                     class="btn btn-success btn-sm" data-toggle="modal" data-target="#EditUnitModal_{{ $clp->id }}">Add Payment</a>
+                     <a href="{{ route('client.viewpayment',$client->id) }}"
+                     class="btn btn-secondary btn-sm">View Payment</a>
+                     <a href="#"
                      class="btn btn-primary btn-sm">Invoice</a>
                 </td>
+                <td>
+
+                </td>
                 </tr>
+                <div class="modal fade" id="EditUnitModal_{{ $clp->id }}" tabindex="-1" role="dialog"
+                    aria-labelledby="AddUnitModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="AddUnitModalLabel">Add Payment</h5>
+                                <button type="button" class="close" data-bs-dismiss="modal"
+                                    aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <form action="{{ route('client.store.payment') }}" method="post">
+                                    @csrf
+<div class="row">
+    <div class="col-6">
+                                    <div class="form-group">
+                                        <label for="livestockName">Name:</label>
+                                        <input type="text" class="form-control" name="name"
+                                            id="livestockName" readonly value="{{$client->name}}">
+                                            <input type="hidden" name="id" value="{{ $client->id }}">
+                                    </div>
+    </div>
+    <div class="col-6">
+                                    <div class="form-group">
+                                        <label for="livestockName">Due Amount:</label>
+                                        <input type="text" class="form-control" name="due_amount"
+                                            id="livestockName" readonly value="">
+                                    </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-6">
+                                    <div class="form-group">
+                                        <label for="livestockName">Amount:</label>
+                                        <input type="text" class="form-control" name="amount"
+                                            id="livestockName" placeholder="Amount" value="">
+                                    </div>
+    </div>
+    <div class="col-6">
+                                    <div class="form-group" style="">
+                                        <label for="foodUnit">Paid By:</label><br>
+                                        <select class="form-control" name="payment_type" id="foodUnit"
+                                            style="">
+                                                <option>Cash</option>
+                                                <option>Check</option>
+                                                <option>Others</option>
+                                        </select>
+                                    </div>
+    </div>
+</div>
+                                    <div class="form-group">
+                                        <label for="livestockName">Ref No:</label>
+                                        <input type="text" class="form-control" name="ref_no"
+                                            id="livestockName" placeholder="Ref No" value="">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="livestockName">Cheque No:</label>
+                                        <input type="number" class="form-control" name="cheque_no"
+                                            id="livestockName" placeholder="Cheque No" value="">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="livestockName">Date:</label>
+                                        <input type="date" class="form-control" name="date"
+                                            id="livestockName"  value="{{ $clp->date }}">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="livestockDescription">Description:</label>
+                                        <textarea class="form-control" id="livestockDescription" name="description" placeholder="Enter Description"></textarea>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary">Save</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
          @endforeach
             </tbody>
             </table>

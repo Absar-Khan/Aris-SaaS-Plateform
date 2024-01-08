@@ -17,7 +17,7 @@
                                     <h3 class="mb-0">New Payment</h3>
                                 </div>
 
-                                
+
                             </div>
                         </div>
 

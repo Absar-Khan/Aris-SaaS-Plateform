@@ -36,8 +36,9 @@ class FoodController extends Controller
     public function view($id)
     {
         $foods=FoodList::find($id);
-        $batch=AssignBatch::all();
-        return view('food::foodlist.fooddetail',compact('foods','batch'));
+        $batch=AssignBatch::where('foodlist_id',$foods->id)->get();
+        $shed=Shed::all();
+        return view('food::foodlist.fooddetail',compact('foods','batch','shed'));
     }
 
     /**
@@ -108,14 +109,19 @@ class FoodController extends Controller
         $batch->batch=$value;
         $batch->save();
         $data=new AssignBatch();
-        $data->name=$request->name;
+        $data->foodlist_id=$request->id;
         $data->demand=$request->demand;
-        $data->shed=$request->shed;
+        $data->shed_id=$request->shed;
         $data->batch=$request->batch;
         $data->description=$request->description;
         $data->save();
         return redirect()->back()->with('success','Batch Assigned Successfully!');
     }
+    public function getBatches($shedId)
+{
+    $batches = ShedAssign::where('shed_id', $shedId)->pluck('title', 'id');
+    return response()->json($batches);
+}
     public function detailupdate(Request $request,$id){
 
         $data=AssignBatch::find($id);

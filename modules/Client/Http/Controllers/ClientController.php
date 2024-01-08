@@ -73,11 +73,49 @@ class ClientController extends Controller
      */
     public function edit($id)
     {
-        
         $client=Client::find($id);
         return view('client::client.edit_client',compact('client'));
     }
 
+    public function storeclientpayment(Request $request){
+        // dd($request->all());
+        $data=new ClientPayment();
+        // dd($request->id);
+        $data->client_id=$request->id;
+        $data->recieve_amount=$request->amount;
+        $data->paid_by=$request->payment_type;
+        $data->reference=$request->ref_no;
+        $data->checque_no=$request->cheque_no;
+        $data->date=$request->date;
+        $data->description=$request->description;
+        $data->save();
+        return redirect()->back()->with('success','Payment Added Successfully!');
+    }
+    public function viewpayment($id)
+    {
+        // dd('test');
+        $sup=Client::find($id);
+        $supplierinfo=ClientPayment::all();
+        return view('client::client.viewpayment',compact('sup','supplierinfo'));
+    }
+
+    public function clientpaymentupdate(Request $request,$id){
+        $data=ClientPayment::find($id);
+        $data->client_id=$request->id;
+        $data->recieve_amount=$request->amount;
+        $data->paid_by=$request->payment_type;
+        $data->reference=$request->ref_no;
+        $data->date=$request->date;
+        $data->checque_no=$request->cheque_no;
+        $data->description=$request->description;
+        $data->save();
+        return redirect()->back()->with('success','Payment Updated Successfully!');
+        // dd($request->all());
+    }
+    public function clientpaymentdelete($id){
+        ClientPayment::destroy($id);
+        return redirect()->back();
+    }
     /**
      * Update the specified resource in storage.
      * @param Request $request

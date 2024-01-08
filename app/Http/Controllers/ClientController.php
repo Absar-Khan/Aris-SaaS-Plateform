@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Akaunting\Module\Facade as Module;
-use App\Exports\ClientsExport;
 use App\User;
 use Illuminate\Http\Request;
+use App\Exports\ClientsExport;
 use Maatwebsite\Excel\Facades\Excel;
+use Akaunting\Module\Facade as Module;
+use Modules\Client\Models\ClientPayment;
 
 class ClientController extends Controller
 {
@@ -94,7 +95,7 @@ class ClientController extends Controller
      */
     public function show($id)
     {
-        //
+        
     }
 
     /**
@@ -110,7 +111,7 @@ class ClientController extends Controller
             $orders=$clientOrders->paginate(5);
             $orderCount=$clientOrders->count();
             return view('clients.edit', [
-                'client' => $client, 
+                'client' => $client,
                 'hasPoints'=>Module::has('cards'),
                 'movements'=>Module::has('cards')?$client->movements()->orderBy('id','DESC')->paginate(5):null,
                 'orders' => $orders,

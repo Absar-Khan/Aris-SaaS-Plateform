@@ -13,12 +13,12 @@ class CreateAssignBatchesTable extends Migration
      */
     public function up()
     {
-        Schema::create('assign_Batches', function (Blueprint $table) {
+        Schema::create('assign_batches', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('name');
+            $table->foreignId('foodlist_id')->constrained('food_lists')->cascadeOnDelete();
             $table->string('demand');
-            $table->string('shed');
-            $table->string('batch');
+            $table->foreignId('shed_id')->constrained('sheds')->cascadeOnDelete();
+            // $table->string('batch');
             $table->string('description');
             $table->timestamps();
         });
@@ -31,6 +31,6 @@ class CreateAssignBatchesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('assign_Batches');
+        Schema::dropIfExists('assign_batches');
     }
 }

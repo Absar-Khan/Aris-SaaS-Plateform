@@ -96,7 +96,7 @@
                     <label for="foodName" class="text-success">{{ $food->foodlist->name }}</label>
                 </div>
                 <div class="col-md-5">
-                    <label for="quantity" class="text-success">{{-- value from in stock --}}</label>
+                    <label for="quantity" class="text-success">.....</label>
                 </div>
             </div>
 
@@ -145,6 +145,7 @@
         </div>
     </div>
 </div>
+
     {{-- <script>
         $(document).ready(function() {
             $('.selectpicker').selectpicker();

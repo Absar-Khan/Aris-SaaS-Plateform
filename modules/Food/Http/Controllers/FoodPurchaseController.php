@@ -13,6 +13,7 @@ use Illuminate\Routing\Controller;
 use Modules\Food\Models\FoodPurchase;
 use Modules\Food\Models\FoodSupplier;
 use Modules\Supplier\Models\Supplier;
+use Modules\Client\Models\Client;
 
 class FoodPurchaseController extends Controller
 {
@@ -38,8 +39,8 @@ class FoodPurchaseController extends Controller
     {
         $foodlists=FoodList::all();
         $food=FoodPurchase::all();
-        $suppliers=FoodSupplier::all();
-        return view('food::purchase.newpurchase',compact('foodlists','food','suppliers'));
+        $foodsuppliers=Supplier::all();
+        return view('food::purchase.newpurchase',compact('foodlists','food','foodsuppliers'));
     }
 
     /**

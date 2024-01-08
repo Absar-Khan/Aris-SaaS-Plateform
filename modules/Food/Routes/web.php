@@ -23,6 +23,7 @@ Route::group([
     Route::prefix('food')->name('food.')->group(function(){
       Route::get('/','FoodController@create')->name('create');
       Route::get('/detail/{id}','FoodController@view')->name('view');
+      Route::get('/get-batches/{shedId}', ['FoodController@getBatches']);
       Route::post('/store','FoodController@store')->name('store');
       Route::put('/update/{id}','FoodController@update')->name('update');
       Route::put('/detail/update/{id}','FoodController@detailupdate')->name('detail.update');

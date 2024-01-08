@@ -20,7 +20,7 @@
                                 <div class="col-4 text-right">
                                     <a href="{{ route('supplier.create')}}"
                                         class="btn btn-sm btn-primary">Add new Supplier</a>
-                                    
+
                                 </div>
                             </div>
                         </div>
@@ -61,6 +61,8 @@
                                                 class="btn btn-primary btn-sm">Edit</a>
                                             <a href="{{route('supplier.destroy',$sup->id)}}"
                                                 class="btn btn-danger btn-sm">Delete</a>
+                                                <a href="{{route('supplier.ledger.index',$sup->id)}}"
+                                                    class="btn btn-primary btn-sm">Ledger</a>
                                         </td>
                                     </tr>
                                    @endforeach
