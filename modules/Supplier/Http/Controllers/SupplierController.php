@@ -6,6 +6,9 @@ use App\Models\Supplier;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Food\Models\FoodPurchase;
+use Modules\Food\Models\FoodSupplier;
+use Modules\Supplier\Models\SupplierPayment;
 
 class SupplierController extends Controller
 {
@@ -19,6 +22,51 @@ class SupplierController extends Controller
         return view('supplier::index',compact('sp'));
     }
 
+    public function ledgerview($id)
+    {
+        // dd('test');
+        $sup=Supplier::find($id);
+        $supplierinfo=SupplierPayment::all();
+        return view('supplier::ledger.index',compact('sup','supplierinfo'));
+    }
+
+    public function storepayment(Request $request){
+        $data=new SupplierPayment();
+        // dd($request->id);
+        $data->supplier_id=$request->id;
+        $data->date=$request->date;
+        $data->amount=$request->sub_total;
+        $data->paid_by=$request->payment_type;
+        $data->ref_no=$request->ref_no;
+        $data->description=$request->description;
+        $data->save();
+        return redirect()->back()->with('success','Payment Added Successfully!');
+    }
+
+    public function viewpayment($id)
+    {
+        // dd('test');
+        $sup=Supplier::find($id);
+        $supplierinfo=SupplierPayment::all();
+        return view('supplier::ledger.viewpayment',compact('sup','supplierinfo'));
+    }
+
+    public function updatepayment(Request $request, $id){
+        $data=SupplierPayment::find($id);
+        $data->supplier_id=$request->id;
+        $data->date=$request->date;
+        $data->amount=$request->sub_total;
+        $data->paid_by=$request->payment_type;
+        $data->ref_no=$request->ref_no;
+        $data->description=$request->description;
+        $data->save();
+        return redirect()->back()->with('success','Payment Added Successfully!');
+        // dd($request->all());
+    }
+    public function paymentdelete($id){
+        SupplierPayment::destroy($id);
+        return redirect()->back();
+    }
     /**
      * Show the form for creating a new resource.
      * @return Response

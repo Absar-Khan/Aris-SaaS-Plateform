@@ -225,6 +225,39 @@
     </li>
 
     @endif
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="#navbar-payment" data-toggle="collapse" role="button" aria-expanded="false"
+            aria-controls="navbar-maps">
+            <i class="ni ni-settings text-primary"></i>
+            <span class="nav-link-text">Payment</span>
+        </a>
+        <div class="collapse" id="navbar-payment">
+            <ul class="nav nav-sm flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('payment.supplier.create') }}">
+                        <i class="fa fa-arrow-right"></i> Supplier
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('payment.client.create') }}">
+                        <i class="fa fa-arrow-right"></i> Client
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="">
+                        <i class="fa fa-arrow-right"></i> Staff
+                    </a>
+                </li>
+                {{-- <li class="nav-item">
+                    <a class="nav-link" href="{{ route('setting.backup.create') }}">
+                        <i class="fa fa-arrow-right"></i> Backups
+                    </a>
+                </li> --}}
+            </ul>
+        </div>
+    </li>
+
+
     @if(!config('app.issd'))
     <li class="nav-item">
         <a class="nav-link" href="{{route('staff.index')}}">

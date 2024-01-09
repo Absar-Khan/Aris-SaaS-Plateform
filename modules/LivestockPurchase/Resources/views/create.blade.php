@@ -157,7 +157,6 @@
 
             $(document).on('click', '#livestockTable .btn-danger', function() {
                 var row = $(this).closest('tr');
-
                 var id = row.find('td:first').text();
                 deleteLivestockRecord(row, id);
             });

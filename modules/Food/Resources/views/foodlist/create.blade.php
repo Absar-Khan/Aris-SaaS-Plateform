@@ -111,6 +111,9 @@
                                                         <input type="text" class="form-control text-success"
                                                             name="name" id="livestockName" readonly
                                                             value="{{ $food->name }}">
+                                                            <input type="hidden" class="form-control text-success"
+                                                            name="id" id="livestockName" readonly
+                                                            value="{{ $food->id }}">
                                                     </div>
                                                     <div class="form-group">
                                                         <label for="livestockName">Everyday Demand:</label>
@@ -119,30 +122,24 @@
                                                     </div>
                                                     <div class="row">
                                                         <div class="col-6">
-                                                            <div class="form-group"
-                                                                style="position: relative; z-index: 1051;">
+                                                            <div class="form-group" style="position: relative; z-index: 1051;">
                                                                 <label for="foodUnit">Shed:</label><br>
-                                                                <select class="form-control" name="shed" id="foodUnit"
-                                                                    style="width:225px;">
+                                                                <select class="form-control" name="shed" id="shed" style="width:225px;">
                                                                     @forelse($sheds as $shed)
-                                                                        <option value="{{ $shed->id }}">
-                                                                            {{ $shed->title }}</option>
+                                                                        <option value="{{ $shed->id }}">{{ $shed->title }}</option>
                                                                     @empty
                                                                     @endforelse
                                                                 </select>
                                                             </div>
                                                         </div>
-                                                        <div class="form-group"
-                                                            style="position: relative; z-index: 1051;">
-                                                            <label for="foodUnit">Batch:</label><br>
-                                                            <select class="form-control" name="batch" id="foodUnit"
-                                                                style="width:225px;">
-                                                                <option>1</option>
-                                                                <option>2</option>
-                                                                <option>3</option>
-                                                                <option>4</option>
-                                                            </select>
-                                                        </div>
+<div class="col-6">
+                                                            <div class="form-group" style="position: relative; z-index: 1051;">
+                                                                <label for="foodUnit">Batch:</label><br>
+                                                                <select class="form-control" name="batch" id="batch" style="width:225px;">
+                                                                    <!-- Options will be populated dynamically using AJAX -->
+                                                                </select>
+                                                            </div>
+                                                    </div>
                                                     </div>
 
                                                     <div class="form-group">
@@ -261,4 +258,28 @@
         </footer>
     </div>
     </div>
+    <script>
+        // When Shed dropdown value changes
+        $('#shed').change(function() {
+            var shedId = $(this).val();
+
+            // Make an AJAX request to fetch batches for the selected shed
+            $.ajax({
+                type: 'GET',
+                url: '/get-batches/' + shedId, // Replace with your Laravel route
+                success: function(data) {
+                    // Clear existing options in Batch dropdown
+                    $('#batch').empty();
+
+                    // Populate Batch dropdown with new options
+                    $.each(data, function(key, value) {
+                        $('#batch').append('<option value="' + key + '">' + value + '</option>');
+                    });
+                },
+                error: function(xhr, status, error) {
+                    console.error(xhr.responseText);
+                }
+            });
+        });
+    </script>
 @endsection

@@ -26,7 +26,7 @@
     <div class="row">
         <div class="col-xs-12 mt-5">
     		<div class="invoice-title">
-    			<h2>Invoice</h2><h3 class="pull-right">Order # {{ $foodpurchase->id }}</h3>
+    			<h2>Invoice</h2><h3 class="pull-right">Order # 123</h3>
     		</div>
     		<hr>
     		<div class="row">

@@ -86,7 +86,7 @@
                             @forelse($batch as $food)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $food->shed }}</td>
+                                    <td>{{ $food->shed_id }}</td>
                                     <td>{{ $food->batch }}</td>
                                     <td>{{ $food->demand }}</td>
                                     <td>{{ $food->description }}</td>
@@ -126,10 +126,14 @@
                                                                 <label for="foodUnit">Shed:</label><br>
                                                                 <select class="form-control" name="shed" id="foodUnit"
                                                                     style="width:225px;">
-                                                                    <option>KG</option>
-                                                                    <option>ML</option>
+                                                                @foreach ($shed as $sheds)
+                                                                <option>{{ $sheds->title }}</option>
+                                                                @endforeach
+
+
+                                                                    {{-- <option>ML</option>
                                                                     <option>MG</option>
-                                                                    <option>Packet</option>
+                                                                    <option>Packet</option> --}}
                                                                 </select>
                                                             </div>
                                                         </div>

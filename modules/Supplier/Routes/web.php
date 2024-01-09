@@ -16,14 +16,14 @@ use Illuminate\Support\Facades\Route;
 
     Route::prefix('supplier')->group(function() {
         Route::get('/', 'SupplierController@index');
-        
+
     });
     Route::group([
         'middleware' => ['web','impersonate'],
         'namespace' => 'Modules\Supplier\Http\Controllers'
     ],function(){
            Route::prefix('supplier')->group(function(){
-               
+
             //supplier
             Route::prefix('supplier')->name('supplier.')->group(function(){
                 Route::get('/','SupplierController@index')->name('index');
@@ -34,7 +34,15 @@ use Illuminate\Support\Facades\Route;
                 Route::post('/update/supplier{id}','SupplierController@update')->name('update');
 
             });
+              //Ledger
+              Route::prefix('ledger')->name('supplier.')->group(function(){
+                Route::get('/{id}','SupplierController@ledgerview')->name('ledger.index');
+                Route::get('/view/payment/{id}','SupplierController@viewpayment')->name('view.payment');
+                Route::post('/add/payment','SupplierController@storepayment')->name('payment.store');
+                Route::put('/update/payment/{id}','SupplierController@updatepayment')->name('payment.update');
+                Route::Delete('/delete/payment{id}','SupplierController@paymentdelete')->name('payment.delete');
+
+            });
 
            });
     });
-   

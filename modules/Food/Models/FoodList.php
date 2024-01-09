@@ -23,5 +23,7 @@ class FoodList extends Model
     public function foodpurchase(){
         return $this->hasMany(FoodPurchase::class);
     }
-
+public function foodsalepurchase(){
+    return $this->hasMany(FoodSalePurchase::class);
+}
 }

@@ -30,7 +30,7 @@ class ClientPaymentController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Store a newly created re source in storage.
      * @param Request $request
      * @return Response
      */

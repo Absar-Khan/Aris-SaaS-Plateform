@@ -18,6 +18,6 @@ class FoodDistribute extends Model
      */
     protected static function newFactory()
     {
-        return \Modules\Food\Database\Factories\FoodDistribute::new();
+        // return \Modules\Food\Database\Factories\FoodDistribute::new();
     }
 }

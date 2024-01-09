@@ -24,4 +24,8 @@ class FoodSupplier extends Model
     public function supplier(){
         return $this->belongsTo(Supplier::class);
     }
+    public function foodpurchase(){
+        return $this->belongsTo(FoodPurchase::class);
+    }
+
 }

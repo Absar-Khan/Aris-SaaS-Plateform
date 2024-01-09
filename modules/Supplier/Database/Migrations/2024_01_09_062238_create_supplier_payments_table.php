@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateAssignBatchesTable extends Migration
+class CreateSupplierPaymentsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,12 +13,14 @@ class CreateAssignBatchesTable extends Migration
      */
     public function up()
     {
-        Schema::create('assign_Batches', function (Blueprint $table) {
+        Schema::create('supplier_payments', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('name');
-            $table->string('demand');
-            $table->string('shed');
-            $table->string('batch');
+            $table->foreignId('supplier_id')->constrained('suppliers')->cascadeOnDelete();
+            $table->string('due_amount');
+            $table->string('amount');
+            $table->string('paid_by');
+            $table->string('ref_no');
+            $table->string('date');
             $table->string('description');
             $table->timestamps();
         });
@@ -31,6 +33,6 @@ class CreateAssignBatchesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('assign_Batches');
+        Schema::dropIfExists('supplier_payments');
     }
 }
