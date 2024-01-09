@@ -41,6 +41,9 @@ Route::group([
         Route::get('/product/details/{id}', 'ProductionListController@ProductDetail')->name('detail');
         Route::post('/fetch-batch-titles', 'ProductionListController@fetchBatchTitles')->name('batch.titles');
         Route::post('/add/assignproduct', 'ProductionListController@AddAssignProduct')->name('assign');
-
+        Route::get('/create/productsale', 'ProductionListController@ProductSale')->name('sale');
+        Route::post('/purchase/productsale', 'ProductionListController@PurchaseProductSale')->name('purchase');
+        Route::post('/final/productsale', 'ProductionListController@FinalProductSale')->name('final');
+        Route::delete('/delete/{id}', 'ProductionListController@DeleteProductSale')->name('delete');
     });
 });

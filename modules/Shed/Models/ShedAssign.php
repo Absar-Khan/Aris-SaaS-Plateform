@@ -4,6 +4,7 @@ namespace Modules\Shed\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\Production\Models\AssignProduct;
 
 class ShedAssign extends Model
 {
@@ -22,5 +23,9 @@ class ShedAssign extends Model
         'assigned_date',
         'description',
     ];
+    public function assignproduct()
+    {
+        return $this->hasMany(AssignProduct::class);
+    }
 
 }

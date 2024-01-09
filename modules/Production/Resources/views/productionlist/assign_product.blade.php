@@ -30,11 +30,12 @@
                         <form action="{{route('productionlist.assign')}}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="row">
-                                <div id="form-group-date" class="form-group col-md-4">
-                                    <label class="form-control-label" for="date">Product Name</label>
-                                    <input step=".01" type="text" name="product_name" id="reference"
-                                        class="form-control form-control" placeholder="Enter Product Name"
-                                        value="{{ $product->name }}" required="" readonly>
+                                <div id="form-group-amount" class="form-group col-md-4">
+                                    <label class="form-control-label" for="reference">Product Name</label>
+                                    <select class="form-select input-width" name="product_id"
+                                        aria-label="Livestock id" style="width: 310px;">
+                                        <option value="{{$product->id}}">{{$product->name}}</option>
+                                    </select>
                                 </div>
                                 <div id="form-group-date" class="form-group col-md-4">
                                     <label class="form-control-label" for="date">Category</label>
@@ -55,7 +56,7 @@
                                 </div>
                                 <div id="form-group-amount" class="form-group col-md-4">
                                     <label class="form-control-label" for="reference">Batch Title</label>
-                                    <select class="form-select input-width" name="batch_id" id="batch"
+                                    <select class="form-select input-width" name="shedassign_id" id="batch"
                                         aria-label="Livestock id" style="width: 310px;">
                                         <option value="" selected disabled>Select</option>
                                     </select>
@@ -63,7 +64,7 @@
 
                                 <div id="form-group-reference" class="form-group col-md-4">
                                     <label class="form-control-label" for="reference">Description</label>
-                                    <textarea name="description" id="reference" class="form-control" rows="10" placeholder="Enter Description" required=""></textarea>
+                                    <textarea name="description" id="reference" class="form-control" placeholder="Enter Description" required=""></textarea>
                                 </div>
                             </div>
                             <button type="submit" class="btn btn-primary text-white">Add Product</button>
@@ -85,8 +86,6 @@
     $(document).ready(function() {
     $('#shed').on('change', function() {
         var shedId = $(this).val();
-
-        // Make AJAX request to fetch batch titles based on selected shed
         $.ajax({
             url: '/production/fetch-batch-titles',
             method: 'POST',
@@ -95,7 +94,6 @@
                 '_token': '{{ csrf_token() }}',
             },
             success: function(response) {
-                // Populate the batch select element with fetched batch titles
                 var options = '<option value="" selected disabled>Select</option>';
                 $.each(response.batches, function(id, batchTitle) {
                     options += '<option value="' + id + '">' + batchTitle + '</option>';

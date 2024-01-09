@@ -31,7 +31,7 @@
                             </div>
                         </div>
                 </div>
-                
+
                 <div class="table-responsive">
                     <table class="table align-items-center table-flush">
                         <thead class="thead-light">
@@ -76,7 +76,7 @@
             </div>
         </div>
 
-        
+
 
         <div class="col-md-5" >
             <div class="card shadow">
@@ -90,11 +90,11 @@
                              <a class="btn btn-primary btn-sm" href="{{route('productionlist.create')}}">Add new Product</a>
                             </div>
                             <div class="col-4 text-right">
-                             <a class="btn btn-success btn-sm" href="#">Product Sale</a>
+                             <a class="btn btn-success btn-sm" href="{{route('productionlist.sale')}}">Product Sale</a>
                             </div>
                         </div>
                 </div>
-                
+
                 <div class="table-responsive">
                     <table class="table align-items-center table-flush">
                         <thead class="thead-light">
