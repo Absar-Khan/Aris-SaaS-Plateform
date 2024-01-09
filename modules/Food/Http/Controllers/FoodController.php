@@ -10,6 +10,7 @@ use Modules\Food\Models\FoodList;
 use Illuminate\Routing\Controller;
 use Modules\Food\Models\AssignBatch;
 use Modules\Food\Models\FoodPurchase;
+use Modules\Food\Models\FoodSalePurchase;
 
 class FoodController extends Controller
 {
@@ -135,5 +136,49 @@ class FoodController extends Controller
     public function detaildelete($id){
         AssignBatch::destroy($id);
         return redirect()->back()->with('success','Batch Deleted!');
+    }
+    public function AddFood(Request $request)
+    {
+        try {
+            $validatedData = $request->validate([
+                'foodlist_id' => 'required|numeric',
+                'unit_price' => 'required|numeric',
+                'quantity' => 'required|numeric',
+                'discount' => 'required|numeric',
+                'total' => 'required|numeric',
+            ]);
+
+            $foodPurchase = FoodSalePurchase::create($validatedData);
+            $foodPurchase->load('foodlist');
+            return response()->json(['success' => true, 'message' => 'Food purchase saved successfully', 'data' => $foodPurchase], 200);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Error saving Food purchase', 'error' => $e->getMessage()], 500);
+        }
+    }
+    public function DeleteFood($id){
+        try {
+            $foodpurchase = FoodSalePurchase::findOrFail($id);
+
+            $foodpurchase->delete();
+
+            return response()->json(['success' => true, 'message' => 'Food purchase record deleted successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Failed to delete Food purchase record']);
+        }
+    }
+    public function FinalFoodPurchase(Request $request){
+        try {
+            $lastRecord = FoodSalePurchase::latest()->first();
+            $updateRecord = FoodSalePurchase::find($lastRecord->id);
+            $updateRecord->supplier_id = $request->supplier_id;
+            $updateRecord->purchase_date = $request->purchase_date;
+            $updateRecord->note = $request->note;
+
+            $updateRecord->update();
+
+            return response()->json(['success' => true, 'message' => 'Record Saved Successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Error saving record: ' . $e->getMessage()]);
+        }
     }
 }

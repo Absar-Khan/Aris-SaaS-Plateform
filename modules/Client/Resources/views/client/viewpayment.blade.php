@@ -55,10 +55,11 @@
                 </div>
             </div>
             <div class="container-fluid mt--30">
+                @if(session()->has('success'))
+                <div class="alert alert-success">{{ session('success') }}</div>
+            @endif
                 <div class="row">
-                    @if(session()->has('success'))
-                        <div class="alert alert-success">{{ session('success') }}</div>
-                    @endif
+
                     <div class="col">
                         <div class="card shadow">
                             <div class="table-responsive">
@@ -78,27 +79,27 @@
                                         @foreach ($supplierinfo as $supp)
                                             <tr>
 
-                                                <td>{{ $supp->date }}</td>
+                                                <td>{{ $supp?->date }}</td>
 
-                                                <td>{{ $supp->recieve_amount }}</td>
+                                                <td>{{ $supp?->recieve_amount }}</td>
 
-                                                <td>{{ $supp->Paid_by }}</td>
+                                                <td>{{ $supp?->Paid_by }}</td>
 
-                                                <td>{{ $supp->checque_no }}</td>
+                                                <td>{{ $supp?->checque_no }}</td>
 
-                                                <td>{{ $supp->reference }}</td>
-                                                <td>{{ $supp->description }}</td>
+                                                <td>{{ $supp?->reference }}</td>
+                                                <td>{{ $supp?->description }}</td>
                                                 {{-- <td><img height="100px" width="100px" src="/photos/{{$sup->image}}"></td> --}}
 
                                                 <td>
                                                     <a href="" class="btn btn-secondary btn-sm" data-toggle="modal"
-                                                        data-target="#EditUnitModal_{{ $supp->id }}">Edit</a>
+                                                        data-target="#EditUnitModal_{{ $supp?->id }}">Edit</a>
                                                     <a href="" class="btn btn-danger btn-sm" data-toggle="modal"
-                                                        data-target="#DeleteFoodModal_{{ $supp->id }}">Delete</a>
+                                                        data-target="#DeleteFoodModal_{{ $supp?->id }}">Delete</a>
 
                                                 </td>
                                             </tr>
-                                            <div class="modal fade" id="EditUnitModal_{{ $supp->id }}" tabindex="-1"
+                                            <div class="modal fade" id="EditUnitModal_{{ $supp?->id }}" tabindex="-1"
                                                 role="dialog" aria-labelledby="AddUnitModalLabel" aria-hidden="true">
                                                 <div class="modal-dialog" role="document">
                                                     <div class="modal-content">
@@ -110,7 +111,7 @@
                                                             </button>
                                                         </div>
                                                         <div class="modal-body">
-                                                            <form action="{{ route('client.payment.update', $supp->id) }}"
+                                                            <form action="{{ route('client.payment.update', $supp?->id) }}"
                                                                 method="post">
                                                                 @csrf
                                                                 @method('put')
@@ -152,7 +153,7 @@
                                                                     <label for="livestockName">Amount:</label>
                                                                     <input type="text" class="form-control"
                                                                         name="amount" id="livestockName"
-                                                                        value="{{ $supp->recieve_amount }}">
+                                                                        value="{{ $supp?->recieve_amount }}">
                                                                 </div>
                                                                     </div>
                                                                 </div>
@@ -160,7 +161,13 @@
                                                                     <label for="livestockName">Date:</label>
                                                                     <input type="date" class="form-control"
                                                                         name="date" id="livestockName"
-                                                                        value="{{ $supp->date }}">
+                                                                        value="{{ $supp?->date }}">
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label for="livestockName">Recieve Amount:</label>
+                                                                    <input type="text" class="form-control"
+                                                                        name="recieve_amount" id="livestockName"
+                                                                        value="{{ $supp?->recieve_amount }}">
                                                                 </div>
 
                                                                 <div class="form-group">
@@ -168,18 +175,18 @@
                                                                     <input type="text" class="form-control"
                                                                         name="ref_no" id="livestockName"
                                                                         placeholder="Ref No"
-                                                                        value="{{ $supp->reference }}">
+                                                                        value="{{ $supp?->reference }}">
                                                                 </div>
                                                                 <div class="form-group">
                                                                     <label for="livestockName">Cheque No:</label>
                                                                     <input type="number" class="form-control" name="cheque_no"
-                                                                        id="livestockName" placeholder="Cheque No" value="{{ $supp->checque_no }}">
+                                                                        id="livestockName" placeholder="Cheque No" value="{{ $supp?->checque_no }}">
                                                                 </div>
 
 
                                                                 <div class="form-group">
                                                                     <label for="livestockDescription">Description:</label>
-                                                                    <textarea class="form-control" id="livestockDescription" name="description">{{ $supp->description }}</textarea>
+                                                                    <textarea class="form-control" id="livestockDescription" name="description">{{ $supp?->description }}</textarea>
                                                                 </div>
 
                                                                 <button type="submit"
@@ -189,11 +196,11 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="modal fade" id="DeleteFoodModal_{{ $supp->id }}"
+                                            <div class="modal fade" id="DeleteFoodModal_{{ $supp?->id }}"
                                                 tabindex="-1" aria-labelledby="confirmDeleteModalLabel"
                                                 aria-hidden="true">
                                                 <div class="modal-dialog">
-                                                    <form action="{{ route('client.payment.delete', $supp->id) }}"
+                                                    <form action="{{ route('client.payment.delete', $supp?->id) }}"
                                                         method="POST">
                                                         @csrf
                                                         @method('DELETE')

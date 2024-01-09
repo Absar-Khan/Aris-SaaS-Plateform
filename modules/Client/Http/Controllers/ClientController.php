@@ -61,7 +61,7 @@ class ClientController extends Controller
      */
     public function show($id)
     {
-        $cp=ClientPAyment::all();
+        $cp=ClientPAyment::where('client_id',$id)->get();
         $client=Client::find($id);
         return view('client::client.show_client',compact('client','cp'));
     }
@@ -78,13 +78,13 @@ class ClientController extends Controller
     }
 
     public function storeclientpayment(Request $request){
-        // dd($request->all());
         $data=new ClientPayment();
         // dd($request->id);
         $data->client_id=$request->id;
         $data->recieve_amount=$request->amount;
         $data->paid_by=$request->payment_type;
         $data->reference=$request->ref_no;
+        $data->recieve_amount=$request->recieve_amount;
         $data->checque_no=$request->cheque_no;
         $data->date=$request->date;
         $data->description=$request->description;
@@ -95,7 +95,7 @@ class ClientController extends Controller
     {
         // dd('test');
         $sup=Client::find($id);
-        $supplierinfo=ClientPayment::all();
+        $supplierinfo=ClientPayment::where('client_id',$id)->get();
         return view('client::client.viewpayment',compact('sup','supplierinfo'));
     }
 
@@ -104,6 +104,7 @@ class ClientController extends Controller
         $data->client_id=$request->id;
         $data->recieve_amount=$request->amount;
         $data->paid_by=$request->payment_type;
+        $data->recieve_amount=$request->recieve_amount;
         $data->reference=$request->ref_no;
         $data->date=$request->date;
         $data->checque_no=$request->cheque_no;

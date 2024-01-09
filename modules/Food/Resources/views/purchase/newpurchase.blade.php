@@ -8,12 +8,12 @@
     <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
     </div>
     <div id="successMessage" class="alert alert-success" style="display: none;">
-        <!-- Success message will be displayed here -->
+
     </div>
 
-    <div class="container mt-4">
+    <div class="container mt-5">
         <!-- Form row -->
-        <form id="livestockPurchaseForm">
+        <form id="FoodPurchaseForm">
 
             <div class="row d-flex justify-content-end">
                 <div class="col-md-4">
@@ -93,7 +93,7 @@
                     </table>
                 </div>
                 <div class="col-md-3 mt-5">
-                    <form id="finalPurchaseForm">
+                    <form id="finalFoodPurchaseForm">
                         <div class="form-group">
                             <label for="input3">Supplier <span class="text-danger">*</span></label>
                             <select class="form-select w-100" name="supplier_id" aria-label="select">
@@ -107,7 +107,7 @@
                         </div>
                         <div class="form-group">
                             <label for="purchase_date">Purchase Date <span class="text-danger">*</span></label>
-                            <input type="date" class="form-control" name="purchased_date" id="purchase_date">
+                            <input type="date" class="form-control" name="purchase_date" id="purchase_date">
                         </div>
                         <div class="row col-12">
                             <div class="form-group col-6">
@@ -155,164 +155,155 @@
 
         });
 
-        // function saveLivestockPurchase() {
-        //     var formData = new FormData(document.getElementById('livestockPurchaseForm'));
+        function saveLivestockPurchase() {
+            var formData = new FormData(document.getElementById('FoodPurchaseForm'));
 
-        //     $.ajax({
-        //         url: '{{ route('purchase.store') }}',
-        //         type: 'POST',
-        //         data: formData,
-        //         headers: {
-        //             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        //         },
-        //         processData: false,
-        //         contentType: false,
-        //         beforeSend: function() {
-        //             $('#create_new').html('....Please wait');
-        //         },
-        //         success: function(response) {
-        //             console.log(response);
+            $.ajax({
+                url: '{{ route('food.add') }}',
+                type: 'POST',
+                data: formData,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                processData: false,
+                contentType: false,
+                beforeSend: function() {
+                    $('#create_new').html('....Please wait');
+                },
+                success: function(response) {
+                    console.log(response);
 
-        //             var newRow = '<tr>' +
-        //                 '<td>' + response.data.id + '</td>' +
-        //                 '<td>' + response.data.FoodName.name + '</td>' +
-        //                 '<td>' + response.data.unit_price + '</td>' +
-        //                 '<td>' + response.data.quantity + '</td>' +
-        //                 '<td>' + response.data.discount + '</td>' +
-        //                 '<td>' + response.data.total + '</td>' +
-        //                 '<td>' +
-        //                 '<button type="button" class="btn btn-danger"><i class="fas fa-trash"></i></button>' +
-        //                 '</td>' +
-        //                 '</tr>';
+                    var newRow = '<tr>' +
+                        '<td>' + response.data.id + '</td>' +
+                        '<td>' + response.data.foodlist.name + '</td>' +
+                        '<td>' + response.data.unit_price + '</td>' +
+                        '<td>' + response.data.quantity + '</td>' +
+                        '<td>' + response.data.discount + '</td>' +
+                        '<td>' + response.data.total + '</td>' +
+                        '<td>' +
+                        '<button type="button" class="btn btn-danger"><i class="fas fa-trash"></i></button>' +
+                        '</td>' +
+                        '</tr>';
 
-        //             $('#livestockTable tbody').append(newRow);
+                    $('#livestockTable tbody').append(newRow);
 
-        //             $('#livestockPurchaseForm')[0].reset();
+                    $('#livestockPurchaseForm')[0].reset();
 
-        //             if (response.success) {
-        //                 $('#successMessage').html(response.message).fadeIn();
-        //             }
-        //         },
-        //         error: function(xhr, status, error) {
-        //             console.error(xhr.responseText);
-        //         }
-        //     });
-        // }
-
-
-        // function deleteLivestockRecord(row, id) {
-        //     $.ajax({
-        //         url: '/livestock-purchase/delete/' + id,
-        //         type: 'DELETE',
-        //         headers: {
-        //             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        //         },
-        //         success: function(response) {
-        //             console.log(response);
-        //             row.remove();
-
-        //             if (response.success) {
-        //                 $('#successMessage').html(response.message).fadeIn();
-        //             }
-        //         },
-        //         error: function(xhr, status, error) {
-        //             console.error(xhr.responseText);
-        //         }
-        //     });
-        // }
-
-        // $(document).ready(function() {
-        //     $('#livestock_id').change(function() {
-        //         var livestockId = $(this).val();
-
-        //         $.ajax({
-        //             url: '/livestock-purchase/getLivestockVariants/' + livestockId,
-        //             type: 'GET',
-        //             success: function(data) {
-        //                 $('#livestock_variant_id').empty();
-
-        //                 $.each(data, function(key, value) {
-        //                     $('#livestock_variant_id').append('<option value="' + value
-        //                         .id + '">' + value.title + '</option>');
-        //                 });
-        //             }
-        //         });
-        //     });
-
-        //     $('#unit_price, #quantity, #discount').on('input', function() {
-        //         var unitPrice = parseFloat($('#unit_price').val()) || 0;
-        //         var quantity = parseFloat($('#quantity').val()) || 0;
-        //         var discount = parseFloat($('#discount').val()) || 0;
-
-        //         var total = (unitPrice * quantity) - discount;
-
-        //         $('#total').val(total.toFixed(2));
-        //         $('#livestockTotalHidden').val(total.toFixed(2)).trigger('change');
-        //     });
-
-        //     $('#livestockTotalHidden').change(function() {
-        //         var livestockTotal = parseFloat($(this).val()) || 0;
-        //         $('#subTotal').val(livestockTotal.toFixed(2));
-        //     });
-
-        //     var todayDate = new Date().toISOString().split('T')[0];
-        //     $('#purchase_date').val(todayDate);
-        // });
+                    if (response.success) {
+                        $('#successMessage').html(response.message).fadeIn();
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error(xhr.responseText);
+                }
+            });
+        }
 
 
-        // $(document).ready(function() {
-        //     $.ajax({
-        //         url: '/livestock-purchase/getPreviousBillNumber',
-        //         type: 'GET',
-        //         success: function(data) {
-        //             console.log(data);
-        //             $('#bill_no').val(data.nextBillNumber);
+        function deleteLivestockRecord(row, id) {
+            $.ajax({
+                url: '/food/delete/' + id,
+                type: 'DELETE',
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    console.log(response);
+                    row.remove();
 
-        //             // $('#bill_no').val(data.previousBillNumber);
-        //             // generateNextBillNumber(data.previousBillNumber, function(nextBillNumber) {
-        //             //     $('#bill_no').val(nextBillNumber);
-        //             // });
-        //         },
-        //         error: function(xhr, status, error) {
-        //             console.error(xhr.responseText);
-        //         }
-        //     });
+                    if (response.success) {
+                        $('#successMessage').html(response.message).fadeIn();
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error(xhr.responseText);
+                }
+            });
+        }
 
-        //     // function generateNextBillNumber(previousBillNumber, callback) {
-        //     //     var numericPart = parseInt(previousBillNumber.match(/\d+$/)[0]);
-        //     //     var nextBillNumber = 'BILL' + (numericPart + 1);
-        //     //     callback(nextBillNumber);
-        //     // }
+        $(document).ready(function() {
+            $('#livestock_id').change(function() {
+                var livestockId = $(this).val();
 
-        //     $('#finalPurchaseForm button[type="button"]').click(function() {
-        //         var formData = new FormData(document.getElementById('finalPurchaseForm'));
+                $.ajax({
+                    url: '/livestock-purchase/getLivestockVariants/' + livestockId,
+                    type: 'GET',
+                    success: function(data) {
+                        $('#livestock_variant_id').empty();
 
-        //         $.ajax({
-        //             url: '{{ route('final-purchase.store') }}',
-        //             type: 'POST',
-        //             data: formData,
-        //             headers: {
-        //                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        //             },
-        //             processData: false,
-        //             contentType: false,
-        //             beforeSend: function() {
-        //                 $('#create_new').html('....Please wait');
-        //             },
-        //             success: function(response) {
-        //                 console.log(response);
+                        $.each(data, function(key, value) {
+                            $('#livestock_variant_id').append('<option value="' + value
+                                .id + '">' + value.title + '</option>');
+                        });
+                    }
+                });
+            });
 
-        //                 $('#finalPurchaseForm')[0].reset();
+            $('#unit_price, #quantity, #discount').on('input', function() {
+                var unitPrice = parseFloat($('#unit_price').val()) || 0;
+                var quantity = parseFloat($('#quantity').val()) || 0;
+                var discount = parseFloat($('#discount').val()) || 0;
 
-        //                 if (response.success) {
-        //                     $('#successMessage').html(response.message).fadeIn();
-        //                 }
-        //             },
-        //             error: function(xhr, status, error) {
-        //                 console.error(xhr.responseText);
-        //             }
-        //         });
+                var total = (unitPrice * quantity) - discount;
 
-        //     });
-        // });
+                $('#total').val(total.toFixed(2));
+                $('#livestockTotalHidden').val(total.toFixed(2)).trigger('change');
+            });
+
+            $('#livestockTotalHidden').change(function() {
+                var livestockTotal = parseFloat($(this).val()) || 0;
+                $('#subTotal').val(livestockTotal.toFixed(2));
+            });
+
+            var todayDate = new Date().toISOString().split('T')[0];
+            $('#purchase_date').val(todayDate);
+        });
+
+
+        $(document).ready(function() {
+            $.ajax({
+                url: '/livestock-purchase/getPreviousBillNumber',
+                type: 'GET',
+                success: function(data) {
+                    console.log(data);
+                    $('#bill_no').val(data.nextBillNumber);
+
+                },
+                error: function(xhr, status, error) {
+                    console.error(xhr.responseText);
+                }
+            });
+
+
+            $('#finalFoodPurchaseForm button[type="button"]').click(function() {
+                var formData = new FormData(document.getElementById('finalFoodPurchaseForm'));
+
+                $.ajax({
+                    url: '{{ route('food.update') }}',
+                    type: 'POST',
+                    data: formData,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    processData: false,
+                    contentType: false,
+                    beforeSend: function() {
+                        $('#create_new').html('....Please wait');
+                    },
+                    success: function(response) {
+                        console.log(response);
+
+                        $('#finalPurchaseForm')[0].reset();
+
+                        if (response.success) {
+                            $('#successMessage').html(response.message).fadeIn();
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(xhr.responseText);
+                    }
+                });
+
+            });
+        });
     </script>

@@ -22,6 +22,6 @@ class Client extends Model
     }
     public function clientpayment()
     {
-        return $this->hasMany(ClientPayment::class);
+        return $this->hasOne(ClientPayment::class);
     }
 }

@@ -27,7 +27,7 @@
     <h3>Name</h3>
     <h3>Email</h3>
     <h3>Phone</h3>
-    <h3>Address</h3>
+    <h3>Addres</h3>
 </div>
 <div class="col-2">
     <h3>{{ $sup->name }}</h3>
@@ -42,7 +42,7 @@
     <h3>$200</h3>
 </div>
 <div class="col-2">
-    <h1>Paid Amount</h1>
+    <h1>Pay Amount</h1>
     <h3>$200</h3>
 </div>
 <div class="col-2">
@@ -75,14 +75,14 @@
 
                                         <td>{{$supp->date}}</td>
 
-                                        <td>{{$supp->sub_total}}</td>
+                                        <td>{{$supp->amount}}</td>
 
                                         <td>{{ $supp->paid_by }}</td>
 
                                         <td>..............</td>
 
                                         <td>{{ $supp->ref_no }}</td>
-                                        <td>{{ $supp->note }}</td>
+                                        <td>{{ $supp->description }}</td>
                                         {{-- <td><img height="100px" width="100px" src="/photos/{{$sup->image}}"></td> --}}
 
                                         <td>
@@ -117,12 +117,12 @@
                                                     <div class="form-group">
                                                         <label for="livestockName">Due Amount:</label>
                                                         <input type="text" class="form-control" name="due_amount"
-                                                            id="livestockName" readonly value="{{$supp->paid_amount}}">
+                                                            id="livestockName" readonly value="{{$supp->due_amount}}">
                                                     </div>
                                                     <div class="form-group">
                                                         <label for="livestockName">Amount:</label>
                                                         <input type="text" class="form-control" name="sub_total"
-                                                            id="livestockName"  value="{{$supp->sub_total}}">
+                                                            id="livestockName"  value="{{$supp->amount}}">
                                                     </div>
                                                     <div class="form-group" style="position: relative; z-index: 1051;">
                                                         <label for="foodUnit">Paid By:</label><br>

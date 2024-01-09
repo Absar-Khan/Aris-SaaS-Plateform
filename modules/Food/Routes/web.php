@@ -29,6 +29,10 @@ Route::group([
       Route::put('/detail/update/{id}','FoodController@detailupdate')->name('detail.update');
       Route::Delete('/delete/{id}','FoodController@destroy')->name('delete');
       Route::Delete('/detail/delete/{id}','FoodController@detaildelete')->name('detail.delete');
+      Route::post('/add/foodpurchase','FoodController@AddFood')->name('add');
+      Route::delete('/delete/{id}','FoodController@DeleteFood')->name('delete');
+      Route::post('/final/purchase','FoodController@FinalFoodPurchase')->name('update');
+
     });
     Route::prefix('food')->name('batch.')->group(function(){
         Route::post('/assign/batch','FoodController@assignbatch')->name('create');
