@@ -19,7 +19,7 @@ class Product extends Model
      */
     protected static function newFactory()
     {
-        // return \Modules\Production\Database\Factories\Product::new();
+        return Product::new();
     }
     public function productioncategory()
     {
@@ -29,5 +29,13 @@ class Product extends Model
     public function unit()
     {
         return $this->belongsTo(Unit::class);
+    }
+    public function assignproduct()
+    {
+        return $this->hasMany(AssignProduct::class);
+    }
+    public function productsalepurchase()
+    {
+        return $this->hasMany(ProductSalePurchase::class);
     }
 }
