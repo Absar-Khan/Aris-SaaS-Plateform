@@ -45,5 +45,16 @@ Route::group([
         Route::post('/purchase/productsale', 'ProductionListController@PurchaseProductSale')->name('purchase');
         Route::post('/final/productsale', 'ProductionListController@FinalProductSale')->name('final');
         Route::delete('/delete/{id}', 'ProductionListController@DeleteProductSale')->name('delete');
+        //Assign Production List
+        Route::get('/assign/list', 'ProductionListController@AssignProductList')->name('assignlist');
+        Route::get('/view/list/{id}', 'ProductionListController@ViewProductList')->name('viewlist');
+        Route::delete('/delete/list/{id}', 'ProductionListController@DeleteProductList')->name('deletelist');
+        Route::get('/invoice/{id}', 'ProductionListController@Invoice')->name('invoice');
+        Route::get('/edit/{id}', 'ProductionListController@EditProductlist')->name('edit');
+        Route::get('/getDetails/{id}', 'ProductionListController@getDetails');
+        Route::put('/update/{id}', 'ProductionListController@UpdateDetails')->name('update');
+        Route::put('/final/update/{id}', 'ProductionListController@finalUpdate');
     });
+
+
 });

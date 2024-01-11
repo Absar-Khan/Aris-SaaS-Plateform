@@ -26,9 +26,15 @@
             <div class="card shadow">
                 <div class="card-header border-0">
                 <div class="row align-items-center">
-                            <div class="col-6">
+                            <div class="col-5">
                                 <h3 class="mb-0">Assign product Lists</h3>
                             </div>
+                            <div class="col-4 text-right">
+                                <a class="btn btn-primary btn-sm" href="{{route('production.index')}}">Product Category List</a>
+                               </div>
+                               <div class="col-3 text-right">
+                                <a class="btn btn-success btn-sm" href="{{route('productionlist.assignlist')}}">Product Sale List</a>
+                               </div>
                         </div>
                 </div>
 
@@ -36,17 +42,38 @@
                     <table class="table align-items-center table-flush">
                         <thead class="thead-light">
                             <tr>
-                                <th>Name</th>
-                                <th>Amount</th>
-                                <th>Date</th>
+                                <th>Product Name</th>
+                                <th>Shed</th>
+                                <th>Batch</th>
+                                <th>In Stock</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>
+                            @foreach ($assign as $items )
                             <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
+                                <td>{{$items->product->name}}</td>
+                                <td>{{$items->shedassign->shed->title}}</td>
+                                <td>{{$items->shedassign->batch_title}}</td>
+                                <td>-</td>
+                                <td>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.25em;">
+                                   <div style="display:grid; grid-template-columns: 1fr;">
+                                    <a class="btn btn-block btn-primary btn-sm" href="#">Add Stock</a>
+                                    <a class="btn btn-block btn-primary btn-sm" href="#">View Stock</a>
+                                    <a class="btn btn-block btn-primary btn-sm" href="#">view waste</a>
+                                </div>
+                                <div  style="display:grid; grid-template-columns:1fr; ">
+                                    <a class="btn btn-block btn-danger btn-sm text-white" style="height: 30px;"
+                                        data-bs-toggle="modal" data-bs-target="#confirmDeleteModal_">Delete</a>
+                                     <a class="btn btn-block btn-success btn-sm" style="height: 30px;" href="#">Waste</a>
+
+                                </div>
+
+                            </div>
+                                    </td>
                             </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
