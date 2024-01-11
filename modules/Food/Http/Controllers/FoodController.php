@@ -11,6 +11,7 @@ use Illuminate\Routing\Controller;
 use Modules\Food\Models\AssignBatch;
 use Modules\Food\Models\FoodPurchase;
 use Modules\Food\Models\FoodSalePurchase;
+use Modules\Shed\Models\ShedAssign;
 
 class FoodController extends Controller
 {
@@ -118,16 +119,16 @@ class FoodController extends Controller
         $data->save();
         return redirect()->back()->with('success','Batch Assigned Successfully!');
     }
-    public function getBatches($shedId)
-{
-    $batches = ShedAssign::where('shed_id', $shedId)->pluck('title', 'id');
-    return response()->json($batches);
-}
+//     public function getBatches($shedId)
+// {
+//     $batches = ShedAssign::where('shed_id', $shedId)->pluck('title', 'id');
+//     return response()->json($batches);
+// }
     public function detailupdate(Request $request,$id){
 
         $data=AssignBatch::find($id);
         $data->demand=$request->demand;
-        $data->shed=$request->shed;
+        // $data->shed_id=$request->shed;
         $data->batch=$request->batch;
         $data->description=$request->description;
         $data->save();
@@ -180,5 +181,14 @@ class FoodController extends Controller
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => 'Error saving record: ' . $e->getMessage()]);
         }
+    }
+    public function fetchBatchTitles(Request $request)
+    {
+        // dd($request->all());
+        $shedId = $request->input('shed_id');
+
+        $batches = ShedAssign::where('shed_id', $shedId)->pluck('batch_title', 'id');
+
+        return response()->json(['batches' => $batches]);
     }
 }

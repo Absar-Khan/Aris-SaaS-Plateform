@@ -24,10 +24,13 @@ class SupplierController extends Controller
 
     public function ledgerview($id)
     {
-        // dd('test');
         $sup=Supplier::find($id);
-        $supplierinfo=SupplierPayment::all();
-        return view('supplier::ledger.index',compact('sup','supplierinfo'));
+        $supp=SupplierPayment::where('supplier_id',$id)->first();
+        $dueamount=SupplierPayment::where('supplier_id',$id)->sum('due_amount');
+        $payamount=SupplierPayment::where('supplier_id',$id)->sum('amount');
+        $count=SupplierPayment::where('supplier_id',$id)->count('amount');
+        // dd($dueamount);
+        return view('supplier::ledger.index',compact('sup','supp','dueamount','payamount','count'));
     }
 
     public function storepayment(Request $request){
@@ -47,8 +50,11 @@ class SupplierController extends Controller
     {
         // dd('test');
         $sup=Supplier::find($id);
-        $supplierinfo=SupplierPayment::all();
-        return view('supplier::ledger.viewpayment',compact('sup','supplierinfo'));
+        $supplierinfo=SupplierPayment::where('supplier_id',$id)->get();
+        $dueamount=SupplierPayment::where('supplier_id',$id)->sum('due_amount');
+        $payamount=SupplierPayment::where('supplier_id',$id)->sum('amount');
+        $count=SupplierPayment::where('supplier_id',$id)->count('amount');
+        return view('supplier::ledger.viewpayment',compact('sup','supplierinfo','dueamount','payamount','count'));
     }
 
     public function updatepayment(Request $request, $id){

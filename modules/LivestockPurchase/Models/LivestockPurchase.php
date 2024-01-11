@@ -5,8 +5,10 @@ namespace Modules\LivestockPurchase\Models;
 use App\Models\Supplier;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\Food\Models\FoodSalePurchase;
 use Modules\LiveStock\Models\LiveStockModel;
 use Modules\LivestockVariant\Models\LivestockVariant;
+use Modules\Supplier\Models\SupplierPayment;
 
 class LivestockPurchase extends Model
 {
@@ -45,4 +47,5 @@ class LivestockPurchase extends Model
     {
         return $this->hasOne(LivestockVariant::class, 'id','livestock_variant_id');
     }
+
 }

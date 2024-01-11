@@ -91,7 +91,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($cp as $clp)
+            {{-- @foreach ($cp as $clp) --}}
                 <tr>
                     <td>{{ $clp?->client->name }}</td>
                     <td>{{ $clp?->sale_type }}</td>
@@ -105,7 +105,7 @@
                     <td>
                         <a href="" class="btn btn-success btn-sm" data-toggle="modal"
                             data-target="#EditUnitModal_{{ $clp?->id }}">Add Payment</a>
-                        <a href="{{ route('client.viewpayment', $client?->id) }}" class="btn btn-secondary btn-sm">View
+                        <a href="{{ route('client.viewpayment', $id) }}" class="btn btn-secondary btn-sm">View
                             Payment</a>
                         <a href="#" class="btn btn-primary btn-sm">Invoice</a>
                     </td>
@@ -196,7 +196,7 @@
                         </div>
                     </div>
                 </div>
-            @endforeach
+            {{-- @endforeach --}}
         </tbody>
         </table>
         <div class="card-footer py-4">

@@ -21,15 +21,18 @@
                         </div>
                         <div class="col-4 mt-4">
                             <h2>Total Payable Amount</h2>
-                            <h2 class="ml-5">$300</h2>
+                            <h2 class="ml-5">{{ isset($totalamount) ? '$ ' . $totalamount : $totalamount }}
+                            </h2>
                         </div>
                         <div class="col-4 mt-4" >
                             <h2>Total Paid Amount</h2>
-                            <h2 class="ml-5">$300</h2>
+                            <h2 class="ml-5">{{ isset($totalamount) ? '$ ' . $totalamount : $totalamount }}
+                            </h2>
                         </div>
                         <div class="col-4 mt-4">
                             <h2>Total Due Amount</h2>
-                            <h2 class="ml-5">$300</h2>
+                            <h2 class="ml-5">{{ isset($dueamount) ? '$ ' . $dueamount : $dueamount }}
+                            </h2>
                         </div>
 
                     </div>
@@ -56,14 +59,14 @@
 <td>{{ $loop->iteration }}</td>
                                 <td>{{$cl->name}}</td>
 
-                                <td>{{$cl->supplierpayment->due_amount}}</td>
+                                <td>{{$cl->supplierpayment?->due_amount}}</td>
 
-                                <td>{{$cl->supplierpayment->amount}}</td>
+                                <td>{{$cl->supplierpayment?->amount}}</td>
 
-                                <td>{{$cl->supplierpayment->due_amount}}</td>
+                                <td>{{$cl->supplierpayment?->due_amount}}</td>
 
                                 <td>
-                                        <a href="{{route('supplier.ledger.index',$cl->id)}}"
+                                        <a href="{{route('supplier.payment.create',$cl->id)}}"
                                         class="btn btn-primary btn-sm">Payment Report</a>
                                 </td>
                             </tr>

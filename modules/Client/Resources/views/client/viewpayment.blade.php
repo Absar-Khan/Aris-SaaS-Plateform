@@ -22,7 +22,7 @@
                     <div class="row">
                         <div class="col-2" style="height: 170px;">
                             {{-- @if ($sup->image) --}}
-                            <img src="/images/{{ $sup->image }}" alt="image" width="130px" height="140px" class="ml-4">
+                            <img src="/images/{{ $sup?->image }}" alt="image" width="130px" height="140px" class="ml-4">
                             {{-- @endif --}}
                         </div>
                         <div class="col-1">
@@ -32,10 +32,10 @@
                             <h3>Address</h3>
                         </div>
                         <div class="col-2">
-                            <h3>{{ $sup->name }}</h3>
-                            <h3>{{ $sup->email }}</h3>
-                            <h3>{{ $sup->phone }}</h3>
-                            <h3>{{ $sup->address }}</h3>
+                            <h3>{{ $sup?->name }}</h3>
+                            <h3>{{ $sup?->email }}</h3>
+                            <h3>{{ $sup?->phone }}</h3>
+                            <h3>{{ $sup?->address }}</h3>
                         </div>
                         <div class="col-1">
                         </div>

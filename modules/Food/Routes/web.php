@@ -1,5 +1,6 @@
 <?php
 
+use Modules\Shed\Models\ShedAssign;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -23,7 +24,7 @@ Route::group([
     Route::prefix('food')->name('food.')->group(function(){
       Route::get('/','FoodController@create')->name('create');
       Route::get('/detail/{id}','FoodController@view')->name('view');
-      Route::get('/get-batches/{shedId}', ['FoodController@getBatches']);
+    //   Route::get('/get-batches/{shedId}', ['FoodController@getBatches']);
       Route::post('/store','FoodController@store')->name('store');
       Route::put('/update/{id}','FoodController@update')->name('update');
       Route::put('/detail/update/{id}','FoodController@detailupdate')->name('detail.update');
@@ -32,7 +33,7 @@ Route::group([
       Route::post('/add/foodpurchase','FoodController@AddFood')->name('add');
       Route::delete('/delete/{id}','FoodController@DeleteFood')->name('delete');
       Route::post('/final/purchase','FoodController@FinalFoodPurchase')->name('update');
-
+      Route::post('/fetch-batch-titles', 'FoodController@fetchBatchTitles')->name('batch.titles');
     });
     Route::prefix('food')->name('batch.')->group(function(){
         Route::post('/assign/batch','FoodController@assignbatch')->name('create');
@@ -55,12 +56,6 @@ Route::group([
       Route::prefix('food')->name('stock.')->group(function(){
         Route::get('/stock/create','FoodStockController@create')->name('create');
         Route::get('/stock/report','FoodStockController@view')->name('view');
-        // Route::post('/supplier/purchase','FoodPurchaseController@createsupplier')->name('supplier.store');
-        // Route::put('/update/purchase/{id}','FoodPurchaseController@update')->name('update');
-        // Route::Delete('/delete/purchase/{id}','FoodPurchaseController@destroy')->name('delete');
-        // Route::Delete('/delete/supplier/{id}','FoodPurchaseController@supplierdelete')->name('supplier.delete');
-        // Route::get('/edit/purchase/supplier/{id}','FoodPurchaseController@edit')->name('edit');
-        // Route::put('/update/supplier/{id}','FoodPurchaseController@updatesupplier')->name('supplier.update');
       });
 });
 

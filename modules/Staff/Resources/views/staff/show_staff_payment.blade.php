@@ -16,47 +16,69 @@
             <div class="card-header border-0">
                     <div class="col-md-12">
                         <!-- Staff Basic Information -->
-                       
-                         <div class="row">
-                            <div class="col-md-6 align-self-start ">
+
+                         {{-- <div class="row">
+                            <div class="col-md-6 align-self-start "> --}}
+                                <div class="col-8">
+                                    <h3 class="mb-2" style="margin-left: -40px;">Staff Payment</h3>
+                                </div>
                                 @if(isset($staff) && !empty($staff))
-                            <p class="text-center fw-bold" style="font-weight: 800;">Basic Information</p>
-                                      <div class="d-flex mt-5 ">
+                            <p class="text-center fw-bold" style="font-weight: 800;margin-left:-900px;">Basic Information</p>
+                                      <div class="row">
+                                        <div class="col-2">
                                       <img class="img-square"
-                                            style="height: 140px; width: 140px; border-radius: 5px;"
+                                            style="height: 120px; width: 120px; border-radius: 5px;"
                                             src="/StaffPhotos/{{$staff->image}}">
-                                   
-                                            <div class="ms-2">
+                                        </div>
+
+                                            <div class="col-3">
                                     <p><strong>Staff Name:</strong>{{$staff->name}}</p>
                                         <p><strong>E-mail:</strong>{{$staff->email}}</p>
                                         <p><strong>Phone:</strong>{{$staff->phone}}</p>
                                         <p><strong>Address:</strong>{{$staff->address}}</p>
                                     </div>
+<div class="col-3 offset-md-1">
+                                    <ul class="social__icon">
+                                        <li class="icon">
+                                            <span><i class="fas fa-money-bill"></i></span>
+                                        </li>
+                                    </ul>
+                                    <div>
+                                        <p>Total Payment Amount</p>
+                                        <!-- You can dynamically replace the amount below with your actual payment amount -->
+                                        <h3>UGX565,896.00</h3>
+                                    </div>
+</div>
+<div class="col-2 offset-md-1">
+    <ul class="social__icon">
+        <li class="icon">
+            <span><i class="fas fa-money-bill"></i></span>
+        </li>
+    </ul>
+    <div>
+        <p>Payment Count</p>
+        <!-- You can dynamically replace the amount below with your actual payment amount -->
+        <h3>UGX565,896.00</h3>
+    </div>
+</div>
                                       </div>
-                                       
-                                    
+                                    </div>
+
+
                             </div>
                             @endif
                             <div class="col-md-6 align-self-start">
-                            
+
                                  <div>
-                                 <ul class="social__icon">
-                                    <li class="icon">
-                                        <span><i class="fas fa-money-bill"></i></span>
-                                    </li>
-                                </ul>
-                        
-                            <div>
-                                <p>Total Payment Amount</p>
-                                <!-- You can dynamically replace the amount below with your actual payment amount -->
-                                <h3>UGX565,896.00</h3>
-                            </div>
+
+
+
                                  </div>
                             </div>
                          </div>
                     </div>
 
-                   
+
             </div>
         </div>
     </div>
@@ -71,9 +93,7 @@
         <div class="col-12 d-flex justify-content-end">
             <a href="{{route('staff.staffpayment.create')}}" class="btn btn-primary btn-sm">Add Payment</a>
         </div>
-        <div class="col-8">
-            <h3 class="mb-0">Staff Payment</h3>
-        </div>
+
 </div>
 <thead class="thead-light">
     <tr>

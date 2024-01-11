@@ -244,7 +244,7 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="">
+                    <a class="nav-link" href="{{ route('staff.index.show') }}">
                         <i class="fa fa-arrow-right"></i> Staff
                     </a>
                 </li>
