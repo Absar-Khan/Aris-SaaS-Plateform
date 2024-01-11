@@ -122,23 +122,26 @@
                                                     </div>
                                                     <div class="row">
                                                         <div class="col-6">
-                                                            <div class="form-group" style="position: relative; z-index: 1051;">
-                                                                <label for="foodUnit">Shed:</label><br>
-                                                                <select class="form-control" name="shed" id="shed" style="width:225px;">
-                                                                    @forelse($sheds as $shed)
-                                                                        <option value="{{ $shed->id }}">{{ $shed->title }}</option>
-                                                                    @empty
-                                                                    @endforelse
+                                                            <div id="form-group-date" class="form-group col-md-4">
+                                                                <label class="form-control-label" for="shed">Sheds</label>
+                                                                <select class="form-select input-width form-control" name="shed_id" id="shed" aria-label="Shed"
+                                                                    style="width: 210px;">
+                                                                    <option value="" selected disabled>Select</option>
+                                                                    @foreach ($sheds as $items)
+                                                                        <option value="{{ $items->id }}">{{ $items->sh_no . '.' . $items->title }}
+                                                                        </option>
+                                                                    @endforeach
                                                                 </select>
                                                             </div>
                                                         </div>
+                                                        <div id="form-group-amount" class="form-group col-md-4">
+                                                            <label class="form-control-label" for="reference">Batch Title</label>
+                                                            <select class="form-select input-width form-control" style="width:210px" name="shedassign_id" id="batch"
+                                                                aria-label="Livestock id" style="width: 310px;">
+                                                                <option value="" selected disabled>Select</option>
+                                                            </select>
+                                                        </div>
 <div class="col-6">
-                                                            <div class="form-group" style="position: relative; z-index: 1051;">
-                                                                <label for="foodUnit">Batch:</label><br>
-                                                                <select class="form-control" name="batch" id="batch" style="width:225px;">
-                                                                    <!-- Options will be populated dynamically using AJAX -->
-                                                                </select>
-                                                            </div>
                                                     </div>
                                                     </div>
 
@@ -221,12 +224,11 @@
                                                     <div class="form-group" style="position: relative; z-index: 1051;">
                                                         <label for="foodUnit">Units:</label><br>
                                                         <select class="form-control" name="packet"
-                                                            value="{{ $food->packet }}" id="foodUnit"
+                                                            value="{{ $food->packet }}" id="batch"
                                                             style="width:450px;">
-                                                            <option>KG</option>
-                                                            <option>ML</option>
-                                                            <option>MG</option>
-                                                            <option>Packet</option>
+                                                            @foreach ($purchase as $item)
+                                                            <option>{{ $item->name }}</option>
+                                                            @endforeach
                                                         </select>
                                                     </div>
 
@@ -259,27 +261,32 @@
     </div>
     </div>
     <script>
-        // When Shed dropdown value changes
-        $('#shed').change(function() {
-            var shedId = $(this).val();
-
-            // Make an AJAX request to fetch batches for the selected shed
-            $.ajax({
-                type: 'GET',
-                url: '/get-batches/' + shedId, // Replace with your Laravel route
-                success: function(data) {
-                    // Clear existing options in Batch dropdown
-                    $('#batch').empty();
-
-                    // Populate Batch dropdown with new options
-                    $.each(data, function(key, value) {
-                        $('#batch').append('<option value="' + key + '">' + value + '</option>');
-                    });
-                },
-                error: function(xhr, status, error) {
-                    console.error(xhr.responseText);
-                }
-            });
+$(document).ready(function() {
+    $('#shed').on('change', function() {
+        var shedId = $(this).val();
+        $.ajax({
+            url: '/food/fetch-batch-titles',
+            method: 'POST',
+            data: {
+                shed_id: shedId,
+                '_token': '{{ csrf_token() }}',
+            },
+            success: function(response) {
+                console.log('Response from server:', response); // Check the server response
+                var options = '<option value="" selected disabled>Select</option>';
+                $.each(response.batches, function(id, batchTitle) {
+                    options += '<option value="' + id + '">' + batchTitle + '</option>';
+                });
+                console.log('Generated options:', options); // Check the generated options
+                $('#batch').html(options);
+            },
+            error: function(error) {
+                console.error('Error fetching batch titles:', error);
+            }
         });
+    });
+});
+
+
     </script>
 @endsection

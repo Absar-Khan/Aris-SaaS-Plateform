@@ -24,7 +24,19 @@ Route::group([
     Route::get('/payment','PaymentController@index')->name('supplier.create');
     Route::get('/client','PaymentController@clientview')->name('client.create');
     Route::get('/report/{id}','PaymentController@create')->name('report');
+    Route::post('/client','PaymentController@store')->name('client.store');
 
     });
+    Route::prefix('supplier')->name('supplier.')->group(function(){
+        Route::get('/payment/{id}','SupplierController@index')->name('payment.create');
+        Route::get('/client','PaymentController@clientview')->name('client.create');
+        Route::get('/invoice/{id}','SupplierController@invoice')->name('invoice');
+
+        });
+    Route::prefix('staff')->name('staff.')->group(function(){
+        Route::get('/view','StaffController@index')->name('index.show');
+        Route::get('/staff/{id}','StaffController@create')->name('payment.show');
+
+        });
 });
 

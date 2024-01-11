@@ -19,6 +19,6 @@ class Supplier extends Model
         return $this->hasOne(SupplierPayment::class);
     }
     public function foodsalepurchase(){
-        return $this->hasMany(FoodSalePurchase::class);
+        return $this->hasOne(FoodSalePurchase::class);
     }
 }

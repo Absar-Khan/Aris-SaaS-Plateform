@@ -61,9 +61,9 @@ class ClientController extends Controller
      */
     public function show($id)
     {
-        $cp=ClientPAyment::where('client_id',$id)->get();
+        $clp=ClientPAyment::where('client_id',$id)->first();
         $client=Client::find($id);
-        return view('client::client.show_client',compact('client','cp'));
+        return view('client::client.show_client',compact('client','clp','id'));
     }
 
     /**
@@ -93,9 +93,11 @@ class ClientController extends Controller
     }
     public function viewpayment($id)
     {
-        // dd('test');
+        // dd($id);
         $sup=Client::find($id);
+        // dd($sup);
         $supplierinfo=ClientPayment::where('client_id',$id)->get();
+        // dd($supplierinfo);
         return view('client::client.viewpayment',compact('sup','supplierinfo'));
     }
 

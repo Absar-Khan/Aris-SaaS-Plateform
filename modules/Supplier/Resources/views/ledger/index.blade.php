@@ -39,15 +39,15 @@
                         </div>
                         <div class="col-2">
                             <h1>Due Amount</h1>
-                            <h3>$200</h3>
+                            <h3 class="ml-5">{{ isset($dueamount) ? '$' .$dueamount:$dueamount }}</h3>
                         </div>
                         <div class="col-2">
                             <h1>Pay Amount</h1>
-                            <h3>$200</h3>
+                            <h3 class="ml-5">{{isset($payamount)?'$'.$payamount:$payamount}}</h3>
                         </div>
                         <div class="col-2">
                             <h1>Total</h1>
-                            <h3>$200</h3>
+                            <h3 class="ml-2">{{ isset($dueamount)?'$'.$dueamount:$dueamount }}</h3>
                         </div>
                     </div>
                 </div>
@@ -74,19 +74,19 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @foreach ($supplierinfo as $supp)
+                                        {{-- @foreach ($supplierinfo as $supp) --}}
                                             <tr>
 
-                                                <td>{{ $supp->date }}</td>
+                                                <td>{{ $supp?->date }}</td>
 
-                                                <td>{{ $supp->amount }}</td>
+                                                <td>{{ isset($dueamount)?'$'.$dueamount:$dueamount }}</td>
 
-                                                <td>{{ $supp->amount }}</td>
+                                                <td>{{isset($payamount)?'$'.$payamount:$payamount}}</td>
 
-                                                <td>{{ $supp->due_amount }}</td>
+                                                <td>{{ isset($dueamount)?'$'.$dueamount:$dueamount }}</td>
 
                                                 <td>..............</td>
-                                                <td>..............</td>
+                                                <td>{{ isset($count)?$count:$count }}</td>
                                                 {{-- <td><img height="100px" width="100px" src="/photos/{{$sup->image}}"></td> --}}
 
                                                 <td>
@@ -129,7 +129,7 @@
                                                                             <label for="livestockName">Due Amount:</label>
                                                                             <input type="text" class="form-control"
                                                                                 name="due_amount" id="livestockName"
-                                                                                readonly value="{{ $supp->amount }}">
+                                                                                readonly value="{{ $supp?->amount }}">
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -180,7 +180,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        @endforeach
+                                        {{-- @endforeach --}}
                                     </tbody>
                                 </table>
                             </div>
