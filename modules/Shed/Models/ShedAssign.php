@@ -23,6 +23,12 @@ class ShedAssign extends Model
         'assigned_date',
         'description',
     ];
+
+    public function shed()
+    {
+        return $this->belongsTo(Shed::class, 'shed_id', 'id');
+    }
+
     public function assignproduct()
     {
         return $this->hasMany(AssignProduct::class);

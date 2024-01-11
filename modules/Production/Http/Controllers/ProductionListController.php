@@ -26,8 +26,9 @@ class ProductionListController extends Controller
     }
     public function AllList()
     {
+        $assign=AssignProduct::with('shedassign', 'shedassign.shed')->get();
         $product=Product::all();
-        return view('production::productionlist.all_productionlist',compact('product'));
+        return view('production::productionlist.all_productionlist',compact('product','assign'));
     }
 
     /**
@@ -142,6 +143,7 @@ public function AddAssignProduct(Request $request)
 }
 public function ProductSale()
 {
+
     $client=Client::all();
     $product=Product::all();
     return view('production::productionlist.create_product_sale',compact('product','client'));
@@ -149,13 +151,6 @@ public function ProductSale()
 public function PurchaseProductSale(Request $request)
 
 {
-    // $purchase=new ProductSalePurchase;
-    // $purchase->product_id=$request->product_id;
-    // $purchase->unit_price=$request->unit_price;
-    // $purchase->quantity=$request->quantity;
-    // $purchase->discount=$request->discount;
-    // $purchase->total=$request->total;
-    // $purchase->save();
 
     {
         try {
@@ -206,4 +201,99 @@ public function DeleteProductSale($id)
         return response()->json(['success' => false, 'message' => 'Failed to delete productsale purchase record']);
     }
 }
+
+//Assign Product List Functions
+public function AssignProductList()
+{
+
+    $purchase=ProductSalePurchase::with('client')->get();
+    return view('production::assignproductlist.show',compact('purchase'));
+}
+public function ViewProductList($id)
+{
+    $purchase=ProductSalePurchase::find($id);
+    return view('production::assignproductlist.viewdetail',compact('purchase'));
+}
+public function DeleteProductList($id)
+{
+
+    $purchase=ProductSalePurchase::find($id);
+    $purchase->delete();
+    return back()->with('message', 'Data Deleted Successfully!');
+}
+public function Invoice($id)
+{
+    $purchase=ProductSalePurchase::find($id);
+    return view('production::assignproductlist.invoice',compact('purchase'));
+}
+public function EditProductList($id)
+{
+    $product=Product::latest()->get();
+    $client=Client::latest()->get();
+    $purchase=ProductSalePurchase::find($id);
+    return view('production::assignproductlist.edit',compact('purchase','client','product'));
+}
+public function getDetails($id)
+{
+    try {
+        $purchase = ProductSalePurchase::with('product')->findOrFail($id);
+        $data = [
+            'id' => $purchase->id,
+            'name' => $purchase->product->name ?? '',
+            'unit_price' => $purchase->unit_price ?? '',
+            'quantity' => $purchase->quantity ?? '',
+            'discount' => $purchase->discount ?? '',
+            'total' => $purchase->total ?? '',
+        ];
+
+        return response()->json(['success' => true, 'data' => $data]);
+    } catch (\Exception $e) {
+        return response()->json(['success' => false, 'message' => $e->getMessage()]);
+    }
+}
+
+public function UpdateDetails(Request $request,$id)
+{
+    try {
+        $validatedData = $request->validate([
+            'product_id' => 'required|numeric',
+            'unit_price' => 'required|numeric',
+            'quantity' => 'required|numeric',
+            'discount' => 'required|numeric',
+            'total' => 'required|numeric',
+        ]);
+
+        $Purchase = ProductSalePurchase::updateOrCreate(
+            ['id' => $id],
+            $validatedData
+        );
+
+        $Purchase->load('product');
+
+        return response()->json(['success' => true, 'message' => 'Livestock purchase saved successfully', 'data' => $Purchase], 200);
+    } catch (\Exception $e) {
+        return response()->json(['success' => false, 'message' => 'Error saving livestock purchase', 'error' => $e->getMessage()], 500);
+    }
+
+}
+public function finalUpdate(Request $request,$id)
+{
+    try {
+        $purchaseRecord = ProductSalePurchase::find($id);
+
+        if (!$purchaseRecord) {
+            return response()->json(['success' => false, 'message' => 'No records found to update']);
+        }
+        $purchaseRecord->update([
+            'client_id' => $request->client_id,
+            'purchase_date' => $request->purchase_date,
+            'note' => $request->note,
+        ]);
+
+        return response()->json(['success' => true, 'message' => 'Record Updated Successfully']);
+    } catch (\Exception $e) {
+        return response()->json(['success' => false, 'message' => 'Error updating record: ' . $e->getMessage()]);
+    }
+}
+
 }
