@@ -15,7 +15,6 @@ class CreateFoodDistributesTable extends Migration
     {
         Schema::create('food_distributes', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->
             $table->timestamps();
         });
     }
