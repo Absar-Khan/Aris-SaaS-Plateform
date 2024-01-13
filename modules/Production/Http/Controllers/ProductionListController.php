@@ -9,6 +9,7 @@ use Modules\Client\Models\Client;
 use Modules\Production\Models\AssignProduct;
 use Modules\Production\Models\Product;
 use Modules\Production\Models\ProductionCategory;
+use Modules\Production\Models\ProductionStock;
 use Modules\Production\Models\ProductSalePurchase;
 use Modules\Setting\Models\Unit;
 use Modules\Shed\Models\Shed;
@@ -26,8 +27,9 @@ class ProductionListController extends Controller
     }
     public function AllList()
     {
-        $assign=AssignProduct::with('shedassign', 'shedassign.shed')->get();
+
         $product=Product::all();
+        $assign=AssignProduct::with('shedassign', 'shedassign.shed')->get();
         return view('production::productionlist.all_productionlist',compact('product','assign'));
     }
 
@@ -295,5 +297,36 @@ public function finalUpdate(Request $request,$id)
         return response()->json(['success' => false, 'message' => 'Error updating record: ' . $e->getMessage()]);
     }
 }
+Public function CreateStock()
+{
+    return view('production::assignproductlist.create_stock');
+}
 
+public function AddStock(Request $request)
+{
+    $request->validate([
+        'production_quantity'=>'required|numeric',
+        'date'=>'required|date',
+        'description'=>'required|string'
+    ]);
+   $stock=new ProductionStock;
+   $stock->product_id=$request->product_id;
+   $stock->shedassign_id=$request->shedassign_id;
+   $stock->production_quantity=$request->production_quantity;
+   $stock->date=$request->date;
+   $stock->description=$request->description;
+   $stock->save();
+   $notification=array(
+             'message'=>'Stock Record Added Successfuly ',
+             'alert-type'=>'success'
+   );
+   return back()->with($notification);
+}
+
+public function StockDetail($id)
+{
+
+  $product=AssignProduct::find($id);
+ return view('production::assignproductlist.stock_detail',compact('product'));
+}
 }
