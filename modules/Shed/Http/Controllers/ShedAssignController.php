@@ -15,7 +15,8 @@ class ShedAssignController extends Controller
     {
         $livestocks = LiveStockModel::with('variants')->get();
         $sheds = Shed::latest()->get();
-        return view('shed::assign_shed.index', compact('livestocks', 'sheds'));
+        $assign_sheds = ShedAssign::latest()->get();
+        return view('shed::assign_shed.index', compact('livestocks', 'sheds', 'assign_sheds'));
     }
 
     public function getNextBatchNumber($shedId)
@@ -85,6 +86,14 @@ class ShedAssignController extends Controller
         return redirect()->back()->with('message', 'Livestock Assign to Shed Successfully!');
     }
 
+    public function AssignShedData(ShedAssign $data)
+
+    {
+        $ShedAssign = $data->latest()->get();
+        $ShedAssign->load('livestock','variant','shed');
+        return response()->json($ShedAssign);
+    }
+
 
     public function show($id)
 
@@ -110,6 +119,14 @@ class ShedAssignController extends Controller
     public function destroy($id)
 
     {
-        //
+        try {
+            $shedAssignDelete = ShedAssign::findOrFail($id);
+
+            $shedAssignDelete->delete();
+
+            return response()->json(['success' => true, 'message' => 'Shed Assign record deleted successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Failed to delete Shed Assign record']);
+        }
     }
 }
