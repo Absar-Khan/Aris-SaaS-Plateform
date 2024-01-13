@@ -1,80 +1,182 @@
 @extends('layouts.app', ['title' => __('Livestock')])
 
 @section('admin_title')
-{{ __('Livestock') }}
+    {{ __('Livestock') }}
 @endsection
 
 @section('content')
-<div class="header bg-gradient-primary pb-8 pt-5 pt-md-8 mt--4">
-</div>
-     <!-- <footer class="footer">
-        <div class="row align-items-center justify-content-xl-between">
-        </div>
-    </footer>
-    <footer class="footer">
-        <div class="row align-items-center justify-content-xl-between">
-        </div>
-    </footer> -->
-@if (session()->has('message'))
-            <div class="alert alert-success">
-                {{ session()->get('message') }}
-            </div>
-        @endif
-<div class="container-fluid mt--7">
-    <div class="row">
-        <div class="col-md-7">
-            <div class="card shadow">
-                <div class="card-header border-0">
-                <div class="row align-items-center">
+    <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8 mt--4">
+    </div>
+    <!-- <footer class="footer">
+                    <div class="row align-items-center justify-content-xl-between">
+                    </div>
+                </footer>
+                <footer class="footer">
+                    <div class="row align-items-center justify-content-xl-between">
+                    </div>
+                </footer> -->
+    <div class="container-fluid mt--7">
+        <div class="row">
+            <div class="col-md-7">
+                <div class="card shadow">
+                    <div class="card-header border-0">
+                        <div class="row align-items-center">
                             <div class="col-5">
                                 <h3 class="mb-0">Assign product Lists</h3>
                             </div>
                             <div class="col-4 text-right">
-                                <a class="btn btn-primary btn-sm" href="{{route('production.index')}}">Product Category List</a>
-                               </div>
-                               <div class="col-3 text-right">
-                                <a class="btn btn-success btn-sm" href="{{route('productionlist.assignlist')}}">Product Sale List</a>
-                               </div>
-                        </div>
-                </div>
-
-                <div class="table-responsive">
-                    <table class="table align-items-center table-flush">
-                        <thead class="thead-light">
-                            <tr>
-                                <th>Product Name</th>
-                                <th>Shed</th>
-                                <th>Batch</th>
-                                <th>In Stock</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($assign as $items )
-                            <tr>
-                                <td>{{$items->product->name}}</td>
-                                <td>{{$items->shedassign->shed->title}}</td>
-                                <td>{{$items->shedassign->batch_title}}</td>
-                                <td>-</td>
-                                <td>
-                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.25em;">
-                                   <div style="display:grid; grid-template-columns: 1fr;">
-                                    <a class="btn btn-block btn-primary btn-sm" href="#">Add Stock</a>
-                                    <a class="btn btn-block btn-primary btn-sm" href="#">View Stock</a>
-                                    <a class="btn btn-block btn-primary btn-sm" href="#">view waste</a>
-                                </div>
-                                <div  style="display:grid; grid-template-columns:1fr; ">
-                                    <a class="btn btn-block btn-danger btn-sm text-white" style="height: 30px;"
-                                        data-bs-toggle="modal" data-bs-target="#confirmDeleteModal_">Delete</a>
-                                     <a class="btn btn-block btn-success btn-sm" style="height: 30px;" href="#">Waste</a>
-
-                                </div>
-
+                                <a class="btn btn-primary btn-sm" href="{{ route('production.index') }}">Product Category
+                                    List</a>
                             </div>
-                                    </td>
-                            </tr>
-                            @endforeach
-                        </tbody>
+                            <div class="col-3 text-right">
+                                <a class="btn btn-success btn-sm" href="{{ route('productionlist.assignlist') }}">Product
+                                    Sale List</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table align-items-center table-flush">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Shed</th>
+                                    <th>Batch</th>
+                                    <th>In Stock</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($assign as $items)
+                                    <tr>
+                                        <td>{{ $items->product->name }}</td>
+                                        <td>{{ $items->shedassign->shed->title }}</td>
+                                        <td>{{ $items->shedassign->batch_title }}</td>
+                                        <td>--</td>
+                                        <td>
+                                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.25em;">
+                                                <div style="display:grid; grid-template-columns: 1fr;">
+                                                    <a class="btn btn-block btn-primary btn-sm text-white"
+                                                        style="height: 30px;" data-bs-toggle="modal"
+                                                        data-bs-target="#AddStockModal_{{ $items->id }}">Add Stock</a>
+                                                    <a class="btn btn-block btn-primary btn-sm"
+                                                       href="{{route('productionlist.stockdetail',$items->id)}}">View
+                                                        Stock</a>
+                                                    <a class="btn btn-block btn-primary btn-sm" href="#">view
+                                                        waste</a>
+                                                </div>
+                                                <div style="display:grid; grid-template-columns:1fr; ">
+                                                    <a class="btn btn-block btn-danger btn-sm text-white"
+                                                        style="height: 30px;" data-bs-toggle="modal"
+                                                        data-bs-target="#confirmDeleteModal_">Delete</a>
+                                                    <a class="btn btn-block btn-success btn-sm" style="height: 30px;"
+                                                        href="#">Waste</a>
+
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <div class="modal fade" id="AddStockModal_{{ $items->id }}" tabindex="-1"
+                                        role="dialog" aria-labelledby="AddUnitModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-lg" role="document">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="AddUnitModalLabel">Add Stock</h5>
+                                                    <button type="button" class="close" data-bs-dismiss="modal"
+                                                        aria-label="Close">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <form action="{{route('productionlist.addstock')}}" method="post">
+                                                        <input type="hidden" name="product_id" value="{{$items->product->id}}">
+                                                        <input type="hidden" name="shedassign_id" value="{{$items->shedassign->id}}">
+                                                        @csrf
+                                                        <div class="row">
+                                                            <div class="col-6">
+                                                                <div class="form-group">
+                                                                    <label for="livestockName">Product Name:</label>
+                                                                    <input type="text" class="form-control"
+                                                                        name="name" id="livestockName" value="{{$items->product->name}}" readonly>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-6">
+                                                                <div class="form-group">
+                                                                    <label for="livestockName">Category:</label>
+                                                                    <input type="text" class="form-control"
+                                                                        name="name" id="livestockName"
+                                                                        placeholder="Enter Name" value="{{$items->product->productioncategory->name}}" readonly>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-6">
+                                                                <div class="form-group">
+                                                                    <label for="livestockName">Shed:</label>
+                                                                    <input type="text" class="form-control"
+                                                                        name="name" id="livestockName"
+                                                                        placeholder="Enter Name" value="{{ $items->shedassign->shed->title }}" readonly>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-6">
+                                                                <div class="form-group">
+                                                                    <label for="livestockName">Batch:</label>
+                                                                    <input type="text" class="form-control"
+                                                                        name="name" id="livestockName"
+                                                                        placeholder="Enter Name" value="{{ $items->shedassign->batch_title }}" readonly>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-6">
+                                                                <div class="form-group">
+                                                                    <label for="livestockName">Production Quantity:</label>
+                                                                    <input type="number" min="0"
+                                                                        class="form-control" name="production_quantity"
+                                                                        id="livestockName" placeholder="Enter Name"
+                                                                        value="">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-6">
+                                                                <div class="form-group">
+                                                                    <label for="livestockName">Production Unit:</label>
+                                                                    <input type="text" class="form-control"
+                                                                        name="name" id="livestockName"
+                                                                        placeholder="Enter Name" value="{{ $items->product->unit->name }}" readonly>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-12">
+                                                                <div class="form-group">
+                                                                    <label for="livestockName">Production Date:</label>
+                                                                    <input type="date" class="form-control"
+                                                                        name="date" id="livestockName"
+                                                                        placeholder="Enter Name" value="">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-12">
+                                                                <div class="form-group">
+                                                                    <label for="livestockDescription">Description:</label>
+                                                                    <textarea class="form-control" id="livestockDescription" name="description" placeholder="Enter Description"
+                                                                        rows="5"></textarea>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <button type="submit" class="btn btn-primary">Add Stock</button>
+                                                </div>
+
+
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                    </div>
+                    @endforeach
+                    </tbody>
                     </table>
                 </div>
                 <div class="card-footer py-4">
@@ -105,21 +207,23 @@
 
 
 
-        <div class="col-md-5" >
+        <div class="col-md-5">
             <div class="card shadow">
                 <div class="card-header border-0">
-                <div class="row align-items-center">
-                            <div class="col-4">
-                                <h3 class="mb-0">product List</h3>
-                            </div>
-
-                            <div class="col-4 text-right">
-                             <a class="btn btn-primary btn-sm" href="{{route('productionlist.create')}}">Add new Product</a>
-                            </div>
-                            <div class="col-4 text-right">
-                             <a class="btn btn-success btn-sm" href="{{route('productionlist.sale')}}">Product Sale</a>
-                            </div>
+                    <div class="row align-items-center">
+                        <div class="col-4">
+                            <h3 class="mb-0">product List</h3>
                         </div>
+
+                        <div class="col-4 text-right">
+                            <a class="btn btn-primary btn-sm" href="{{ route('productionlist.create') }}">Add new
+                                Product</a>
+                        </div>
+                        <div class="col-4 text-right">
+                            <a class="btn btn-success btn-sm" href="{{ route('productionlist.sale') }}">Product
+                                Sale</a>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="table-responsive">
@@ -134,49 +238,53 @@
                         </thead>
                         <tbody>
 
-                     @foreach($product as $items)
-                            <tr>
-                                <td>{{$items->name}}</td>
-                                <td>{{$items->productioncategory->name}}</td>
-                                <td>{{$items->unit->name}}</td>
-                                <td>
-                                <a class="btn btn-warning btn-sm" href="{{route('productionlist.edit',$items->id)}}">Edit</a>
-                                <a class="btn btn-danger btn-sm text-white"
-                                    data-bs-toggle="modal" data-bs-target="#confirmDeleteModal_{{$items->id}}">Delete</a>
-                                 <a class="btn btn-primary btn-sm" href="{{route('productionlist.assignproduct',$items->id)}}">Assign Product</a>
-                                 <a class="btn btn-success btn-sm" href="{{route('productionlist.detail',$items->id)}}">Details</a>
-                                </td>
-                            </tr>
-                            <div class="modal fade" id="confirmDeleteModal_{{$items->id}}"
-                                                tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
-                                                <div class="modal-dialog">
-                                                    <form action="{{route('productionlist.destroy',$items->id)}}" method="POST">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <div class="modal-content">
-                                                            <div class="modal-header">
-                                                                <h5 class="modal-title" id="confirmDeleteModalLabel">
-                                                                    Confirm Delete
-                                                                </h5>
-                                                                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                                                                    <span aria-hidden="true">&times;</span>
-                                                                </button>
-                                                            </div>
-                                                            <div class="modal-body">
-                                                                Are you sure you want to delete this
-                                                                data?
-                                                            </div>
-                                                            <div class="modal-footer">
-                                                                <button type="button" class="btn btn-secondary"
-                                                                    data-bs-dismiss="modal">Cancel</button>
-                                                                <button type="submit"
-                                                                    class="btn btn-danger">Delete</button>
-                                                            </div>
-                                                        </div>
-                                                    </form>
+                            @foreach ($product as $items)
+                                <tr>
+                                    <td>{{ $items->name }}</td>
+                                    <td>{{ $items->productioncategory->name }}</td>
+                                    <td>{{ $items->unit->name }}</td>
+                                    <td>
+                                        <a class="btn btn-warning btn-sm"
+                                            href="{{ route('productionlist.edit', $items->id) }}">Edit</a>
+                                        <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
+                                            data-bs-target="#confirmDeleteModal_{{ $items->id }}">Delete</a>
+                                        <a class="btn btn-primary btn-sm"
+                                            href="{{ route('productionlist.assignproduct', $items->id) }}">Assign
+                                            Product</a>
+                                        <a class="btn btn-success btn-sm"
+                                            href="{{ route('productionlist.detail', $items->id) }}">Details</a>
+                                    </td>
+                                </tr>
+                                <div class="modal fade" id="confirmDeleteModal_{{ $items->id }}" tabindex="-1"
+                                    aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <form action="{{ route('productionlist.destroy', $items->id) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="confirmDeleteModalLabel">
+                                                        Confirm Delete
+                                                    </h5>
+                                                    <button type="button" class="close" data-bs-dismiss="modal"
+                                                        aria-label="Close">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    Are you sure you want to delete this
+                                                    data?
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary"
+                                                        data-bs-dismiss="modal">Cancel</button>
+                                                    <button type="submit" class="btn btn-danger">Delete</button>
                                                 </div>
                                             </div>
-                     @endforeach
+                                        </form>
+                                    </div>
+                                </div>
+                            @endforeach
 
                         </tbody>
                     </table>
@@ -190,7 +298,8 @@
                                     <span class="page-link" aria-hidden="true">‹</span>
                                 </li>
 
-                                <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
+                                <li class="page-item active" aria-current="page"><span class="page-link">1</span>
+                                </li>
                                 <li class="page-item"><a class="page-link"
                                         href="http://agris.test/expenses/expenses?page=2">2</a></li>
 
@@ -207,5 +316,5 @@
             </div>
         </div>
     </div>
-</div>
+    </div>
 @endsection

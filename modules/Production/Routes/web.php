@@ -54,6 +54,10 @@ Route::group([
         Route::get('/getDetails/{id}', 'ProductionListController@getDetails');
         Route::put('/update/{id}', 'ProductionListController@UpdateDetails')->name('update');
         Route::put('/final/update/{id}', 'ProductionListController@finalUpdate');
+        Route::get('/create/stock','ProductionlistController@CreateStock')->name('stock');
+        Route::post('/add/stock','ProductionlistController@AddStock')->name('addstock');
+        Route::get('/stock/detail/{id}','ProductionlistController@StockDetail')->name('stockdetail');
+
     });
 
 

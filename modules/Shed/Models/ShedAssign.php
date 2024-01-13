@@ -5,6 +5,7 @@ namespace Modules\Shed\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Production\Models\AssignProduct;
+use Modules\Production\Models\ProductionStock;
 
 class ShedAssign extends Model
 {
@@ -33,5 +34,8 @@ class ShedAssign extends Model
     {
         return $this->hasMany(AssignProduct::class);
     }
-
+    public function productionstock()
+    {
+        return $this->hasMany(ProductionStock::class);
+    }
 }
