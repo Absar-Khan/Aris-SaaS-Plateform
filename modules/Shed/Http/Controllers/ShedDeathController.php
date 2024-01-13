@@ -13,7 +13,7 @@ class ShedDeathController extends Controller
     public function index()
     {
         $shed_assigns = ShedAssign::latest()->get();
-        return view('shed::death.index', compact('shed_assign'));
+        return view('shed::death.index');
     }
 
 
