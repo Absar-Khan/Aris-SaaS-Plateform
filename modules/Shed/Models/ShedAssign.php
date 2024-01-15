@@ -23,6 +23,9 @@ class ShedAssign extends Model
         'batch_no',
         'batch_title',
         'assigned_quantity',
+        'sale_quantity',
+        'death_quantity',
+        'instock_quantity',
         'assigned_date',
         'description',
     ];

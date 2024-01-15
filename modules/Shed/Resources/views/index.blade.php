@@ -153,7 +153,7 @@
                                             <td>5</td>
                                             <td>1</td>
                                             <td class="table_text_middle ">
-                                                <span class="button bg-success-light"> 1</span>
+                                                <span class="button bg-success-light">1</span>
                                             </td>
 
                                             <td>
