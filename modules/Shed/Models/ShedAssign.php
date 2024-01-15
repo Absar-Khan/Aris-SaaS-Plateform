@@ -4,6 +4,8 @@ namespace Modules\Shed\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\LiveStock\Models\LiveStockModel;
+use Modules\LivestockVariant\Models\LivestockVariant;
 use Modules\Production\Models\AssignProduct;
 use Modules\Production\Models\ProductionStock;
 
@@ -34,8 +36,19 @@ class ShedAssign extends Model
     {
         return $this->hasMany(AssignProduct::class);
     }
+
     public function productionstock()
     {
         return $this->hasMany(ProductionStock::class);
+    }
+
+    public function livestock()
+    {
+        return $this->belongsTo(LiveStockModel::class);
+    }
+
+    public function variant()
+    {
+        return $this->belongsTo(LivestockVariant::class, 'livestock_variant_id', 'id');
     }
 }
