@@ -1,10 +1,16 @@
-@extends('layouts.app', ['title' => __('Livestock')])
+@extends('layouts.app', ['title' => __('Shed Wise Deatrhs List')])
 
 @section('admin_title')
-    {{ __('Livestock') }}
+    {{ __('Shed Wise Deaths List') }}
 @endsection
 
 <style>
+    .bg-success-light {
+        color: #155724;
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+    }
+
     .btn-danger {
         color: white;
     }
@@ -124,7 +130,7 @@
                             <thead class="thead-light">
                                 <tr>
                                     <th>SL.NO</th>
-                                    <th>SHed</th>
+                                    <th>Shed</th>
                                     <th>Total Assigned Quantity (Pcs)</th>
                                     <th>Sold (pcs)</th>
                                     <th>Death (Pcs)</th>
@@ -134,25 +140,69 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="even">
-                                    <td class=" "> 8</td>
-                                    <td class=" "> <strong>2:</strong> Cow Shed</td>
-                                    <td class=" "> 3334424 </td>
-                                    <td class=" ">
-                                        3334411 </td>
-                                    <td class=" ">
-                                        13 </td>
-                                    <td class=" "> </td>
-                                    <td class="table_text_middle ">
-                                        <span class="button bg-primary-light"> 2</span>
-                                    </td>
-                                    <td class=" ">
-                                        <a class=""
-                                            href="#"><button
-                                                type="button" class="button button-info"><i class="fas fa-eye"></i> Death
-                                                Details</button></a>
-                                    </td>
-                                </tr>
+                                @if (isset($shed_assigns))
+                                    @foreach ($shed_assigns as $shed_assign)
+                                        <tr>
+                                            <td>{{ $shed_assign->id }}</td>
+                                            <td>{!! '<strong>' . $shed_assign->batch_no . ':</strong>' . $shed_assign->shed->title !!}</td>
+                                            <td>{{ $shed_assign->assigned_quantity }}</td>
+                                            <td>{{ $shed_assign->sale_quantity }}</td>
+                                            <td>{{ $shed_assign->death_quantity }}</td>
+                                            <td>{{ $shed_assign->instock_quantity }}</td>
+                                            <td class="table_text_middle ">
+                                                <span class="button bg-success-light">{{ $shed_assign->batch_no }}</span>
+                                            </td>
+
+                                            <td>
+                                                <a href="{{ route('shed.death.show', $shed_assign->shed_id) }}">
+                                                    <button class="btn btn-info btn-sm">View Details</button>
+                                                </a>
+
+                                                <!-- Edit shed_assign Modal -->
+                                                <div class="modal fade" id="Editshed_assignModal_{{ $shed_assign->id }}"
+                                                    tabindex="-1" role="dialog"
+                                                    aria-labelledby="Editshed_assignModalLabel" aria-hidden="true">
+                                                    <div class="modal-dialog" role="document">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="Editshed_assignModalLabel">
+                                                                    Update shed_assign
+                                                                </h5>
+                                                                <button type="button" class="close"
+                                                                    data-bs-dismiss="modal" aria-label="Close">
+                                                                    <span aria-hidden="true">&times;</span>
+                                                                </button>
+                                                            </div>
+                                                            {{-- <div class="modal-body">
+                                                                <form action="{{ route('shed_assign.update', $shed_assign->id) }}" method="post">
+                                                                    @csrf
+                                                                    <div class="form-group">
+                                                                        <label for="livestockName">shed_assign Title:</label>
+                                                                        <input type="text" class="form-control"
+                                                                            name="title" id="shed_assignTitle"
+                                                                            placeholder="Enter Title" value="{{ $shed_assign->title }}">
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label for="livestockName">shed_assign No:</label>
+                                                                        <input type="text" class="form-control"
+                                                                            name="shed_assign_no" id="shed_assignNo"
+                                                                            placeholder="Enter No" value="{{ $shed_assign->title }}">
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label
+                                                                            for="livestockDescription">Description:</label>
+                                                                        <textarea class="form-control" id="shed_assignDescription" name="description" placeholder="Enter Description">{{ $shed_assign->description }}</textarea>
+                                                                    </div>
+                                                                    <button type="submit" class="btn btn-primary">Update
+                                                                        shed_assign</button>
+                                                                </form>
+                                                            </div> --}}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                        </tr>
+                                    @endforeach
+                                @endif
                             </tbody>
                         </table>
                     </div>

@@ -46,6 +46,7 @@ class ShedAssignController extends Controller
 
     {
         $request->validate([
+            'total_quantity' => 'required|numeric',
             'assigned_quantity' => 'required|numeric',
             'variant_id' => 'required|numeric',
             'shed' => 'required|exists:sheds,id',
@@ -62,6 +63,7 @@ class ShedAssignController extends Controller
             $batchNo = $titleParts[1];
         }
 
+
         $livestockId = $id;
         $livestockVariantId = $request->input('variant_id');
         $shedId = $request->input('shed');
@@ -69,12 +71,16 @@ class ShedAssignController extends Controller
         $assignDate = $request->input('assign_date');
         $description = $request->input('lsh_description');
 
+        $inStockQuantity = $request->input('total_quantity') - $assignedQuantity;
+
+
         // Create a new ShedAssign instance
         $shedAssign = new ShedAssign([
             'livestock_id' => $livestockId,
             'livestock_variant_id' => $livestockVariantId,
             'shed_id' => $shedId,
             'assigned_quantity' => $assignedQuantity,
+            'instock_quantity' => $inStockQuantity,
             'batch_title' => $batchTitle,
             'batch_no' => $batchNo,
             'assigned_date' => $assignDate,

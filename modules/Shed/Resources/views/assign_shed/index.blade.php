@@ -28,12 +28,6 @@
 @section('content')
     <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
 
-        @if (session()->has('message'))
-            <div class="alert alert-success">
-                {{ session()->get('message') }}
-            </div>
-        @endif
-
         <div id="successMessage" class="alert alert-success" style="display: none;">
             <!-- Success message will be displayed here -->
         </div>
@@ -167,6 +161,7 @@
                                                                                 action="{{ route('shed.assign.store', $livestock->id) }}"
                                                                                 method="post">
                                                                                 @csrf
+                                                                                <input type="hidden" name="total_quantity" value="{{ $totalQuantity }}">
 
                                                                                 <div class="modal-body">
                                                                                     <table

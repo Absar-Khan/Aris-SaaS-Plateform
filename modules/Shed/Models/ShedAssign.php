@@ -23,32 +23,46 @@ class ShedAssign extends Model
         'batch_no',
         'batch_title',
         'assigned_quantity',
+        'sale_quantity',
+        'death_quantity',
+        'instock_quantity',
         'assigned_date',
         'description',
     ];
 
     public function shed()
+
     {
         return $this->belongsTo(Shed::class, 'shed_id', 'id');
     }
 
     public function assignproduct()
+
     {
         return $this->hasMany(AssignProduct::class);
     }
 
     public function productionstock()
+
     {
         return $this->hasMany(ProductionStock::class);
     }
 
     public function livestock()
+
     {
         return $this->belongsTo(LiveStockModel::class);
     }
 
     public function variant()
+
     {
         return $this->belongsTo(LivestockVariant::class, 'livestock_variant_id', 'id');
+    }
+
+    public function deaths()
+
+    {
+        return $this->hasMany(Death::class);
     }
 }

@@ -15,14 +15,17 @@ class CreateAssignShedsTable extends Migration
     {
         Schema::create('assign_sheds', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('stock_id')->nullable();
+            $table->string('account_id')->nullable();
             $table->unsignedBigInteger('livestock_id');
             $table->unsignedBigInteger('livestock_variant_id');
             $table->unsignedBigInteger('shed_id');
             $table->string('batch_no');
             $table->string('batch_title');
-            $table->string('assigned_quantity');
             $table->string('assigned_date');
+            $table->string('assigned_quantity');
+            $table->string('sale_quantity')->nullable();
+            $table->string('death_quantity')->nullable();
+            $table->string('instock_quantity')->nullable();
             $table->longText('description');
             $table->timestamps();
             $table->foreign('livestock_id')->references('id')->on('livestocks')->onDelete('cascade');
