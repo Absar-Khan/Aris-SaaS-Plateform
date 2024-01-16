@@ -32,6 +32,7 @@
                                 <a class="btn btn-success btn-sm" href="{{ route('productionlist.assignlist') }}">Product
                                     Sale List</a>
                             </div>
+
                         </div>
                     </div>
 
@@ -47,12 +48,16 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($assign as $items)
+                                @foreach ($stock as $items)
                                     <tr>
-                                        <td>{{ $items->product->name }}</td>
-                                        <td>{{ $items->shedassign->shed->title }}</td>
-                                        <td>{{ $items->shedassign->batch_title }}</td>
-                                        <td>--</td>
+                                        <td>{{$items->assignproduct->product->name}}</td>
+                                        <td>{{$items->assignproduct->shedassign->shed->title}}</td>
+                                        <td>{{$items->assignproduct->shedassign->batch_title}}</td>
+                                        @if(!empty($items->production_quantity))
+                                        <td>{{$items->production_quantity.''.$items->assignproduct->product->unit->name}}</td>
+                                        @else
+                                        <td></td>
+                                        @endif
                                         <td>
                                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.25em;">
                                                 <div style="display:grid; grid-template-columns: 1fr;">
@@ -90,15 +95,14 @@
                                                 </div>
                                                 <div class="modal-body">
                                                     <form action="{{route('productionlist.addstock')}}" method="post">
-                                                        <input type="hidden" name="product_id" value="{{$items->product->id}}">
-                                                        <input type="hidden" name="shedassign_id" value="{{$items->shedassign->id}}">
+                                                        <input type="hidden" name="assignproduct_id" value="{{$items->assignproduct->id}}">
                                                         @csrf
                                                         <div class="row">
                                                             <div class="col-6">
                                                                 <div class="form-group">
                                                                     <label for="livestockName">Product Name:</label>
                                                                     <input type="text" class="form-control"
-                                                                        name="name" id="livestockName" value="{{$items->product->name}}" readonly>
+                                                                        name="name" id="livestockName" value="{{$items->assignproduct->product->name}}" readonly>
                                                                 </div>
                                                             </div>
                                                             <div class="col-6">
@@ -106,7 +110,7 @@
                                                                     <label for="livestockName">Category:</label>
                                                                     <input type="text" class="form-control"
                                                                         name="name" id="livestockName"
-                                                                        placeholder="Enter Name" value="{{$items->product->productioncategory->name}}" readonly>
+                                                                        placeholder="Enter Name" value="{{$items->assignproduct->product->productioncategory->name}}" readonly>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -116,7 +120,7 @@
                                                                     <label for="livestockName">Shed:</label>
                                                                     <input type="text" class="form-control"
                                                                         name="name" id="livestockName"
-                                                                        placeholder="Enter Name" value="{{ $items->shedassign->shed->title }}" readonly>
+                                                                        placeholder="Enter Name" value="{{ $items->assignproduct->shedassign->shed->title }}" readonly>
                                                                 </div>
                                                             </div>
                                                             <div class="col-6">
@@ -124,7 +128,7 @@
                                                                     <label for="livestockName">Batch:</label>
                                                                     <input type="text" class="form-control"
                                                                         name="name" id="livestockName"
-                                                                        placeholder="Enter Name" value="{{ $items->shedassign->batch_title }}" readonly>
+                                                                        placeholder="Enter Name" value="{{ $items->assignproduct->shedassign->batch_title }}" readonly>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -143,7 +147,7 @@
                                                                     <label for="livestockName">Production Unit:</label>
                                                                     <input type="text" class="form-control"
                                                                         name="name" id="livestockName"
-                                                                        placeholder="Enter Name" value="{{ $items->product->unit->name }}" readonly>
+                                                                        placeholder="Enter Name" value="{{ $items->assignproduct->product->unit->name }}" readonly>
                                                                 </div>
                                                             </div>
                                                         </div>

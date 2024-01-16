@@ -57,8 +57,18 @@ Route::group([
         Route::get('/create/stock','ProductionlistController@CreateStock')->name('stock');
         Route::post('/add/stock','ProductionlistController@AddStock')->name('addstock');
         Route::get('/stock/detail/{id}','ProductionlistController@StockDetail')->name('stockdetail');
+        Route::delete('/delete/stockdetail/{id}','ProductionlistController@DeleteStockDetail')->name('deletedetail');
 
     });
+    //Reproduction Routs..!
 
+    Route::prefix('reproduction')->name('reproduction.')->group(function(){
+          Route::get('/','ReproductionController@index')->name('index');
+          Route::get('/create','ReproductionController@create')->name('create');
+          Route::post('/add','ReproductionController@store')->name('store');
+          Route::post('/fetch-batch-titles', 'ReproductionController@fetchBatchTitles')->name('batch.titles');
+          Route::post('/fetch-livestock-variant', 'ReproductionController@fetchLivestockVariant')->name('livestock.variant');
+          Route::get('/get-next-batch-number/{shedId}', 'ReproductionController@getNextBatchNumber');
+    });
 
 });
