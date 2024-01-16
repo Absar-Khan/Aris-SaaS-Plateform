@@ -1,7 +1,7 @@
-@extends('layouts.app', ['title' => __('Livestock')])
+@extends('layouts.app', ['title' => __('Shed Wise Deatrhs List')])
 
 @section('admin_title')
-    {{ __('Livestock') }}
+    {{ __('Shed Wise Deaths List') }}
 @endsection
 
 <style>
@@ -144,19 +144,19 @@
                                     @foreach ($shed_assigns as $shed_assign)
                                         <tr>
                                             <td>{{ $shed_assign->id }}</td>
-                                            <td>{{ $shed_assign->shed->title }}</td>
+                                            <td>{!! '<strong>' . $shed_assign->batch_no . ':</strong>' . $shed_assign->shed->title !!}</td>
                                             <td>{{ $shed_assign->assigned_quantity }}</td>
-                                            <td>15</td>
-                                            <td>15</td>
-                                            <td>15</td>
+                                            <td>{{ $shed_assign->sale_quantity }}</td>
+                                            <td>{{ $shed_assign->death_quantity }}</td>
+                                            <td>{{ $shed_assign->instock_quantity }}</td>
                                             <td class="table_text_middle ">
                                                 <span class="button bg-success-light">{{ $shed_assign->batch_no }}</span>
                                             </td>
 
                                             <td>
-                                                <button class="btn btn-info btn-sm btn-addvariant"
-                                                    data-id="{{ $shed_assign->id }}">View Details</button>
-
+                                                <a href="{{ route('shed.death.show', $shed_assign->shed_id) }}">
+                                                    <button class="btn btn-info btn-sm">View Details</button>
+                                                </a>
 
                                                 <!-- Edit shed_assign Modal -->
                                                 <div class="modal fade" id="Editshed_assignModal_{{ $shed_assign->id }}"

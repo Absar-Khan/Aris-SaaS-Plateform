@@ -17,4 +17,10 @@ class Death extends Model
         'reason'
     ];
 
+    public function shed_assign()
+
+    {
+        return $this->belongsTo(ShedAssign::class, 'assign_shed_id', 'id');
+    }
+
 }
