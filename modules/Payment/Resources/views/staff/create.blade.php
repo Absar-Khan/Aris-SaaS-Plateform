@@ -22,14 +22,22 @@ use Modules\Staff\Models\Staff;
                             <div class="col-12">
                                 <h3 class="mb-0">Staff Payment List</h3>
                             </div>
-                            <div class="col-4 offset-md-4 mt-4 custom-bg-light rounded text-white">
-                                <h2 class="text-center">Total Paid Amount</h2>
-                                <h2 class="text-center">{{'$'. $total }}</h2>
-                            </div>
+                            <div class="col-xl-4 col-lg-6 mt-2 offset-md-4">
+                                <div class="card card-stats mb-4 mb-xl-0 ">
+                                    <div class="card-body">
+                                        <div class="row text-center">
+                                            <div class="col">
+                                                <h5 class="card-title text-uppercase text-muted mb-0">Total Paid Amount</h5>
+                                                <span class="h2 font-weight-bold mb-0">$ {{ $total }}</span>
+                                            </div>
 
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-
                     <div class="table-responsive">
                         <table class="table align-items-center table-flush">
                             <thead class="thead-light">
@@ -84,7 +92,6 @@ use Modules\Staff\Models\Staff;
                 </div>
             </div>
         </div>
-
         <footer class="footer">
             <div class="row align-items-center justify-content-xl-between">
             </div>

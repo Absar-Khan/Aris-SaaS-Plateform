@@ -26,6 +26,7 @@
                             @if (isset($foodlists))
                                 @foreach ($foodlists as $foodlist)
                                     <option value="{{ $foodlist->id }}">{{ $foodlist->name }}</option>
+
                                 @endforeach
                             @endif
                         </select>
@@ -98,11 +99,11 @@
                             <label for="input3">Supplier <span class="text-danger">*</span></label>
                             <select class="form-select w-100" name="supplier_id" aria-label="select">
                                 <option selected>Select</option>
-                                @if (isset($foodsuppliers))
-                                    @foreach ($foodsuppliers as $supplier)
-                                        <option value="{{ $supplier->id }}">{{ $supplier->name }}</option>
+                                {{-- @if (isset($foodsuppliers)) --}}
+                                    @foreach ($foodsuppliers as $sup)
+                                        <option value="{{ $sup->id }}">{{ $sup->name }}</option>
                                     @endforeach
-                                @endif
+                                {{-- @endif --}}
                             </select>
                         </div>
                         <div class="form-group">

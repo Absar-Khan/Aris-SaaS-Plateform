@@ -20,4 +20,7 @@ class FoodDistribute extends Model
     {
         // return \Modules\Food\Database\Factories\FoodDistribute::new();
     }
+    public function assignbatch(){
+        return $this->belongsTo(AssignBatch::class);
+    }
 }

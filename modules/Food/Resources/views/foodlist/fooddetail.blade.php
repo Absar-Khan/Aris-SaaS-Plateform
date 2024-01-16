@@ -86,10 +86,10 @@
                             @forelse($batch as $food)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $food->shed_id }}</td>
-                                    <td>{{ $food->batch }}</td>
-                                    <td>{{ $food->demand }}</td>
-                                    <td>{{ $food->description }}</td>
+                                    <td>{{ $food->shedassign->shed?->title }}</td>
+                                    <td>{{ $food->shedassign?->batch_no }}</td>
+                                    <td>{{ $food?->demand }}</td>
+                                    <td>{{ $food?->description }}</td>
                                     <td>
                                         <button class="btn btn-secondary" data-toggle="modal"
                                             data-target="#EditFoodModal_{{ $food->id }}">Edit</button>
@@ -118,7 +118,6 @@
                                                             id="livestockName" placeholder="Demand"
                                                             value="{{ $food->demand }}">
                                                     </div>
-
                                                     <div class="row">
                                                         <div class="col-6">
                                                             <div class="form-group"
@@ -127,13 +126,8 @@
                                                                 <select class="form-control" name="shed" id="foodUnit"
                                                                     style="width:225px;">
                                                                 @foreach ($shed as $sheds)
-                                                                <option>{{ $sheds->title }}</option>
+                                                                <option value="{{ $sheds->id }}" readonly>{{ $sheds->title }}</option>
                                                                 @endforeach
-
-
-                                                                    {{-- <option>ML</option>
-                                                                    <option>MG</option>
-                                                                    <option>Packet</option> --}}
                                                                 </select>
                                                             </div>
                                                         </div>

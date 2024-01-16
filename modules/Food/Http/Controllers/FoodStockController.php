@@ -6,7 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Modules\Food\Models\FoodList;
 use Illuminate\Routing\Controller;
-use Modules\Food\Models\FoodPurchase;
+use Modules\Food\Models\AssignBatch;
+use Modules\Food\Models\FoodDistribute;
+use Modules\Food\Models\FoodSalePurchase;
 
 class FoodStockController extends Controller
 {
@@ -29,8 +31,9 @@ class FoodStockController extends Controller
      */
     public function create()
     {
-        $foodlists=FoodPurchase::all();
-        return view('food::Stock.create',compact('foodlists'));
+        $foodlists=FoodSalePurchase::all();
+        $assignbatch=AssignBatch::all();
+        return view('food::Stock.create',compact('foodlists','assignbatch'));
     }
 
     /**
@@ -38,9 +41,16 @@ class FoodStockController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function fooddistribute(Request $request)
     {
-        //
+            $distribute=new FoodDistribute();
+            $distribute->assignshed_id=$request->shed_assign;
+            $distribute->foodlist_id=$request->food_id;
+            $distribute->assign_batch_id=$request->assign_batch;
+            $distribute->distribute=$request->distribute;
+            $distribute->note=$request->note;
+            $distribute->save();
+            return redirect()->back();
     }
 
     /**

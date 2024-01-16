@@ -32,4 +32,7 @@ class FoodSalePurchase extends Model
     public function livestockpurchase(){
         return $this->belongsTo(LivestockPurchase::class);
     }
+    public function assignbatch(){
+        return $this->belongsTo(AssignBatch::class);
+    }
 }
