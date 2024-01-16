@@ -10,7 +10,7 @@ class ProductionStock extends Model
 {
     use HasFactory;
 
-    protected $fillable = [];
+    protected $fillable = ['aasignproduct_id','production_quantity','date','description'];
 
     /**z
      * Create a new factory instance for the model.
@@ -29,4 +29,8 @@ class ProductionStock extends Model
     {
         return $this->belongsTo(ShedAssign::class);
     }
+      public function assignproduct()
+      {
+        return $this->belongsTo(AssignProduct::class);
+      }
 }

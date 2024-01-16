@@ -32,6 +32,6 @@ class AssignProduct extends Model
     }
     public function productionstock()
     {
-        return $this->hasOne(ProductionStock::class);
+        return $this->hasMany(ProductionStock::class);
     }
 }

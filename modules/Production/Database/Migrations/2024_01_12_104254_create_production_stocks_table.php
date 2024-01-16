@@ -15,8 +15,7 @@ class CreateProductionStocksTable extends Migration
     {
         Schema::create('production_stocks', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->foreignId('product_id')->constrained('products')->cascadeOnDelete();
-            $table->foreignId('shedassign_id')->constrained('assign_sheds')->cascadeOnDelete();
+            $table->foreignId('assignproduct_id')->constrained('assign_products')->cascadeOnDelete();
             $table->string('production_quantity');
             $table->string('date');
             $table->text('description');

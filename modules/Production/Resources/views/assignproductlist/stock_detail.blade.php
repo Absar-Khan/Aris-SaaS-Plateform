@@ -34,15 +34,18 @@
                             </tr>
                         </thead>
                         <tbody>
+
                             <tr>
-                                <td>{{ $product->product->name }}</td>
-                                <td>{{ $product->product->productioncategory->name }}</td>
-                                <td>{{ $product->shedassign->shed->title }}</td>
-                                <td>{{ $product->shedassign->batch_title }}</td>
-                                <td>{{ $product->product->unit->name }}</td>
-                                <td>{{ $product->product->selling_price }}</td>
-                                <td>{{ $product->product->description }}</td>
+                                <td>{{ $stock->assignproduct->product->name }}</td>
+                                <td>{{ $stock->assignproduct->product->productioncategory->name }}</td>
+                                <td>{{ $stock->assignproduct->shedassign->shed->title }}</td>
+                                <td>{{ $stock->assignproduct->shedassign->batch_title }}</td>
+                                <td>{{ $stock->assignproduct->product->unit->name }}</td>
+                                <td>{{ $stock->assignproduct->product->selling_price }}</td>
+                                <td>{{ $stock->assignproduct->product->description }}</td>
                             </tr>
+
+
                         </tbody>
                     </table>
                 </div>
@@ -54,9 +57,7 @@
         <div class="card shadow">
             <div class="card-header border-0">
                 <div class="row align-items-center">
-                    <div class="col-4">
-                        <h3 class="mb-0">product List</h3>
-                    </div>
+
                 </div>
             </div>
 
@@ -74,24 +75,32 @@
                     </thead>
                     <tbody>
 
+                        <tr>
+                          @if(!empty($stock->production_quantity))
 
-                            <tr>
-                                <td>--</td>
-                                <td>--</td>
-                                <td>--</td>
-                                <td>--</td>
-                                <td>--</td>
+                                <td>{{$stock->date}}</td>
+                                <td>{{$stock->assignproduct->shedassign->shed->title}}</td>
+                                <td>{{$stock->assignproduct->shedassign->batch_title}}</td>
+                                <td>{{$stock->production_quantity}}</td>
+                                <td>{{$stock->description}}</td>
                                 <td>
                                     <a class="btn btn-warning btn-sm"
                                         href="#">Edit</a>
                                     <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
-                                        data-bs-target="#confirmDeleteModal_">Delete</a>
+                                        data-bs-target="#confirmDeleteModal_{{$stock->id}}">Delete</a>
                                 </td>
+                                @else
+                                <td>
+                                    <p class="text-center">No data availabe in table</p>
+                                </td>
+
+                            @endif
                             </tr>
-                            <div class="modal fade" id="confirmDeleteModal_" tabindex="-1"
+
+                            <div class="modal fade" id="confirmDeleteModal_{{$stock->id}}" tabindex="-1"
                                 aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
                                 <div class="modal-dialog">
-                                    <form action="#" method="POST">
+                                    <form action="{{route('productionlist.deletedetail',$stock->id)}}" method="POST">
                                         @csrf
                                         @method('DELETE')
                                         <div class="modal-content">

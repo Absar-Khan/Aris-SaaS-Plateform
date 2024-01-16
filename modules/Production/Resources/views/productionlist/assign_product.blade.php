@@ -87,7 +87,7 @@
     $('#shed').on('change', function() {
         var shedId = $(this).val();
         $.ajax({
-            url: '/production/fetch-batch-titles',
+            url: '/reproduction/fetch-batch-titles',
             method: 'POST',
             data: {
                 shed_id: shedId,
