@@ -144,13 +144,13 @@
                                     @foreach ($shed_assigns as $shed_assign)
                                         <tr>
                                             <td>{{ $shed_assign->id }}</td>
-                                            <td>{!! '<strong>' . $shed_assign->batch_no . ':</strong>' . $shed_assign->shed->title !!}</td>
-                                            <td>{{ $shed_assign->assigned_quantity }}</td>
-                                            <td>{{ $shed_assign->sale_quantity }}</td>
-                                            <td>{{ $shed_assign->death_quantity }}</td>
-                                            <td>{{ $shed_assign->instock_quantity }}</td>
+                                            <td>{!! '<strong>' . $shed_assign->shed->sh_no . ':</strong>' . $shed_assign->shed->title !!}</td>
+                                            <td>{{ $shed_assign->total_assigned_quantity }}</td>
+                                            <td>{{ $shed_assign->total_sale_quantity }}</td>
+                                            <td>{{ $shed_assign->total_death_quantity }}</td>
+                                            <td>{{ $shed_assign->total_instock_quantity }}</td>
                                             <td class="table_text_middle ">
-                                                <span class="button bg-success-light">{{ $shed_assign->batch_no }}</span>
+                                                <span class="button bg-success-light">{{ $shed_assign->shed_count }}</span>
                                             </td>
 
                                             <td>
@@ -243,8 +243,8 @@
     </div>
 
     <!-- Livestock Modal -->
-    <div class="modal fade" id="livestockEditModal" tabindex="-1" role="dialog"
-        aria-labelledby="livestockEditModalLabel" aria-hidden="true">
+    <div class="modal fade" id="livestockEditModal" tabindex="-1" role="dialog" aria-labelledby="livestockEditModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">

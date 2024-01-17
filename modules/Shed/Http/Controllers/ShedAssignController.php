@@ -71,8 +71,6 @@ class ShedAssignController extends Controller
         $assignDate = $request->input('assign_date');
         $description = $request->input('lsh_description');
 
-        $inStockQuantity = $request->input('total_quantity') - $assignedQuantity;
-
 
         // Create a new ShedAssign instance
         $shedAssign = new ShedAssign([
@@ -80,7 +78,7 @@ class ShedAssignController extends Controller
             'livestock_variant_id' => $livestockVariantId,
             'shed_id' => $shedId,
             'assigned_quantity' => $assignedQuantity,
-            'instock_quantity' => $inStockQuantity,
+            'instock_quantity' => $assignedQuantity,
             'batch_title' => $batchTitle,
             'batch_no' => $batchNo,
             'assigned_date' => $assignDate,
