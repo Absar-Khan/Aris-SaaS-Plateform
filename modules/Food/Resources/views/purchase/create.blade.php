@@ -42,10 +42,10 @@
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $supplier->created_at }}</td>
-                                    <td>{{ $supplier->supplier->name }}</td>
+                                    <td>{{ $supplier->supplier?->name }}</td>
                                     <td>
-                                        <a href="{{ route('purchase.invoice', $supplier->id) }}"><button
-                                                class="btn btn-success">Invoice</button></a>
+                                        <a href="{{ route('purchase.invoice', $supplier->supplier_id) }}"><button
+                                                 class="btn btn-success">Invoice</button></a>
                                         <a href="{{ route('purchase.edit', $supplier->id) }}"><button
                                                 class="btn btn-secondary">Edit</button></a>
                                         <button class="btn btn-danger" data-toggle="modal"

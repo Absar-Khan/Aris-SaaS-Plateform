@@ -16,7 +16,7 @@ class CreateFoodSalePurchasesTable extends Migration
         Schema::create('food_sale_purchases', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->foreignId('foodlist_id')->constrained('food_lists')->cascadeOnDelete();
-            $table->foreignId('supplier_id')->nullable();
+            $table->foreignId('supplier_id')->constrained('suppliers')->cascadeOnDelete();
             $table->string('purchase_date')->nullable();
             $table->string('note')->nullable();
             $table->string('unit_price');

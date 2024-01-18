@@ -37,30 +37,35 @@
                                         <p><strong>Phone:</strong>{{$staff->phone}}</p>
                                         <p><strong>Address:</strong>{{$staff->address}}</p>
                                     </div>
-<div class="col-3 offset-md-1">
-                                    <ul class="social__icon">
-                                        <li class="icon">
-                                            <span><i class="fas fa-money-bill"></i></span>
-                                        </li>
-                                    </ul>
-                                    <div>
-                                        <p>Total Payment Amount</p>
-                                        <!-- You can dynamically replace the amount below with your actual payment amount -->
-                                        <h3>UGX{{ $total }}</h3>
+                                    <div class="col-xl-3 col-lg-6 mt-2">
+                                        <div class="card card-stats mb-4 mb-xl-0 ">
+                                            <div class="card-body">
+                                                <div class="row text-center">
+                                                    <div class="col">
+                                                        <h5 class="card-title text-uppercase text-muted mb-0">Total Paiment Amount</h5>
+                                                        <span class="h2 font-weight-bold mb-0">$ {{ $total }}</span>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
                                     </div>
-</div>
-<div class="col-2 offset-md-1">
-    <ul class="social__icon">
-        <li class="icon">
-            <span><i class="fas fa-money-bill"></i></span>
-        </li>
-    </ul>
-    <div>
-        <p>Payment Count</p>
-        <!-- You can dynamically replace the amount below with your actual payment amount -->
-        <h3>UGX {{ $count }}</h3>
-    </div>
-</div>
+                                    <div class="col-xl-3 col-lg-6 mt-2">
+                                        <div class="card card-stats mb-4 mb-xl-0 ">
+                                            <div class="card-body">
+                                                <div class="row text-center">
+                                                    <div class="col">
+                                                        <h5 class="card-title text-uppercase text-muted mb-0">Total Payment Count</h5>
+                                                        <span class="h2 font-weight-bold mb-0">$ {{ $count }}</span>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
                                       </div>
                                     </div>
 

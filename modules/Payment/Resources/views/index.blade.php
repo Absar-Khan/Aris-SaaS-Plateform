@@ -19,22 +19,60 @@
                         <div class="col-12">
                             <h3 class="mb-0">Supplier Payment List</h3>
                         </div>
-                        <div class="col-4 mt-4">
-                            <h2>Total Payable Amount</h2>
-                            <h2 class="ml-5">{{ isset($totalamount) ? '$ ' . $totalamount : $totalamount }}
-                            </h2>
-                        </div>
-                        <div class="col-4 mt-4" >
-                            <h2>Total Paid Amount</h2>
-                            <h2 class="ml-5">{{ isset($totalamount) ? '$ ' . $totalamount : $totalamount }}
-                            </h2>
-                        </div>
-                        <div class="col-4 mt-4">
-                            <h2>Total Due Amount</h2>
-                            <h2 class="ml-5">{{ isset($dueamount) ? '$ ' . $dueamount : $dueamount }}
-                            </h2>
-                        </div>
+                        <div class="col-xl-4 col-lg-6 mt-2">
+                            <div class="card card-stats mb-4 mb-xl-0">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            <h5 class="card-title text-uppercase text-muted mb-0">Total Payable Amount</h5>
+                                            <span class="h2 font-weight-bold mb-0">{{ isset($totalamount) ? '$ ' . $totalamount : $totalamount }}</span>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
+                                                <i class="fas fa-shopping-basket"></i>
+                                            </div>
+                                        </div>
+                                    </div>
 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 col-lg-6 mt-2">
+                            <div class="card card-stats mb-4 mb-xl-0">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            <h5 class="card-title text-uppercase text-muted mb-0">Total Paid Amount</h5>
+                                            <span class="h2 font-weight-bold mb-0">{{ isset($totalamount) ? '$ ' . $totalamount : $totalamount }}</span>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
+                                                <i class="fas fa-shopping-basket"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 col-lg-6 mt-2">
+                            <div class="card card-stats mb-4 mb-xl-0">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            <h5 class="card-title text-uppercase text-muted mb-0">Total Due Amount</h5>
+                                            <span class="h2 font-weight-bold mb-0">{{ isset($dueamount) ? '$ ' . $dueamount : $dueamount }}</span>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
+                                                <i class="fas fa-shopping-basket"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 

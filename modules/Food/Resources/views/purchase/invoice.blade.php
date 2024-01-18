@@ -85,11 +85,11 @@
     						<tbody>
     							<!-- foreach ($order->lineItems as $line) or some such thing here -->
     							<tr>
-    								<td>{{ $foodpurchase->foodlist->name }}</td>
-    								<td class="text-center">{{ $foodpurchase->unit_price }}</td>
-    								<td class="text-center">{{ $foodpurchase->quantity }}</td>
-    								<td class="text-right">{{ $foodpurchase->discount }}</td>
-    								<td class="text-right">{{ $foodpurchase->total }}</td>
+    								<td>{{ $foodpurchase?->foodlist->name }}</td>
+    								<td class="text-center">{{ $foodpurchase?->unit_price }}</td>
+    	 							<td class="text-center">{{ $foodpurchase?->quantity }}</td>
+    								<td class="text-right">{{ $foodpurchase?->discount }}</td>
+    								<td class="text-right">{{ $foodpurchase?->total }}</td>
     							</tr>
     						</tbody>
     					</table>
