@@ -17,17 +17,24 @@ Route::group([
     'middleware' => ['web','impersonate'],
     'namespace' => 'Modules\Shed\Http\Controllers'
 ], function () {
-    Route::prefix('shed')->group(function() {
-        Route::get('/', 'ShedController@index')->name('shed.index');
-        Route::post('/store', 'ShedController@store')->name('shed.store');
-        Route::delete('/destroy/{id}', 'ShedController@destroy')->name('shed.destroy');
-        Route::post('/update/{id}', 'ShedController@update')->name('shed.update');
+    Route::prefix('shed')->name('shed.')->group(function() {
+        Route::get('/', 'ShedController@index')->name('index');
+        Route::post('/store', 'ShedController@store')->name('store');
+        Route::delete('/destroy/{id}', 'ShedController@destroy')->name('destroy');
+        Route::post('/update/{id}', 'ShedController@update')->name('update');
 
         // Assign shed
-        Route::prefix('assign')->group(function() {
-            Route::get('', 'ShedAssignController@index')->name('shed.assign.index');
+        Route::prefix('assign')->name('assign.')->group(function() {
+            Route::get('', 'ShedAssignController@index')->name('index');
             Route::get('/get-next-batch-number/{shedId}', 'ShedAssignController@getNextBatchNumber');
-            Route::post('/livestock-to-shed/{id}', 'ShedAssignController@store')->name('shed.assign.store');
+            Route::post('/livestock-to-shed/{id}', 'ShedAssignController@store')->name('store');
+            Route::get('/all', 'ShedAssignController@AssignShedData')->name('all');
+            Route::delete('/destroy/{id}', 'ShedAssignController@destroy')->name('destroy');
+        });
+
+        Route::prefix('death')->name('death.')->group(function() {
+            Route::get('', 'ShedDeathController@index')->name('index');
+            Route::get('/show/{id}', 'ShedDeathController@show')->name('show');
         });
     });
 });

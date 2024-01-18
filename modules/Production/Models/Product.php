@@ -38,4 +38,8 @@ class Product extends Model
     {
         return $this->hasMany(ProductSalePurchase::class);
     }
+    public function productionstock()
+    {
+        return $this->hasMany(ProductionStock::class);
+    }
 }

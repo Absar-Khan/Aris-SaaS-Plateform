@@ -5,14 +5,17 @@ namespace Modules\Production\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Client\Models\Client;
 use Modules\Production\Models\AssignProduct;
 use Modules\Production\Models\Product;
 use Modules\Production\Models\ProductionCategory;
+use Modules\Production\Models\ProductionStock;
 use Modules\Production\Models\ProductSalePurchase;
 use Modules\Setting\Models\Unit;
 use Modules\Shed\Models\Shed;
 use Modules\Shed\Models\ShedAssign;
+use PhpParser\Node\Expr\Assign;
 
 class ProductionListController extends Controller
 {
@@ -26,9 +29,10 @@ class ProductionListController extends Controller
     }
     public function AllList()
     {
-        $assign=AssignProduct::with('shedassign', 'shedassign.shed')->get();
+        // $assign=AssignProduct::with('product','shedassign.shed')->get();
         $product=Product::all();
-        return view('production::productionlist.all_productionlist',compact('product','assign'));
+        $stock=ProductionStock::all();
+        return view('production::productionlist.all_productionlist',compact('product','stock'));
     }
 
     /**
@@ -295,5 +299,46 @@ public function finalUpdate(Request $request,$id)
         return response()->json(['success' => false, 'message' => 'Error updating record: ' . $e->getMessage()]);
     }
 }
+Public function CreateStock()
+{
+    return view('production::assignproductlist.create_stock');
+}
 
+public function AddStock(Request $request)
+{
+    $request->validate([
+        'production_quantity'=>'required|numeric',
+        'date'=>'required|date',
+        'description'=>'required|string'
+    ]);
+   $stock=new ProductionStock;
+   $stock->assignproduct_id=$request->assignproduct_id;
+   $stock->production_quantity=$request->production_quantity;
+   $stock->date=$request->date;
+   $stock->description=$request->description;
+   $stock->save();
+   $notification=array(
+             'message'=>'Stock Record Added Successfuly ',
+             'alert-type'=>'success'
+   );
+   return back()->with($notification);
+}
+
+public function StockDetail($id)
+{
+
+  $stock=ProductionStock::find($id);
+ return view('production::assignproductlist.stock_detail',compact('stock'));
+}
+public function DeleteStockDetail($id)
+{
+    $stock=ProductionStock::find($id);
+    // $stock->update(['production_quantity'=>'']);
+    $stock->delete();
+    $notification=array(
+                'message'=>'Stock detail deleted successfuly..!',
+                'alert-type'=>'danger'
+    );
+    return back()->with($notification);
+}
 }

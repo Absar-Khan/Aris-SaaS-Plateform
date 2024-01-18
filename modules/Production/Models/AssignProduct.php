@@ -30,4 +30,8 @@ class AssignProduct extends Model
     {
         return $this->belongsTo(ShedAssign::class);
     }
+    public function productionstock()
+    {
+        return $this->hasMany(ProductionStock::class);
+    }
 }

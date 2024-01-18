@@ -53,7 +53,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{route('staff.report')}}">
+                    <a class="nav-link" href="{{route('shed.death.index')}}">
                         <i class="fa fa-arrow-right"></i> Death List
                     </a>
                 </li>
@@ -124,7 +124,7 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">
+                    <a class="nav-link" href="{{route('reproduction.index')}}">
                         <i class="fa fa-arrow-right"></i>Reproduction List
                     </a>
                 </li>
