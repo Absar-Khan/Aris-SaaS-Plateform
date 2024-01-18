@@ -20,9 +20,12 @@ class FoodStockController extends Controller
     {
         return view('food::index');
     }
-    public function view()
+    public function view($id)
     {
-        return view('food::stock.distributedreport');
+        $food=FoodSalePurchase::find($id);
+        $distribute=FoodDistribute::where('foodlist_id',$id)->sum('distribute');
+        $fooddistribute=FoodDistribute::where('assign_batch_id',$id)->get();
+        return view('food::stock.distributedreport',compact('food','distribute','fooddistribute'));
     }
 
     /**
@@ -81,7 +84,11 @@ class FoodStockController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $data=FoodDistribute::find($id);
+        $data->distribute=$request->distribute;
+        $data->note=$request->note;
+        $data->save();
+        return redirect()->back()->with('success','Data successfully Updated!');
     }
 
     /**
@@ -91,6 +98,7 @@ class FoodStockController extends Controller
      */
     public function destroy($id)
     {
-        //
+        FoodDistribute::destroy($id);
+        return redirect()->back()->with('success','Data Deleted Successfully!');
     }
 }

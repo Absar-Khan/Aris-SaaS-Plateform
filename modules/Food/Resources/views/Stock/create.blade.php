@@ -43,49 +43,49 @@
                         </thead>
                         <tbody>
                             @forelse($foodlists as $food)
-                                <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $food->foodlist->name }}</td>
-
                                     @forelse($assignbatch as $batches)
-                                        @if($food->foodlist_id==$batches->foodlist_id)
+                                        @if($food->foodlist_id===$batches->foodlist_id)
+                                        <tr>
+                                            <td>{{ $loop->iteration }}</td>
+                                            <td>{{ $food->foodlist?->name }}</td>
                                     <td>{{ $batches->shedassign->shed?->title .'  '.$batches->shedassign?->batch_title }}</td>
                                     <td style="width:30px;">{{ $food?->total }}</td>
-                                    <td>{{ $batches->fooddistribute->distribute }}</td>
+                                    <td>{{ $batches->fooddistribute?->distribute }}</td>
                                     <td style="width:30px;">.....</td>
                                     <td width="30px">.....</td>
                                     {{-- <td>{{ $food->batch }}</td> --}}
                                     <td>
                                         <button type="button" class="btn btn-primary"
                                             style="padding: 5px 10px; font-size: 12px;" data-toggle="modal"
-                                            data-target=".bd-example-modal-lg_{{ $batches->id }}">Distribute Food</button>
-                                        <a href="{{ route('stock.view') }}"><button class="btn btn-secondary"
+                                            data-target=".bd-example-modal-lg_{{ $food->id }}">Distribute Food</button>
+                                        <a href="{{ route('stock.view',$food->id) }}"><button class="btn btn-secondary"
                                                 style="padding: 5px 10px; font-size: 12px;">Distribute Reports</button></a>
-                                        <button class="btn btn-success" style="padding: 5px 10px; font-size: 12px;">Wasted
-                                            Food</button>
-                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;">Wasted
-                                            Reports</button>
+                                                <button class="btn btn-success" data-toggle="modal"
+                                                style="padding: 5px 10px; font-size: 12px;"
+                                                data-target="#BatchFoodModal_{{ $food->id }}">Wasted Food</button>
+                                            <button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px;">Food
+                                                    Details</button>
                                     </td>
-                                </tr>
-
                                 @else
-
-
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $food->foodlist?->name }}</td>
                                 <td style="width:30px;">{{ $food?->total }}</td>
-                                    <td style="width:30px;">{{ $food->fooddistribute->distribute }}</td>
+                                    <td style="width:30px;">{{ $food->fooddistribute?->distribute }}</td>
                                     <td style="width:30px;">.....</td>
                                     <td style="width:30px;">.....</td>
                                     {{-- <td>{{ $food->batch }}</td> --}}
                                     <td>
                                         <button type="button" class="btn btn-primary"
                                             style="padding: 5px 10px; font-size: 12px;" data-toggle="modal"
-                                            data-target=".bd-example-modal-lg_{{ $batches->id }}">Distribute Food</button>
-                                        <a href="{{ route('stock.view') }}"><button class="btn btn-secondary"
+                                            data-target=".bd-example-modal-lg_{{ $food->id }}">Distribute Food</button>
+                                        <a href="{{ route('stock.view',$food->id) }}"><button class="btn btn-secondary"
                                                 style="padding: 5px 10px; font-size: 12px;">Distribute Reports</button></a>
-                                        <button class="btn btn-success" style="padding: 5px 10px; font-size: 12px;">Wasted
-                                            Food</button>
-                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;">Wasted
-                                            Reports</button>
+                                                <button class="btn btn-success" data-toggle="modal"
+                                                style="padding: 5px 10px; font-size: 12px;"
+                                                data-target="#BatchFoodModal_{{ $food->id }}">Wasted Food</button>
+                                                <button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px;">Food
+                                                    Details</button>
                                     </td>
                                 </tr>
                                 @endif
@@ -99,7 +99,6 @@
             </div>
         </div>
     </div>
-
     <footer class="footer">
         <div class="row align-items-center justify-content-xl-between">
         </div>
@@ -109,9 +108,9 @@
     @forelse($foodlists as $food)
  <!-- Large modal -->
  @forelse($assignbatch as $batches)
- @if($food->foodlist_id==$batches->foodlist_id){
+ @if($food->foodlist_id===$batches->foodlist_id){
 
- <div class="modal fade bd-example-modal-lg_{{ $batches->id }}" id="Modal" tabindex="-1" role="dialog"
+ <div class="modal fade bd-example-modal-lg_{{ $food->id }}" id="Modal" tabindex="-1" role="dialog"
     aria-labelledby="myLargeModalLabel" aria-hidden="true">
 
     <div class="modal-dialog modal-lg">
@@ -151,14 +150,13 @@
                             <tr>
                                 <form action="{{ route('stock.distribute') }}" method="post">
                                     @csrf
-                                    <input type="hidden"  name="food_id" value="{{ $food->foodlist->id }}">
-                                    <input type="hidden" name="shed_assign" value="{{ $batches->shedassign->id }}">
+                                    <input type="hidden"  name="food_id" value="{{ $food->foodlist?->id }}">
+                                    <input type="hidden" name="shed_assign" value="{{ $batches->shedassign?->id }}">
                                 <td><input type="text" class="form-control" style="border: none;" value="{{ $batches->shedassign->shed?->title }}"></td>
-                                <td><input type="text" class="form-control" style="border: none;" value="{{ $batches->shedassign->batch_no }}"></td>
-                                <td><input type="text" class="form-control" style="border: none;" value="{{ $batches->demand }}"></td>
+                                <td><input type="text" class="form-control" style="border: none;" value="{{ $batches->shedassign?->batch_no }}"></td>
+                                <td><input type="text" class="form-control" style="border: none;" value="{{ $batches?->demand }}"></td>
                                 <input type="hidden" name="assign_batch" value="{{ $batches->id }}">
                                 <td>
-
                                         <input type="text" class="form-control" name="distribute">
                                 </td>
                                 <td><input type="text" class="form-control" name="note"></td>
@@ -177,6 +175,61 @@
                 </div>
             </div>
             <!-- End of Table section -->
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="BatchFoodModal_{{ $food->id }}" tabindex="-1"
+    role="dialog" aria-labelledby="AddUnitModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="AddUnitModalLabel">Add Food</h5>
+                <button type="button" class="close" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form action="{{ route('batch.create') }}" method="post">
+                    @csrf
+                    <input type="Hidden" name="id" value="{{ $food->id }}">
+                    <div class="row">
+                        <div class="col-6">
+                    <div class="form-group">
+                        <label for="livestockName">Food Name:</label>
+                        <input type="text" class="form-control text-success"
+                            name="name" id="livestockName" readonly
+                            value="{{ $food->foodlist->name }}">
+                            <input type="hidden" class="form-control text-success"
+                            name="id" id="livestockName" readonly
+                            value="{{ $food->foodlist->id }}">
+                    </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label for="livestockName">Quantity:</label>
+                                <input type="text" class="form-control text-success"
+                                    name="name" id="livestockName" readonly
+                                    value="{{ $food->quantity }}">
+                                    <input type="hidden" class="form-control text-success"
+                                    name="id" id="livestockName" readonly
+                                    value="{{ $food->supplier->id }}">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="livestockName">Everyday Demand:</label>
+                        <input type="text" class="form-control" name="wast"
+                            id="livestockName" placeholder="Wasted Quantity">
+                    </div>
+                    <div class="form-group">
+                        <label for="livestockDescription">Description:</label>
+                        <textarea class="form-control" id="livestockDescription" name="description" placeholder="Enter Description"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </form>
+            </div>
         </div>
     </div>
 </div>
@@ -220,7 +273,7 @@
                             <tr>
                                 <td>{{ $batches->shedassign->shed?->title }}</td>
                                 <td>{{ $batches->shedassign?->batch_title }}</td>
-                                <td>{{ $batches->demand }}</td>
+                                <td>{{ $batches?->demand }}</td>
                                 <td>
                                     <form action="" method="post">
                                         <input type="text" class="form-control">
@@ -248,6 +301,48 @@
 @empty
 
 @endforelse
+<div class="modal fade" id="BatchFoodModal_{{ $food->id }}" tabindex="-1"
+    role="dialog" aria-labelledby="AddUnitModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="AddUnitModalLabel">Add Food</h5>
+                <button type="button" class="close" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form action="{{ route('batch.create') }}" method="post">
+                    @csrf
+
+                    <input type="Hidden" name="id" value="{{ $food->id }}">
+                    <div class="form-group">
+                        <label for="livestockName">Food Name:</label>
+                        <input type="text" class="form-control text-success"
+                            name="name" id="livestockName" readonly
+                            value="{{ $food->name }}">
+                            <input type="hidden" class="form-control text-success"
+                            name="id" id="livestockName" readonly
+                            value="{{ $food->id }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="livestockName">Everyday Demand:</label>
+                        <input type="text" class="form-control" name="demand"
+                            id="livestockName" placeholder="Everyday Demand" value="">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="livestockDescription">Description:</label>
+                        <textarea class="form-control" id="livestockDescription" name="description" placeholder="Enter Description"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 @empty
     @endforelse
     {{-- <script>

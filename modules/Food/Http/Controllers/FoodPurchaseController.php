@@ -36,6 +36,7 @@ class FoodPurchaseController extends Controller
     }
     public function view()
     {
+        // dd('test');
         $foodlists=FoodList::all();
         $food=FoodSalePurchase::all();
         $foodsuppliers=Supplier::all();

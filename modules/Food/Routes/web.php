@@ -43,7 +43,7 @@ Route::group([
 
         // Route::get('/invoice/generate/{id}/generate','FoodPurchaseController@downloadinvoice')->name('download');
 
-        Route::post('/add/purchase','FoodPurchaseController@store')->name('store');
+        Route::post('/add/purchase/save','FoodPurchaseController@store')->name('store');
         Route::post('/supplier/purchase','FoodPurchaseController@createsupplier')->name('supplier.store');
         Route::put('/update/purchase/{id}','FoodPurchaseController@update')->name('update');
         Route::Delete('/delete/purchase/{id}','FoodPurchaseController@destroy')->name('delete');
@@ -59,8 +59,11 @@ Route::group([
       });
       Route::prefix('food')->name('stock.')->group(function(){
         Route::get('/stock/create','FoodStockController@create')->name('create');
-        Route::get('/stock/report','FoodStockController@view')->name('view');
+        Route::get('/stock/report/{id}','FoodStockController@view')->name('view');
         Route::post('/distribute', 'FoodStockController@fooddistribute')->name('distribute');
+        Route::post('/wasted', 'FoodStockController@wastedfood')->name('wasted');
+        Route::put('/distribute/update/{id}', 'FoodStockController@update')->name('update');
+        Route::Delete('/delete/{id}','FoodStockController@destroy')->name('delete');
       });
 });
 

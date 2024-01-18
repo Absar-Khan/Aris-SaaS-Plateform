@@ -35,4 +35,7 @@ class FoodSalePurchase extends Model
     public function assignbatch(){
         return $this->belongsTo(AssignBatch::class);
     }
+    public function fooddistribute(){
+        return $this->hasMany(FoodDistribute::class);
+    }
 }

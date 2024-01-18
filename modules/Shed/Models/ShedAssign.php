@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Food\Models\AssignBatch;
 use Modules\Food\Models\FoodDistribute;
+use Modules\Food\Models\FoodList;
 use Modules\Production\Models\AssignProduct;
 
 class ShedAssign extends Model
@@ -39,6 +40,8 @@ class ShedAssign extends Model
     {
         return $this->hasMany(AssignBatch::class);
     }
+public function fooddistribute(){
+    return $this->hasMany(FoodDistribute::class);
+}
 
-   
 }

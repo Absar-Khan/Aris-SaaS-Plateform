@@ -261,26 +261,14 @@
         });
 
 
-        $(document).ready(function() {
-            $.ajax({
-                url: '/livestock-purchase/getPreviousBillNumber',
-                type: 'GET',
-                success: function(data) {
-                    console.log(data);
-                    $('#bill_no').val(data.nextBillNumber);
 
-                },
-                error: function(xhr, status, error) {
-                    console.error(xhr.responseText);
-                }
-            });
 
 
             $('#finalFoodPurchaseForm button[type="button"]').click(function() {
                 var formData = new FormData(document.getElementById('finalFoodPurchaseForm'));
 
                 $.ajax({
-                    url: '{{ route('food.update') }}',
+                    url: '/update/purchase/'+id,
                     type: 'POST',
                     data: formData,
                     headers: {
@@ -306,5 +294,4 @@
                 });
 
             });
-        });
     </script>

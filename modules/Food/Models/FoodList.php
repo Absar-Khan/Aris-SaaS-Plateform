@@ -39,6 +39,6 @@ class FoodList extends Model
         return $this->belongsTo(Unit::class);
     }
     public function fooddistribute(){
-        return $this->belongsTo(FoodDistribute::class);
+        return $this->hasMany(FoodDistribute::class);
     }
 }
