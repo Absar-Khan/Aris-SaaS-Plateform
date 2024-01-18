@@ -141,9 +141,9 @@
                             </thead>
                             <tbody>
                                 @if (isset($shed_assigns))
-                                    @foreach ($shed_assigns as $shed_assign)
+                                    @foreach ($shed_assigns as $index => $shed_assign)
                                         <tr>
-                                            <td>{{ $shed_assign->id }}</td>
+                                            <td>{{ $index + 1 }}</td>
                                             <td>{!! '<strong>' . $shed_assign->shed->sh_no . ':</strong>' . $shed_assign->shed->title !!}</td>
                                             <td>{{ $shed_assign->total_assigned_quantity }}</td>
                                             <td>{{ $shed_assign->total_sale_quantity }}</td>
@@ -154,8 +154,8 @@
                                             </td>
 
                                             <td>
-                                                <a href="{{ route('shed.death.show', $shed_assign->shed_id) }}">
-                                                    <button class="btn btn-info btn-sm">View Details</button>
+                                                <a href="{{ route('shed.death.show', ['sh_id' => $shed_assign->shed_id]) }}">
+                                                    <button class="btn btn-info btn-sm">Death Details</button>
                                                 </a>
 
                                                 <!-- Edit shed_assign Modal -->
@@ -166,7 +166,7 @@
                                                         <div class="modal-content">
                                                             <div class="modal-header">
                                                                 <h5 class="modal-title" id="Editshed_assignModalLabel">
-                                                                    Update shed_assign
+                                                                    Update shed assign
                                                                 </h5>
                                                                 <button type="button" class="close"
                                                                     data-bs-dismiss="modal" aria-label="Close">
