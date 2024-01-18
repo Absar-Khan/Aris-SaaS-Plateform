@@ -68,6 +68,6 @@ public function fooddistribute(){
     public function deaths()
 
     {
-        return $this->hasMany(Death::class);
+        return $this->hasMany(Death::class, 'assign_shed_id','id');
     }
 }

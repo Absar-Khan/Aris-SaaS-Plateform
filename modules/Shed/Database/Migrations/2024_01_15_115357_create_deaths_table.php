@@ -17,6 +17,7 @@ class CreateDeathsTable extends Migration
             $table->bigIncrements('id');
             $table->unsignedBigInteger('assign_shed_id');
             $table->string('quantity');
+            $table->string('date');
             $table->longText('reason')->nullable();
             $table->foreign('assign_shed_id')->references('id')->on('assign_sheds')->onDelete('cascade');
             $table->timestamps();

@@ -19,7 +19,7 @@ class LivestockVariant extends Model
     public function livestock()
 
     {
-        return $this->belongsTo(LiveStockModel::class, 'id','livestock_id');
+        return $this->belongsTo(LiveStockModel::class, 'livestock_id','id');
     }
 
     public function purchased()

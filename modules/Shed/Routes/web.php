@@ -34,7 +34,8 @@ Route::group([
 
         Route::prefix('death')->name('death.')->group(function() {
             Route::get('', 'ShedDeathController@index')->name('index');
-            Route::get('/show/{id}', 'ShedDeathController@show')->name('show');
+            Route::get('/show/{sh_id}', 'ShedDeathController@show')->name('show');
+            Route::post('/store/{id}', 'ShedDeathController@store')->name('store');
         });
     });
 });

@@ -14,6 +14,7 @@ class Death extends Model
     protected $fillable = [
         'assign_shed_id',
         'quantity',
+        'date',
         'reason'
     ];
 
