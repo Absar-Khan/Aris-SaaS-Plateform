@@ -5,6 +5,7 @@ namespace Modules\Shed\Http\Controllers;
 use Illuminate\Http\Request;
 use Modules\Shed\Models\Death;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Log;
 use Modules\Shed\Models\ShedAssign;
 
 class ShedDeathController extends Controller
@@ -70,13 +71,56 @@ class ShedDeathController extends Controller
 
 
     public function update(Request $request, $id)
+
     {
-        //
+        try {
+            $updateDeath = Death::findOrFail($id);
+            $ShedAssignId = $updateDeath->assign_shed_id;
+            $deathQuantity = $request->death_quantity;
+            $prev_deathQuantity = $updateDeath->quantity;
+            $Deathdate = $request->death_date;
+            $Deathreason = $request->death_reason;
+            $differenceQuantity = abs($prev_deathQuantity - $deathQuantity);
+            $ShedAssign = ShedAssign::findOrFail($ShedAssignId);
+
+            $updateDeath->quantity = $deathQuantity;
+            $updateDeath->date = $Deathdate;
+            $updateDeath->reason = $Deathreason;
+            $updateDeath->save();
+
+            // Update ShedAssign quantities
+            if ($prev_deathQuantity < $deathQuantity) {
+                $ShedAssign->increment('death_quantity', $differenceQuantity);
+                $ShedAssign->decrement('instock_quantity', $differenceQuantity);
+            } elseif ($prev_deathQuantity > $deathQuantity) {
+                $ShedAssign->decrement('death_quantity', $differenceQuantity);
+                $ShedAssign->increment('instock_quantity', $differenceQuantity);
+            } else {
+                Log::info('Death quantity remains unchanged for Death ID: ' . $id);
+            }
+
+            return back()->with('message', 'Death Updated Successfully!');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Error: ' . $e->getMessage());
+        }
     }
 
 
     public function destroy($id)
+
     {
-        //
+        try {
+            $destroyDeath = Death::findOrFail($id);
+            $ShedAssignId = $destroyDeath->assign_shed_id;
+            $deathQuantity = $destroyDeath->quantity;
+            $ShedAssign = ShedAssign::findOrFail($ShedAssignId);
+            $destroyDeath->delete();
+            $SubstractDeathQuantity = $ShedAssign->death_quantity - $deathQuantity;
+            $AddAvailableQuantity = $ShedAssign->instock_quantity + $deathQuantity;
+            $ShedAssign->update(['death_quantity' => $SubstractDeathQuantity, 'instock_quantity' => $AddAvailableQuantity]);
+            return back()->with('message', 'Death Deleted Successfully!');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Error: ' . $e->getMessage());
+        }
     }
 }

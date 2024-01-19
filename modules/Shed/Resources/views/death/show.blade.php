@@ -52,7 +52,7 @@
             <div class="col">
                 <!-- Order Cards -->
                 <div class="row">
-                    <div class="col-xl-3 col-lg-6 mb-4">
+                    <div class="col-xl-12 col-lg-12 mb-6">
                         <div class="card card-stats mb-4 mb-xl-0">
                             <div class="card-body">
                                 <div class="row">
@@ -69,7 +69,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-3 col-lg-6 mb-4">
+                    {{-- <div class="col-xl-3 col-lg-6 mb-4">
                         <div class="card card-stats mb-4 mb-xl-0">
                             <div class="card-body">
                                 <div class="row">
@@ -85,26 +85,8 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-xl-3 col-lg-6 mb-4">
-                        <div class="card card-stats mb-4 mb-xl-0">
-                            <div class="card-body">
-                                <div class="row">
-                                    <div class="col">
-                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
-                                        <span class="h2 font-weight-bold mb-0">0</span>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
-                                            <i class="fas fa-shopping-basket"></i>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-lg-6 mb-4">
+                    </div> --}}
+                    {{-- <div class="col-xl-3 col-lg-6 mb-4">
                         <div class="card card-stats mb-4 mb-xl-0">
                             <div class="card-body">
                                 <div class="row">
@@ -121,7 +103,25 @@
 
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
+                    {{-- <div class="col-xl-3 col-lg-6 mb-4">
+                        <div class="card card-stats mb-4 mb-xl-0">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col">
+                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
+                                        <span class="h2 font-weight-bold mb-0">0</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
+                                            <i class="fas fa-shopping-basket"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div> --}}
                 </div>
             </div>
         </div>
@@ -165,28 +165,66 @@
                                             <td>{{ $death->instock_quantity }}</td>
                                             <td>
                                                 @if ($death->deaths)
-                                                @foreach ($death->deaths as $shed_death)
-                                                <div class="row">
-                                                    <div class="col-md-8">
-                                                        <p class="button bg-danger-light mb-0">
-                                                            {{ $shed_death->date }}</p>
-                                                    </div>
-                                                    <div class="col-md-3" style="margin-left: -23px;">
-                                                        <p class="button bg-info-light mb-0">
-                                                            {{ $shed_death->date }}</p>
-                                                    </div>
-                                                </div>
-                                                <button class="btn btn-warning btn-sm btn-edit"
-                                                    data-id="{{ $shed_death->id }}"><i
-                                                        class="fas fa-edit"></i>Edit</button>
-                                                <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
-                                                    data-bs-target="#confirmDeleteModal_{{ $shed_death->id }}"><i
-                                                        class="fas fa-trash"></i>Delete</a>
-                                                <br>
-                                                <div class="bg-primary-light">
-                                                    <strong>Note</strong>: {{ $shed_death->reason }}
-                                                </div>
-                                                @endforeach
+                                                    @foreach ($death->deaths as $shed_death)
+                                                        <div class="row">
+                                                            <div class="col-md-8">
+                                                                <p class="button bg-danger-light mb-0">
+                                                                    {{ $shed_death->date }}</p>
+                                                            </div>
+                                                            <div class="col-md-3" style="margin-left: -23px;">
+                                                                <p class="button bg-info-light mb-0">
+                                                                    {{ $shed_death->quantity }}</p>
+                                                            </div>
+                                                        </div>
+                                                        <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
+                                                            data-bs-target="#editDeathModal_{{ $death->id }}_{{ $shed_death->id }}"><i
+                                                                class="fas fa-edit"></i>Edit</button>
+
+
+
+                                                        <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
+                                                            data-bs-target="#confirmDeleteModal_{{ $shed_death->id }}"><i
+                                                                class="fas fa-trash"></i>Delete</a>
+
+                                                        <div class="modal fade"
+                                                            id="confirmDeleteModal_{{ $shed_death->id }}" tabindex="-1"
+                                                            aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+                                                            <div class="modal-dialog">
+                                                                <form
+                                                                    action="{{ route('shed.death.destroy', $shed_death->id) }}"
+                                                                    method="POST">
+                                                                    @csrf
+                                                                    @method('DELETE')
+                                                                    <div class="modal-content">
+                                                                        <div class="modal-header">
+                                                                            <h5 class="modal-title"
+                                                                                id="confirmDeleteModalLabel">
+                                                                                Confirm Delete
+                                                                            </h5>
+                                                                            <button type="button" class="close"
+                                                                                data-bs-dismiss="modal" aria-label="Close">
+                                                                                <span aria-hidden="true">&times;</span>
+                                                                            </button>
+                                                                        </div>
+                                                                        <div class="modal-body">
+                                                                            Are you sure you want to delete this
+                                                                            data?
+                                                                        </div>
+                                                                        <div class="modal-footer">
+                                                                            <button type="button" class="btn btn-secondary"
+                                                                                data-bs-dismiss="modal">Cancel</button>
+                                                                            <button type="submit"
+                                                                                class="btn btn-danger">Delete</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                        <br>
+                                                        <div class="bg-primary-light">
+                                                            <strong>Note</strong>: {{ $shed_death->reason }}
+                                                        </div>
+                                                    @endforeach
                                                 @endif
                                             </td>
 
@@ -195,39 +233,6 @@
                                                     data-bs-target="#AddDeathModal_{{ $death->id }}"><i
                                                         class="fas fa-plus-circle"></i>Add New Death</a>
                                             </td>
-
-                                            <div class="modal fade" id="confirmDeleteModal_{{ $death->id }}"
-                                                tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
-                                                <div class="modal-dialog">
-                                                    <form action="{{ route('live-stock.destroy', $death->id) }}"
-                                                        method="POST">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <div class="modal-content">
-                                                            <div class="modal-header">
-                                                                <h5 class="modal-title" id="confirmDeleteModalLabel">
-                                                                    Confirm Delete
-                                                                </h5>
-                                                                <button type="button" class="close"
-                                                                    data-bs-dismiss="modal" aria-label="Close">
-                                                                    <span aria-hidden="true">&times;</span>
-                                                                </button>
-                                                            </div>
-                                                            <div class="modal-body">
-                                                                Are you sure you want to delete this
-                                                                data?
-                                                            </div>
-                                                            <div class="modal-footer">
-                                                                <button type="button" class="btn btn-secondary"
-                                                                    data-bs-dismiss="modal">Cancel</button>
-                                                                <button type="submit"
-                                                                    class="btn btn-danger">Delete</button>
-                                                            </div>
-                                                        </div>
-                                                    </form>
-                                                </div>
-                                            </div>
-
                                         </tr>
                                     @endforeach
                                 @endif
@@ -235,6 +240,9 @@
                             </tbody>
                         </table>
                     </div>
+
+                    {{-- Add Model --}}
+
                     @foreach ($deaths as $index => $death)
                         <div class="modal fade" id="AddDeathModal_{{ $death->id }}" tabindex="-1" role="dialog"
                             aria-labelledby="AddDeathModalLabel" aria-hidden="true">
@@ -243,7 +251,7 @@
                                     <div class="modal-header bg-info">
                                         <div class="col-8">
                                             <h4 class="modal-title"><strong><i class="fas fa-plus-circle"></i>
-                                                    Assign to Shed</strong></h4>
+                                                    Add Death</strong></h4>
                                         </div>
                                         <div class="col-4 text-right">
                                             <button type="button" class="close" data-bs-dismiss="modal"
@@ -303,11 +311,8 @@
                                                     <div class="mb-3 d-flex flex-column align-items-start">
                                                         <label class="form-label">Death Quantity:</label>
                                                         <td>
-                                                            <input
-                                                                class="form-control"
-                                                                type="number"
-                                                                name="death_quantity"
-                                                                id="death_quantity"
+                                                            <input class="form-control" type="number"
+                                                                name="death_quantity" id="death_quantity"
                                                                 data-available-quantity={{ $death->instock_quantity }}>
                                                         </td>
                                                     </div>
@@ -337,117 +342,113 @@
                                 </div>
                             </div>
                         </div>
+
+                        {{-- Edit Model --}}
+
+                        @foreach ($death->deaths as $shed_death)
+                            <div class="modal fade" id="editDeathModal_{{ $death->id }}_{{ $shed_death->id }}"
+                                tabindex="-1" role="dialog" aria-labelledby="AddDeathModalLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-scrollable" style="width:1250px;" role="document">
+                                    <div class="modal-content" style="width:750px;">
+                                        <div class="modal-header bg-info">
+                                            <div class="col-8">
+                                                <h4 class="modal-title"><strong><i class="fas fa-plus-circle"></i>
+                                                        Edit Death</strong></h4>
+                                            </div>
+                                            <div class="col-4 text-right">
+                                                <button type="button" class="close" data-bs-dismiss="modal"
+                                                    aria-hidden="true">×</button>
+                                            </div>
+                                        </div>
+
+                                        <form action="{{ route('shed.death.update', $shed_death->id) }}" method="post">
+                                            @csrf
+
+                                            <div class="modal-body">
+                                                <table class="table table-bordered table-hover table-sm">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td width="50%">Shed No. & Title: </td>
+                                                            <td id="livestock_name" width="50%">
+                                                                {!! '<strong>' . $shed_death->shed_assign->shed->sh_no . ':</strong>' . $shed_death->shed_assign->shed->title !!}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Batch Number:</td>
+                                                            <td id="livestock_type">
+                                                                {{ $shed_death->shed_assign->batch_no }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Livestock Name:</td>
+                                                            <td id="livestock_quantity_value">
+                                                                {{ $shed_death->shed_assign->variant->livestock->name }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Livestock Variant:
+                                                            </td>
+                                                            <td id="available_quantity">
+                                                                {{ $shed_death->shed_assign->variant->title }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Total Quantity (Pcs):
+                                                            </td>
+                                                            <td id="available_quantity">
+                                                                {{ $shed_death->shed_assign->assigned_quantity }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td> Available Quantity (Pcs):
+                                                            </td>
+                                                            <td id="available_quantity">
+                                                                {{ $shed_death->shed_assign->instock_quantity }}
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <div class="row mt-3">
+                                                    <div class="col-md-6">
+                                                        <div class="mb-3 d-flex flex-column align-items-start">
+                                                            <label class="form-label">Death Quantity:</label>
+                                                            <td>
+                                                                <input class="form-control" type="number"
+                                                                    name="death_quantity" id="death_quantity"
+                                                                    value="{{ $shed_death->quantity }}"
+                                                                    data-available-quantity={{ $shed_death->shed_assign->instock_quantity }}>
+                                                            </td>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6">
+                                                        <div class="mb-3 d-flex flex-column align-items-start">
+                                                            <label class="form-label">Death Date:</label>
+                                                            <input class="form-control" type="date" name="death_date"
+                                                                id="death_date"
+                                                                value="{{ $shed_death->date ?? now()->format('Y-m-d') }}">
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group mt-3">
+                                                    <label for="exampleInputEmail1">Description:</label>
+                                                    <textarea name="death_reason" class="form-control" id="" rows="5" placeholder="Enter Death Reason"
+                                                        style="height: auto !important;">{{ $shed_death->reason }}</textarea>
+                                                </div>
+                                            </div>
+                                            <div class="form-group mt-2 mr-3 text-right">
+                                                <button type="submit" class="btn btn-primary">Submit</button>
+                                            </div>
+
+                                        </form>
+
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
                     @endforeach
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- Livestock Modal -->
-    <div class="modal fade" id="livestockModal" tabindex="-1" role="dialog" aria-labelledby="livestockModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="livestockModalLabel">Add new Livestock</h5>
-                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form action="{{ route('live-stock.store') }}" method="post">
-                        @csrf
-                        <div class="form-group">
-                            <label for="livestockName">Name:</label>
-                            <input type="text" class="form-control" name="name" id="livestockName"
-                                placeholder="Enter Name">
-                        </div>
-                        <div class="form-group">
-                            <label for="livestockDescription">Description:</label>
-                            <textarea class="form-control" id="livestockDescription" name="description" placeholder="Enter Description"></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Add Livestock</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Livestock Modal -->
-    <div class="modal fade" id="livestockEditModal" tabindex="-1" role="dialog"
-        aria-labelledby="livestockEditModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="livestockEditModalLabel">Edit Livestock</h5>
-                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form id="editLivestockForm" action="{{ route('live-stock.update') }}" method="post">
-                        @csrf
-                        @method('PUT')
-
-                        <input type="hidden" name="id" id="livestockEditId">
-
-                        <div class="form-group">
-                            <label for="livestockEditName">Name:</label>
-                            <input type="text" class="form-control" name="name" id="livestockEditName"
-                                placeholder="Enter Name">
-                        </div>
-                        <div class="form-group">
-                            <label for="livestockEditDescription">Description:</label>
-                            <textarea class="form-control" id="livestockEditDescription" name="description" placeholder="Enter Description"></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Update Livestock</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Variant Modal -->
-    <div class="modal fade" id="variantModal" tabindex="-1" role="dialog" aria-labelledby="variantModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="variantModalLabel">Edit Livestock</h5>
-                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form id="editLivestockForm" action="{{ route('livestock-variant.save') }}" method="post">
-                        @csrf
-                        @method('PUT')
-
-                        <input type="hidden" name="id" id="livestockVariantId">
-                        <div class="col-xs-12">
-                            <table class="table table-striped table-hover table-bordered">
-                                <tbody>
-                                    <tr>
-                                        <td width="50%">Livestock Name: </td>
-                                        <td width="50%">
-                                            <input type="text" class="form-control" name="name"
-                                                id="livestockVariantName" readonly>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="livestockEditName">Title:</label>
-                            <input type="text" class="form-control" name="title" placeholder="Enter Title">
-                        </div>
-                        <div class="form-group">
-                            <label for="livestockEditDescription">Description:</label>
-                            <textarea class="form-control" name="description" placeholder="Enter Description"></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Save Variant</button>
-                    </form>
                 </div>
             </div>
         </div>
@@ -490,6 +491,5 @@
                 });
             });
         });
-
     </script>
 @endpush

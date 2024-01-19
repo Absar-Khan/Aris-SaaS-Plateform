@@ -36,6 +36,8 @@ Route::group([
             Route::get('', 'ShedDeathController@index')->name('index');
             Route::get('/show/{sh_id}', 'ShedDeathController@show')->name('show');
             Route::post('/store/{id}', 'ShedDeathController@store')->name('store');
+            Route::delete('/destroy/{id}', 'ShedDeathController@destroy')->name('destroy');
+            Route::post('/update/{id}', 'ShedDeathController@update')->name('update');
         });
     });
 });
