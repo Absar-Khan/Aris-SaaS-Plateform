@@ -42,91 +42,142 @@
     .swal2-container {
         z-index: 100005 !important;
     }
+
+    .card-body {
+        padding: 0.5rem !important;
+    }
+
+    .bg-warning-light {
+        color: #856404;
+        background-color: #fff3cd;
+        border-color: #ffeeba;
+    }
+
+    .bg-primary-light {
+        color: #004085 !important;
+        background-color: #cce5ff !important;
+        border-color: #b8daff !important;
+    }
+
+    .bg-success-light {
+        color: #05ff2f !important;
+        background-color: #cce5ff !important;
+        border-color: #b8daff !important;
+    }
 </style>
 
 @section('content')
-    <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
-    </div>
+    <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8"></div>
+
     <div class="container-fluid mt--7">
-        <div class="row mb-4">
-            <div class="col">
-                <!-- Order Cards -->
-                <div class="row">
-                    <div class="col-xl-12 col-lg-12 mb-6">
-                        <div class="card card-stats mb-4 mb-xl-0">
-                            <div class="card-body">
-                                <div class="row">
-                                    <div class="col">
-                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
-                                        <span class="h2 font-weight-bold mb-0">0</span>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
-                                            <i class="fas fa-shopping-basket"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+        <div class="row">
+            <div class="col-4">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Basic Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Shed No:</th>
+                                        <td>{{ $shed_assign[0]->shed->sh_no }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Shed Title:</th>
+                                        <td>{{ $shed_assign[0]->shed->title }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Shed Description:</th>
+                                        <td>{{ $shed_assign[0]->shed->description }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Assigned Batch Quantity:</th>
+                                        <td>{{ $shed_assign[0]->shed_count }} (Pcs)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
-                    {{-- <div class="col-xl-3 col-lg-6 mb-4">
-                        <div class="card card-stats mb-4 mb-xl-0">
-                            <div class="card-body">
-                                <div class="row">
-                                    <div class="col">
-                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
-                                        <span class="h2 font-weight-bold mb-0">0</span>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
-                                            <i class="fas fa-shopping-basket"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div> --}}
-                    {{-- <div class="col-xl-3 col-lg-6 mb-4">
-                        <div class="card card-stats mb-4 mb-xl-0">
-                            <div class="card-body">
-                                <div class="row">
-                                    <div class="col">
-                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
-                                        <span class="h2 font-weight-bold mb-0">0</span>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
-                                            <i class="fas fa-shopping-basket"></i>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div> --}}
-                    {{-- <div class="col-xl-3 col-lg-6 mb-4">
-                        <div class="card card-stats mb-4 mb-xl-0">
-                            <div class="card-body">
-                                <div class="row">
-                                    <div class="col">
-                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
-                                        <span class="h2 font-weight-bold mb-0">0</span>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
-                                            <i class="fas fa-shopping-basket"></i>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div> --}}
                 </div>
             </div>
+
+            <div class="col-4">
+                <div class="card">
+                    <div class="card-header bg-success text-white text-center">
+                        <h5 class="mb-0">Stock Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Total Livestock:</th>
+                                        <td>{{ $shed_assign[0]->total_assigned_quantity }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Total Sold:</th>
+                                        <td>{{ $shed_assign[0]->total_sale_quantity }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Total Death:</th>
+                                        <td>{{ $shed_assign[0]->total_death_quantity }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">In stock:</th>
+                                        <td>{{ $shed_assign[0]->total_instock_quantity }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card">
+                    <div class="card-header bg-warning text-white text-center">
+                        <h5 class="mb-0">Batch Status</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            @php
+                                $running_batch = abs($shed_assign[0]->completed_batch_count - $shed_assign[0]->pending_batch_count);
+                            @endphp
+                            <table class="table">
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Total Batch: </th>
+                                        <td><span class="button bg-warning-light">{{ $shed_assign[0]->shed_count }}</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Completed Batch: </th>
+                                        @if (is_array($shed_assign[0]->completed_batch_count) && count($shed_assign[0]->completed_batch_count) > 0)
+                                            <td>
+                                                <span
+                                                    class="button bg-success-light">{{ $shed_assign[0]->completed_batch_count }}</span>
+                                            </td>
+                                        @else
+                                            <td></td>
+                                        @endif
+
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Running Batch:</th>
+                                        <td><span class="button bg-primary-light">{{ $running_batch }}</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
-        <div class="row">
+        <!-- The rest of your code remains unchanged -->
+        <div class="row mt-5">
             <div class="col">
                 <div class="card shadow">
 
@@ -452,6 +503,7 @@
                 </div>
             </div>
         </div>
+
     </div>
 
 

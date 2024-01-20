@@ -58,7 +58,7 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">
+                    <a class="nav-link" href="{{route('shed.transfer.index')}}">
                         <i class="fa fa-arrow-right"></i> Transfer Shed
                     </a>
                 </li>

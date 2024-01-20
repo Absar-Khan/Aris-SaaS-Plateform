@@ -39,5 +39,10 @@ Route::group([
             Route::delete('/destroy/{id}', 'ShedDeathController@destroy')->name('destroy');
             Route::post('/update/{id}', 'ShedDeathController@update')->name('update');
         });
+
+        Route::prefix('transfer')->name('transfer.')->group(function() {
+            Route::get('', 'ShedTransferController@index')->name('index');
+            Route::get('/show/{sh_id}', 'ShedTransferController@show')->name('show');
+        });
     });
 });
