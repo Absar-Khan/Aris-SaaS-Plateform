@@ -1,7 +1,7 @@
-@extends('layouts.app', ['title' => __('Shed Wise Deatrhs List')])
+@extends('layouts.app', ['title' => __('Shed | Livestock')])
 
 @section('admin_title')
-    {{ __('Shed Wise Deaths List') }}
+    {{ __('Livestock Transfer Lists') }}
 @endsection
 
 <style>

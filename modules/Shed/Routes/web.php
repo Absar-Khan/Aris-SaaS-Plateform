@@ -43,6 +43,7 @@ Route::group([
         Route::prefix('transfer')->name('transfer.')->group(function() {
             Route::get('', 'ShedTransferController@index')->name('index');
             Route::get('/show/{sh_id}', 'ShedTransferController@show')->name('show');
+            Route::post('/store/{id}', 'ShedTransferController@store')->name('store');
         });
     });
 });

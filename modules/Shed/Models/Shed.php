@@ -20,5 +20,4 @@ class Shed extends Model
         'description',
         'status'
     ];
-
 }

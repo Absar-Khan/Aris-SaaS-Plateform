@@ -1,4 +1,4 @@
-@extends('layouts.app', ['title' => __('Shed Wise Livestock Death')])
+@extends('layouts.app', ['title' => __('Shed | Livestock')])
 
 @section('admin_title')
     {{ __('Shed Wise Livestock Death') }}

@@ -3,11 +3,14 @@
 namespace Modules\Shed\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Modules\Shed\Models\Shed;
 use Illuminate\Routing\Controller;
 use Modules\Shed\Models\ShedAssign;
+use Illuminate\Foundation\Validation\ValidatesRequests;
 
 class ShedTransferController extends Controller
 {
+    use ValidatesRequests;
 
     public function index()
 
@@ -31,10 +34,30 @@ class ShedTransferController extends Controller
     }
 
 
-    public function store(Request $request)
+    public function store(Request $request, $id)
 
     {
-        //
+        try {
+            $this->validate($request, [
+                'shed' => 'required',
+                'new_batch_title' => 'required',
+                'transfer_date' => 'required|date',
+                'transfer_description' => 'required',
+            ]);
+
+            $shedAssign = ShedAssign::findOrFail($id);
+
+            $shedAssign->shed_id = $request->shed;
+            $shedAssign->batch_title = $request->new_batch_title;
+            $shedAssign->assigned_date = $request->transfer_date;
+            $shedAssign->description = $request->transfer_description;
+
+            $shedAssign->save();
+
+            return back()->with('message', 'ShedAssign updated successfully');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Failed to transfer to another shed. ' . $e->getMessage());
+        }
     }
 
 
@@ -53,7 +76,8 @@ class ShedTransferController extends Controller
             ->groupBy('shed_id')
             ->get();
         $transfers = ShedAssign::where('shed_id', $id)->latest()->get();
-        return view('shed::transfer.show', compact('transfers', 'shed_assign'));
+        $sheds = Shed::latest()->get();
+        return view('shed::transfer.show', compact('transfers', 'shed_assign', 'sheds'));
     }
 
 
