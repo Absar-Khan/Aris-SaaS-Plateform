@@ -8,67 +8,30 @@
     <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
     </div>
     <div id="successMessage" class="alert alert-success" style="display: none;">
-        <!-- Success message will be displayed here -->
+
     </div>
 
-    <div class="container mt-4">
+    <div class="container mt-5">
         <!-- Form row -->
-        <form id="livestockPurchaseForm">
+        <form id="FoodPurchaseForm">
 
             <div class="row d-flex justify-content-end">
-
                 <div class="col-md-4">
                     <div>
-                        <label for="livestock_id">Shed: <span class="text-danger">*</span></label>
-                        <select class="form-select input-width" id="livestock_id" name="livestock_id"
+                        <label for="livestock_id">Food Name: <span class="text-danger">*</span></label>
+
+                        <select class="form-select input-width" id="livestock_id" name="foodlist_id"
                             aria-label="Livestock id" style="width: 343px;">
                             <option selected>Select</option>
-
-
-                                    <option value=""></option>
-
-
-                        </select>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div>
-                        <label for="livestock_id">Batch: <span class="text-danger">*</span></label>
-                        <select class="form-select input-width" id="livestock_id" name="livestock_id"
-                            aria-label="Livestock id" style="width: 343px;">
-                            <option selected>Select</option>
-
-
-                                    <option value=""></option>
-
-
+                            @if (isset($foodlists))
+                                @foreach ($foodlists as $foodlist)
+                                    <option value="{{ $foodlist->id }}">{{ $foodlist->name }}</option>
+                                @endforeach
+                            @endif
                         </select>
                     </div>
                 </div>
 
-                <div class="col-md-4">
-                    <div>
-                        <label for="livestock_id">Livestock Name: <span class="text-danger">*</span></label>
-                        <select class="form-select input-width" id="livestock_id" name="livestock_id"
-                            aria-label="Livestock id" style="width: 343px;">
-                            <option selected>Select</option>
-
-
-                                    <option value=""></option>
-
-
-                        </select>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div>
-                        <label for="livestock_variant_id">Livestock Variant: <span class="text-danger">*</span></label>
-                        <select class="form-select input-width" id="livestock_variant_id" name="livestock_variant_id"
-                            aria-label="Livestock id" style="width: 343px;">
-                            <option selected>Select</option>
-                        </select>
-                    </div>
-                </div>
                 <div class="col-md-4">
                     <div class="form-group">
                         <label for="unit_price">Unit Price: <span class="text-danger">*</span></label>
@@ -114,8 +77,7 @@
                         <thead class="table-success">
                             <tr>
                                 <th scope="col">ID</th>
-                                <th scope="col">Livestock Name</th>
-                                <th scope="col">Variant Name</th>
+                                <th scope="col">Food Name</th>
                                 <th scope="col">Unit Price</th>
                                 <th scope="col">Quantity</th>
                                 <th scope="col">Discount</th>
@@ -131,26 +93,30 @@
                     </table>
                 </div>
                 <div class="col-md-3 mt-5">
-                    <form id="finalPurchaseForm">
+                    <form id="finalFoodPurchaseForm">
                         <div class="form-group">
-                            <label for="input3">Client<span class="text-danger">*</span></label>
+                            <label for="input3">Supplier <span class="text-danger">*</span></label>
                             <select class="form-select w-100" name="supplier_id" aria-label="select">
                                 <option selected>Select</option>
-
-
-                                        <option value=""></option>
-
-
+                                @if (isset($foodsuppliers))
+                                    @foreach ($foodsuppliers as $supplier)
+                                        <option value="{{ $supplier->id }}">{{ $supplier->name }}</option>
+                                    @endforeach
+                                @endif
                             </select>
                         </div>
                         <div class="form-group">
                             <label for="purchase_date">Purchase Date <span class="text-danger">*</span></label>
-                            <input type="date" class="form-control" name="purchased_date" id="purchase_date">
+                            <input type="date" class="form-control" name="purchase_date" id="purchase_date">
                         </div>
                         <div class="row col-12">
                             <div class="form-group col-6">
                                 <label for="subTotal">Sub Total</label>
                                 <input type="number" class="form-control" name="subtotal" id="subTotal" readonly>
+                            </div>
+                            <div class="form-group col-6">
+                                <label for="bill_no">Bill No <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="bill_no" id="bill_no" readonly>
                             </div>
                         </div>
                         <div class="form-group">
@@ -190,10 +156,10 @@
         });
 
         function saveLivestockPurchase() {
-            var formData = new FormData(document.getElementById('livestockPurchaseForm'));
+            var formData = new FormData(document.getElementById('FoodPurchaseForm'));
 
             $.ajax({
-                url: '{{ route('livestock-purchase.store') }}',
+                url: '{{ route('food.add') }}',
                 type: 'POST',
                 data: formData,
                 headers: {
@@ -209,8 +175,7 @@
 
                     var newRow = '<tr>' +
                         '<td>' + response.data.id + '</td>' +
-                        '<td>' + response.data.livestock.name + '</td>' +
-                        '<td>' + response.data.variant.title + '</td>' +
+                        '<td>' + response.data.foodlist.name + '</td>' +
                         '<td>' + response.data.unit_price + '</td>' +
                         '<td>' + response.data.quantity + '</td>' +
                         '<td>' + response.data.discount + '</td>' +
@@ -237,7 +202,7 @@
 
         function deleteLivestockRecord(row, id) {
             $.ajax({
-                url: '/livestock-purchase/delete/' + id,
+                url: '/food/delete/' + id,
                 type: 'DELETE',
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -303,27 +268,18 @@
                     console.log(data);
                     $('#bill_no').val(data.nextBillNumber);
 
-                    // $('#bill_no').val(data.previousBillNumber);
-                    // generateNextBillNumber(data.previousBillNumber, function(nextBillNumber) {
-                    //     $('#bill_no').val(nextBillNumber);
-                    // });
                 },
                 error: function(xhr, status, error) {
                     console.error(xhr.responseText);
                 }
             });
 
-            // function generateNextBillNumber(previousBillNumber, callback) {
-            //     var numericPart = parseInt(previousBillNumber.match(/\d+$/)[0]);
-            //     var nextBillNumber = 'BILL' + (numericPart + 1);
-            //     callback(nextBillNumber);
-            // }
 
-            $('#finalPurchaseForm button[type="button"]').click(function() {
-                var formData = new FormData(document.getElementById('finalPurchaseForm'));
+            $('#finalFoodPurchaseForm button[type="button"]').click(function() {
+                var formData = new FormData(document.getElementById('finalFoodPurchaseForm'));
 
                 $.ajax({
-                    url: '{{ route('final-purchase.store') }}',
+                    url: '{{ route('food.update') }}',
                     type: 'POST',
                     data: formData,
                     headers: {

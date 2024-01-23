@@ -28,12 +28,6 @@
 @section('content')
     <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
 
-        @if (session()->has('message'))
-            <div class="alert alert-success">
-                {{ session()->get('message') }}
-            </div>
-        @endif
-
         <div id="successMessage" class="alert alert-success" style="display: none;">
             <!-- Success message will be displayed here -->
         </div>
@@ -167,6 +161,8 @@
                                                                                 action="{{ route('shed.assign.store', $livestock->id) }}"
                                                                                 method="post">
                                                                                 @csrf
+                                                                                <input type="hidden" name="total_quantity"
+                                                                                    value="{{ $totalQuantity }}">
 
                                                                                 <div class="modal-body">
                                                                                     <table
@@ -461,181 +457,6 @@
         </div>
     </div>
 
-    {{-- <div class="modal fade" id="AssignEditModal_{{ $variant->id }}" tabindex="-1" role="dialog"
-        aria-labelledby="AssignEditModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-scrollable" style="width:1250px;" role="document">
-            <div class="modal-content" style="width:750px;">
-                <div class="modal-header bg-info">
-                    <div class="col-8">
-                        <h4 class="modal-title"><strong><i class="fas fa-plus-circle"></i>
-                                Assign to Shed</strong></h4>
-                    </div>
-                    <div class="col-4 text-right">
-                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    </div>
-                </div>
-
-                <form action="{{ route('shed.assign.store', $livestock->id) }}" method="post">
-                    @csrf
-
-                    <div class="modal-body">
-                        <table class="table table-bordered table-hover table-sm">
-                            <tbody>
-                                <tr>
-                                    <td width="50%">Livestock
-                                        Name: </td>
-                                    <td id="livestock_name" width="50%">
-                                        {{ $livestock->name }}
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>Livestock Variant:</td>
-                                    <td id="livestock_type">
-                                        {{ $variant->title }}
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>Total Quantity (P):</td>
-                                    <td id="livestock_quantity_value">
-                                        {{ $totalQuantity }}
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>Available Quantity (P):
-                                    </td>
-                                    <td id="available_quantity">
-                                        {{ $availableQuantity }}
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>Batch No.(Auto
-                                        Generated)
-                                    </td>
-                                    <td id="batch_no_auto_{{ $variant->id }}">
-                                        <input type="hidden" name="batch_no">
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-
-                        <table class="table mt-3 table-responsive">
-                            <thead>
-                                <tr>
-                                    <th scope="col">Purchase
-                                        Bill
-                                        No.</th>
-                                    <th scope="col">Purchase
-                                        Quantity</th>
-                                    <th scope="col">Assigned
-                                        Quantity</th>
-                                    <th scope="col">Available
-                                        to
-                                        Quantity</th>
-                                    <th scope="col">Assign to
-                                        quantity</th>
-                                    <th scope="col">Don't
-                                        want to
-                                        assign now? </th>
-                                </tr>
-                            </thead>
-                            <tbody id="livestockRow">
-                                <tr>
-                                    <td scope="row">
-                                        {{ optional($variant->purchased)->bill_no ?? 'N/A' }}
-                                    </td>
-                                    <td>{{ $totalQuantity }}
-                                    </td>
-                                    <td>{{ $totalAssignedQuantity }}
-                                    </td>
-                                    <td>{{ $availableQuantity }}
-                                    </td>
-                                    <td>
-                                        <input class="form-select" type="number" name="assigned_quantity"
-                                            id="assigned_quantity" data-available-quantity={{ $availableQuantity }}>
-                                        <input type="hidden" name="variant_id" value="{{ $variant->id }}">
-
-                                    </td>
-                                    <td>
-                                        <button type="button" class="btn btn-danger btn-sm" onclick="removeRow()">
-                                            <i class="fas fa-trash"></i>
-                                            Remove
-                                        </button>
-                                    </td>
-                                </tr>
-                            </tbody>
-
-                        </table>
-                        <div class="form-check mt-3">
-                            <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked">
-                            <label class="form-check-label" for="flexCheckChecked">
-                                Do you want to assign it to an
-                                existing batch?
-                            </label>
-                        </div>
-
-                        <div class="row mt-3">
-                            <div class="col-md-6">
-                                <div class="mb-3 d-flex flex-column align-items-start">
-                                    <label for="shed_id_{{ $variant->id }}" class="form-label">Sheds:</label>
-                                    <select class="form-select noselecttwo shed-select" name="shed"
-                                        id="shed_id_{{ $variant->id }}" aria-label="Sheds" style="width: 343px;"
-                                        data-livestock="{{ $variant->id }}">
-                                        <option value="">
-                                            Select</option>
-                                        @foreach ($sheds as $shed)
-                                            <option value="{{ $shed->id }}" data-shed-id="{{ $shed->id }}">
-                                                {{ $shed->sh_no . '.' . $shed->title }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <div class="mb-3 d-flex flex-column align-items-start">
-                                    <label for="new_batch_title_{{ $variant->id }}" class="form-label">New
-                                        Batch
-                                        Title:</label>
-                                    <input type="text" name="new_batch_title"
-                                        id="new_batch_title_{{ $variant->id }}" class="form-control" readonly>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <div class="form-group mt-3">
-                            <label for="exampleInputEmail1">Assign
-                                Date:</label>
-                            <input class="form-control" type="date" name="assign_date" id="assign_date"
-                                value="{{ now()->format('Y-m-d') }}">
-                        </div>
-
-
-                        <div class="bg-light text-white mt-3">
-                            <strong class="text-danger">
-                                Note: </strong>
-                            <h4>All vaccination dates will be
-                                added
-                                under this date. So, you can
-                                change
-                                this date now if necessary</h4>
-                        </div>
-                        <div class="form-group mt-3">
-                            <label for="exampleInputEmail1">Description:</label>
-                            <textarea name="lsh_description" class="form-control" id="" rows="5" placeholder="Enter Description"
-                                style="height: auto !important;"></textarea>
-                        </div>
-                    </div>
-                    <div class="form-group mt-2 mr-3 text-right">
-                        <button type="submit" class="btn btn-primary">Submit</button>
-                    </div>
-
-                </form>
-
-            </div>
-        </div>
-    </div> --}}
-
 
     @include('layouts.footers.auth')
 @endsection
@@ -644,8 +465,6 @@
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             const shedsSelects = document.querySelectorAll('.shed-select');
-            // const newBatchTitleInput = document.getElementById("new_batch_title");
-            // const batchNoAuto = document.getElementById("batch_no_auto");
             const assignedQuantityInputs = document.querySelectorAll("[name='assigned_quantity']");
 
             $(document).on('click', '#assignShedTable .btn-danger', function() {
@@ -722,13 +541,11 @@
             }
         }
 
-        // Ajax call to fetch Livestock data
         $.ajax({
             url: '{{ route('shed.assign.all') }}',
             type: 'GET',
             dataType: 'json',
             success: function(data) {
-                // Populate the table with the fetched data
                 populateTable(data);
             },
             error: function(error) {
@@ -736,7 +553,6 @@
             }
         });
 
-        // Function to populate the table with data
         function populateTable(data) {
             var tableBody = $('table.second tbody');
             tableBody.empty();
@@ -761,10 +577,8 @@
         }
 
         function deleteAssignShedRecord(row, id) {
-            // Show Bootstrap modal for confirmation
             $('#deleteConfirmationModal').modal('show');
 
-            // Set up click event for the delete button inside the modal
             $('#confirmDeleteBtn').on('click', function() {
                 $.ajax({
                     url: '/shed/assign/destroy/' + id,
@@ -780,7 +594,6 @@
                             $('#successMessage').html(response.message).fadeIn();
                         }
 
-                        // Hide the modal after successful deletion
                         $('#deleteConfirmationModal').modal('hide');
                     },
                     error: function(xhr, status, error) {

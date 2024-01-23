@@ -35,20 +35,46 @@
                             <h3>{{ $sup->phone }}</h3>
                             <h3>{{ $sup->address }}</h3>
                         </div>
-                        <div class="col-1">
+                        <div class="col-xl-2 col-lg-6 mt-2">
+                            <div class="card card-stats mb-4 mb-xl-0">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            <h5 class="card-title text-uppercase text-muted mb-0">Due Amount</h5>
+                                            <span class="h2 font-weight-bold mb-0">{{ isset($dueamount) ? '$' .$dueamount:$dueamount }}</span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
                         </div>
-                        <div class="col-2">
-                            <h1>Due Amount</h1>
-                            <h3 class="ml-5">{{ isset($dueamount) ? '$' .$dueamount:$dueamount }}</h3>
+                        <div class="col-xl-2 col-lg-6 mt-2">
+                            <div class="card card-stats mb-4 mb-xl-0">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            <h5 class="card-title text-uppercase text-muted mb-0">Pay Amount</h5>
+                                            <span class="h2 font-weight-bold mb-0">{{isset($totalamount)?'$'.$totalamount:$totalamount}}</span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
                         </div>
-                        <div class="col-2">
-                            <h1>Pay Amount</h1>
-                            <h3 class="ml-5">{{isset($totalamount)?'$'.$totalamount:$totalamount}}</h3>
+                        <div class="col-xl-2 col-lg-6 mt-2">
+                            <div class="card card-stats mb-4 mb-xl-0">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            <h5 class="card-title text-uppercase text-muted mb-0">Total</h5>
+                                            <span class="h2 font-weight-bold mb-0">{{ isset($dueamount)?'$'.$dueamount:$dueamount }}</span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
                         </div>
-                        <div class="col-2">
-                            <h1>Total</h1>
-                            <h3 class="ml-2">{{ isset($dueamount)?'$'.$dueamount:$dueamount }}</h3>
-                        </div>
+
                     </div>
                 </div>
             </div>

@@ -3,27 +3,44 @@
 namespace Modules\Shed\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use Illuminate\Routing\Controller;
 use Modules\Shed\Models\Shed;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Modules\Shed\Models\ShedAssign;
 use Illuminate\Database\QueryException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class ShedController extends Controller
 {
 
     public function index()
-
     {
-        $sheds = Shed::latest()->get();
-        return view('shed::index', compact('sheds'));
-    }
+        // $sheds = Shed::all();
 
+        // // Retrieve shed_assigns data using a query
+        // $shed_assigns = DB::table('sheds')
+        //     ->leftJoin('assign_sheds', 'sheds.id', '=', 'assign_sheds.shed_id')
+        //     ->select('sheds.id as shed_id', 'sheds.sh_no', 'sheds.title') // Select sheds.id to match with keys
+        //     ->selectRaw('COUNT(assign_sheds.shed_id) as shed_count')
+        //     ->selectRaw('SUM(assign_sheds.assigned_quantity) as total_assigned_quantity')
+        //     ->selectRaw('SUM(assign_sheds.sale_quantity) as total_sale_quantity')
+        //     ->selectRaw('SUM(assign_sheds.death_quantity) as total_death_quantity')
+        //     ->selectRaw('SUM(assign_sheds.instock_quantity) as total_instock_quantity')
+        //     ->groupBy('sheds.id', 'sheds.sh_no', 'sheds.title') // Group by sheds.id, sh_no, and title
+        //     ->get()
+        //     ->keyBy('shed_id') // Key by shed_id
+        //     ->toArray();
 
-    public function create()
+        $shed_assigns = ShedAssign::select('shed_id')
+            ->selectRaw('COUNT(shed_id) as shed_count')
+            ->selectRaw('SUM(assigned_quantity) as total_assigned_quantity')
+            ->selectRaw('SUM(sale_quantity) as total_sale_quantity')
+            ->selectRaw('SUM(death_quantity) as total_death_quantity')
+            ->selectRaw('SUM(instock_quantity) as total_instock_quantity')
+            ->groupBy('shed_id')
+            ->get();
 
-    {
-        return view('shed::create');
+        return view('shed::index', compact('shed_assigns'));
     }
 
 
@@ -53,18 +70,10 @@ class ShedController extends Controller
     }
 
 
-
     public function show($id)
 
     {
         return view('shed::show');
-    }
-
-
-    public function edit($id)
-
-    {
-        return view('shed::edit');
     }
 
 
@@ -107,5 +116,4 @@ class ShedController extends Controller
             return back()->with('error', 'Error deleting data. Please try again.');
         }
     }
-
 }
