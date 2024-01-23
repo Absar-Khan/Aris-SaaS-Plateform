@@ -37,17 +37,47 @@
                         </div>
                         <div class="col-1">
                         </div>
-                        <div class="col-2">
-                            <h2>Total Recieveable Amount</h2>
-                            <h5 class="ml-5">{{ isset($dueamount) ? '$' .$dueamount:$dueamount }}</h5>
+                        <div class="col-xl-2 col-lg-6 mt-2">
+                            <div class="card card-stats mb-4 mb-xl-0">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            <h5 class="card-title text-uppercase text-muted mb-0">Total Recieveable Amount</h5>
+                                            <span class="h2 font-weight-bold mb-0">{{ isset($dueamount) ? '$ ' . $dueamount : $dueamount }}</span>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
                         </div>
-                        <div class="col-2">
-                            <h2>Total Recieved Amount</h2>
-                            <h5 class="ml-5">{{isset($totalamount)?'$'.$totalamount:$totalamount}}</h5>
+                        <div class="col-xl-2 col-lg-6 mt-2">
+                            <div class="card card-stats mb-4 mb-xl-0">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            <h5 class="card-title text-uppercase text-muted mb-0">Total Recieved Amount</h5>
+                                            <span class="h2 font-weight-bold mb-0">{{ isset($totalamount) ? '$ ' . $totalamount : $totalamount }}</span>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
                         </div>
-                        <div class="col-2">
-                            <h2>Total Dues Amount</h2>
-                            <h5 class="ml-2">{{ isset($dueamount)?'$'.$dueamount:$dueamount }}</h5>
+                        <div class="col-xl-2 col-lg-6 mt-2">
+                            <div class="card card-stats mb-4 mb-xl-0">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            <h5 class="card-title text-uppercase text-muted mb-0">Total Dues Amount</h5>
+                                            <span class="h2 font-weight-bold mb-0">{{ isset($dueamount) ? '$ ' . $dueamount : $dueamount }}</span>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -78,18 +108,12 @@
                                         {{-- @foreach ($supplierinfolierinfo as $supplierinfo) --}}
                                             <tr>
 
-                                                <td>{{ $supplierinfo->date }}</td>
-                                                <td>{{ $supplierinfo->sale_type }}</td>
-
-                                                {{-- <td>{{ isset($dueamount)?'$'.$dueamount:$dueamount }}</td> --}}
-
+                                                <td>{{ $supplierinfo?->date }}</td>
+                                                <td>{{ $supplierinfo?->sale_type }}</td>
                                                 <td>{{isset($totalamount)?'$'.$totalamount:$totalamount}}</td>
                                                 <td>{{isset($totalamount)?'$'.$totalamount:$totalamount}}</td>
-
-                                                {{-- <td>{{ isset($dueamount)?'$'.$dueamount:$dueamount }}</td> --}}
-
-                                                <td>..............</td>
-                                                <td>{{ $supplierinfo->status }}</td>
+                                                <td>due amount</td>
+                                                <td>{{ $supplierinfo?->status }}</td>
                                                 <td>{{ isset($count)?$count:$count }}</td>
                                                 <td>
                                                     <a href="" class="btn btn-primary btn-sm" data-toggle="modal"
@@ -182,7 +206,6 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        {{-- @endforeach --}}
                                     </tbody>
                                 </table>
                             </div>

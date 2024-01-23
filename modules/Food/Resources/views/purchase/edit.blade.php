@@ -1,231 +1,327 @@
-@extends('layouts.app', ['title' => __('Livestock')])
+@extends('layouts.app', ['title' => __('Livestock Purchase')])
 
 @section('admin_title')
-    {{ __('Livestock') }}
+    {{ __('Edit Purchase') }}
 @endsection
 
 @section('content')
-    <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8 mt--4">
+    <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
     </div>
-    <div class="container-fluid mt--7">
-        <div class="row">
-            <div class="col">
-                <div class="card shadow">
-                    <div class="card-header border-0">
-                        <div class="row align-items-center">
-                            <div class="col-8">
-                                <h3 class="mb-0">Edit Food Purchase List</h3>
+    <div id="successMessage" class="alert alert-success" style="display: none;">
+        <!-- Success message will be displayed here -->
+    </div>
+
+    <div class="container mt-4">
+        <!-- Form row -->
+        <form id="updateFoodPurchaseForm">
+
+            <div class="row d-flex justify-content-end">
+                <div>
+                    <label for="livestock_id">Food Name <span class="text-danger">*</span></label>
+                    <select class="form-select input-width" id="livestock_id" name="product_id"
+                        aria-label="Livestock id" style="width: 343px;">
+                        <option selected disabled>Select</option>
+
+                            @foreach ($foodlists as $item)
+                                <option value="{{ $item->id }}{{$item->id == $foodsupplier->food_id ? 'selected' : ''}}">{{$item->name}}</option>
+                            @endforeach
+
+                    </select>
+                </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="unit_price">Unit Price: <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control input-width" id="unit_price" name="unit_price"
+                            placeholder="Enter Unit Price">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="quantity">Quantity: <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control input-width" id="quantity" name="quantity"
+                            placeholder="Enter Quantity">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="discount">Discount: <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control input-width" id="discount" name="discount"
+                            placeholder="Enter Discount">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="total">Total: <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control input-width" id="total" name="total"
+                            placeholder="Enter Total" readonly>
+                        <input type="hidden" id="livestockTotalHidden" name="livestockTotalHidden">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <button type="button" class="btn btn-primary" id="updateLivestockPurchase" style="margin-left: 230px;">
+                        <i class="fas fa-plus-circle"></i> Update
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Table and form row -->
+        <div class="container border border-2">
+            <div class="row mt-5">
+                <div class="col-md-9">
+                    <table id="livestockTable" class="table">
+                        <thead class="table-success">
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Product Name</th>
+                                <th scope="col">Unit Price</th>
+                                <th scope="col">Quantity</th>
+                                <th scope="col">Discount</th>
+                                <th scope="col">Total</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-3 mt-5">
+                    <form id="updatefinalProductForm">
+                        <div class="form-group">
+                            <label for="input3">Client<span class="text-danger">*</span></label>
+                            <select class="form-select w-100" name="client_id" aria-label="select">
+                                <option selected disabled>Select</option>
+                                    @foreach ($suppliers as $item)
+                                        <option value="{{ $item->id }}{{$item->id == $item->foodlist_id ? 'selected' : ''}}">{{ $item->name }}</option>
+                                    @endforeach
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="purchase_date">Purchase Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" name="purchase_date"
+                                value="{{ $foodsupplier->created_at }}">
+                        </div>
+                        <div class="row col-12">
+                            <div class="form-group col-6">
+                                <label for="subTotal">Sub Total</label>
+                                <input type="number" class="form-control" name="subtotal"
+                                    value="{{ $foodsupplier->total }}" readonly>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <form class="form-inline" method="post" action="{{ route('purchase.store') }}">
-                                    @csrf
-                                    <div class="form-group mr-2">
-                                        <div class="form-group" style="position: relative; z-index: 1051;">
-                                            <label for="foodUnit">Food Name:</label><br>
-
-                                            <select class="form-control" name="foodlist_id" id="foodUnit"
-                                                style="width:225px;">
-                                                <option value="" selected disabled>Select</option>
-                                                @foreach ($foodlists as $foodlist)
-                                                    <option value="{{ $foodlist->id }}">{{ $foodlist->name }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="form-group mr-2">
-                                        <label for="field2"></label>
-                                        <input type="number" class="form-control" id="field2" name="unit_price"
-                                            placeholder="Unit Price" onchange="calculatetotal()">
-                                    </div>
-                                    <div class="form-group mr-2">
-                                        <label for="field3"></label>
-                                        <input type="number" class="form-control" id="field3" name="quantity"
-                                            placeholder="Quantity" onchange="calculatetotal()">
-                                    </div>
-                                    <div class="form-group mr-2">
-                                        <label for="field4"></label>
-                                        <input type="number" class="form-control" id="field4" name="discount"
-                                            placeholder="Discount" onchange="calculatetotal()">
-                                    </div>
-                                    <div class="form-group mr-2">
-                                        <label for="field5"></label>
-                                        <input type="number" class="form-control" id="field5" name="total"
-                                            placeholder="Total" readonly>
-                                    </div>
-                                    <button type="submit" class="btn btn-primary">Save</button>
-                                </form>
+                        <div class="form-group">
+                            <div class="button bg-primary-light" style="width: 100%;">
+                                <input type="checkbox" id="paymentCheckBox" name="paymentCheckBox">
+                                <label for="paymentCheckBox">Click here to payment now.</label>
                             </div>
                         </div>
-
-                        @if (session()->has('success'))
-                            <div class="alert alert-success mt-4">{{ session('success') }}</div>
-                        @endif
-                        <div class="row mt-3">
-                            <!-- Table Section -->
-                            <div class="col-8">
-                                <div class="table-responsive">
-                                    <table class="table align-items-center table-flush">
-                                        <thead class="thead-light">
-                                            <tr>
-                                                <th>Food Name</th>
-                                                <th>Unit Price</th>
-                                                <th>Quantity</th>
-                                                <th>Discount</th>
-                                                <th>Total</th>
-                                                <th>Action</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @forelse($food as $foods)
-                                                <tr>
-                                                    <td>{{ $foods->foodlist->name }}</td>
-                                                    <td>{{ $foods->unit_price }}</td>
-                                                    <td>{{ $foods->quantity }}</td>
-                                                    <td>{{ $foods->discount }}</td>
-                                                    <td>{{ $foods->total }}</td>
-                                                    <td>
-                                                        <button class="btn btn-danger" data-toggle="modal"
-                                                            data-target="#DeleteFoodModal_{{ $foods->id }}">Delete</button>
-                                                    </td>
-                                                </tr>
-                                                <div class="modal fade" id="DeleteFoodModal_{{ $foods->id }}"
-                                                    tabindex="-1" aria-labelledby="confirmDeleteModalLabel"
-                                                    aria-hidden="true">
-                                                    <div class="modal-dialog">
-                                                        <form action="{{ route('purchase.delete', $foods->id) }}"
-                                                            method="POST">
-                                                            @csrf
-                                                            @method('DELETE')
-                                                            <div class="modal-content">
-                                                                <div class="modal-header">
-                                                                    <h5 class="modal-title" id="confirmDeleteModalLabel">
-                                                                        Confirm Delete
-                                                                    </h5>
-                                                                    <button type="button" class="close"
-                                                                        data-bs-dismiss="modal" aria-label="Close">
-                                                                        <span aria-hidden="true">&times;</span>
-                                                                    </button>
-                                                                </div>
-                                                                <div class="modal-body">
-                                                                    Are you sure you want to delete this
-                                                                    data?
-                                                                </div>
-                                                                <div class="modal-footer">
-                                                                    <button type="button" class="btn btn-secondary"
-                                                                        data-dismiss="modal">Cancel</button>
-                                                                    <button type="submit"
-                                                                        class="btn btn-danger">Delete</button>
-                                                                </div>
-                                                            </div>
-                                                        </form>
-                                                    </div>
-                                                </div>
-                                            @empty
-                                                <!-- Handle empty data -->
-                                            @endforelse
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                            <div class="col-1"></div>
-                            <!-- Food Dropdown Section -->
-                            <div class="col-3">
-                                <form action="{{ route('purchase.supplier.update', $foodsupplier->id) }}" method="post">
-                                    @csrf
-                                    @method('put')
-                                    <div class="form-group" style="position: relative; z-index: 1051;">
-                                        <label for="foodUnit">Supplier:</label><br>
-
-                                        <select class="form-control" name="supplier_id" id="foodUnit">
-                                            <option value="" selected disabled>Select</option>
-                                            @foreach ($suppliers as $supplier)
-                                                <option value="{{ $supplier->id }}"
-                                                    {{ $supplier->id == $foodsupplier->supplier_id ? 'selected' : '' }}>
-                                                    {{ $supplier->name }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="date">Date:</label>
-                                        <input type="date" class="form-control" value="{{ $foodsupplier->date }}"
-                                            id="date" name="date">
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="subtotal">Subtotal:</label>
-                                        <input type="number" class="form-control"
-                                            value="{{ $foodsupplier->sub_total }}" id="subtotal" name="sub_total">
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label>
-                                            <input type="checkbox" id="showAdditionalForm"> Click here to payment Now
-                                        </label>
-                                    </div>
-
-                                    <!-- Additional Form -->
-                                    <div id="additionalForm" style="display: none;">
-                                        <hr>
-                                        {{-- <label>Additional Form:</label> --}}
-                                        <div class="form-group">
-                                            <label for="additionalDate">Paid Amount:</label>
-                                            <input type="number" class="form-control"
-                                                value="{{ $foodsupplier->paid_by }}" id="additionalDate"
-                                                name="paid_amount">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="foodUnit">Paid By:</label>
-                                            <select class="form-control" name="paid_by" id="foodUnit"
-                                                style="width:210px;">
-                                                <option value="cash">Cash</option>
-                                                <option value="cheque">Cheque</option>
-                                                <option value="other">Other</option>
-
-                                            </select>
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="additionalSubtotal">Ref No:</label>
-                                            <input type="number" class="form-control"
-                                                value="{{ $foodsupplier->ref_no }}" id="additionalSubtotal"
-                                                name="ref_no">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="description">Description:</label>
-                                            <textarea class="form-control" id="description" name="description" rows="2">{{ $foodsupplier->description }}</textarea>
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="additionalDescription">Note:</label>
-                                            <textarea class="form-control" id="additionalDescription" name="note" rows="1">{{ $foodsupplier->note }}</textarea>
-                                        </div>
-
-                                    </div>
-                                    <!-- Submit Button -->
-                                    <button type="submit" class="btn btn-primary">Submit</button>
-                                </form>
-                            </div>
+                        <div class="form-group">
+                            <label for="note">Note <span class="text-danger">*</span></label>
+                            <textarea name="note" id="" cols="23" rows="7">{{ $foodsupplier->note }}</textarea>
                         </div>
+                        <button type="button" class="btn btn-info">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        @if ($foodsupplier)
+            <input type="hidden" value="{{ $foodsupplier->id }}" name="purchaseId"
+                id="purchaseId">
+        @endif
 
+        @include('layouts.footers.auth')
+    @endsection
 
-                        <script>
-                            function calculatetotal() {
-                                var price = parseFloat(document.getElementById('field2').value || 0);
-                                var quantity = parseFloat(document.getElementById('field3').value || 0);
-                                var discount = parseFloat(document.getElementById('field4').value || 0);
-                                var total = (price * quantity) - discount;
-                                document.getElementById('field5').value = total.toFixed(2);
+    @push('js')
+        <script>
+            let purchaseId = Number("{{ $foodsupplier->id }}");
+            document.addEventListener("DOMContentLoaded", function() {
+                console.log("DOMContentLoaded event fired");
+                document.getElementById('updateFoodPurchaseForm').addEventListener('click', function() {
+                    updateLivestockPurchase(purchaseId);
+                });
+
+                $(document).on('click', '#livestockTable .btn-danger', function() {
+                    var row = $(this).closest('tr');
+                    var id = row.find('td:first').text();
+                    deleteLivestockRecord(row, id);
+                });
+                // Fetch Livestock Purchase details for editing
+                purchaseId = $('#purchaseId').val();
+                console.log("purchaseId:", purchaseId);
+                if (purchaseId) {
+                    fetchLivestockPurchaseDetails(purchaseId);
+                }
+            });
+
+            function fetchLivestockPurchaseDetails(id) {
+                $.ajax({
+                    url: '/food/getDetails/' + id,
+                    type: 'GET',
+                    success: function(response) {
+                        var newRow = '<tr>' +
+                            '<td>' + response.data.id + '</td>' +
+                            '<td>' + response.data.name + '</td>' +
+                            '<td>' + response.data.unit_price + '</td>' +
+                            '<td>' + response.data.quantity + '</td>' +
+                            '<td>' + response.data.discount + '</td>' +
+                            '<td>' + response.data.total + '</td>' +
+                            '<td>' +
+                            '<button type="button" class="btn btn-danger"><i class="fas fa-trash"></i></button>' +
+                            '</td>' +
+                            '</tr>';
+
+                        $('#livestockTable tbody').append(newRow);
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(xhr.responseText);
+                    }
+                });
+            }
+
+            function updateLivestockPurchase(purchaseId) {
+                var formData = new FormData(document.getElementById('updateFoodPurchaseForm'));
+                formData.append('_method', 'PUT');
+
+                $.ajax({
+                    url: '/food/update/' + purchaseId,
+                    type: 'POST',
+                    data: formData,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    processData: false,
+                    contentType: false,
+                    beforeSend: function() {
+                        $('#create_new').html('....Please wait');
+                    },
+                    success: function(response) {
+                        console.log(response);
+
+                        // Find and update the existing row
+                        var existingRow = $('#livestockTable tbody').find('td:first:contains(' + response.data.id +
+                            ')').closest('tr');
+
+                        if (existingRow.length) {
+                            existingRow.html(
+                                '<td>' + response.data.id + '</td>' +
+                                '<td>' + response.data.Product.name + '</td>' +
+                                '<td>' + response.data.unit_price + '</td>' +
+                                '<td>' + response.data.quantity + '</td>' +
+                                '<td>' + response.data.discount + '</td>' +
+                                '<td>' + response.data.total + '</td>' +
+                                '<td>' +
+                                '<button type="button" class="btn btn-danger"><i class="fas fa-trash"></i></button>' +
+                                '</td>'
+                            );
+
+                            $('#updateProductPurchaseForm')[0].reset();
+
+                            if (response.success) {
+                                $('#successMessage').html(response.message).fadeIn();
                             }
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(xhr.responseText);
+                    }
+                });
+            }
+            function deleteLivestockRecord(row, id) {
+                $.ajax({
+                    url: '/livestock-purchase/delete/' + id,
+                    type: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+                        console.log(response);
+                        row.remove();
 
-                            function calculateEditTotal() {
-                                var price = parseFloat(document.getElementById('field2').value || 0);
-                                var quantity = parseFloat(document.getElementById('field3').value || 0);
-                                var discount = parseFloat(document.getElementById('field4').value || 0);
-                                var total = (price * quantity) - discount;
-                                document.getElementById('field6').value = total.toFixed(2);
-                            }
-                            document.getElementById('showAdditionalForm').addEventListener('change', function() {
-                                var additionalForm = document.getElementById('additionalForm');
-                                additionalForm.style.display = this.checked ? 'block' : 'none';
+                        if (response.success) {
+                            $('#successMessage').html(response.message).fadeIn();
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(xhr.responseText);
+                    }
+                });
+            }
+
+            $(document).ready(function() {
+                $('#livestock_id').change(function() {
+                    var livestockId = $(this).val();
+                    $.ajax({
+                        url: '/livestock-purchase/getLivestockVariants/' + livestockId,
+                        type: 'GET',
+                        success: function(data) {
+                            $('#livestock_variant_id').empty();
+                            $.each(data, function(key, value) {
+                                $('#livestock_variant_id').append('<option value="' + value
+                                    .id + '">' + value.title + '</option>');
                             });
-                        </script>
-                    @endsection
+                        }
+                    });
+                });
+
+                $('#unit_price, #quantity, #discount').on('input', function() {
+                    var unitPrice = parseFloat($('#unit_price').val()) || 0;
+                    var quantity = parseFloat($('#quantity').val()) || 0;
+                    var discount = parseFloat($('#discount').val()) || 0;
+                    var total = (unitPrice * quantity) - discount;
+
+                    $('#total').val(total.toFixed(2));
+                    $('#livestockTotalHidden').val(total.toFixed(2)).trigger('change');
+                });
+
+                $('#livestockTotalHidden').change(function() {
+                    var livestockTotal = parseFloat($(this).val()) || 0;
+                    $('#subTotal').val(livestockTotal.toFixed(2));
+                });
+
+                var todayDate = new Date().toISOString().split('T')[0];
+                $('#purchase_date').val(todayDate);
+            });
+
+            $(document).ready(function() {
+                $('#updatefinalProductForm button[type="button"]').click(function() {
+                    var formData = new FormData(document.getElementById('updatefinalProductForm'));
+                    formData.append('_method', 'PUT');
+
+                    $.ajax({
+                        url: "/food/final/update/" + purchaseId,
+                        type: 'POST',
+                        data: formData,
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        processData: false,
+                        contentType: false,
+                        beforeSend: function() {
+                            $('#create_new').html('....Please wait');
+                        },
+                        success: function(response) {
+                            console.log(response);
+                            $('#updatefinalPurchaseForm')[0].reset();
+
+                            if (response.success) {
+                                $('#successMessage').html(response.message).fadeIn();
+                                setTimeout(function() {
+                                    location.reload();
+                                }, 2000);
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error(xhr.responseText);
+                        }
+                    });
+                });
+            });
+        </script>
+    @endpush
+
+
+

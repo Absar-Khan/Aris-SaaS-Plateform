@@ -9,7 +9,6 @@ use Modules\Setting\Models\Unit;
 use Modules\Food\Models\FoodList;
 use Illuminate\Routing\Controller;
 use Modules\Food\Models\AssignBatch;
-use Modules\Food\Models\FoodPurchase;
 use Modules\Food\Models\FoodSalePurchase;
 use Modules\Shed\Models\ShedAssign;
 
@@ -52,7 +51,7 @@ class FoodController extends Controller
     {
         $data=new FoodList();
         $data->name=$request->name;
-        $data->packet=$request->packet;
+        $data->unit_id=$request->packet;
         $data->description=$request->description;
         $data->save();
         return redirect()->back();
@@ -88,7 +87,7 @@ class FoodController extends Controller
     {
         $food=FoodList::find($id);
         $food->name=$request->name;
-        $food->packet=$request->packet;
+        $food->unit_id=$request->packet;
         $food->description=$request->description;
         $food->save();
         return redirect()->back()->with('success','Data updated!');
@@ -105,16 +104,12 @@ class FoodController extends Controller
         return redirect()->back();
     }
     public function assignbatch(Request $request){
-        // dd($request->shed);
-        $batch=FoodList::where('id',$request->id)->first();
-        $value=$batch->batch+1;
-        $batch->batch=$value;
-        $batch->save();
+        // dd($request->all());
         $data=new AssignBatch();
         $data->foodlist_id=$request->id;
         $data->demand=$request->demand;
-        $data->shed_id=$request->shed;
-        $data->batch=$request->batch;
+        $data->shedassign_id=$request->shedassign_id;
+        // $data->batch=$request->batch;
         $data->description=$request->description;
         $data->save();
         return redirect()->back()->with('success','Batch Assigned Successfully!');
@@ -128,8 +123,8 @@ class FoodController extends Controller
 
         $data=AssignBatch::find($id);
         $data->demand=$request->demand;
-        // $data->shed_id=$request->shed;
-        $data->batch=$request->batch;
+        $data->shedassign_id=$request->shed;
+        // $data->batch=$request->batch;
         $data->description=$request->description;
         $data->save();
         return redirect()->back()->with('success','Batch Updated Successfully!');
@@ -149,25 +144,25 @@ class FoodController extends Controller
                 'total' => 'required|numeric',
             ]);
 
-            $foodPurchase = FoodSalePurchase::create($validatedData);
-            $foodPurchase->load('foodlist');
-            return response()->json(['success' => true, 'message' => 'Food purchase saved successfully', 'data' => $foodPurchase], 200);
+            $FoodSalePurchase = FoodSalePurchase::create($validatedData);
+            $FoodSalePurchase->load('foodlist');
+            return response()->json(['success' => true, 'message' => 'Food purchase saved successfully', 'data' => $FoodSalePurchase], 200);
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => 'Error saving Food purchase', 'error' => $e->getMessage()], 500);
         }
     }
     public function DeleteFood($id){
         try {
-            $foodpurchase = FoodSalePurchase::findOrFail($id);
+            $FoodSalePurchase = FoodSalePurchase::findOrFail($id);
 
-            $foodpurchase->delete();
+            $FoodSalePurchase->delete();
 
             return response()->json(['success' => true, 'message' => 'Food purchase record deleted successfully']);
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => 'Failed to delete Food purchase record']);
         }
     }
-    public function FinalFoodPurchase(Request $request){
+    public function FinalFoodSalePurchase(Request $request){
         try {
             $lastRecord = FoodSalePurchase::latest()->first();
             $updateRecord = FoodSalePurchase::find($lastRecord->id);
@@ -182,7 +177,7 @@ class FoodController extends Controller
             return response()->json(['success' => false, 'message' => 'Error saving record: ' . $e->getMessage()]);
         }
     }
-    public function fetchBatchTitles(Request $request)
+    public function fetchBatchTitle(Request $request)
     {
         // dd($request->all());
         $shedId = $request->input('shed_id');

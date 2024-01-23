@@ -15,8 +15,8 @@ class CreateFoodListsTable extends Migration
     {
         Schema::create('food_lists', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->foreignId('unit_id')->constrained('units')->cascadeOnDelete();
             $table->string('name');
-            $table->string('packet');
             $table->string('batch')->default(0);
             $table->string('description');
             $table->timestamps();

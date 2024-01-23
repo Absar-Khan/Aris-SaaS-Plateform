@@ -17,7 +17,7 @@ class CreateAssignBatchesTable extends Migration
             $table->bigIncrements('id');
             $table->foreignId('foodlist_id')->constrained('food_lists')->cascadeOnDelete();
             $table->string('demand');
-            $table->foreignId('shed_id')->constrained('sheds')->cascadeOnDelete();
+            $table->foreignId('shedassign_id')->constrained('assign_sheds')->cascadeOnDelete();
             // $table->string('batch');
             $table->string('description');
             $table->timestamps();
