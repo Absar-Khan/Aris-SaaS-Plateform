@@ -50,8 +50,6 @@ class ShedAssign extends Model
         return $this->hasMany(ProductionStock::class);
     }
 
-
-
     public function livestock()
 
     {
@@ -64,6 +62,7 @@ class ShedAssign extends Model
     {
         return $this->belongsTo(LivestockVariant::class, 'livestock_variant_id','id');
     }
+
     public function reproduction()
     {
         return $this->hasMany(Reproduction::class);
