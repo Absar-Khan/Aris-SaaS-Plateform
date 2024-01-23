@@ -34,8 +34,8 @@
                                     <label class="form-control-label" for="date">shed*</label>
                                     <select class="form-select w-100" name="shed_id" id="shed" aria-label="select">
                                         <option selected disabled>Select</option>
-                                            @foreach ($shed as $sheds)
-                                                <option value="{{ $sheds->id }}">{{ $sheds->title }}</option>
+                                            @foreach ($shed as $item)
+                                                <option value="{{ $item->id }}">{{ $item->title }}</option>
                                             @endforeach
                                     </select>
                                 </div>
@@ -45,7 +45,10 @@
                                         <option selected disabled>Select</option>
 
                                     </select>
+
                                 </div>
+
+
                                 <div id="form-group-reference" class="form-group col-md-4">
                                     <label class="form-control-label" for="reference">LiveStock*</label>
                                     <select class="form-select w-100" name="livestock_id" id="livestock" aria-label="select">
@@ -60,6 +63,8 @@
 
                                     </select>
                                 </div>
+
+
                                 <div id="form-group-reference" class="form-group col-md-4">
                                     <label class="form-control-label" for="reference">Birth Quantity*</label>
                                     <input step=".01" type="number" min="0" name="birth_quantity" id="reference"
@@ -68,7 +73,7 @@
                                 </div>
                                 <div id="form-group-reference" class="form-group col-md-4">
                                     <label class="form-control-label" for="reference">Birth Date*</label>
-                                    <input step=".01" type="date" name="date" id="reference"
+                                    <input step=".01" type="date" name="birth_date" id="reference"
                                         class="form-control form-control   " placeholder="Enter Date" value=""
                                         required="">
                                 </div>
@@ -79,23 +84,23 @@
                                 <div class="row">
                                 <div id="form-group-reference" class="form-group col-md-4">
                                     <label class="form-control-label" for="reference">Sheds*</label>
-                                    <select class="form-select w-100 shed-select" name="shed_id" id="shed" aria-label="select">
+                                    <select class="form-select w-100 shed-select" name="new_shed_id" id="newshed" aria-label="select">
                                         <option selected disabled>Select</option>
-                                            @foreach ($shed as $sheds)
+                                            @foreach ($shed as $item)
                                             <option
-                                            value="{{ $sheds->id }}"
-                                            data-shed-id="{{ $sheds->id }}">
-                                            {{ $sheds->sh_no . '.' . $sheds->title }}
+                                            value="{{ $item->id }}"
+                                            data-shed-id="{{ $item->id }}">
+                                            {{ $item->sh_no . '.' . $item->title }}
                                         </option>
                                             @endforeach
                                     </select>
                                 </div>
 
                                 <input type="hidden"
-                                    name="batch_no" id="batch_no_auto">
+                                    name="new_batch_no" id="batch_no_auto">
                                 <div id="form-group-reference" class="form-group col-md-4">
                                     <label class="form-control-label" for="reference">New Batch Title*</label>
-                                    <select class="form-select w-100" name="batch_id" id="new-batch-title" aria-label="select">
+                                    <select class="form-select w-100" name="new_batch_title" id="newbatchtitle" aria-label="select">
                                         <option selected disabled>Select</option>
 
                                     </select>
@@ -103,15 +108,21 @@
                                 <div id="form-group-reference" class="form-group col-md-4">
                                     <label class="form-control-label" for="reference">Approx Selling Price Per
                                         Quantity*</label>
-                                    <input step=".01" type="text" name="description" id="reference"
-                                        class="form-control form-control   " placeholder="description" value=""
-                                        required="" fdprocessedid="ikjs6">
+                                    <input step=".01" type="number" name="selling_price" id="reference"
+                                        class="form-control form-control   " placeholder="Enter Selling Price" value=""
+                                        required="" >
                                 </div>
                                 <div id="form-group-reference" class="form-group col-md-4">
                                     <label class="form-control-label" for="reference">Assign Date*</label>
-                                    <input step=".01" type="text" name="description" id="reference"
+                                    <input step=".01" type="date" name="assign_date" id="reference"
                                         class="form-control form-control   " placeholder="description" value=""
-                                        required="" fdprocessedid="ikjs6">
+                                        required="" >
+                                </div>
+                                <div id="form-group-reference" class="form-group col-md-4">
+                                    <label class="form-control-label" for="reference">Description*</label>
+                                    <input step=".01" type="text" name="description" id="reference"
+                                        class="form-control form-control" placeholder="description" value=""
+                                        required="" >
                                 </div>
 
                             </div>
@@ -159,12 +170,8 @@
 });
 ////////
 $(document).ready(function() {
-    $('#batch').on('change', function() {
+    $('#batch').change(function() {
         var batchId = $(this).val();
-        if (!batchId) {
-            $('#livestock-variant-container').hide();
-            return;
-        }
 
         $.ajax({
             url: '/reproduction/fetch-livestock-variant',
@@ -175,19 +182,13 @@ $(document).ready(function() {
             },
             success: function(response) {
                 var livestockOptions = '<option value="" selected disabled>Select</option>';
-                $.each(response.livestock, function(id, name) {
-                    livestockOptions += '<option value="' + id + '">' + name + '</option>';
-                });
+                livestockOptions += '<option value="' + response.livestock.id + '" selected>' + response.livestock.name + '</option>';
 
                 var variantOptions = '<option value="" selected disabled>Select</option>';
-                $.each(response.variants, function(id, title) {
-                    variantOptions += '<option value="' + id + '">' + title + '</option>';
-                });
+                variantOptions += '<option value="' + response.variant.id + '" selected>' + response.variant.title + '</option>';
 
                 $('#livestock').html(livestockOptions).prop('disabled', false);
-
                 $('#variant').html(variantOptions).prop('disabled', false);
-
                 $('#livestock-variant-container').show();
             },
             error: function(error) {
@@ -197,31 +198,39 @@ $(document).ready(function() {
     });
 });
 
-    document.addEventListener("DOMContentLoaded", function() {
-            const shedsSelects = document.querySelectorAll('.shed-select');
-            shedsSelects.forEach(shedsSelect => {
-                shedsSelect.addEventListener("change", function() {
-                const variantId = shedsSelect.getAttribute('data-livestock');
-                const newBatchTitleInput = document.getElementById(`new_batch_title_${variantId}`);
-                const batchNoAuto = document.getElementById(`batch_no_auto_${variantId}`);
-                const selectedOption = shedsSelect.options[shedsSelect.selectedIndex];
-                const shedId = selectedOption.getAttribute("data-shed-id");
 
-                console.log("Selected Shed ID:", shedId);
+document.addEventListener("DOMContentLoaded", function () {
+    const shedsSelect = document.getElementById('newshed');
+    const batchNoAuto = document.getElementById('batch_no_auto');
+    const newBatchTitleSelect = document.getElementById('newbatchtitle');
 
-                fetch(`/shed/assign/get-next-batch-number/${shedId}`)
-                    .then(response => response.json())
-                    .then(data => {
-                        console.log("Response Data:", data);
-                        newBatchTitleInput.value = `${data.prefix}-${data.nextBatchNumber}`;
-                        batchNoAuto.textContent = `${data.nextBatchNumber}`;
-                        batchNoInput.value = `${data.nextBatchNumber}`;
-                    })
-                    .catch(error => {
-                        console.error('Error fetching next batch number:', error);
-                    });
-            });
-            })
-        });
+    $('#newshed').on('change', function () {
+        const selectedOption = shedsSelect.options[shedsSelect.selectedIndex];
+        const shedId = selectedOption.getAttribute("data-shed-id");
+
+        console.log("Selected Shed ID:", shedId);
+
+        if (shedId) {
+            fetch(`/reproduction/get-next-batch-number/${shedId}`)
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Response Data:", data);
+
+                    newBatchTitleSelect.innerHTML = '<option selected disabled>Select</option>';
+
+                    const option = document.createElement('option');
+                    option.value = `${data.prefix}-${data.nextBatchNumber}`;
+                    option.textContent = `${data.prefix}-${data.nextBatchNumber}`;
+                    newBatchTitleSelect.appendChild(option);
+
+                })
+                .catch(error => {
+                    console.error('Error fetching next batch number:', error);
+                });
+        }
+    });
+});
+
+
  </script>
 @endpush

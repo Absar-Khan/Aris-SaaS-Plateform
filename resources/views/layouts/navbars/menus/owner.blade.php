@@ -7,8 +7,6 @@
     </li>
 
     @endif
-
-
     @if (config('app.ordering') && !config('settings.makePureSaaS', false))
     <li class="nav-item">
         <a class="nav-link" href="{{ route('home') }}">
@@ -24,12 +22,12 @@
     @endif
     <li class="nav-item">
         <a class="nav-link" href="{{ route('live-stock.index') }}">
-            <i class="ni ni-settings text-success"></i> {{ __('Livestock') }}
+            <i class="fa fa-users text-primary"></i> {{ __('Livestock') }}
         </a>
     </li>
     <li class="nav-item">
         <a class="nav-link" href="{{ route('livestock-purchase.index') }}">
-            <i class="ni ni-settings text-success"></i> {{ __('Livestock Purchase') }}
+            <i class="fa fa-money text-primary"></i> {{ __('Livestock Purchase') }}
         </a>
     </li>
 
@@ -68,26 +66,26 @@
 
     <li class="nav-item">
         <a class="nav-link" href="{{ route('supplier.index') }}">
-            <i class="ni ni-settings text-success"></i> {{ __('Supplier') }}
+            <i class="fa fa-user text-primary" aria-hidden="true" ></i> {{ __('Supplier') }}
         </a>
     </li>
     <li class="nav-item">
         <a class="nav-link" href="{{route('client.index')}}">
-            <i class="ni ni-basket text-orangse"></i> {{ __('Client') }}
+            <i class="fa fa-user text-primary" aria-hidden="true"></i> {{ __('Client') }}
         </a>
     </li>
 
     @if(!config('app.issd'))
     <li class="nav-item">
         <a class="nav-link" href="{{route('staff.index')}}">
-            <i class="ni ni-basket text-orangse"></i> {{ __('Staff') }}
+            <i class="fa fa-user text-primary" aria-hidden="true"></i> {{ __('Staff') }}
         </a>
     </li>
 
     <li class="nav-item">
         <a class="nav-link collapsed" href="#navbar-expense" data-toggle="collapse" role="button" aria-expanded="false"
             aria-controls="navbar-maps">
-            <i class="fa fa-file text-primary"></i>
+            <i class="fa fa-money text-primary"></i>
             <span class="nav-link-text">Expense</span>
         </a>
         <div class="collapse" id="navbar-expense">
@@ -108,7 +106,7 @@
     <li class="nav-item">
         <a class="nav-link collapsed" href="#navbar-production" data-toggle="collapse" role="button" aria-expanded="false"
             aria-controls="navbar-maps">
-            <i class="fa fa-file text-primary"></i>
+            <i class="fa fa-cart-plus text-primary"></i>
             <span class="nav-link-text">Production</span>
         </a>
         <div class="collapse" id="navbar-production">
@@ -131,6 +129,29 @@
             </ul>
         </div>
     </li>
+
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="#navbar-sale" data-toggle="collapse" role="button" aria-expanded="false"
+            aria-controls="navbar-maps">
+            <i class="fa fa-money text-primary"></i>
+            <span class="nav-link-text">Sales</span>
+        </a>
+        <div class="collapse" id="navbar-sale">
+            <ul class="nav nav-sm flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('sale.index')}}">
+                        <i class="fa fa-arrow-right"></i>Livestock Sales List
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('productionlist.assignlist') }}">
+                        <i class="fa fa-arrow-right"></i>Product Sales List
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </li>
+
 
     <li class="nav-item">
         <a class="nav-link collapsed" href="#navbar-report" data-toggle="collapse" role="button" aria-expanded="false"
@@ -201,17 +222,17 @@
         <div class="collapse" id="navbar-food">
             <ul class="nav nav-sm flex-column">
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('food.create') }}">
+                    <a class="nav-link" href="#">
                         <i class="fa fa-arrow-right"></i> Food List
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('stock.create') }}">
+                    <a class="nav-link" href="#">
                         <i class="fa fa-arrow-right"></i> Food Stock List
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('purchase.create') }}">
+                    <a class="nav-link" href="#">
                         <i class="fa fa-arrow-right"></i> Food Purchase List
                     </a>
                 </li>

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Production\Models\AssignProduct;
 use Modules\Production\Models\ProductionStock;
+use Modules\Production\Models\Reproduction;
 
 class ShedAssign extends Model
 {
@@ -40,13 +41,6 @@ class ShedAssign extends Model
     {
         return $this->hasMany(AssignProduct::class);
     }
-    public function assignbatch()
-    {
-        return $this->hasMany(AssignBatch::class);
-    }
-public function fooddistribute(){
-    return $this->hasMany(FoodDistribute::class);
-}
 
     public function productionstock()
 
@@ -54,16 +48,29 @@ public function fooddistribute(){
         return $this->hasMany(ProductionStock::class);
     }
 
+
+    public function livestockmodel()
     public function livestock()
 
     {
-        return $this->belongsTo(LiveStockModel::class);
+        return $this->belongsTo(LiveStockModel::class,'livestock_id');
     }
+
 
     public function variant()
 
     {
-        return $this->belongsTo(LivestockVariant::class, 'livestock_variant_id', 'id');
+        return $this->belongsTo(LivestockVariant::class, 'livestock_variant_id','id');
+    }
+    public function reproduction()
+    {
+        return $this->hasMany(Reproduction::class);
+    }
+
+    public function deaths()
+
+    {
+        return $this->hasMany(Death::class, 'assign_shed_id','id');
     }
 
     public function deaths()

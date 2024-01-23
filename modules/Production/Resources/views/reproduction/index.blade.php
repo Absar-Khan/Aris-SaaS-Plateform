@@ -4,18 +4,21 @@
     {{ __('Livestock') }}
 @endsection
 
+<style>
+    .add-reproduction-button {
+        margin-left: 850px; /* Adjust the value as needed */
+    }
+</style>
+
 @section('content')
     <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8 mt--4">
     </div>
     <div class="container mt-4">
-        <div class="col-4">
-            <a class="btn btn-primary btn-sm" href="{{route('reproduction.create')}}">Add New Reproduction</a>
-        </div>
         <div class="col-md-12 mt-2">
             <div class="card shadow">
                 <div class="card-header border-0">
                     <div class="row align-items-center">
-
+                        <a class="btn btn-primary btn-sm add-reproduction-button" href="{{route('reproduction.create')}}">Add New Reproduction</a>
                     </div>
                 </div>
 
@@ -23,35 +26,45 @@
                     <table class="table align-items-center table-flush">
                         <thead class="thead-light">
                             <tr>
-                                <th>Production Date</th>
-                                <th>Shed</th>
-                                <th>Batch</th>
-                                <th>Production Quantity</th>
-                                <th>Note</th>
-                                <th>Actions</th>
+                                <th>Reproduction Date</th>
+                                <th>LiveStock</th>
+                                <th>LiveStock Variant</th>
+                                <th>Reproduction Shed</th>
+                                <th>Reproduction Batch</th>
+                                <th>Reproduction Quantity (Pcs)</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>
-
+                        @foreach($reproduction as $item)
                             <tr>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
+                                    <td>{{$item->birth_date}}</td>
+                                    <td>{{$item->livestockvariant->livestock->name}}</td>
+                                    <td>{{$item->livestockvariant->title}}</td>
+                                    <td>{{$item->shedassign->shed->title}}</td>
+                                    <td>{{$item->shedassign->batch_title}}</td>
+                                    <td>{{$item->birth_quantity}}</td>
                                     <td>
+                                        <a class="btn btn-success btn-sm"
+                                            href="{{route('reproduction.show',$item->id)}}">
+                                            <i class="fa fa-eye"></i>
+                                            View</a>
                                         <a class="btn btn-warning btn-sm"
-                                            href="#">Edit</a>
+                                            href="{{route('reproduction.edit',$item->id)}}">
+                                            <i class="fa fa-edit"></i>
+                                            Edit</a>
                                         <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
-                                            data-bs-target="#confirmDeleteModal_">Delete</a>
+                                            data-bs-target="#confirmDeleteModal_{{$item->id}}">
+                                            <i class="fa fa-trash"></i>
+                                            Delete</a>
                                     </td>
 
                                 </tr>
 
-                                <div class="modal fade" id="confirmDeleteModal_{" tabindex="-1"
+                                <div class="modal fade" id="confirmDeleteModal_{{$item->id}}" tabindex="-1"
                                     aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
                                     <div class="modal-dialog">
-                                        <form action="#" method="POST">
+                                        <form action="{{route('reproduction.destroy',$item->id)}}" method="POST">
                                             @csrf
                                             @method('DELETE')
                                             <div class="modal-content">
@@ -78,33 +91,9 @@
                                     </div>
                                 </div>
 
-
+@endforeach
                         </tbody>
                     </table>
-                </div>
-                <div class="card-footer py-4">
-                    <nav class="d-flex justify-content-end" aria-label="...">
-                        <nav>
-                            <ul class="pagination">
-
-                                <li class="page-item disabled" aria-disabled="true" aria-label="pagination.previous">
-                                    <span class="page-link" aria-hidden="true">‹</span>
-                                </li>
-
-                                <li class="page-item active" aria-current="page"><span class="page-link">1</span>
-                                </li>
-                                <li class="page-item"><a class="page-link"
-                                        href="http://agris.test/expenses/expenses?page=2">2</a></li>
-
-
-                                <li class="page-item">
-                                    <a class="page-link" href="http://agris.test/expenses/expenses?page=2" rel="next"
-                                        aria-label="pagination.next">›</a>
-                                </li>
-                            </ul>
-                        </nav>
-
-                    </nav>
                 </div>
             </div>
         </div>
