@@ -222,7 +222,7 @@
         <div class="collapse" id="navbar-food">
             <ul class="nav nav-sm flex-column">
                 <li class="nav-item">
-                    <a class="nav-link" href="#">
+                    <a class="nav-link" href="{{route('food.index')}}">
                         <i class="fa fa-arrow-right"></i> Food List
                     </a>
                 </li>

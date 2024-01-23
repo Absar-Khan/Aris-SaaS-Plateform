@@ -50,7 +50,6 @@ class ShedAssign extends Model
         return $this->hasMany(ProductionStock::class);
     }
 
-
     public function livestock()
 
     {

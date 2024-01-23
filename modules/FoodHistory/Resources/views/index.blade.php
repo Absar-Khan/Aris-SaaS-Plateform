@@ -1,9 +1,158 @@
-@extends('food-history::layouts.master')
+@extends('layouts.app', ['title' => __('Livestock')])
+
+@section('admin_title')
+    {{ __('Livestock') }}
+@endsection
+
+<style>
+    .add-reproduction-button {
+        margin-left: 850px;
+        /* Adjust the value as needed */
+    }
+</style>
 
 @section('content')
-    <h1>Hello World</h1>
+    <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8 mt--4">
+    </div>
+    <div class="container mt-4">
+        <div class="col-md-12 mt-2">
+            <div class="card shadow">
+                <div class="card-header border-0">
+                    <div class="row align-items-center">
+                        <div class="col-8">
+                            <h3 class="mb-0">Food List</h3>
+                        </div>
 
-    <p>
-        This view is loaded from module: {!! config('food-history.name') !!}
-    </p>
+                        <div class="col-4 text-right">
+                            <a href="#" class="btn btn-sm btn-primary" data-toggle="modal"
+                                data-target="#FoodModal">
+                                Add new Food
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-items-center table-flush">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Reproduction Date</th>
+                                <th>LiveStock</th>
+                                <th>LiveStock Variant</th>
+                                <th>Reproduction Shed</th>
+                                <th>Reproduction Batch</th>
+                                <th>Reproduction Quantity (Pcs)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>
+
+                                        <a class="btn btn-warning btn-sm" href="#">
+                                            <i class="fa fa-edit"></i>
+                                            Edit</a>
+                                        <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
+                                            data-bs-target="#confirmDeleteModal_">
+                                            <i class="fa fa-trash"></i>
+                                            Delete</a>
+                                            <a class="btn btn-info btn-sm" href="#">
+                                                <i class="fa fa-file"></i>
+                                                Assign batch</a>
+                                            <a class="btn btn-success btn-sm" href="#">
+                                                <i class="fa fa-eye"></i>
+                                                Food detail</a>
+                                    </td>
+
+                                </tr>
+
+                                <div class="modal fade" id="confirmDeleteModal_" tabindex="-1"
+                                    aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <form action="#" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="confirmDeleteModalLabel">
+                                                        Confirm Delete
+                                                    </h5>
+                                                    <button type="button" class="close" data-bs-dismiss="modal"
+                                                        aria-label="Close">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    Are you sure you want to delete this
+                                                    data?
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary"
+                                                        data-bs-dismiss="modal">Cancel</button>
+                                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- !..... Food Modal ...! --}}
+
+    <div class="modal fade" id="FoodModal" tabindex="-1" role="dialog" aria-labelledby="livestockModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="livestockModalLabel">Add new Food*</h5>
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form action="{{route('food.store')}}" method="post">
+                    @csrf
+                    <div class="form-group">
+                        <label for="livestockName">Name*</label>
+                        <input type="text" class="form-control" name="name" id="livestockName"
+                            placeholder="Enter Food Name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-control-label" for="reference">Food Purchase and Distribute Unit*</label>
+                        <select
+                        class="form-select noselecttwo shed-select"
+                        name="unit_id" style="width: 450px;">
+                        <option value=""
+                        selected disabled>Select unit</option>
+                       @foreach($unit as $item)
+                        <option value="{{$item->id}}">{{$item->name}}</option>
+                       @endforeach
+                    </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="livestockDescription">Description*</label>
+                        <textarea class="form-control" id="livestockDescription" name="description"
+                            placeholder="Enter Description"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Food</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
 @endsection

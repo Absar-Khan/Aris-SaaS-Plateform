@@ -21,6 +21,8 @@ Route::group([
 Route::prefix('food-history')->name('food.')->group(function(){
 
     Route::get('/', 'FoodHistoryController@index')->name('index');
+    Route::get('/create', 'FoodHistoryController@create')->name('create');
+    Route::post('/add', 'FoodHistoryController@store')->name('store');
 
 });
 
