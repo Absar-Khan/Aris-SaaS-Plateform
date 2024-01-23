@@ -161,14 +161,14 @@ class ReproductionController extends Controller
 public function fetchLivestockVariant(Request $request)
 {
     $batchId = $request->input('batch_id');
-    $assignShedData = ShedAssign::where('id', $batchId)->with(['livestockmodel', 'livestockvariant'])->first();
+    $assignShedData = ShedAssign::where('id', $batchId)->with(['livestock', 'variant'])->first();
 
     if (!$assignShedData) {
         return response()->json(['error' => 'No data found for the given batch ID'], 404);
     }
 
-    $livestock = $assignShedData->livestockmodel;
-    $variant = $assignShedData->livestockvariant;
+    $livestock = $assignShedData->livestock;
+    $variant = $assignShedData->variant;
     $data = [
         'livestock' => [
             'id' => $livestock->id,
@@ -213,14 +213,14 @@ public function finalBatchTitles(Request $request)
 public function finalLivestockVariant(Request $request)
 {
     $batchId = $request->input('batch_id');
-    $assignShedData = ShedAssign::where('id', $batchId)->with(['livestockmodel', 'livestockvariant'])->first();
+    $assignShedData = ShedAssign::where('id', $batchId)->with(['livestock', 'variant'])->first();
 
     if (!$assignShedData) {
         return response()->json(['error' => 'No data found for the given batch ID'], 404);
     }
 
-    $livestock = $assignShedData->livestockmodel;
-    $variant = $assignShedData->livestockvariant;
+    $livestock = $assignShedData->livestock;
+    $variant = $assignShedData->variant;
     $data = [
         'livestock' => [
             'id' => $livestock->id,
