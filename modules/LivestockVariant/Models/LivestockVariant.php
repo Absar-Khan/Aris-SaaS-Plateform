@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\LiveStock\Models\LiveStockModel;
 use Modules\LivestockPurchase\Models\LivestockPurchase;
+use Modules\Production\Models\Reproduction;
 use Modules\Shed\Models\ShedAssign;
 
 class LivestockVariant extends Model
@@ -19,7 +20,7 @@ class LivestockVariant extends Model
     public function livestock()
 
     {
-        return $this->belongsTo(LiveStockModel::class, 'id','livestock_id');
+        return $this->belongsTo(LiveStockModel::class);
     }
 
     public function purchased()
@@ -32,5 +33,9 @@ class LivestockVariant extends Model
 
     {
         return $this->hasMany(ShedAssign::class, 'livestock_variant_id','id');
+    }
+    public function reproduction()
+    {
+        return $this->hasMany(Reproduction::class);
     }
 }

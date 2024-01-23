@@ -7,24 +7,19 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\LiveStock\Models\LiveStockModel;
 use Modules\LivestockVariant\Models\LivestockVariant;
+use Modules\Production\Models\Reproduction;
 use Modules\Shed\Models\Shed;
 use Modules\Shed\Models\ShedAssign;
+use PhpOffice\PhpSpreadsheet\Calculation\MathTrig\Arabic;
 
 class ReproductionController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Response
-     */
     public function index()
     {
-        return view('production::reproduction.index');
+        $reproduction=Reproduction::all();
+        return view('production::reproduction.index',compact('reproduction'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
     public function create()
     {
         $shed=Shed::all();
@@ -34,55 +29,126 @@ class ReproductionController extends Controller
         return view('production::reproduction.create',compact('shed','assign','livestock','variant'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Response
-     */
     public function store(Request $request)
     {
-        dd($request->all());
+       $request->validate([
+
+          'birth_quantity'=>'required|numeric',
+          'selling_price'=>'required|numeric',
+
+       ]);
+
+        $batchTitle = $request->input('new_batch_title');
+        $batchNo = '';
+
+        $titleParts = explode('-', $batchTitle);
+        if (count($titleParts) === 2 && is_numeric($titleParts[1])) {
+            $batchNo = $titleParts[1];
+        }
+        $reproduction=new Reproduction;
+        $reproduction->shedassign_id=$request->batch_id;
+        $reproduction->livestockvariant_id=$request->variant_id;
+        $reproduction->birth_quantity=$request->birth_quantity;
+        $reproduction->birth_date=$request->birth_date;
+        $reproduction->new_shed_id=$request->new_shed_id;
+        $reproduction->new_batch_no=$batchNo;
+        $reproduction->new_batch_title=$batchTitle;
+        $reproduction->selling_price=$request->selling_price;
+        $reproduction->assign_date=$request->assign_date;
+        $reproduction->description=$request->description;
+        $reproduction->save();
+        $notification=array(
+                'message'=>'Reproduction Birth record Added Successfully',
+                'alert-type'=>'success'
+        );
+            $assign=new ShedAssign;
+            $assign->livestock_id=$request->livestock_id;
+            $assign->livestock_variant_id=$request->variant_id;
+            $assign->shed_id=$request->new_shed_id;
+            $assign->batch_no=$batchNo;
+            $assign->batch_title=$batchTitle;
+            $assign->assigned_quantity=$request->birth_quantity;
+            $assign->assigned_date=$request->assign_date;
+            $assign->description=$request->description;
+            $assign->save();
+        return redirect()->route('reproduction.index')->with($notification);
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
     public function show($id)
     {
-        return view('production::show');
+        $repo=Reproduction::find($id);
+        return view('production::reproduction.show',compact('repo'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
     public function edit($id)
     {
-        return view('production::edit');
+        $shed=Shed::all();
+        $repo=Reproduction::find($id);
+        return view('production::reproduction.edit',compact('repo','shed'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
     public function update(Request $request, $id)
     {
-        //
+        // dd($request->all());
+        $request->validate([
+
+            'birth_quantity'=>'required|numeric',
+            'selling_price'=>'required|numeric',
+
+         ]);
+
+          $batchTitle = $request->input('new_batch_title');
+          $batchNo = '';
+
+          $titleParts = explode('-', $batchTitle);
+          if (count($titleParts) === 2 && is_numeric($titleParts[1])) {
+              $batchNo = $titleParts[1];
+          }
+        $repo=Reproduction::find($id);
+        $repo->shedassign_id=$request->batch_id;
+        $repo->livestockvariant_id=$request->variant_id;
+        $repo->birth_quantity=$request->birth_quantity;
+        $repo->birth_date=$request->birth_date;
+        $repo->new_shed_id=$request->new_shed_id;
+        $repo->new_batch_no=$batchNo;
+        $repo->new_batch_title=$batchTitle;
+        $repo->selling_price=$request->selling_price;
+        $repo->assign_date=$request->assign_date;
+        $repo->description=$request->description;
+        $repo->save();
+        $notification=array(
+                'message'=>'Record Updated Successfully',
+                'alert-type'=>'success'
+        );
+
+        $assignShedId = $repo->shedassign_id;
+        $assign=ShedAssign::find($assignShedId);
+        $assign->livestock_id=$request->livestock_id;
+        $assign->livestock_variant_id=$request->variant_id;
+        $assign->shed_id=$request->new_shed_id;
+        $assign->batch_no=$batchNo;
+        $assign->batch_title=$batchTitle;
+        $assign->assigned_quantity=$request->birth_quantity;
+        $assign->assigned_date=$request->assign_date;
+        $assign->description=$request->description;
+        $assign->save();
+        return redirect()->route('reproduction.index')->with($notification);
+
     }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Response
-     */
     public function destroy($id)
     {
-        //
+
+        $reproduction = Reproduction::find($id);
+        $shedAssignId = $reproduction->shedassign_id;
+        ShedAssign::find($shedAssignId)->delete();
+        $reproduction->delete();
+        $notify=array(
+            'message'=>'Record Deleted Sucessfully',
+            'alert-type'=>'success'
+     );
+     return redirect()->route('reproduction.index')->with($notify);
+
     }
     public function fetchBatchTitles(Request $request)
 {
@@ -95,13 +161,80 @@ class ReproductionController extends Controller
 public function fetchLivestockVariant(Request $request)
 {
     $batchId = $request->input('batch_id');
-    $livestock = LivestockModel::where('id', $batchId)->pluck('name', 'id');
-    $variants = LivestockVariant::where('id', $batchId)->pluck('title', 'id');
+    $assignShedData = ShedAssign::where('id', $batchId)->with(['livestockmodel', 'livestockvariant'])->first();
 
-    return response()->json(['livestock' => $livestock, 'variants' => $variants]);
+    if (!$assignShedData) {
+        return response()->json(['error' => 'No data found for the given batch ID'], 404);
+    }
+
+    $livestock = $assignShedData->livestockmodel;
+    $variant = $assignShedData->livestockvariant;
+    $data = [
+        'livestock' => [
+            'id' => $livestock->id,
+            'name' => $livestock->name,
+        ],
+        'variant' => [
+            'id' => $variant->id,
+            'title' => $variant->title,
+        ]
+    ];
+
+    return response()->json($data);
 }
 
+
+
 public function getNextBatchNumber($shedId)
+
+{
+    $nextBatchNumber = ShedAssign::where('shed_id', $shedId)->count() + 1;
+    $shed = Shed::find($shedId);
+
+    $prefix = strtoupper(implode('', array_map(function ($word) {
+        return substr($word, 0, 1);
+    }, explode(' ', $shed->title))));
+    return response()->json([
+        'prefix' => $prefix,
+        'nextBatchNumber' => $nextBatchNumber,
+    ]);
+}
+
+////Edit Ajax function
+
+public function finalBatchTitles(Request $request)
+{
+    $shedId = $request->input('shed_id');
+
+    $batches = ShedAssign::where('shed_id', $shedId)->pluck('batch_title', 'id');
+
+    return response()->json(['batches' => $batches]);
+}
+public function finalLivestockVariant(Request $request)
+{
+    $batchId = $request->input('batch_id');
+    $assignShedData = ShedAssign::where('id', $batchId)->with(['livestockmodel', 'livestockvariant'])->first();
+
+    if (!$assignShedData) {
+        return response()->json(['error' => 'No data found for the given batch ID'], 404);
+    }
+
+    $livestock = $assignShedData->livestockmodel;
+    $variant = $assignShedData->livestockvariant;
+    $data = [
+        'livestock' => [
+            'id' => $livestock->id,
+            'name' => $livestock->name,
+        ],
+        'variant' => [
+            'id' => $variant->id,
+            'title' => $variant->title,
+        ]
+    ];
+
+    return response()->json($data);
+}
+public function finalNextBatchNumber($shedId)
 
 {
     $nextBatchNumber = ShedAssign::where('shed_id', $shedId)->count() + 1;

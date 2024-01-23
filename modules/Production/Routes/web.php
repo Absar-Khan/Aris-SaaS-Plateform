@@ -66,9 +66,19 @@ Route::group([
           Route::get('/','ReproductionController@index')->name('index');
           Route::get('/create','ReproductionController@create')->name('create');
           Route::post('/add','ReproductionController@store')->name('store');
+          Route::get('/show/{id}','ReproductionController@show')->name('show');
+          Route::delete('/delete/{id}','ReproductionController@destroy')->name('destroy');
+          Route::get('/edit/{id}','ReproductionController@edit')->name('edit');
+          Route::post('/update/{id}','ReproductionController@update')->name('update');
           Route::post('/fetch-batch-titles', 'ReproductionController@fetchBatchTitles')->name('batch.titles');
           Route::post('/fetch-livestock-variant', 'ReproductionController@fetchLivestockVariant')->name('livestock.variant');
           Route::get('/get-next-batch-number/{shedId}', 'ReproductionController@getNextBatchNumber');
+          ///Edit Ajax
+          Route::post('/final-batch-titles', 'ReproductionController@finalBatchTitles')->name('batchtitles');
+          Route::post('/final-livestock-variant', 'ReproductionController@finalLivestockVariant')->name('livestockvariant');
+          Route::get('/final-next-batch-number/{shedId}', 'ReproductionController@finalNextBatchNumber');
+
+
     });
 
 });

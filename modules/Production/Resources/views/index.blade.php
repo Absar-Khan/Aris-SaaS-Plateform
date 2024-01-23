@@ -84,7 +84,7 @@
                         </tbody>
                     </table>
                 </div>
-                
+
                 <div class="card-footer py-4">
                     <nav class="d-flex justify-content-end" aria-label="...">
                         <nav>

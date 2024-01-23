@@ -7,15 +7,8 @@
 @section('content')
     <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8 mt--4">
     </div>
-    <!-- <footer class="footer">
-                    <div class="row align-items-center justify-content-xl-between">
-                    </div>
-                </footer>
-                <footer class="footer">
-                    <div class="row align-items-center justify-content-xl-between">
-                    </div>
-                </footer> -->
-    <div class="container-fluid mt--7">
+
+    <div class="container-fluid mt-4">
         <div class="row">
             <div class="col-md-7">
                 <div class="card shadow">

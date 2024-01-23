@@ -8,6 +8,7 @@ use Modules\LiveStock\Models\LiveStockModel;
 use Modules\LivestockVariant\Models\LivestockVariant;
 use Modules\Production\Models\AssignProduct;
 use Modules\Production\Models\ProductionStock;
+use Modules\Production\Models\Reproduction;
 
 class ShedAssign extends Model
 {
@@ -42,13 +43,17 @@ class ShedAssign extends Model
         return $this->hasMany(ProductionStock::class);
     }
 
-    public function livestock()
+    public function livestockmodel()
     {
-        return $this->belongsTo(LiveStockModel::class);
+        return $this->belongsTo(LiveStockModel::class,'livestock_id');
     }
 
-    public function variant()
+    public function livestockvariant()
     {
-        return $this->belongsTo(LivestockVariant::class, 'livestock_variant_id', 'id');
+        return $this->belongsTo(LivestockVariant::class, 'livestock_variant_id','id');
+    }
+    public function reproduction()
+    {
+        return $this->hasMany(Reproduction::class);
     }
 }
