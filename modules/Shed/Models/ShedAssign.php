@@ -26,6 +26,7 @@ class ShedAssign extends Model
         'instock_quantity',
         'assigned_date',
         'description',
+        'status',
     ];
 
     public function shed()

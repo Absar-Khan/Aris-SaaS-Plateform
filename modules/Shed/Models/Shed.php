@@ -21,7 +21,4 @@ class Shed extends Model
         'description',
         'status'
     ];
-    public function assignshed(){
-        return $this->hasOne(ShedAssign::class,'id');
-    }
 }
