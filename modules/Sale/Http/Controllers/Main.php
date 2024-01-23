@@ -5,12 +5,9 @@ namespace Modules\Sale\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
-<<<<<<< HEAD:modules/Sale/Http/Controllers/Main.php
-=======
 use Modules\Food\Models\AssignBatch;
 use Modules\Food\Models\FoodDistribute;
 use Modules\Food\Models\FoodSalePurchase;
->>>>>>> 47a2c1e4976880b891837c87ca84dcf36bf4b19f:modules/Food/Http/Controllers/FoodStockController.php
 
 class Main extends Controller
 {
@@ -20,9 +17,7 @@ class Main extends Controller
      */
     public function index()
     {
-<<<<<<< HEAD:modules/Sale/Http/Controllers/Main.php
         return view('sale::index');
-=======
         return view('food::index');
     }
     public function view($id)
@@ -31,7 +26,6 @@ class Main extends Controller
         $distribute=FoodDistribute::where('foodlist_id',$id)->sum('distribute');
         $fooddistribute=FoodDistribute::where('assign_batch_id',$id)->get();
         return view('food::stock.distributedreport',compact('food','distribute','fooddistribute'));
->>>>>>> 47a2c1e4976880b891837c87ca84dcf36bf4b19f:modules/Food/Http/Controllers/FoodStockController.php
     }
 
     /**
@@ -40,13 +34,10 @@ class Main extends Controller
      */
     public function create()
     {
-<<<<<<< HEAD:modules/Sale/Http/Controllers/Main.php
         return view('sale::create');
-=======
         $foodlists=FoodSalePurchase::all();
         $assignbatch=AssignBatch::all();
         return view('food::Stock.create',compact('foodlists','assignbatch'));
->>>>>>> 47a2c1e4976880b891837c87ca84dcf36bf4b19f:modules/Food/Http/Controllers/FoodStockController.php
     }
 
     /**
