@@ -4,6 +4,8 @@ namespace Modules\Shed\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\LiveStock\Models\LiveStockModel;
+use Modules\LivestockVariant\Models\LivestockVariant;
 use Modules\Production\Models\AssignProduct;
 use Modules\Production\Models\ProductionStock;
 use Modules\Production\Models\Reproduction;
@@ -49,7 +51,6 @@ class ShedAssign extends Model
     }
 
 
-    public function livestockmodel()
     public function livestock()
 
     {
@@ -62,15 +63,10 @@ class ShedAssign extends Model
     {
         return $this->belongsTo(LivestockVariant::class, 'livestock_variant_id','id');
     }
+
     public function reproduction()
     {
         return $this->hasMany(Reproduction::class);
-    }
-
-    public function deaths()
-
-    {
-        return $this->hasMany(Death::class, 'assign_shed_id','id');
     }
 
     public function deaths()

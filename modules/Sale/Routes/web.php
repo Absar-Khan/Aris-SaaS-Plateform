@@ -1,5 +1,7 @@
 <?php
+
 use Illuminate\Support\Facades\Route;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -11,18 +13,12 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-
 Route::group([
-    'middleware' => ['web','impersonate'],
+    'middleware' => ['web', 'impersonate'],
     'namespace' => 'Modules\Sale\Http\Controllers'
-],function(){
-
-Route::prefix('LivestockSaleList')->name('sale.')->group(function(){
-    Route::get('/', 'SaleController@index')->name('index');
-    Route::get('/create', 'SaleController@create')->name('create');
-});
-
-
-
-
+], function () {
+    Route::prefix('sale')->name('sale.')->group(function () {
+        Route::get('/', 'LivestockSaleController@index')->name('index');
+        Route::get('/create', 'LivestockSaleController@create')->name('create');
+    });
 });
