@@ -22,10 +22,10 @@ class CreateAssignShedsTable extends Migration
             $table->string('batch_no');
             $table->string('batch_title');
             $table->string('assigned_date');
-            $table->string('assigned_quantity');
-            $table->string('sale_quantity')->nullable();
-            $table->string('death_quantity')->nullable();
-            $table->string('instock_quantity')->nullable();
+            $table->unsignedInteger('assigned_quantity')->default(0);
+            $table->unsignedInteger('sale_quantity')->default(0);
+            $table->unsignedInteger('death_quantity')->default(0);
+            $table->unsignedInteger('instock_quantity')->default(0);
             $table->longText('description');
             $table->timestamps();
             $table->foreign('livestock_id')->references('id')->on('livestocks')->onDelete('cascade');

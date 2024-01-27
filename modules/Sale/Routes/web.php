@@ -20,5 +20,7 @@ Route::group([
     Route::prefix('sale')->name('sale.')->group(function () {
         Route::get('/', 'LivestockSaleController@index')->name('index');
         Route::get('/create', 'LivestockSaleController@create')->name('create');
+        Route::post('/store', 'LivestockSaleController@store')->name('store');
+        Route::get('/get-instock-quantity', 'LivestockSaleController@getInstockQuantity')->name('instock.quantity');
     });
 });
