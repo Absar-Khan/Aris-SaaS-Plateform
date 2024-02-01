@@ -124,7 +124,7 @@
                     </table>
                 </div>
                 <div class="col-md-3 mt-5">
-                    <form id="finalPurchaseForm">
+                    <form id="finalSaleForm">
                         <div class="form-group">
                             <label for="input3">Client <span class="text-danger">*</span></label>
                             <select class="form-select w-100" name="client_id" aria-label="select">
@@ -138,11 +138,11 @@
                         </div>
                         <div class="form-group">
                             <label for="purchase_date">Date <span class="text-danger">*</span></label>
-                            <input type="date" class="form-control" name="purchased_date" id="purchase_date">
+                            <input type="date" class="form-control" name="sale_date" id="purchase_date">
                         </div>
                         <div class="form-group">
                             <label for="subTotal">Sub Total</label>
-                            <input type="number" class="form-control" name="subtotal" id="subTotal" readonly>
+                            <input type="number" class="form-control" id="subTotal" readonly>
                         </div>
                         <div class="form-group">
                             <div class="button bg-primary-light" style="width: 100%;">
@@ -190,7 +190,6 @@
                 });
 
                 shedSelect.addEventListener("change", function() {
-                    // Update instockQuantity when shed is changed
                     updateInstockQuantity();
                 });
 
@@ -301,8 +300,8 @@
 
                         var newRow = '<tr>' +
                             '<td>' + response.data.id + '</td>' +
-                            '<td>' + response.data.livestock.name + '</td>' +
-                            '<td>' + response.data.variant.title + '</td>' +
+                            '<td>' + response.data.shed_assign.livestock.name + '</td>' +
+                            '<td>' + response.data.shed_assign.variant.title + '</td>' +
                             '<td>' + response.data.unit_price + '</td>' +
                             '<td>' + response.data.quantity + '</td>' +
                             '<td>' + response.data.discount + '</td>' +
@@ -328,7 +327,7 @@
 
             function deleteLivestockRecord(row, id) {
                 $.ajax({
-                    url: '/livestock-purchase/delete/' + id,
+                    url: '/sale/delete/' + id,
                     type: 'DELETE',
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -398,11 +397,11 @@
                     }
                 });
 
-                $('#finalPurchaseForm button[type="button"]').click(function() {
-                    var formData = new FormData(document.getElementById('finalPurchaseForm'));
+                $('#finalSaleForm button[type="button"]').click(function() {
+                    var formData = new FormData(document.getElementById('finalSaleForm'));
 
                     $.ajax({
-                        url: '{{ route('final-purchase.store') }}',
+                        url: '{{ route('sale.final.store') }}',
                         type: 'POST',
                         data: formData,
                         headers: {
@@ -416,7 +415,7 @@
                         success: function(response) {
                             console.log(response);
 
-                            $('#finalPurchaseForm')[0].reset();
+                            $('#finalSaleForm')[0].reset();
 
                             if (response.success) {
                                 $('#successMessage').html(response.message).fadeIn();

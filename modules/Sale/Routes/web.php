@@ -22,5 +22,12 @@ Route::group([
         Route::get('/create', 'LivestockSaleController@create')->name('create');
         Route::post('/store', 'LivestockSaleController@store')->name('store');
         Route::get('/get-instock-quantity', 'LivestockSaleController@getInstockQuantity')->name('instock.quantity');
+        Route::delete('/delete/{id}', 'LivestockSaleController@deleteSale');
+        Route::post('/final-store', 'LivestockSaleController@finalStore')->name('final.store');
+        Route::delete('/destroy/{id}', 'LivestockSaleController@destroy')->name('destroy');
+        Route::get('/edit/{sale}', 'LivestockSaleController@edit')->name('edit');
+        Route::put('/update/{id}', 'LivestockSaleController@update')->name('update');
+        Route::get('/getDetails/{id}', 'LivestockSaleController@getDetails');
+        Route::put('/update/{id}', 'LivestockSaleController@update')->name('update');
     });
 });
