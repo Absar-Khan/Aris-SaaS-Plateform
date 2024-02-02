@@ -53,14 +53,14 @@ class ShedAssign extends Model
     public function livestock()
 
     {
-        return $this->belongsTo(LiveStockModel::class,'livestock_id');
+        return $this->belongsTo(LiveStockModel::class, 'livestock_id');
     }
 
 
     public function variant()
 
     {
-        return $this->belongsTo(LivestockVariant::class, 'livestock_variant_id','id');
+        return $this->belongsTo(LivestockVariant::class, 'livestock_variant_id', 'id');
     }
 
     public function reproduction()
@@ -71,6 +71,6 @@ class ShedAssign extends Model
     public function deaths()
 
     {
-        return $this->hasMany(Death::class, 'assign_shed_id','id');
+        return $this->hasMany(Death::class, 'assign_shed_id', 'id');
     }
 }

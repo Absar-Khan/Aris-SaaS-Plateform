@@ -65,6 +65,39 @@
     </li>
 
     <li class="nav-item">
+        <a class="nav-link collapsed" href="#vaccine-system" data-toggle="collapse" role="button" aria-expanded="false"
+            aria-controls="vaccine-maps">
+            <i class="fa fa-medkit text-primary"></i>
+            <span class="nav-link-text">Vaccine</span>
+        </a>
+        <div class="collapse" id="vaccine-system">
+            <ul class="nav nav-sm flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('shed.index')}}">
+                        <i class="fa fa-arrow-right"></i> Vaccine List
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('shed.assign.index')}}">
+                        <i class="fa fa-arrow-right"></i> Vaccination Schedule
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('shed.death.index')}}">
+                        <i class="fa fa-arrow-right"></i> Vaccine Purchase
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('shed.transfer.index')}}">
+                        <i class="fa fa-arrow-right"></i> Routing
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </li>
+
+    <li class="nav-item">
         <a class="nav-link" href="{{ route('supplier.index') }}">
             <i class="fa fa-user text-primary" aria-hidden="true" ></i> {{ __('Supplier') }}
         </a>

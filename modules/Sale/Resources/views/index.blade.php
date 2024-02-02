@@ -119,36 +119,36 @@
                             <thead class="thead-light">
                                 <tr>
                                     <th>SL.NO</th>
-                                    <th>Purchase Bill</th>
-                                    <th>Purchase Date</th>
-                                    <th>Supplier</th>
-                                    <th>Total purchased (P)</th>
+                                    <th>Sale Date</th>
+                                    <th>Client</th>
+                                    <th>Total Livestock Sold (Pcs)</th>
+                                    <th>Total Sold Amount (Amount)</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @if (isset($livestock_purchases))
-                                    @foreach ($livestock_purchases as $purchase)
+                                @if (isset($livestock_sales))
+                                    @foreach ($livestock_sales as $sale)
                                         <tr>
-                                            <td>{{ $purchase->id }}</td>
-                                            <td>{{ $purchase->bill_no }}</td>
-                                            <td>{{ \Carbon\Carbon::parse($purchase->purchased_date)->format('d/m/Y') }}</td>
-                                            <td>{{ optional($purchase->suppliers)->name }}</td>
-                                            <td>{{ $purchase->total }}</td>
+                                            <td>{{ $sale->id }}</td>
+                                            <td>{{ \Carbon\Carbon::parse($sale->sale_date)->format('d/m/Y') }}</td>
+                                            <td>{{ optional($sale->client)->name }}</td>
+                                            <td>{{ $sale->quantity }}</td>
+                                            <td>S/{{ $sale->total }}</td>
 
                                             <td>
                                                 <button class="btn btn-info btn-sm btn-addvariant"
-                                                    data-id="{{ $purchase->id }}">Invoice</button>
-                                                <a href="{{ route('livestock-purchase.edit', $purchase->id) }}"
+                                                    data-id="{{ $sale->id }}">Invoice</button>
+                                                <a href="{{ route('sale.edit', $sale->id) }}"
                                                     class="btn btn-warning btn-sm">Edit</a>
                                                 <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
-                                                    data-bs-target="#confirmDeleteModal_{{ $purchase->id }}">Delete</a>
+                                                    data-bs-target="#confirmDeleteModal_{{ $sale->id }}">Delete</a>
                                             </td>
 
-                                            <div class="modal fade" id="confirmDeleteModal_{{ $purchase->id }}"
+                                            <div class="modal fade" id="confirmDeleteModal_{{ $sale->id }}"
                                                 tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
                                                 <div class="modal-dialog">
-                                                    <form action="{{ route('livestock-purchase.destroy', $purchase->id) }}"
+                                                    <form action="{{ route('sale.destroy', $sale->id) }}"
                                                         method="POST">
                                                         @csrf
                                                         @method('DELETE')

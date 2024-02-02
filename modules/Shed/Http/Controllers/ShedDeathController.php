@@ -26,7 +26,6 @@ class ShedDeathController extends Controller
         return view('shed::death.index', compact('shed_assigns'));
     }
 
-
     public function store(Request $request, $id)
 
     {
@@ -80,6 +79,7 @@ class ShedDeathController extends Controller
             $Deathdate = $request->death_date;
             $Deathreason = $request->death_reason;
             $differenceQuantity = abs($prev_deathQuantity - $deathQuantity);
+
             $ShedAssign = ShedAssign::findOrFail($ShedAssignId);
 
             $updateDeath->quantity = $deathQuantity;

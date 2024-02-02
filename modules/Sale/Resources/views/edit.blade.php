@@ -13,32 +13,51 @@
 
     <div class="container mt-4">
         <!-- Form row -->
-        <form id="updatelivestockPurchaseForm">
+        <form id="updatelivestockSaleForm">
 
             <div class="row d-flex justify-content-end">
                 <div class="col-md-4">
-                    <div class="form-select">
-                        <label for="livestock_id">Livestock Name: <span class="text-danger">*</span></label>
-                        <select class="form-select input-width" id="livestock_id" name="livestock_id"
-                            aria-label="Livestock id" style="width: 343px;">
-                            <option selected>Select</option>
-                            @if (isset($livestocks))
-                                @foreach ($livestocks as $livestock)
-                                    <option value="{{ $livestock->id }}">{{ $livestock->name }}</option>
-                                @endforeach
-                            @endif
+                    <div>
+                        <label for="shed_id">Shed: <span class="text-danger">*</span></label>
+                        <select class="form-select w-100" name="shed_id" id="shed" aria-label="select">
+                            <option selected disabled>Select</option>
+                            @foreach ($sheds as $item)
+                                <option value="{{ $item->id }}">{{ $item->title }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="form-select">
-                        <label for="livestock_variant_id">Livestock Variant: <span class="text-danger">*</span></label>
-                        <select class="form-select input-width" id="livestock_variant_id" name="livestock_variant_id"
-                            aria-label="Livestock id" style="width: 343px;">
-                            <option selected>Select</option>
+                    <div>
+                        <label class="form-control-label" for="amount">Batch: <span class="text-danger">*</span></label>
+                        <select class="form-select w-100" name="batch_id" id="batch" aria-label="select">
+                            <option selected disabled>Select</option>
+
                         </select>
                     </div>
                 </div>
+
+                <div class="col-md-4">
+                    <div>
+                        <label class="form-control-label" for="reference">LiveStock: <span
+                                class="text-danger">*</span></label>
+                        <select class="form-select w-100" name="livestock_id" id="livestock" aria-label="select">
+                            <option selected disabled>Select</option>
+
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div>
+                        <label class="form-control-label" for="reference">Variant : <span
+                                class="text-danger">*</span></label>
+                        <select class="form-select w-100" name="variant_id" id="variant" aria-label="select">
+                            <option selected disabled>Select</option>
+
+                        </select>
+                    </div>
+                </div>
+
                 <div class="col-md-4">
                     <div class="form-group">
                         <label for="unit_price">Unit Price: <span class="text-danger">*</span></label>
@@ -49,8 +68,8 @@
                 <div class="col-md-4">
                     <div class="form-group">
                         <label for="quantity">Quantity: <span class="text-danger">*</span></label>
-                        <input type="number" class="form-control input-width" id="quantity" name="quantity"
-                            placeholder="Enter Quantity">
+                        <input type="number" class="form-control input-width" id="sale_quantity" name="sale_quantity"
+                            placeholder="Enter Quantity" data-available-quantity="">
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -68,10 +87,15 @@
                         <input type="hidden" id="livestockTotalHidden" name="livestockTotalHidden">
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <button type="button" class="btn btn-primary" id="updateLivestockPurchase" style="margin-left: 230px;">
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-primary" id="addSaleVariant" style="margin-top: 34px;">
                         <i class="fas fa-plus-circle"></i> Update
                     </button>
+                </div>
+                <div class="col-md-2">
+                    <b>
+                        <div id="instockQuantityDisplay" style="margin-top: 40px;"></div>
+                    </b>
                 </div>
             </div>
         </form>
@@ -103,33 +127,28 @@
                 <div class="col-md-3 mt-5">
                     <form id="updatefinalPurchaseForm">
                         <div class="form-group">
-                            <label for="input3">Supplier <span class="text-danger">*</span></label>
-                            <select class="form-select w-100" name="supplier_id" aria-label="select">
+                            <label for="input3">Client <span class="text-danger">*</span></label>
+                            <select class="form-select w-100" name="client_id" aria-label="select">
                                 <option selected>Select</option>
-                                @if (isset($suppliers))
-                                    @foreach ($suppliers as $supplier)
-                                        <option value="{{ $supplier->id }}"
-                                            {{ $supplier->id == $editLivestockPurchase->supplier_id ? 'selected' : '' }}>
-                                            {{ $supplier->name }}</option>
+                                @if (isset($clients))
+                                    @foreach ($clients as $client)
+                                        <option value="{{ $client->id }}"
+                                            {{ $client->id == $editSale->client_id ? 'selected' : '' }}>
+                                            {{ $client->name }}</option>
                                     @endforeach
                                 @endif
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="purchase_date">Purchase Date <span class="text-danger">*</span></label>
+                            <label for="purchase_date">Sale Date <span class="text-danger">*</span></label>
                             <input type="date" class="form-control" name="purchased_date"
-                                value="{{ $editLivestockPurchase->purchased_date }}">
+                                value="{{ $editSale->sale_date }}">
                         </div>
                         <div class="row col-12">
                             <div class="form-group col-6">
                                 <label for="subTotal">Sub Total</label>
                                 <input type="number" class="form-control" name="subtotal"
-                                    value="{{ $editLivestockPurchase->total }}" readonly>
-                            </div>
-                            <div class="form-group col-6">
-                                <label for="bill_no">Bill No <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" name="bill_no"
-                                    value="{{ $editLivestockPurchase->bill_no }}" readonly>
+                                    value="{{ $editSale->total }}" readonly>
                             </div>
                         </div>
                         <div class="form-group">
@@ -140,16 +159,15 @@
                         </div>
                         <div class="form-group">
                             <label for="note">Note <span class="text-danger">*</span></label>
-                            <textarea name="note" id="" cols="23" rows="7">{{ $editLivestockPurchase->note }}</textarea>
+                            <textarea name="note" id="" cols="23" rows="7">{{ $editSale->note }}</textarea>
                         </div>
                         <button type="button" class="btn btn-info">Submit</button>
                     </form>
                 </div>
             </div>
         </div>
-        @if ($editLivestockPurchase)
-            <input type="hidden" value="{{ $editLivestockPurchase->id }}" name="editLivestockPurchaseId"
-                id="editLivestockPurchaseId">
+        @if ($editSale)
+            <input type="hidden" value="{{ $editSale->id }}" name="editSaleId" id="editSaleId">
         @endif
 
         @include('layouts.footers.auth')
@@ -157,11 +175,11 @@
 
     @push('js')
         <script>
-            let editLivestockPurchaseId = Number("{{ $editLivestockPurchase->id }}");
+            let editSaleId = Number("{{ $editSale->id }}");
             document.addEventListener("DOMContentLoaded", function() {
                 console.log("DOMContentLoaded event fired");
-                document.getElementById('updateLivestockPurchase').addEventListener('click', function() {
-                    updateLivestockPurchase(editLivestockPurchaseId);
+                document.getElementById('updatelivestockSaleForm').addEventListener('click', function() {
+                    updatelivestockSaleForm(editSaleId);
                 });
 
                 $(document).on('click', '#livestockTable .btn-danger', function() {
@@ -169,17 +187,164 @@
                     var id = row.find('td:first').text();
                     deleteLivestockRecord(row, id);
                 });
-                // Fetch Livestock Purchase details for editing
-                editLivestockPurchaseId = $('#editLivestockPurchaseId').val();
-                console.log("editLivestockPurchaseId:", editLivestockPurchaseId);
-                if (editLivestockPurchaseId) {
-                    fetchLivestockPurchaseDetails(editLivestockPurchaseId);
+                // Fetch Livestock Sale details for editing
+                editSaleId = $('#editSaleId').val();
+                console.log("editSaleId:", editSaleId);
+                if (editSaleId) {
+                    fetchLivestockSaleDetails(editSaleId);
+                }
+
+                const saleQuantityInputs = document.querySelectorAll("[name='sale_quantity']");
+                console.log('Number of sale quantity inputs:', saleQuantityInputs.length);
+
+                saleQuantityInputs.forEach(saleQuantityInput => {
+                    saleQuantityInput.addEventListener("input", function() {
+                        console.log('Input event triggered!');
+                        validateSaleQuantity(saleQuantityInput);
+                    });
+                });
+
+                shedSelect.addEventListener("change", function() {
+                    updateInstockQuantity();
+                });
+
+                function validateSaleQuantity(saleQuantityInput) {
+                    const enteredQuantity = parseInt(saleQuantityInput.value) || 0;
+                    console.log('Entered quantity:', enteredQuantity);
+
+                    if (enteredQuantity > instockQuantity) {
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Warning...',
+                            text: 'Please enter a valid value.',
+                            confirmButtonColor: '#3085d6',
+                            confirmButtonText: 'OK',
+                            customClass: {
+                                container: 'my-swal',
+                            },
+                            onOpen: () => {
+                                document.querySelector('.my-swal .swal2-popup').style.zIndex = 9999;
+                            }
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                saleQuantityInput.value = instockQuantity;
+                            }
+                        });
+                    }
                 }
             });
 
-            function fetchLivestockPurchaseDetails(id) {
+            $('#shed').on('change', function() {
+                var shedId = $(this).val();
                 $.ajax({
-                    url: '/livestock-purchase/getDetails/' + id,
+                    url: '/reproduction/fetch-batch-titles',
+                    method: 'POST',
+                    data: {
+                        shed_id: shedId,
+                        '_token': '{{ csrf_token() }}',
+                    },
+                    success: function(response) {
+                        var options = '<option value="" selected disabled>Select</option>';
+                        $.each(response.batches, function(id, batchTitle) {
+                            options += '<option value="' + id + '">' + batchTitle + '</option>';
+                        });
+
+                        $('#batch').html(options);
+                        $('#batch').change();
+                    },
+                    error: function(error) {
+                        console.error('Error fetching batch titles:', error);
+                    }
+                });
+            });
+
+            ////////
+            $('#batch').change(function() {
+                updateLivestockVariant();
+            });
+
+            $('#livestock').change(function() {
+                updateInstockQuantity();
+            });
+
+            $('#variant').change(function() {
+                updateInstockQuantity();
+            });
+
+            function updateLivestockVariant() {
+                const batchId = $('#batch').val();
+
+                $.ajax({
+                    url: '/reproduction/fetch-livestock-variant',
+                    method: 'POST',
+                    data: {
+                        batch_id: batchId,
+                        '_token': '{{ csrf_token() }}',
+                    },
+                    success: function(response) {
+                        var livestockOptions = '<option value="' + response.livestock.id + '">' + response.livestock
+                            .name + '</option>';
+                        var variantOptions = '<option value="' + response.variant.id + '">' + response.variant
+                            .title + '</option>';
+
+                        $('#livestock').html(livestockOptions).prop('disabled', false);
+                        $('#variant').html(variantOptions).prop('disabled', false);
+                        $('#livestock-variant-container').show();
+
+                        // Update the global instock_quantity
+                        instockQuantity = response.instock_quantity;
+
+                        $('#livestock').change();
+                        $('#variant').change();
+                    },
+                    error: function(error) {
+                        console.error('Error fetching Livestock and Variant:', error);
+                    }
+                });
+            }
+
+            function updateInstockQuantity() {
+                const shedId = $('#shed').val();
+                const batchId = $('#batch').val();
+                const livestockId = $('#livestock').val();
+                const variantId = $('#variant').val();
+
+                console.log('Debug: shedId', shedId);
+                console.log('Debug: batchId', batchId);
+                console.log('Debug: livestockId', livestockId);
+                console.log('Debug: variantId', variantId);
+
+                if (shedId && batchId && livestockId && variantId) {
+                    $.ajax({
+                        url: '{{ route('sale.instock.quantity') }}',
+                        type: 'GET',
+                        data: {
+                            shed_id: shedId,
+                            batch_id: batchId,
+                            livestock_id: livestockId,
+                            variant_id: variantId,
+                        },
+                        success: function(response) {
+                            instockQuantity = response.instock_quantity;
+                            $('#livestockTotalHidden').val(response.instock_quantity);
+                            $('#instockQuantityDisplay').html('Instock Quantity: ' + response.instock_quantity);
+                        },
+                        error: function(error) {
+                            console.error('Error fetching instock_quantity:', error);
+                        }
+                    });
+                } else {
+                    console.error('One or more required values are missing.');
+                }
+            }
+
+            $(document).ready(function() {
+                updateLivestockVariant();
+            });
+
+            function fetchLivestockSaleDetails(id) {
+                $.ajax({
+                    url: '/sale/getDetails/' + id,
                     type: 'GET',
                     success: function(response) {
                         var newRow = '<tr>' +
@@ -203,12 +368,12 @@
                 });
             }
 
-            function updateLivestockPurchase(editLivestockPurchaseId) {
-                var formData = new FormData(document.getElementById('updatelivestockPurchaseForm'));
+            function updatelivestockSaleForm(editSaleId) {
+                var formData = new FormData(document.getElementById('updatelivestockSaleForm'));
                 formData.append('_method', 'PUT');
 
                 $.ajax({
-                    url: '/livestock-purchase/update/' + editLivestockPurchaseId,
+                    url: '/sale/update/' + editSaleId,
                     type: 'POST',
                     data: formData,
                     headers: {
@@ -229,8 +394,8 @@
                         if (existingRow.length) {
                             existingRow.html(
                                 '<td>' + response.data.id + '</td>' +
-                                '<td>' + response.data.livestock.name + '</td>' +
-                                '<td>' + response.data.variant.title + '</td>' +
+                                '<td>' + response.data.shed_assign.livestock.name + '</td>' +
+                                '<td>' + response.data.shed_assign.variant.title + '</td>' +
                                 '<td>' + response.data.unit_price + '</td>' +
                                 '<td>' + response.data.quantity + '</td>' +
                                 '<td>' + response.data.discount + '</td>' +
@@ -240,7 +405,7 @@
                                 '</td>'
                             );
 
-                            $('#updatelivestockPurchaseForm')[0].reset();
+                            $('#updatelivestockSaleForm')[0].reset();
 
                             if (response.success) {
                                 $('#successMessage').html(response.message).fadeIn();
@@ -291,9 +456,9 @@
                     });
                 });
 
-                $('#unit_price, #quantity, #discount').on('input', function() {
+                $('#unit_price, #sale_quantity, #discount').on('input', function() {
                     var unitPrice = parseFloat($('#unit_price').val()) || 0;
-                    var quantity = parseFloat($('#quantity').val()) || 0;
+                    var quantity = parseFloat($('#sale_quantity').val()) || 0;
                     var discount = parseFloat($('#discount').val()) || 0;
                     var total = (unitPrice * quantity) - discount;
 
@@ -336,7 +501,7 @@
                     formData.append('_method', 'PUT');
 
                     $.ajax({
-                        url: "/livestock-purchase/final/update/" + editLivestockPurchaseId,
+                        url: "/sale/final/update/" + editSaleId,
                         type: 'POST',
                         data: formData,
                         headers: {
