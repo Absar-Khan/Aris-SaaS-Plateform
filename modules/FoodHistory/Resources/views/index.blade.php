@@ -29,6 +29,7 @@
                                 Add new Food
                             </a>
                         </div>
+
                     </div>
                 </div>
 
@@ -36,47 +37,41 @@
                     <table class="table align-items-center table-flush">
                         <thead class="thead-light">
                             <tr>
-                                <th>Reproduction Date</th>
-                                <th>LiveStock</th>
-                                <th>LiveStock Variant</th>
-                                <th>Reproduction Shed</th>
-                                <th>Reproduction Batch</th>
-                                <th>Reproduction Quantity (Pcs)</th>
+                                <th>Food Name</th>
+                                <th>Food Unit</th>
+                                <th>Assign Batch</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>
-
+                            @foreach($list as $item)
                                 <tr>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
+                                    <td>{{$item->name}}</td>
+                                    <td>{{$item->unit->name}}</td>
+                                    <td>{{$item->assignBatchesCount}}</td>
                                     <td>
 
-                                        <a class="btn btn-warning btn-sm" href="#">
+                                        <a class="btn btn-warning btn-sm" href="{{route('food.edit',$item->id)}}">
                                             <i class="fa fa-edit"></i>
                                             Edit</a>
                                         <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
-                                            data-bs-target="#confirmDeleteModal_">
+                                            data-bs-target="#confirmDeleteModal_{{$item->id}}">
                                             <i class="fa fa-trash"></i>
                                             Delete</a>
-                                            <a class="btn btn-info btn-sm" href="#">
+                                            <a class="btn btn-info btn-sm" href="{{route('food.createbatch',$item->id)}}">
                                                 <i class="fa fa-file"></i>
                                                 Assign batch</a>
-                                            <a class="btn btn-success btn-sm" href="#">
+                                            <a class="btn btn-success btn-sm" href="{{route('food.detail',$item->id)}}">
                                                 <i class="fa fa-eye"></i>
                                                 Food detail</a>
                                     </td>
 
                                 </tr>
 
-                                <div class="modal fade" id="confirmDeleteModal_" tabindex="-1"
+                                <div class="modal fade" id="confirmDeleteModal_{{$item->id}}" tabindex="-1"
                                     aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
                                     <div class="modal-dialog">
-                                        <form action="#" method="POST">
+                                        <form action="{{route('food.destroy',$item->id)}}" method="POST">
                                             @csrf
                                             @method('DELETE')
                                             <div class="modal-content">
@@ -102,7 +97,7 @@
                                         </form>
                                     </div>
                                 </div>
-
+                        @endforeach
                         </tbody>
                     </table>
                 </div>
@@ -110,7 +105,7 @@
         </div>
     </div>
 
-    {{-- !..... Food Modal ...! --}}
+    {{-- !..... Food Add Modal ...! --}}
 
     <div class="modal fade" id="FoodModal" tabindex="-1" role="dialog" aria-labelledby="livestockModalLabel"
     aria-hidden="true">
@@ -154,5 +149,4 @@
         </div>
     </div>
 </div>
-
 @endsection

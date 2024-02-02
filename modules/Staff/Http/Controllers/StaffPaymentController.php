@@ -11,30 +11,20 @@ use Modules\Staff\Models\StaffPayment;
 
 class StaffPaymentController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Response
-     */
+
     public function index()
     {
         return view('staff::index');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
+
     public function create()
     {
         $staff=Staff::all();
         return view('staff::staffpayment.create_staff_payment',compact('staff'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Response
-     */
+
     public function store(Request $request)
     {
         $payment=new StaffPayment;
@@ -48,24 +38,15 @@ class StaffPaymentController extends Controller
         $payment->sale_type=$request->sale_type;
         $payment->save();
         return redirect()->route('staff.show', $request->staff_id);
-        
+
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
     public function show($id)
     {
         return view('staff::show');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
+
     public function edit($id)
     {
         $staff=Staff::all();
@@ -73,12 +54,6 @@ class StaffPaymentController extends Controller
         return view('staff::staffpayment.edit_staff_payment',compact('pay','staff'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
     public function update(Request $request, $id)
     {
         $pay=new StaffPayment;
@@ -94,11 +69,7 @@ class StaffPaymentController extends Controller
         return redirect()->route('staff.show', $request->staff_id);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Response
-     */
+
     public function destroy($id)
     {
         $pay=StaffPayment::find($id);

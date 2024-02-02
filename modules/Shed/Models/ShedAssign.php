@@ -4,6 +4,7 @@ namespace Modules\Shed\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\FoodHistory\Models\Assignbatch;
 use Modules\LiveStock\Models\LiveStockModel;
 use Modules\LivestockVariant\Models\LivestockVariant;
 use Modules\Production\Models\AssignProduct;
@@ -72,5 +73,9 @@ class ShedAssign extends Model
 
     {
         return $this->hasMany(Death::class, 'assign_shed_id', 'id');
+    }
+    public function assignbatch()
+    {
+        return $this->hasMany(Assignbatch::class);
     }
 }

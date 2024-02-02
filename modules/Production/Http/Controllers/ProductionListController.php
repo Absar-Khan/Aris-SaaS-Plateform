@@ -11,6 +11,7 @@ use Modules\Production\Models\AssignProduct;
 use Modules\Production\Models\Product;
 use Modules\Production\Models\ProductionCategory;
 use Modules\Production\Models\ProductionStock;
+use Modules\Production\Models\ProductionWaste;
 use Modules\Production\Models\ProductSalePurchase;
 use Modules\Setting\Models\Unit;
 use Modules\Shed\Models\Shed;
@@ -19,10 +20,7 @@ use PhpParser\Node\Expr\Assign;
 
 class ProductionListController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Response
-     */
+
     public function index()
     {
         return view ('production::index');
@@ -31,14 +29,17 @@ class ProductionListController extends Controller
     {
         // $assign=AssignProduct::with('product','shedassign.shed')->get();
         $product=Product::all();
-        $stock=ProductionStock::all();
-        return view('production::productionlist.all_productionlist',compact('product','stock'));
+        $assign=AssignProduct::all();
+        foreach($assign as $item)
+        {
+            $item->instock=ProductionStock::where('product_id',$item->product_id)->sum('production_quantity');
+            $item->totalwaste=ProductionWaste::where('product_id',$item->product_id)->sum('wasted_quantity');
+            $item->total=$item->instock-$item->totalwaste;
+            $item->quantity=$item->total;
+        }
+        return view('production::productionlist.all_productionlist',compact('product','assign'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
     public function create()
     {
         $category=ProductionCategory::all();
@@ -46,11 +47,7 @@ class ProductionListController extends Controller
         return view('production::productionlist.add_product',compact('category','unit'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Response
-     */
+
     public function store(Request $request)
     {
         $product=new Product;
@@ -63,21 +60,13 @@ class ProductionListController extends Controller
         return redirect()->route('productionlist.alllist');
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
+
     public function show($id)
     {
         return view('production::show');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
+
     public function edit($id)
     {
         $category=ProductionCategory::all();
@@ -86,12 +75,7 @@ class ProductionListController extends Controller
         return view('production::productionlist.edit',compact('product','category','unit'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
+
     public function update(Request $request, $id)
     {
         $product=Product::find($id);
@@ -104,11 +88,6 @@ class ProductionListController extends Controller
         return redirect()->route('productionlist.alllist');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Response
-     */
     public function destroy($id)
     {
         Product::find($id)
@@ -306,6 +285,7 @@ Public function CreateStock()
 
 public function AddStock(Request $request)
 {
+    // dd($request->all());
     $request->validate([
         'production_quantity'=>'required|numeric',
         'date'=>'required|date',
@@ -313,6 +293,7 @@ public function AddStock(Request $request)
     ]);
    $stock=new ProductionStock;
    $stock->assignproduct_id=$request->assignproduct_id;
+   $stock->product_id=$request->product_id;
    $stock->production_quantity=$request->production_quantity;
    $stock->date=$request->date;
    $stock->description=$request->description;
@@ -327,13 +308,19 @@ public function AddStock(Request $request)
 public function StockDetail($id)
 {
 
-  $stock=ProductionStock::find($id);
- return view('production::assignproductlist.stock_detail',compact('stock'));
+  $assign=AssignProduct::find($id);
+  $stock=ProductionStock::where('product_id',$assign->product_id)->get();
+ return view('production::assignproductlist.stock_detail',compact('assign','stock'));
+}
+
+public function EditStockDetail($stock_id, $assign_id)
+{
+    $stock=ProductionStock::find($stock_id);
+    return view('production::assignproductlist.edit_stock_detail',compact('stock','assign_id'));
 }
 public function DeleteStockDetail($id)
 {
     $stock=ProductionStock::find($id);
-    // $stock->update(['production_quantity'=>'']);
     $stock->delete();
     $notification=array(
                 'message'=>'Stock detail deleted successfuly..!',
@@ -341,4 +328,82 @@ public function DeleteStockDetail($id)
     );
     return back()->with($notification);
 }
+public function UpdateStock(Request $request,$stock_id, $assign_id)
+{
+
+   $stock=ProductionStock::find($stock_id);
+   $stock->production_quantity=$request->production_quantity;
+   $stock->date=$request->date;
+   $stock->description=$request->description;
+   $stock->save();
+   $notify=array(
+             'message'=>'Stock Record updated Successfuly ',
+             'alert-type'=>'success'
+   );
+   return redirect()->route('productionlist.stockdetail',['id'=>$assign_id])->with($notify);
+
+}
+
+public function AddWaste(Request $request)
+{
+    $request->validate([
+                'wasted_quantity'=>'required|integer',
+                'wasted_date'=>'required',
+                'note'=>'required|string'
+    ]);
+    $waste= new ProductionWaste;
+    $waste->assignproduct_id=$request->assignproduct_id;
+    $waste->product_id=$request->product_id;
+    $waste->wasted_quantity=$request->wasted_quantity;
+    $waste->wasted_date=$request->wasted_date;
+    $waste->note=$request->note;
+    $waste->save();
+    $notify=array
+    (
+            'message'=>'Wasted Quantity Added Successfully..!',
+            'alert-type'=>'success'
+    );
+    return back()->with($notify);
+}
+public function WasteDetail($id)
+{
+    $assign=AssignProduct::find($id);
+    $waste=ProductionWaste::where('product_id',$assign->product_id)->get();
+    return view('production::assignproductlist.waste_detail',compact('assign','waste'));
+}
+ public function EditDetail($waste_id, $assign_id)
+ {
+        $waste=productionWaste::find($waste_id);
+        $instock=ProductionStock::where('product_id',$waste->product_id)->sum('production_quantity');
+        $totalwaste=ProductionWaste::where('product_id',$waste->product_id)->sum('wasted_quantity');
+        $total=$instock-$totalwaste;
+        $waste->quantity=$total;
+    return view('production::assignproductlist.edit_waste_detail',compact('waste','assign_id'));
+ }
+ public function UpdateDetail(Request $request,$waste_id, $assign_id)
+ {
+    $waste=productionWaste::find($waste_id);
+    $waste->wasted_quantity=$request->wasted_quantity;
+    $waste->wasted_date=$request->wasted_date;
+    $waste->note=$request->note;
+    $waste->save();
+    $notify=array
+    (
+            'message'=>'Wasted Quantity Updated Successfully..!',
+            'alert-type'=>'success'
+    );
+    return redirect()->route('productionlist.wastedetail',['id'=>$assign_id])->with($notify);
+ }
+
+ public function DeleteWasteDetail($id)
+ {
+    $waste=ProductionWaste::find($id);
+    $waste->delete();
+    $notify=array
+    (
+            'message'=>'Wasted Quantity Deleted Successfully..!',
+            'alert-type'=>'success'
+    );
+    return back()->with($notify);
+ }
 }
