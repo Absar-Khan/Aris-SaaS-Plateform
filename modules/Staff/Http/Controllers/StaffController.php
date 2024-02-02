@@ -11,30 +11,20 @@ use Modules\Staff\Models\StaffPayment;
 
 class StaffController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Response
-     */
+
     public function index()
     {
         $stf=Staff::all();
         return view('staff::index',compact('stf'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
+
     public function create()
     {
         return view('staff::staff.create_staff');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Response
-     */
+
     public function store(Request $request)
     {
         $stf=new Staff;
@@ -55,11 +45,7 @@ class StaffController extends Controller
     return redirect()->route('staff.index');
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
+
     public function show($id)
     {
 
@@ -69,23 +55,12 @@ class StaffController extends Controller
         return view('staff::staff.show_staff_payment',compact('staff','payment'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
     public function edit($id)
     {
         $staff=Staff::find($id);
         return view('staff::staff.edit_staff',compact('staff'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
     public function update(Request $request, $id)
     {
         $staff=Staff::find($id);
@@ -105,11 +80,7 @@ class StaffController extends Controller
     return redirect()->route('staff.index');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Response
-     */
+
     public function destroy($id)
     {
         $staff=Staff::find($id);

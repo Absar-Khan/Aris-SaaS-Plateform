@@ -227,12 +227,12 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">
+                    <a class="nav-link" href="{{route('stock.index')}}">
                         <i class="fa fa-arrow-right"></i> Food Stock List
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">
+                    <a class="nav-link" href="{{route('stock.list')}}">
                         <i class="fa fa-arrow-right"></i> Food Purchase List
                     </a>
                 </li>

@@ -41,41 +41,43 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($stock as $items)
+                                @foreach ($assign as $item)
                                     <tr>
-                                        <td>{{$items->assignproduct->product->name}}</td>
-                                        <td>{{$items->assignproduct->shedassign->shed->title}}</td>
-                                        <td>{{$items->assignproduct->shedassign->batch_title}}</td>
-                                        @if(!empty($items->production_quantity))
-                                        <td>{{$items->production_quantity.''.$items->assignproduct->product->unit->name}}</td>
-                                        @else
-                                        <td></td>
-                                        @endif
+                                        <td>{{ $item->product->name }}</td>
+                                        <td>{{ $item->shedassign->shed->title }}</td>
+                                        <td>{{ $item->shedassign->batch_title }}</td>
+                                        <td>{{ $item->total }}</td>
                                         <td>
                                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.25em;">
                                                 <div style="display:grid; grid-template-columns: 1fr;">
                                                     <a class="btn btn-block btn-primary btn-sm text-white"
                                                         style="height: 30px;" data-bs-toggle="modal"
-                                                        data-bs-target="#AddStockModal_{{ $items->id }}">Add Stock</a>
-                                                    <a class="btn btn-block btn-primary btn-sm"
-                                                       href="{{route('productionlist.stockdetail',$items->id)}}">View
-                                                        Stock</a>
-                                                    <a class="btn btn-block btn-primary btn-sm" href="#">view
-                                                        waste</a>
+                                                        data-bs-target="#AddStockModal_{{ $item->id }}">Add Stock</a>
+                                                    <a class="btn btn-block btn-info btn-sm"
+                                                        href="{{ route('productionlist.stockdetail', $item->id) }}">
+                                                        <i class="fa fa-eye"></i>
+                                                        ViewStock</a>
                                                 </div>
                                                 <div style="display:grid; grid-template-columns:1fr; ">
-                                                    <a class="btn btn-block btn-danger btn-sm text-white"
+                                                    {{-- <a class="btn btn-block btn-danger btn-sm text-white"
                                                         style="height: 30px;" data-bs-toggle="modal"
-                                                        data-bs-target="#confirmDeleteModal_">Delete</a>
-                                                    <a class="btn btn-block btn-success btn-sm" style="height: 30px;"
-                                                        href="#">Waste</a>
+                                                        data-bs-target="#confirmDeleteModal_">Delete</a> --}}
+                                                        <a class="btn btn-block btn-success btn-sm text-white"
+                                                        style="height: 30px;" data-bs-toggle="modal"
+                                                        data-bs-target="#AddWasteModal_{{ $item->id }}">Add Waste</a>
+                                                        <a class="btn btn-block btn-warning btn-sm" href="{{route('productionlist.wastedetail',$item->id)}}">
+                                                            <i class="fa fa-eye"></i>
+                                                            ViewWaste</a>
 
                                                 </div>
 
                                             </div>
                                         </td>
                                     </tr>
-                                    <div class="modal fade" id="AddStockModal_{{ $items->id }}" tabindex="-1"
+
+                                    {{-- Add Stock Model --}}
+
+                                    <div class="modal fade" id="AddStockModal_{{ $item->id }}" tabindex="-1"
                                         role="dialog" aria-labelledby="AddUnitModalLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-lg" role="document">
                                             <div class="modal-content">
@@ -87,15 +89,19 @@
                                                     </button>
                                                 </div>
                                                 <div class="modal-body">
-                                                    <form action="{{route('productionlist.addstock')}}" method="post">
-                                                        <input type="hidden" name="assignproduct_id" value="{{$items->assignproduct->id}}">
+                                                    <form action="{{ route('productionlist.addstock') }}" method="post">
+                                                        <input type="hidden" name="assignproduct_id"
+                                                            value="{{ $item->id }}">
+                                                        <input type="hidden" name="product_id"
+                                                            value="{{ $item->product->id }}">
                                                         @csrf
                                                         <div class="row">
                                                             <div class="col-6">
                                                                 <div class="form-group">
                                                                     <label for="livestockName">Product Name:</label>
                                                                     <input type="text" class="form-control"
-                                                                        name="name" id="livestockName" value="{{$items->assignproduct->product->name}}" readonly>
+                                                                        name="name" id="livestockName"
+                                                                        value="{{ $item->product->name }}" readonly>
                                                                 </div>
                                                             </div>
                                                             <div class="col-6">
@@ -103,7 +109,9 @@
                                                                     <label for="livestockName">Category:</label>
                                                                     <input type="text" class="form-control"
                                                                         name="name" id="livestockName"
-                                                                        placeholder="Enter Name" value="{{$items->assignproduct->product->productioncategory->name}}" readonly>
+                                                                        placeholder="Enter Name"
+                                                                        value="{{ $item->product->productioncategory->name }}"
+                                                                        readonly>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -113,7 +121,9 @@
                                                                     <label for="livestockName">Shed:</label>
                                                                     <input type="text" class="form-control"
                                                                         name="name" id="livestockName"
-                                                                        placeholder="Enter Name" value="{{ $items->assignproduct->shedassign->shed->title }}" readonly>
+                                                                        placeholder="Enter Name"
+                                                                        value="{{ $item->shedassign->shed->title }}"
+                                                                        readonly>
                                                                 </div>
                                                             </div>
                                                             <div class="col-6">
@@ -121,7 +131,9 @@
                                                                     <label for="livestockName">Batch:</label>
                                                                     <input type="text" class="form-control"
                                                                         name="name" id="livestockName"
-                                                                        placeholder="Enter Name" value="{{ $items->assignproduct->shedassign->batch_title }}" readonly>
+                                                                        placeholder="Enter Name"
+                                                                        value="{{ $item->shedassign->batch_title }}"
+                                                                        readonly>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -140,7 +152,8 @@
                                                                     <label for="livestockName">Production Unit:</label>
                                                                     <input type="text" class="form-control"
                                                                         name="name" id="livestockName"
-                                                                        placeholder="Enter Name" value="{{ $items->assignproduct->product->unit->name }}" readonly>
+                                                                        placeholder="Enter Name"
+                                                                        value="{{ $item->product->unit->name }}" readonly>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -164,6 +177,115 @@
                                                             </div>
                                                         </div>
                                                         <button type="submit" class="btn btn-primary">Add Stock</button>
+                                                </div>
+
+
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Add Waste Model --}}
+                                    <div class="modal fade" id="AddWasteModal_{{ $item->id }}" tabindex="-1"
+                                        role="dialog" aria-labelledby="AddUnitModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-lg" role="document">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="AddUnitModalLabel">Add Waste Quantity</h5>
+                                                    <button type="button" class="close" data-bs-dismiss="modal"
+                                                        aria-label="Close">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <form action="{{ route('productionlist.addwaste') }}" method="post">
+                                                        <input type="hidden" name="assignproduct_id"
+                                                            value="{{ $item->id }}">
+                                                        <input type="hidden" name="product_id"
+                                                            value="{{ $item->product->id }}">
+                                                        @csrf
+                                                        <div class="row">
+                                                            <div class="col-6">
+                                                                <div class="form-group">
+                                                                    <label for="livestockName">Product Name:</label>
+                                                                    <input type="text" class="form-control"
+                                                                        name="name" id="livestockName"
+                                                                        value="{{ $item->product->name }}" readonly>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-6">
+                                                                <div class="form-group">
+                                                                    <label for="livestockName">Category:</label>
+                                                                    <input type="text" class="form-control"
+                                                                        name="name" id="livestockName"
+                                                                        placeholder="Enter Name"
+                                                                        value="{{ $item->product->productioncategory->name }}"
+                                                                        readonly>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-6">
+                                                                <div class="form-group">
+                                                                    <label for="livestockName">Shed:</label>
+                                                                    <input type="text" class="form-control"
+                                                                        name="name" id="livestockName"
+                                                                        placeholder="Enter Name"
+                                                                        value="{{ $item->shedassign->shed->title }}"
+                                                                        readonly>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-6">
+                                                                <div class="form-group">
+                                                                    <label for="livestockName">Batch:</label>
+                                                                    <input type="text" class="form-control"
+                                                                        name="name" id="livestockName"
+                                                                        placeholder="Enter Name"
+                                                                        value="{{ $item->shedassign->batch_title }}"
+                                                                        readonly>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-6">
+                                                                <div class="form-group">
+                                                                    <label for="livestockName">Product In Stock:</label>
+                                                                    <input type="number" min="0"
+                                                                        class="form-control" name="production_quantity"
+                                                                        id="livestockName" placeholder="Enter Name"
+                                                                        value="{{$item->quantity}}" readonly>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-6">
+                                                                <div class="form-group">
+                                                                    <label for="livestockName">Wasted Quantity:</label>
+                                                                    <input type="number" min="0" class="form-control"
+                                                                        name="wasted_quantity" id="livestockName"
+                                                                        placeholder="Enter Name"
+                                                                        value="">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-12">
+                                                                <div class="form-group">
+                                                                    <label for="livestockName">Production Date:</label>
+                                                                    <input type="date" class="form-control"
+                                                                        name="wasted_date" id="livestockName"
+                                                                        placeholder="Enter Name" value="">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-12">
+                                                                <div class="form-group">
+                                                                    <label for="livestockDescription">Description:</label>
+                                                                    <textarea class="form-control" id="livestockDescription" name="note" placeholder="Enter Description"
+                                                                        rows="5"></textarea>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <button type="submit" class="btn btn-primary">Add Waste</button>
                                                 </div>
 
 

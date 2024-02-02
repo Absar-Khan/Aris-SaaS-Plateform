@@ -11,9 +11,6 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Route::prefix('production')->group(function() {
-//     Route::get('/', 'ProductionController@index');
-// });
 Route::group([
     'middleware' => ['web','impersonate'],
     'namespace' => 'Modules\Production\Http\Controllers'
@@ -56,8 +53,15 @@ Route::group([
         Route::put('/final/update/{id}', 'ProductionListController@finalUpdate');
         Route::get('/create/stock','ProductionlistController@CreateStock')->name('stock');
         Route::post('/add/stock','ProductionlistController@AddStock')->name('addstock');
+        Route::post('/add/waste','ProductionlistController@AddWaste')->name('addwaste');
+        Route::get('/waste/detail/{id}','ProductionlistController@WasteDetail')->name('wastedetail');
+        Route::get('/edit/waste-detail/{waste_id}/{assign_id}','ProductionlistController@EditDetail')->name('editdetail');
+        Route::post('/update/detail/{waste_id}/{assign_id}','ProductionlistController@UpdateDetail')->name('updatedetail');
+        Route::delete('/delete/waste-detail/{id}','ProductionlistController@DeleteWasteDetail')->name('delete.waste.detail');
         Route::get('/stock/detail/{id}','ProductionlistController@StockDetail')->name('stockdetail');
-        Route::delete('/delete/stockdetail/{id}','ProductionlistController@DeleteStockDetail')->name('deletedetail');
+        Route::get('/edit/stock-detail/{stock_id}/{assign_id}','ProductionlistController@EditStockDetail')->name('editstockdetail');
+        Route::post('/update/stock-detail/{stock_id}/{assign_id}','ProductionlistController@UpdateStock')->name('updatestock');
+        Route::delete('/delete/stock-detail/{id}','ProductionlistController@DeleteStockDetail')->name('deletedetail');
 
     });
     //Reproduction Routs..!

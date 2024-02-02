@@ -19,6 +19,7 @@ class CreateStaffTable extends Migration
             $table->string('email');
             $table->string('phone');
             $table->string('address');
+            $table->string('receivable_amount');
             $table->string('description');
             $table->string('image');
             $table->timestamps();
