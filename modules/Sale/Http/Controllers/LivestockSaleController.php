@@ -10,7 +10,6 @@ use Illuminate\Routing\Controller;
 use Modules\Shed\Models\ShedAssign;
 use Modules\LiveStock\Models\LiveStockModel;
 use Modules\LivestockVariant\Models\LivestockVariant;
-use Modules\LivestockPurchase\Models\LivestockPurchase;
 
 class LivestockSaleController extends Controller
 {
