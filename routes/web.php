@@ -17,6 +17,7 @@ use App\Http\Controllers\LiveStockManagementController;
 | contains the "web" middleware group. Now create something great!
 |
 */
+// web.php
 Route::get('/', 'FrontEndController@index')->name('front');
 Route::get('/' . config('settings.url_route') . '/{alias}', 'FrontEndController@restorant')->name('vendor');
 Route::get('/city/{city}', 'FrontEndController@showStores')->name('show.stores');
@@ -365,7 +366,7 @@ Route::post('/fb-order', 'OrderController@fbOrderMsg')->name('fb.order');
 Route::get('onboarding', 'FrontEndController@onboarding')->name('sd.onboarding');
 
 //Code for livestock management dashboard page
-Route::get('/livestockmanagement',[LiveStockManagementController::class,'index'])->name('livestockmanagement.index');
+// Route::get('/livestockmanagement',[LiveStockManagementController::class,'index'])->name('livestockmanagement.index');
 Route::get('/viewvariant',[ViewVariantController::class,'index'])->name('livestockmanagement.viewvariant');
 Route::get('/supplier',[SupplierController::class,'index'])->name('livestockmanagement.supplier');
 Route::post('/supplier',[SupplierController::class,'store'])->name('livestockmanagement.supplier.store');

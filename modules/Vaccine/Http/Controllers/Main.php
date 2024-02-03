@@ -1,12 +1,12 @@
 <?php
 
-namespace Modules\Sale\Http\Controllers;
+namespace Modules\Vaccine\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 
-class SaleController extends Controller
+class Main extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -14,7 +14,7 @@ class SaleController extends Controller
      */
     public function index()
     {
-        return view('sale::index');
+        return view('vaccine::index');
     }
 
     /**
@@ -23,7 +23,7 @@ class SaleController extends Controller
      */
     public function create()
     {
-        return view('sale::create');
+        return view('vaccine::create');
     }
 
     /**
@@ -43,7 +43,7 @@ class SaleController extends Controller
      */
     public function show($id)
     {
-        return view('sale::show');
+        return view('vaccine::show');
     }
 
     /**
@@ -53,7 +53,7 @@ class SaleController extends Controller
      */
     public function edit($id)
     {
-        return view('sale::edit');
+        return view('vaccine::edit');
     }
 
     /**
