@@ -80,16 +80,15 @@
                                             <td>{{ $vaccine->id }}</td>
                                             <td>{{ $vaccine->name }}</td>
                                             <td>{{ $vaccine->unit->name }}</td>
-                                            <td>20</td>
+                                            <td>{{ $vaccine->purchases->sum('quantity') }}</td>
                                             <td>15</td>
                                             <td>10</td>
-                                            <td>5</td>
+                                            <td>{{ $vaccine->purchases->sum('quantity') }}</td>
                                             <td>1</td>
                                             <td>
-                                                <button class="btn btn-info btn-sm btn-addvariant"
-                                                    data-id="{{ $vaccine->id }}">View Details</button>
                                                 <a href="#" class="btn btn-warning btn-sm" data-toggle="modal"
-                                                    data-target="#EditShedModal_{{ $vaccine->id }}">Edit</a>
+                                                    data-target="#EditShedModal_{{ $vaccine->id }}"><i
+                                                        class="fa fa-edit"></i>Edit</a>
 
                                                 <!-- Edit Shed Modal -->
                                                 <div class="modal fade" id="EditShedModal_{{ $vaccine->id }}"
@@ -144,12 +143,9 @@
                                                 </div>
 
 
-                                                @if (!empty($vaccine->total_assigned_quantity))
-                                                    <button class="btn btn-light btn-sm" disabled>Delete</button>
-                                                @else
-                                                    <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
-                                                        data-bs-target="#confirmDeleteModal_{{ $vaccine->id }}">Delete</a>
-                                                @endif
+                                                <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
+                                                    data-bs-target="#confirmDeleteModal_{{ $vaccine->id }}"><i
+                                                        class="fa fa-trash"></i>Delete</a>
 
                                                 <!-- Confirm Delete Modal -->
                                                 <div class="modal fade" id="confirmDeleteModal_{{ $vaccine->id }}"
@@ -184,6 +180,79 @@
                                                         </form>
                                                     </div>
                                                 </div>
+
+                                                <button class="btn btn-success btn-sm btn-addvariant"
+                                                    data-id="{{ $vaccine->id }}"><i
+                                                        class="fa fa-plus-circle"></i>Vaccine Assign</button>
+
+                                                <button class="btn btn-info btn-sm btn-addvariant"
+                                                    data-id="{{ $vaccine->id }}"><i class="fa fa-eye"></i>Vaccine
+                                                    Details</button>
+
+                                                <a href="#" class="btn btn-light btn-sm" data-toggle="modal"
+                                                    data-target="#addWastedVaccineModal_{{ $vaccine->id }}"><i
+                                                        class="fa fa-trash"></i>Wasted Vaccine</a>
+                                                <!-- Edit Shed Modal -->
+                                                <div class="modal fade" id="addWastedVaccineModal_{{ $vaccine->id }}"
+                                                    tabindex="-1" role="dialog"
+                                                    aria-labelledby="addWastedVaccineModalLabel" aria-hidden="true">
+                                                    <div class="modal-dialog" role="document">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="addWastedVaccineModalLabel">
+                                                                    Add Wasted
+                                                                    Vaccine</h5>
+                                                                <button type="button" class="close"
+                                                                    data-dismiss="modal" aria-label="Close">
+                                                                    <span aria-hidden="true">&times;</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <form action="{{ route('vaccine.wasted.store', $vaccine->id) }}"
+                                                                    method="post">
+                                                                    @csrf
+                                                                    <div class="col-xs-12">
+                                                                        <div class="table-responsive">
+                                                                            <table
+                                                                                class="table table-striped table-hover table-bordered">
+                                                                                <tbody>
+                                                                                    <tr>
+                                                                                        <td width="50%">Vaccine Name:
+                                                                                            <b>{{ $vaccine->name }}</b>
+                                                                                        </td>
+                                                                                        <td width="50%">Stock Quantity:
+                                                                                            <b>{{ $vaccine->purchases->sum('quantity') }}</b>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="form-group">
+                                                                        <label for="quantity">Quantity <span
+                                                                                class="text-danger">*</span></label>
+                                                                        <input type="text" class="form-control"
+                                                                            name="quantity" id="wastedQuantity"
+                                                                            placeholder="Enter Title">
+                                                                    </div>
+
+                                                                    <div class="form-group mt-3">
+                                                                        <label for="vaccineDescription">Description <span
+                                                                                class="text-danger">*</span></label>
+                                                                        <textarea class="form-control" id="vaccineWastedDescription" name="description" placeholder="Enter Description"></textarea>
+                                                                    </div>
+                                                                    <button type="submit"
+                                                                        class="btn btn-primary">Submit</button>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <button class="btn btn-dark btn-sm btn-addvariant"
+                                                    data-id="{{ $vaccine->id }}"><i class="fa fa-file"></i>Vaccine
+                                                    Wasted Reports</button>
                                         </tr>
                                     @endforeach
                                 @endif

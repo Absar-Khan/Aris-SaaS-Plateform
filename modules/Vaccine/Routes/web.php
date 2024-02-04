@@ -35,10 +35,18 @@ Route::group([
             Route::get('/', 'VaccinePurchaseController@index')->name('index');
             Route::get('/create', 'VaccinePurchaseController@create')->name('create');
             Route::post('/store', 'VaccinePurchaseController@store')->name('store');
-            Route::delete('/destroy/{id}', 'VaccinePurchaseController@destroyPurchase')->name('purchase.destroy');
+            Route::delete('/delete/{id}', 'VaccinePurchaseController@destroyPurchase')->name('purchase.destroy');
             Route::post('/supplier/store', 'VaccinePurchaseController@supplierStore')->name('supplier.store');
             Route::get('/edit', 'VaccinePurchaseController@edit')->name('edit');
+            Route::put('/update/{id}', 'VaccinePurchaseController@update')->name('update');
+            Route::put('/supplier/update/{id}', 'VaccinePurchaseController@supplierUpdate')->name('supplier_update');
             Route::delete('/destroy/{id}', 'VaccinePurchaseController@destroy')->name('destroy');
+            Route::get('/edit/{id}', 'VaccinePurchaseController@edit')->name('edit');
+            Route::get('/get_details/{id}', 'VaccinePurchaseController@getDetails')->name('get_details');
+        });
+
+        Route::prefix('wasted')->name('wasted.')->group(function () {
+            Route::post('/store/{id}', 'VaccineWastedController@store')->name('store');
         });
     });
 });

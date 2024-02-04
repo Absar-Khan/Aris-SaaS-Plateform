@@ -60,7 +60,7 @@
                                             <td>{{ $purchase->supplier->name ?? 'N/A' }}</td>
                                             <td>{{ $purchase->total }}</td>
                                             <td>
-                                                <a href="{{ route('sale.edit', $purchase->id) }}"
+                                                <a href="{{ route('vaccine.purchase.edit', $purchase->id) }}"
                                                     class="btn btn-warning btn-sm">Edit</a>
                                                 <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
                                                     data-bs-target="#confirmDeleteModal_{{ $purchase->id }}">Delete</a>

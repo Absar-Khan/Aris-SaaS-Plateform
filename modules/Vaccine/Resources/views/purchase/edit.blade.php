@@ -13,29 +13,21 @@
 
     <div class="container mt-4">
         <!-- Form row -->
-        <form id="updatelivestockPurchaseForm">
+        <form id="updatevaccinePurchaseForm">
 
             <div class="row d-flex justify-content-end">
                 <div class="col-md-4">
-                    <div class="form-select">
-                        <label for="livestock_id">Livestock Name: <span class="text-danger">*</span></label>
-                        <select class="form-select input-width" id="livestock_id" name="livestock_id"
-                            aria-label="Livestock id" style="width: 343px;">
+                    <div>
+                        <label for="vaccine_id">Vaccine Name: <span class="text-danger">*</span></label>
+                        <select class="form-select input-width" id="vaccine_id" name="vaccine_id" aria-label="vaccine id"
+                            style="width: 343px;">
                             <option selected>Select</option>
-                            @if (isset($livestocks))
-                                @foreach ($livestocks as $livestock)
-                                    <option value="{{ $livestock->id }}">{{ $livestock->name }}</option>
+                            @if (isset($vaccines))
+                                @foreach ($vaccines as $vaccine)
+                                    <option value="{{ $vaccine->id }}">
+                                        {{ $vaccine->name . ' - ' . '(' . $vaccine->unit->name . ')' }}</option>
                                 @endforeach
                             @endif
-                        </select>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="form-select">
-                        <label for="livestock_variant_id">Livestock Variant: <span class="text-danger">*</span></label>
-                        <select class="form-select input-width" id="livestock_variant_id" name="livestock_variant_id"
-                            aria-label="Livestock id" style="width: 343px;">
-                            <option selected>Select</option>
                         </select>
                     </div>
                 </div>
@@ -69,7 +61,8 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <button type="button" class="btn btn-primary" id="updateLivestockPurchase" style="margin-left: 230px;">
+                    <button type="button" class="btn btn-primary" id="updatevaccinePurchase"
+                        style="margin-left: 2px; margin-top: 31px;">
                         <i class="fas fa-plus-circle"></i> Update
                     </button>
                 </div>
@@ -84,8 +77,7 @@
                         <thead class="table-success">
                             <tr>
                                 <th scope="col">ID</th>
-                                <th scope="col">Livestock Name</th>
-                                <th scope="col">Variant Name</th>
+                                <th scope="col">Vaccine Name</th>
                                 <th scope="col">Unit Price</th>
                                 <th scope="col">Quantity</th>
                                 <th scope="col">Discount</th>
@@ -109,7 +101,7 @@
                                 @if (isset($suppliers))
                                     @foreach ($suppliers as $supplier)
                                         <option value="{{ $supplier->id }}"
-                                            {{ $supplier->id == $editLivestockPurchase->supplier_id ? 'selected' : '' }}>
+                                            {{ $supplier->id == $editVaccinePurchases->supplier_id ? 'selected' : '' }}>
                                             {{ $supplier->name }}</option>
                                     @endforeach
                                 @endif
@@ -118,19 +110,11 @@
                         <div class="form-group">
                             <label for="purchase_date">Purchase Date <span class="text-danger">*</span></label>
                             <input type="date" class="form-control" name="purchased_date"
-                                value="{{ $editLivestockPurchase->purchased_date }}">
+                                value="{{ $editVaccinePurchases->purchased_date }}">
                         </div>
-                        <div class="row col-12">
-                            <div class="form-group col-6">
-                                <label for="subTotal">Sub Total</label>
-                                <input type="number" class="form-control" name="subtotal"
-                                    value="{{ $editLivestockPurchase->total }}" readonly>
-                            </div>
-                            <div class="form-group col-6">
-                                <label for="bill_no">Bill No <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" name="bill_no"
-                                    value="{{ $editLivestockPurchase->bill_no }}" readonly>
-                            </div>
+                        <div class="form-group">
+                            <label for="subTotal">Sub Total</label>
+                            <input type="number" class="form-control" name="subtotal" id="subTotal" readonly>
                         </div>
                         <div class="form-group">
                             <div class="button bg-primary-light" style="width: 100%;">
@@ -140,16 +124,16 @@
                         </div>
                         <div class="form-group">
                             <label for="note">Note <span class="text-danger">*</span></label>
-                            <textarea name="note" id="" cols="23" rows="7">{{ $editLivestockPurchase->note }}</textarea>
+                            <textarea name="note" id="" cols="23" rows="7">{{ $editVaccinePurchases->note }}</textarea>
                         </div>
                         <button type="button" class="btn btn-info">Submit</button>
                     </form>
                 </div>
             </div>
         </div>
-        @if ($editLivestockPurchase)
-            <input type="hidden" value="{{ $editLivestockPurchase->id }}" name="editLivestockPurchaseId"
-                id="editLivestockPurchaseId">
+        @if ($editVaccinePurchases)
+            <input type="hidden" value="{{ $editVaccinePurchases->id }}" name="editVaccinePurchasesId"
+                id="editVaccinePurchasesId">
         @endif
 
         @include('layouts.footers.auth')
@@ -157,35 +141,34 @@
 
     @push('js')
         <script>
-            let editLivestockPurchaseId = Number("{{ $editLivestockPurchase->id }}");
+            let editVaccinePurchasesId = Number("{{ $editVaccinePurchases->id }}");
             document.addEventListener("DOMContentLoaded", function() {
                 console.log("DOMContentLoaded event fired");
-                document.getElementById('updateLivestockPurchase').addEventListener('click', function() {
-                    updateLivestockPurchase(editLivestockPurchaseId);
+                document.getElementById('updatevaccinePurchase').addEventListener('click', function() {
+                    updatevaccinePurchase(editVaccinePurchasesId);
                 });
 
                 $(document).on('click', '#livestockTable .btn-danger', function() {
                     var row = $(this).closest('tr');
                     var id = row.find('td:first').text();
-                    deleteLivestockRecord(row, id);
+                    deleteVaccineRecord(row, id);
                 });
                 // Fetch Livestock Purchase details for editing
-                editLivestockPurchaseId = $('#editLivestockPurchaseId').val();
-                console.log("editLivestockPurchaseId:", editLivestockPurchaseId);
-                if (editLivestockPurchaseId) {
-                    fetchLivestockPurchaseDetails(editLivestockPurchaseId);
+                editVaccinePurchasesId = $('#editVaccinePurchasesId').val();
+                console.log("editVaccinePurchasesId:", editVaccinePurchasesId);
+                if (editVaccinePurchasesId) {
+                    fetchLivestockPurchaseDetails(editVaccinePurchasesId);
                 }
             });
 
             function fetchLivestockPurchaseDetails(id) {
                 $.ajax({
-                    url: '/livestock-purchase/getDetails/' + id,
+                    url: '/vaccine/purchase/get_details/' + id,
                     type: 'GET',
                     success: function(response) {
                         var newRow = '<tr>' +
                             '<td>' + response.data.id + '</td>' +
-                            '<td>' + response.data.livestock_name + '</td>' +
-                            '<td>' + response.data.livestock_variant_title + '</td>' +
+                            '<td>' + response.data.vaccine_name + '</td>' +
                             '<td>' + response.data.unit_price + '</td>' +
                             '<td>' + response.data.quantity + '</td>' +
                             '<td>' + response.data.discount + '</td>' +
@@ -196,6 +179,7 @@
                             '</tr>';
 
                         $('#livestockTable tbody').append(newRow);
+                        updateSubTotal(response.data.total);
                     },
                     error: function(xhr, status, error) {
                         console.error(xhr.responseText);
@@ -203,12 +187,20 @@
                 });
             }
 
-            function updateLivestockPurchase(editLivestockPurchaseId) {
-                var formData = new FormData(document.getElementById('updatelivestockPurchaseForm'));
+            function updateSubTotal(newTotal) {
+                var livestockTotal = parseFloat(newTotal) || 0;
+                var currentSubTotal = parseFloat($('#subTotal').val()) || 0;
+                var updatedSubTotal = currentSubTotal + livestockTotal;
+
+                $('#subTotal').val(updatedSubTotal.toFixed(2));
+            }
+
+            function updatevaccinePurchase(editVaccinePurchasesId) {
+                var formData = new FormData(document.getElementById('updatevaccinePurchaseForm'));
                 formData.append('_method', 'PUT');
 
                 $.ajax({
-                    url: '/livestock-purchase/update/' + editLivestockPurchaseId,
+                    url: '/vaccine/purchase/update/' + editVaccinePurchasesId,
                     type: 'POST',
                     data: formData,
                     headers: {
@@ -229,8 +221,7 @@
                         if (existingRow.length) {
                             existingRow.html(
                                 '<td>' + response.data.id + '</td>' +
-                                '<td>' + response.data.livestock.name + '</td>' +
-                                '<td>' + response.data.variant.title + '</td>' +
+                                '<td>' + response.data.vaccine.name + '</td>' +
                                 '<td>' + response.data.unit_price + '</td>' +
                                 '<td>' + response.data.quantity + '</td>' +
                                 '<td>' + response.data.discount + '</td>' +
@@ -240,7 +231,7 @@
                                 '</td>'
                             );
 
-                            $('#updatelivestockPurchaseForm')[0].reset();
+                            $('#updatevaccinePurchaseForm')[0].reset();
 
                             if (response.success) {
                                 $('#successMessage').html(response.message).fadeIn();
@@ -254,9 +245,9 @@
             }
 
 
-            function deleteLivestockRecord(row, id) {
+            function deleteVaccineRecord(row, id) {
                 $.ajax({
-                    url: '/livestock-purchase/delete/' + id,
+                    url: '/vaccine/purchase/delete/' + id,
                     type: 'DELETE',
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -336,7 +327,7 @@
                     formData.append('_method', 'PUT');
 
                     $.ajax({
-                        url: "/livestock-purchase/final/update/" + editLivestockPurchaseId,
+                        url: "/vaccine/purchase/supplier/update/" + editVaccinePurchasesId,
                         type: 'POST',
                         data: formData,
                         headers: {

@@ -7,7 +7,6 @@ use Illuminate\Routing\Controller;
 use Modules\Supplier\Models\Supplier;
 use Modules\Vaccine\Models\Vaccine;
 use Modules\Vaccine\Models\VaccinePurchase;
-use Modules\Vaccine\Models\VaccineRouting;
 
 class VaccinePurchaseController extends Controller
 {
@@ -81,19 +80,92 @@ class VaccinePurchaseController extends Controller
         return view('vaccine::show');
     }
 
+    public function getDetails($id)
+
+    {
+        try {
+            $vaccinePurchase = VaccinePurchase::with(['vaccine'])->findOrFail($id);
+            $data = [
+                'id' => $vaccinePurchase->id,
+                'vaccine_name' => $vaccinePurchase->vaccine->name ?? '',
+                'unit_price' => $vaccinePurchase->unit_price ?? '',
+                'quantity' => $vaccinePurchase->quantity ?? '',
+                'discount' => $vaccinePurchase->discount ?? '',
+                'total' => $vaccinePurchase->total ?? '',
+                'purchased_date' => $vaccinePurchase->purchased_date ?? '',
+                'note' => $vaccinePurchase->note ?? '',
+            ];
+
+            return response()->json(['success' => true, 'data' => $data]);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()]);
+        }
+    }
+
 
     public function edit($id)
 
     {
-        dd('ok');
-        return view('vaccine::edit');
+        $editVaccinePurchases = VaccinePurchase::findOrFail($id);
+        $vaccines = Vaccine::latest()->get();
+        $suppliers = Supplier::latest()->get();
+        return view('vaccine::purchase.edit', compact('vaccines','suppliers', 'editVaccinePurchases'));
     }
 
 
     public function update(Request $request, $id)
 
     {
-        //
+        try {
+            $validatedData = $request->validate([
+                'vaccine_id' => 'required|numeric',
+                'unit_price' => 'required|numeric',
+                'quantity' => 'required|numeric',
+                'discount' => 'required|numeric',
+                'total' => 'required|numeric',
+            ]);
+
+            $vaccinePurchase = VaccinePurchase::updateOrCreate(
+                ['id' => $id],
+                $validatedData
+            );
+
+            $vaccinePurchase->load(['vaccine']);
+
+            return response()->json(['success' => true, 'message' => 'Vaccine purchase saved successfully', 'data' => $vaccinePurchase], 200);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Error saving vaccine purchase', 'error' => $e->getMessage()], 500);
+        }
+    }
+
+    public function supplierUpdate(Request $request, $id)
+
+    {
+        try {
+            $purchaseRecord = VaccinePurchase::find($id);
+
+            if (!$purchaseRecord) {
+                return response()->json(['success' => false, 'message' => 'No records found to update']);
+            }
+
+            $rules = [
+                'supplier_id' => 'required|integer',
+                'purchased_date' => 'required|date',
+                'note' => 'nullable|string',
+            ];
+
+            $request->validate($rules);
+
+            $purchaseRecord->update([
+                'supplier_id' => $request->supplier_id,
+                'purchased_date' => $request->purchased_date,
+                'note' => $request->note,
+            ]);
+
+            return response()->json(['success' => true, 'message' => 'Record Updated Successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Error updating record: ' . $e->getMessage()]);
+        }
     }
 
 
