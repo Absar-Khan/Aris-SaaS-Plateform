@@ -4,14 +4,14 @@ namespace Modules\FoodHistory\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Routing\Controller;
-use Modules\Food\Models\FoodList as ModelsFoodList;
-use Modules\FoodHistory\Models\Assignbatch;
-use Modules\FoodHistory\Models\AssignBatch as ModelsAssignBatch;
-use Modules\FoodHistory\Models\FoodList;
-use Modules\Setting\Models\Unit;
 use Modules\Shed\Models\Shed;
+use Modules\Setting\Models\Unit;
+use Illuminate\Routing\Controller;
 use Modules\Shed\Models\ShedAssign;
+use Modules\FoodHistory\Models\FoodList;
+use Modules\FoodHistory\Models\AssignBatch;
+use Modules\Food\Models\FoodList as ModelsFoodList;
+use Modules\FoodHistory\Models\AssignBatch as ModelsAssignBatch;
 
 class FoodHistoryController extends Controller
 {
