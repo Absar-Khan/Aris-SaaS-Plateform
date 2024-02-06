@@ -73,7 +73,7 @@
         <div class="collapse" id="vaccine-system">
             <ul class="nav nav-sm flex-column">
                 <li class="nav-item">
-                    <a class="nav-link" href="{{route('shed.index')}}">
+                    <a class="nav-link" href="{{route('vaccine.index')}}">
                         <i class="fa fa-arrow-right"></i> Vaccine List
                     </a>
                 </li>
@@ -84,12 +84,12 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{route('shed.death.index')}}">
+                    <a class="nav-link" href="{{route('vaccine.purchase.index')}}">
                         <i class="fa fa-arrow-right"></i> Vaccine Purchase
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{route('shed.transfer.index')}}">
+                    <a class="nav-link" href="{{route('vaccine.routing.index')}}">
                         <i class="fa fa-arrow-right"></i> Routing
                     </a>
                 </li>
@@ -214,37 +214,6 @@
     </li>
 
     @endif
-    <li class="nav-item">
-        <a class="nav-link collapsed" href="#navbar-setting" data-toggle="collapse" role="button" aria-expanded="false"
-            aria-controls="navbar-maps">
-            <i class="ni ni-settings text-primary"></i>
-            <span class="nav-link-text">Setting</span>
-        </a>
-        <div class="collapse" id="navbar-setting">
-            <ul class="nav nav-sm flex-column">
-                <li class="nav-item">
-                    <a class="nav-link" href="{{route('setting.create')}}">
-                        <i class="fa fa-arrow-right"></i> Setting
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('setting.unit.create') }}">
-                        <i class="fa fa-arrow-right"></i> Unit Setup
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('setting.language.create') }}">
-                        <i class="fa fa-arrow-right"></i> Language
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('setting.backup.create') }}">
-                        <i class="fa fa-arrow-right"></i> Backups
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </li>
 
     <li class="nav-item">
         <a class="nav-link collapsed" href="#navbar-food" data-toggle="collapse" role="button" aria-expanded="false"
@@ -269,11 +238,6 @@
                         <i class="fa fa-arrow-right"></i> Food Purchase List
                     </a>
                 </li>
-                {{-- <li class="nav-item">
-                    <a class="nav-link" href="{{ route('setting.backup.create') }}">
-                        <i class="fa fa-arrow-right"></i> Backups
-                    </a>
-                </li> --}}
             </ul>
         </div>
     </li>
@@ -302,11 +266,38 @@
                         <i class="fa fa-arrow-right"></i> Staff
                     </a>
                 </li>
-                {{-- <li class="nav-item">
+            </ul>
+        </div>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="#navbar-setting" data-toggle="collapse" role="button" aria-expanded="false"
+            aria-controls="navbar-maps">
+            <i class="ni ni-settings text-primary"></i>
+            <span class="nav-link-text">Setting</span>
+        </a>
+        <div class="collapse" id="navbar-setting">
+            <ul class="nav nav-sm flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('setting.create')}}">
+                        <i class="fa fa-arrow-right"></i> Setting
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('setting.unit.create') }}">
+                        <i class="fa fa-arrow-right"></i> Unit Setup
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('setting.language.create') }}">
+                        <i class="fa fa-arrow-right"></i> Language
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" href="{{ route('setting.backup.create') }}">
                         <i class="fa fa-arrow-right"></i> Backups
                     </a>
-                </li> --}}
+                </li>
             </ul>
         </div>
     </li>
