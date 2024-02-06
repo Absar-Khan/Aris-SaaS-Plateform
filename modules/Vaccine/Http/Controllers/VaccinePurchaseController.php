@@ -40,8 +40,16 @@ class VaccinePurchaseController extends Controller
                 'total' => 'required|numeric',
             ]);
 
+            $vaccine = Vaccine::findOrFail($validatedData['vaccine_id']);
             $vaccinePurchase = VaccinePurchase::create($validatedData);
             $vaccinePurchase->load('vaccine');
+
+
+            if ($vaccinePurchase->wasRecentlyCreated) {
+                $vaccine->assigned_quantity = $validatedData['quantity'];
+                $vaccine->instock_quantity = $validatedData['quantity'];
+                $vaccine->update();
+            }
 
             return response()->json(['success' => true, 'message' => 'Vaccine purchase saved successfully', 'data' => $vaccinePurchase], 200);
         } catch (\Exception $e) {
@@ -109,7 +117,7 @@ class VaccinePurchaseController extends Controller
         $editVaccinePurchases = VaccinePurchase::findOrFail($id);
         $vaccines = Vaccine::latest()->get();
         $suppliers = Supplier::latest()->get();
-        return view('vaccine::purchase.edit', compact('vaccines','suppliers', 'editVaccinePurchases'));
+        return view('vaccine::purchase.edit', compact('vaccines', 'suppliers', 'editVaccinePurchases'));
     }
 
 

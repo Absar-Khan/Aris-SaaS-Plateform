@@ -4,6 +4,7 @@ namespace Modules\Vaccine\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Vaccine\Models\Vaccine;
 use Modules\Vaccine\Models\VaccineWasted;
 
 class VaccineWastedController extends Controller
@@ -34,18 +35,26 @@ class VaccineWastedController extends Controller
                 'description' => 'nullable|string|max:1000',
             ]);
 
-            $vaccineWasted = VaccineWasted::firstOrNew(['vaccine_id' => $id]);
+            $vaccine = Vaccine::findOrFail($id);
 
-            $vaccineWasted->quantity += $quantity;
-            $vaccineWasted->description = $validatedData['description'];
+            $vaccineWasted = VaccineWasted::create([
+                'vaccine_id' => $id,
+                'quantity' => $quantity,
+                'description' => $validatedData['description'],
+            ]);
 
-            $vaccineWasted->save();
+            if ($vaccineWasted->wasRecentlyCreated) {
+                $vaccine->wasted_quantity += $quantity;
+                $vaccine->instock_quantity -= $quantity;
+                $vaccine->update();
+            }
 
             return back()->with(['message' => 'Vaccine Wasted created/updated successfully'], 201);
         } catch (\Exception $e) {
             return back()->with(['error' => 'Failed to create/update vaccine Wasted.'], 500);
         }
     }
+
 
 
 

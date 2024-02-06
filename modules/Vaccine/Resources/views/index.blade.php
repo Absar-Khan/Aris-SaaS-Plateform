@@ -14,6 +14,27 @@
     .btn-danger {
         color: white;
     }
+
+    .bg-warning-light {
+        background-color: #ffeeba;
+        /* Use the desired light color */
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .fa {
+        display: inline-block;
+        font: normal normal normal 14px/1 FontAwesome;
+        font-size: 14px;
+        font-size: inherit;
+        text-rendering: auto;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
 </style>
 
 @section('content')
@@ -80,17 +101,17 @@
                                             <td>{{ $vaccine->id }}</td>
                                             <td>{{ $vaccine->name }}</td>
                                             <td>{{ $vaccine->unit->name }}</td>
-                                            <td>{{ $vaccine->purchases->sum('quantity') }}</td>
-                                            <td>15</td>
-                                            <td>10</td>
-                                            <td>{{ $vaccine->purchases->sum('quantity') }}</td>
-                                            <td>1</td>
+                                            <td>{{ $vaccine->assigned_quantity . ' ' . $vaccine->unit->name ?? '' }}</td>
+                                            <td>{{ $vaccine->used_quantity . ' ' . $vaccine->unit->name ?? '' }}</td>
+                                            <td>{{ $vaccine->wasted_quantity . ' ' . $vaccine->unit->name ?? '' }}</td>
+                                            <td>{{ $vaccine->instock_quantity . ' ' . $vaccine->unit->name ?? '' }}</td>
+                                            <td>{{ $vaccine->assignVaccines->count() }}</td>
                                             <td>
                                                 <a href="#" class="btn btn-warning btn-sm" data-toggle="modal"
                                                     data-target="#EditShedModal_{{ $vaccine->id }}"><i
                                                         class="fa fa-edit"></i>Edit</a>
 
-                                                <!-- Edit Shed Modal -->
+                                                <!-- Edit Vaccine Modal -->
                                                 <div class="modal fade" id="EditShedModal_{{ $vaccine->id }}"
                                                     tabindex="-1" role="dialog" aria-labelledby="EditShedModalLabel"
                                                     aria-hidden="true">
@@ -181,18 +202,173 @@
                                                     </div>
                                                 </div>
 
-                                                <button class="btn btn-success btn-sm btn-addvariant"
-                                                    data-id="{{ $vaccine->id }}"><i
-                                                        class="fa fa-plus-circle"></i>Vaccine Assign</button>
+                                                <a href="#" class="btn btn-success btn-sm" data-toggle="modal"
+                                                    data-target="#assignVaccineModal_{{ $vaccine->id }}"><i
+                                                        class="fa fa-plus-circle"></i>Vaccine Assign</a>
 
-                                                <button class="btn btn-info btn-sm btn-addvariant"
-                                                    data-id="{{ $vaccine->id }}"><i class="fa fa-eye"></i>Vaccine
-                                                    Details</button>
+                                                <!-- Assign vaccine Modal -->
+                                                <div class="modal fade" id="assignVaccineModal_{{ $vaccine->id }}"
+                                                    tabindex="-1" role="dialog"
+                                                    aria-labelledby="assignVaccineModalLabel" aria-hidden="true">
+                                                    <div class="modal-dialog modal-lg" role="document">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="assignVaccineModalLabel">
+                                                                    Vaccine Dose Assign
+                                                                </h5>
+                                                                <button type="button" class="close"
+                                                                    data-dismiss="modal" aria-label="Close">
+                                                                    <span aria-hidden="true">×</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <form
+                                                                    action="{{ route('vaccine.assign.store', $vaccine->id) }}"
+                                                                    method="post">
+                                                                    @csrf
+                                                                    <div class="row">
+                                                                        <div class="col-md-4 mb-3">
+                                                                            <label for="vaccineName">Vaccine Name: <span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input type="text" class="form-control"
+                                                                                value="{{ $vaccine->name }}"
+                                                                                readonly="">
+                                                                        </div>
+                                                                        <div
+                                                                            class="col-md-4 mb-3 d-flex flex-column align-items-start">
+                                                                            <label for="livestock_id"
+                                                                                class="form-label">Livestock: <span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <select
+                                                                                class="form-select noselecttwo livestock-select"
+                                                                                id="livestock_id_{{ $vaccine->id }}"
+                                                                                aria-label="Livestock"
+                                                                                style="width: 230px;"
+                                                                                data-livestock="{{ $vaccine->id }}">
+                                                                                <option value="">
+                                                                                    Select</option>
+                                                                                @if (isset($livestocks))
+                                                                                    @foreach ($livestocks as $livestock)
+                                                                                        <option
+                                                                                            value="{{ $livestock->id }}">
+                                                                                            {{ $livestock->name }}</option>
+                                                                                    @endforeach
+                                                                                @endif
+                                                                            </select>
+                                                                        </div>
+                                                                        <div
+                                                                            class="col-md-4 mb-3 d-flex flex-column align-items-start">
+                                                                            <label for="livestock_variant_id"
+                                                                                class="form-label">Livestock Variant: <span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <select
+                                                                                class="form-select noselecttwo variant-select"
+                                                                                name="livestock_variant_id"
+                                                                                id="livestock_variant_id_{{ $vaccine->id }}"
+                                                                                aria-label="Livestock Variant id"
+                                                                                style="width: 230px;"
+                                                                                data-variant="{{ $vaccine->id }}">
+                                                                                <option selected>
+                                                                                    Please Select Variant: <span
+                                                                                        class="text-danger">*</span>
+                                                                                </option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                    <hr>
+                                                                    <h4 class="text-center">Vaccine Doses</h4>
+                                                                    <div class="row">
+                                                                        <div class="col-md-12">
+                                                                            <table class="table table-bordered">
+                                                                                <thead>
+                                                                                    <tr>
+                                                                                        <th
+                                                                                            class="bg-warning-light text-dark text-center">
+                                                                                            <strong
+                                                                                                class="text-danger">Note</strong>:
+                                                                                            For multiple doses, always
+                                                                                            arrange vaccine days from least
+                                                                                            to greatest and from top to
+                                                                                            bottom.
+                                                                                        </th>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                            </table>
+                                                                            <div class="row">
+                                                                                <div class="col-md-4 mb-3">
+                                                                                    <label
+                                                                                        for="vaccinationDays">Vaccination
+                                                                                        Days After Assign to Shed: <span
+                                                                                            class="text-danger">*</span><i
+                                                                                            class="fa fa-info-circle"
+                                                                                            aria-hidden="true"
+                                                                                            title="Write down how many days after assign the livestock to shed you want to vaccinate."></i></label>
+                                                                                    <input type="number"
+                                                                                        class="form-control"
+                                                                                        id="vaccinationDays"
+                                                                                        name="vaccination_days"
+                                                                                        placeholder="Enter value for Vaccination Days">
+                                                                                </div>
+                                                                                <div
+                                                                                    class="col-md-4 mb-3 d-flex flex-column align-items-start">
+                                                                                    <label for="shed_id_4"
+                                                                                        class="form-label">Vaccine Route:
+                                                                                        <span
+                                                                                            class="text-danger">*</span></label>
+                                                                                    <select class="form-select noselecttwo"
+                                                                                        name="vaccine_routing_id"
+                                                                                        id="vaccine-routing"
+                                                                                        aria-label="Routing"
+                                                                                        style="width: 230px;">
+                                                                                        <option selected>
+                                                                                            Select</option>
+                                                                                        @if (isset($routings))
+                                                                                            @foreach ($routings as $routing)
+                                                                                                <option
+                                                                                                    value="{{ $routing->id }}">
+                                                                                                    {{ $routing->name }}
+                                                                                                </option>
+                                                                                            @endforeach
+                                                                                        @endif
+                                                                                    </select>
+                                                                                </div>
+                                                                                <div class="col-md-4 mb-3">
+                                                                                    <label for="description">Description:
+                                                                                        <span
+                                                                                            class="text-danger">*</span></label>
+                                                                                    <input type="text"
+                                                                                        class="form-control"
+                                                                                        name="description" id=""
+                                                                                        placeholder="Description">
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="text-right">
+                                                                                <a href="javascript:void(0);"
+                                                                                    class="addCF btn btn-primary btn-sm"
+                                                                                    title="Click here to add more vaccine dose.">
+                                                                                    <i class="fas fa-plus-circle"></i> Add
+                                                                                    more dose
+                                                                                </a>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <button type="submit"
+                                                                        class="btn btn-primary">Submit</button>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+                                                <a href="{{ route('vaccine.details', $vaccine->id) }}"><button class="btn btn-info btn-sm"><i class="fa fa-eye"></i>Vaccine
+                                                    Details</button></a>
 
                                                 <a href="#" class="btn btn-light btn-sm" data-toggle="modal"
                                                     data-target="#addWastedVaccineModal_{{ $vaccine->id }}"><i
                                                         class="fa fa-trash"></i>Wasted Vaccine</a>
-                                                <!-- Edit Shed Modal -->
+                                                <!-- Add Wasted Modal -->
                                                 <div class="modal fade" id="addWastedVaccineModal_{{ $vaccine->id }}"
                                                     tabindex="-1" role="dialog"
                                                     aria-labelledby="addWastedVaccineModalLabel" aria-hidden="true">
@@ -208,7 +384,8 @@
                                                                 </button>
                                                             </div>
                                                             <div class="modal-body">
-                                                                <form action="{{ route('vaccine.wasted.store', $vaccine->id) }}"
+                                                                <form
+                                                                    action="{{ route('vaccine.wasted.store', $vaccine->id) }}"
                                                                     method="post">
                                                                     @csrf
                                                                     <div class="col-xs-12">
@@ -221,7 +398,7 @@
                                                                                             <b>{{ $vaccine->name }}</b>
                                                                                         </td>
                                                                                         <td width="50%">Stock Quantity:
-                                                                                            <b>{{ $vaccine->purchases->sum('quantity') }}</b>
+                                                                                            <b>{{ $vaccine->assigned_quantity }}</b>
                                                                                         </td>
                                                                                     </tr>
                                                                                 </tbody>
@@ -257,8 +434,6 @@
                                     @endforeach
                                 @endif
                             </tbody>
-
-
                         </table>
                     </div>
                 </div>
@@ -287,8 +462,7 @@
                         </div>
                         <label for="vaccineName">Vaccine Purchase And Distribute Unit <span
                                 class="text-danger">*</span></label>
-                        <select class="form-select noselecttwo shed-select" name="unit_id" aria-label="units"
-                            style="width: 450px;">
+                        <select class="form-select noselecttwo" name="unit_id" aria-label="units" style="width: 450px;">
                             <option value="">
                                 Select</option>
                             @foreach ($units as $unit)
@@ -311,3 +485,45 @@
 
     @include('layouts.footers.auth')
 @endsection
+
+@push('js')
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const livestockSelects = document.querySelectorAll('.livestock-select');
+
+            livestockSelects.forEach(livestockSelect => {
+                livestockSelect.addEventListener("change", function() {
+                    const livestockId = this.value;
+                    const vaccineId = this.getAttribute('data-livestock');
+
+                    // Ensure livestockId is not empty
+                    if (livestockId) {
+                        $.ajax({
+                            url: '/livestock-purchase/getLivestockVariants/' + livestockId,
+                            type: 'GET',
+                            success: function(data) {
+                                const variantSelect = document.getElementById(
+                                    'livestock_variant_id_' + vaccineId);
+                                variantSelect.innerHTML =
+                                    '<option selected>Please Select Variant: <span class="text-danger">*</span></option>';
+
+                                data.forEach(function(value) {
+                                    const option = document.createElement(
+                                        'option');
+                                    option.value = value.id;
+                                    option.textContent = value.title;
+                                    variantSelect.appendChild(option);
+                                });
+                            },
+                            error: function(error) {
+                                console.log('Error fetching data:', error);
+                            }
+                        });
+                    } else {
+                        console.log('Livestock ID is empty');
+                    }
+                });
+            });
+        });
+    </script>
+@endpush

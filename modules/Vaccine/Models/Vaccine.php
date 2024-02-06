@@ -4,6 +4,7 @@ namespace Modules\Vaccine\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\LivestockVariant\Models\LivestockVariant;
 use Modules\Setting\Models\Unit;
 
 class Vaccine extends Model
@@ -15,6 +16,10 @@ class Vaccine extends Model
     protected $fillable = [
         'unit_id',
         'name',
+        'assigned_quantity',
+        'used_quantity',
+        'wasted_quantity',
+        'instock_quantity',
         'description',
         'status'
     ];
@@ -25,9 +30,9 @@ class Vaccine extends Model
         return $this->belongsTo(Unit::class, 'unit_id', 'id');
     }
 
-    public function purchases()
+    public function assignVaccines()
 
     {
-        return $this->hasMany(VaccinePurchase::class, 'vaccine_id', 'id');
+        return $this->hasMany(AssignVaccine::class, 'vaccine_id', 'id');
     }
 }

@@ -4,16 +4,21 @@ namespace Modules\Vaccine\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\LiveStock\Models\LiveStockModel;
 use Modules\Setting\Models\Unit;
+use Modules\Vaccine\Models\AssignVaccine;
 use Modules\Vaccine\Models\Vaccine;
+use Modules\Vaccine\Models\VaccineRouting;
 
 class VaccineController extends Controller
 {
     public function index()
     {
-        $vaccines = Vaccine::latest()->get();
+        $vaccines = Vaccine::with('assignVaccines')->latest()->get();
         $units = Unit::latest()->get();
-        return view('vaccine::index', compact('units', 'vaccines'));
+        $livestocks = LiveStockModel::latest()->get();
+        $routings = VaccineRouting::latest()->get();
+        return view('vaccine::index', compact('units', 'vaccines', 'livestocks', 'routings'));
     }
 
 
@@ -37,12 +42,6 @@ class VaccineController extends Controller
         } catch (\Exception $e) {
             return back(['error' => 'Failed to create vaccine.'], 500);
         }
-    }
-
-
-    public function show($id)
-    {
-        return view('vaccine::show');
     }
 
 
@@ -71,7 +70,6 @@ class VaccineController extends Controller
     }
 
 
-
     public function destroy($id)
 
     {
@@ -83,6 +81,17 @@ class VaccineController extends Controller
             return back()->with(['message' => 'Vaccine record deleted successfully'], 201);
         } catch (\Exception $e) {
             return back(['error' => 'Failed to delete Vaccine record.'], 500);
+        }
+    }
+
+    public function details($id)
+
+    {
+        try {
+            $vaccine = Vaccine::with('assignVaccines')->findOrFail($id);
+            return view('vaccine::details', compact('vaccine'));
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return abort(404);
         }
     }
 }
