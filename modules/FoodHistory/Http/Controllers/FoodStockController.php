@@ -131,20 +131,20 @@ class FoodStockController extends Controller
         return view('food-history::foodstocklist.wasted_report',compact('purchase','foodwaste'));
     }
 
-    public function EditFoodwastedReport($id)
+    public function EditFoodwastedReport($foodwaste_id,$purchase_id)
     {
-        $waste=FoodWaste::find($id);
-       return view('food-history::foodstocklist.edit_wasted_report',compact('waste'));
+        $waste=FoodWaste::find($foodwaste_id);
+       return view('food-history::foodstocklist.edit_wasted_report',compact('waste','purchase_id'));
     }
 
-    public function UpdateFoodwastedReport(Request $request,$id)
+    public function UpdateFoodwastedReport(Request $request,$foodwaste_id,$purchase_id)
     {
         $request->validate([
             'wasted_quantity'=>'required|integer',
             'note'=>'required|string'
    ]);
 
-        $waste=FoodWaste::find($id);
+        $waste=FoodWaste::find($foodwaste_id);
         $waste->foodpurchase_id=$request->foodpurchase_id;
         $waste->foodlist_id=$request->foodlist_id;
         $waste->wasted_quantity=$request->wasted_quantity;
@@ -154,7 +154,7 @@ class FoodStockController extends Controller
                'message'=>'Food wasted Report Updated Successfully..!',
                'alert-type'=>'success'
         );
-        return back()->with($notify);
+        return redirect()->route('stock.wastedreport',['id'=>$purchase_id])->with($notify);
 
     }
 
