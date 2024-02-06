@@ -27,7 +27,7 @@
                     </div>
 
                     <div class="card-body">
-                        <form action="{{route('stock.updatereport',$waste->id)}}" method="POST" enctype="multipart/form-data">
+                        <form action="{{route('stock.updatereport',['foodwaste_id'=>$waste->id,'purchase_id'=>$purchase_id])}}" method="POST" enctype="multipart/form-data">
                             <input type="hidden" name="foodpurchase_id" value={{$waste->foodpurchase->id}}>
                             <input type="hidden" name="foodlist_id" value="{{$waste->foodpurchase->foodlist->id}}">
                             @csrf

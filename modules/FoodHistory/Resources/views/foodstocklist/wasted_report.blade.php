@@ -50,7 +50,7 @@
                                     <td>{{$item->note}}</td>
                                     <td>
 
-                                        <a class="btn btn-warning btn-sm" href="{{route('stock.editwastereport',$item->id)}}">
+                                        <a class="btn btn-warning btn-sm" href="{{route('stock.editwastereport',['foodwaste_id' => $item->id, 'purchase_id' => $purchase->id])}}">
                                             <i class="fa fa-edit"></i>
                                             Edit</a>
                                         <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"

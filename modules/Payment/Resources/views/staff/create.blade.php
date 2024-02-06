@@ -57,10 +57,7 @@ use Modules\Staff\Models\Staff;
                                     <td>{{ $staf?->staff->name }}</td>
                                     <td>{{ $staf?->staff->phone }}</td>
                                     <td>{{ $staf?->recieve_amount }}</td>
-                                    @php
-                                       $latestPaymentDate = $staf->where('id', $staf?->staff->id)->max('date');
-                                    @endphp
-                                    <td>{{  $latestPaymentDate }}</td>
+                                    <td>{{$staf->created_at}}</td>
                                         <td>
                                             <a href="{{ route('staff.payment.show', $staf->staff->id) }}"
                                                 class="btn btn-primary btn-sm">Payment Report</a>

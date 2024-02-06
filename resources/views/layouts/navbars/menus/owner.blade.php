@@ -195,12 +195,12 @@
         <div class="collapse" id="navbar-report">
             <ul class="nav nav-sm flex-column">
                 <li class="nav-item">
-                    <a class="nav-link" href="{{route('staff.report')}}">
+                    <a class="nav-link" href="{{route('report.index')}}">
                         <i class="fa fa-arrow-right"></i> Staff
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">
+                    <a class="nav-link" href="{{route('report.client')}}">
                         <i class="fa fa-arrow-right"></i> Client
                     </a>
                 </li>

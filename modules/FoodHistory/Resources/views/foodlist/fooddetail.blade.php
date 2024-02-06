@@ -45,23 +45,24 @@
                 <!-- Table 2 -->
                 <table class="table">
                   <tbody>
+                    @foreach($foodpurchase as $item)
                     <tr>
                       <td><strong>Food Purchased:</strong></td>
-                      <td>0</td>
+                      <td>{{$item->total}}</td>
                     </tr>
                     <tr>
                       <td><strong>Food Distributed:</strong></td>
-                      <td>0</td>
+                      <td>{{$item->distributed}}</td>
                     </tr>
                     <tr>
                       <td><strong>Total Wasted:</strong></td>
-                      <td>0</td>
+                      <td>{{$item->wasted}}</td>
                     </tr>
                     <tr>
                         <td><strong>In stock:</strong></td>
-                        <td>0</td>
+                        <td>{{$item->instock}}</td>
                     </tr>
-                    <!-- Add more rows as needed -->
+                    @endforeach
                   </tbody>
                 </table>
               </div>
