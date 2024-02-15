@@ -13,7 +13,86 @@
 @section('content')
     <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
     </div>
+
     <div class="container-fluid mt--7">
+<div class="row mb-4">
+            <div class="col">
+                <!-- Order Cards -->
+                <div class="row">
+                    <div class="col-xl-3 col-lg-6 mb-4">
+                        <div class="card card-stats mb-4 mb-xl-0">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col">
+                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
+                                        <span class="h2 font-weight-bold mb-0">0</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
+                                            <i class="fas fa-shopping-basket"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 mb-4">
+                        <div class="card card-stats mb-4 mb-xl-0">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col">
+                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
+                                        <span class="h2 font-weight-bold mb-0">0</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
+                                            <i class="fas fa-shopping-basket"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 mb-4">
+                        <div class="card card-stats mb-4 mb-xl-0">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col">
+                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
+                                        <span class="h2 font-weight-bold mb-0">0</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
+                                            <i class="fas fa-shopping-basket"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 mb-4">
+                        <div class="card card-stats mb-4 mb-xl-0">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col">
+                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
+                                        <span class="h2 font-weight-bold mb-0">0</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
+                                            <i class="fas fa-shopping-basket"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <div class="row">
             <div class="col">
@@ -48,27 +127,26 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @if (isset($vaccines))
-                                    @foreach ($vaccines as $index => $vaccine)
+                                @if (isset($assignVaccines))
+                                    @foreach ($assignVaccines as $index => $assign)
                                         <tr>
                                             <td>1</td>
-                                            <td>{{ $vaccine->assignVaccines->first()->variant->livestock->name }}</td>
-                                            <td>{{ $vaccine->assignVaccines->first()->variant->title }}</td>
-                                            <td>1</td>
-
+                                            <td>{{ $assign->variant->livestock->name }}</td>
+                                            <td>{{ $assign->variant->title }}</td>
+                                            <td>{{ count(json_decode($assign->vaccine_routing_id)) }}</td>
                                             <td>
                                                 <button class="btn btn-warning btn-sm btn-edit"
-                                                    data-id="{{ $vaccine->id }}">Edit</button>
+                                                    data-id="{{ $assign->id }}">Edit</button>
                                                 <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
-                                                    data-bs-target="#confirmDeleteModal_{{ $vaccine->id }}">Delete</a>
+                                                    data-bs-target="#confirmDeleteModal_{{ $assign->id }}">Delete</a>
                                                 <button class="btn btn-primary btn-sm btn-addvariant"
-                                                    data-id="{{ $vaccine->id }}">View Doses</button>
+                                                    data-id="{{ $assign->id }}">View Doses</button>
                                             </td>
 
-                                            <div class="modal fade" id="confirmDeleteModal_{{ $vaccine->id }}"
+                                            <div class="modal fade" id="confirmDeleteModal_{{ $assign->id }}"
                                                 tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
                                                 <div class="modal-dialog">
-                                                    <form action="{{ route('live-stock.destroy', $vaccine->id) }}"
+                                                    <form action="{{ route('live-stock.destroy', $assign->id) }}"
                                                         method="POST">
                                                         @csrf
                                                         @method('DELETE')

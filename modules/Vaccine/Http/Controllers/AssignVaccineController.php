@@ -5,6 +5,7 @@ namespace Modules\Vaccine\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Vaccine\Models\AssignVaccine;
+use Illuminate\Support\Facades\Log;
 
 class AssignVaccineController extends Controller
 {
@@ -15,9 +16,12 @@ class AssignVaccineController extends Controller
         try {
             $validatedData = $request->validate([
                 'livestock_variant_id' => 'required|integer',
-                'vaccine_routing_id' => 'required|integer',
-                'vaccination_days' => 'required|integer',
-                'description' => 'nullable|string|max:1000',
+                'vaccine_routing_id' => 'required|array',
+                'vaccine_routing_id.*' => 'required|integer',
+                'vaccination_days' => 'required|array',
+                'vaccination_days.*' => 'required|integer',
+                'description' => 'nullable|array',
+                'description.*' => 'nullable|string|max:1000',
             ]);
 
             $vaccine_id = $id;
@@ -31,18 +35,36 @@ class AssignVaccineController extends Controller
                 return back()->with(['message' => 'Duplicate record.'], 400);
             }
 
-            $AssignVaccine = new AssignVaccine([
+            // Combine the arrays into an array of associative arrays
+            $vaccineDoses = array_map(function ($routing, $days, $description) {
+                return [
+                    'vaccine_routing_id' => $routing,
+                    'vaccination_days' => $days,
+                    'description' => $description,
+                ];
+            }, $validatedData['vaccine_routing_id'], $validatedData['vaccination_days'], $validatedData['description']);
+
+
+            $vaccine_routing_id = [];
+            $vaccination_days = [];
+            $description = [];
+            foreach($vaccineDoses as $vd){
+                $vaccine_routing_id[] = $vd['vaccine_routing_id'] ;
+                $vaccination_days[] = $vd['vaccination_days'] ;
+                $description[] = $vd['description'] ;
+            }
+            // Insert a single row with JSON data
+            AssignVaccine::create([
                 'vaccine_id' => $vaccine_id,
                 'variant_id' => $livestock_variant_id,
-                'vaccine_routing_id' => $validatedData['vaccine_routing_id'],
-                'vaccination_days' => $validatedData['vaccination_days'],
-                'description' => $validatedData['description'],
+                'vaccine_routing_id' => json_encode($vaccine_routing_id),
+                'vaccination_days' => json_encode($vaccination_days),
+                'description' => json_encode($description),
             ]);
-
-            $AssignVaccine->save();
 
             return back()->with(['message' => 'Vaccine Assign created successfully'], 201);
         } catch (\Exception $e) {
+            Log::error('Error: ' . $e->getMessage());
             return back()->with(['error' => 'Failed to create vaccine Assign.'], 500);
         }
     }

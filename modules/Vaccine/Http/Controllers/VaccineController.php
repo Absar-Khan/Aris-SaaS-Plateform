@@ -88,8 +88,8 @@ class VaccineController extends Controller
 
     {
         try {
-            $vaccine = Vaccine::with('assignVaccines')->findOrFail($id);
-            return view('vaccine::details', compact('vaccine'));
+            $assignVaccines = AssignVaccine::where('vaccine_id',$id)->get();
+            return view('vaccine::details', compact('assignVaccines'));
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return abort(404);
         }

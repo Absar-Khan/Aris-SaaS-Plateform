@@ -294,52 +294,37 @@
                                                                                     </tr>
                                                                                 </thead>
                                                                             </table>
-                                                                            <div class="row">
-                                                                                <div class="col-md-4 mb-3">
-                                                                                    <label
-                                                                                        for="vaccinationDays">Vaccination
-                                                                                        Days After Assign to Shed: <span
-                                                                                            class="text-danger">*</span><i
-                                                                                            class="fa fa-info-circle"
-                                                                                            aria-hidden="true"
-                                                                                            title="Write down how many days after assign the livestock to shed you want to vaccinate."></i></label>
-                                                                                    <input type="number"
-                                                                                        class="form-control"
-                                                                                        id="vaccinationDays"
-                                                                                        name="vaccination_days"
-                                                                                        placeholder="Enter value for Vaccination Days">
-                                                                                </div>
-                                                                                <div
-                                                                                    class="col-md-4 mb-3 d-flex flex-column align-items-start">
-                                                                                    <label for="shed_id_4"
-                                                                                        class="form-label">Vaccine Route:
-                                                                                        <span
-                                                                                            class="text-danger">*</span></label>
-                                                                                    <select class="form-select noselecttwo"
-                                                                                        name="vaccine_routing_id"
-                                                                                        id="vaccine-routing"
-                                                                                        aria-label="Routing"
-                                                                                        style="width: 230px;">
-                                                                                        <option selected>
-                                                                                            Select</option>
-                                                                                        @if (isset($routings))
-                                                                                            @foreach ($routings as $routing)
-                                                                                                <option
-                                                                                                    value="{{ $routing->id }}">
-                                                                                                    {{ $routing->name }}
-                                                                                                </option>
-                                                                                            @endforeach
-                                                                                        @endif
-                                                                                    </select>
-                                                                                </div>
-                                                                                <div class="col-md-4 mb-3">
-                                                                                    <label for="description">Description:
-                                                                                        <span
-                                                                                            class="text-danger">*</span></label>
-                                                                                    <input type="text"
-                                                                                        class="form-control"
-                                                                                        name="description" id=""
-                                                                                        placeholder="Description">
+                                                                            <div class="vaccine-doses-container">
+                                                                                <div class="vaccine-dose row mb-3">
+                                                                                    <div class="col-md-4">
+                                                                                        <label for="vaccinationDays">Vaccination Days After Assign to Shed: <span class="text-danger">*</span><i class="fa fa-info-circle" aria-hidden="true" title="Write down how many days after assign the livestock to shed you want to vaccinate."></i></label>
+                                                                                        <input type="number" class="form-control" name="vaccination_days[]" placeholder="Enter value for Vaccination Days">
+                                                                                    </div>
+                                                                                    <div class="col-md-4 mb-3 d-flex flex-column align-items-start">
+                                                                                        <label for="shed_id_4" class="form-label">Vaccine Route: <span class="text-danger">*</span></label>
+                                                                                        <select class="form-select noselecttwo" name="vaccine_routing_id[]" aria-label="Routing" style="width: 230px;">
+                                                                                            <option selected>Select</option>
+                                                                                            @if (isset($routings))
+                                                                                                @foreach ($routings as $routing)
+                                                                                                    <option value="{{ $routing->id }}">{{ $routing->name }}</option>
+                                                                                                @endforeach
+                                                                                            @endif
+                                                                                        </select>
+                                                                                    </div>
+                                                                                    <div class="col-md-4 mb-3">
+                                                                                        <label for="description">Description: <span class="text-danger">*</span></label>
+                                                                                        <input type="text" class="form-control" name="description[]" placeholder="Description">
+                                                                                    </div>
+                                                                                    <div class="col-md-12 mt-2">
+                                                                                        <!-- Remove button -->
+                                                                                        <button type="button"
+                                                                                            class="removeCF btn btn-danger btn-sm"
+                                                                                            title="Remove this dose">
+                                                                                            <i
+                                                                                                class="fas fa-times-circle"></i>
+                                                                                            Remove
+                                                                                        </button>
+                                                                                    </div>
                                                                                 </div>
                                                                             </div>
                                                                             <div class="text-right">
@@ -361,9 +346,9 @@
                                                     </div>
                                                 </div>
 
-
-                                                <a href="{{ route('vaccine.details', $vaccine->id) }}"><button class="btn btn-info btn-sm"><i class="fa fa-eye"></i>Vaccine
-                                                    Details</button></a>
+                                                <a href="{{ route('vaccine.details', $vaccine->id) }}"><button
+                                                        class="btn btn-info btn-sm"><i class="fa fa-eye"></i>Vaccine
+                                                        Details</button></a>
 
                                                 <a href="#" class="btn btn-light btn-sm" data-toggle="modal"
                                                     data-target="#addWastedVaccineModal_{{ $vaccine->id }}"><i
@@ -524,6 +509,46 @@
                     }
                 });
             });
+        });
+
+        $(document).ready(function() {
+            // Add dose
+            $(".addCF").click(function() {
+                var lastDose = $(".vaccine-doses-container .vaccine-dose:last");
+
+                var newDose = lastDose.clone();
+                newDose.find("input, select").val(""); // Clear input values for the new dose
+
+                // Append the new dose to the container
+                $(".vaccine-doses-container").append(newDose);
+
+                // Show remove button only if there are more than one dose
+                updateRemoveButtons();
+            });
+
+            // Remove dose
+            $(document).on('click', '.removeCF', function() {
+                $(this).closest('.vaccine-dose').remove();
+
+                // Update remove buttons visibility
+                updateRemoveButtons();
+            });
+
+            // Function to update remove buttons visibility
+            function updateRemoveButtons() {
+                var dosesCount = $(".vaccine-dose").length;
+
+                // Hide remove button for the first row by default
+                $(".vaccine-dose .removeCF").hide();
+
+                // Show remove button only if there are more than one dose
+                if (dosesCount > 1) {
+                    $(".vaccine-dose:gt(0) .removeCF").show();
+                }
+            }
+
+            // Initial update for remove buttons visibility
+            updateRemoveButtons();
         });
     </script>
 @endpush
