@@ -297,23 +297,49 @@
                                                                             <div class="vaccine-doses-container">
                                                                                 <div class="vaccine-dose row mb-3">
                                                                                     <div class="col-md-4">
-                                                                                        <label for="vaccinationDays">Vaccination Days After Assign to Shed: <span class="text-danger">*</span><i class="fa fa-info-circle" aria-hidden="true" title="Write down how many days after assign the livestock to shed you want to vaccinate."></i></label>
-                                                                                        <input type="number" class="form-control" name="vaccination_days[]" placeholder="Enter value for Vaccination Days">
+                                                                                        <label
+                                                                                            for="vaccinationDays">Vaccination
+                                                                                            Days After Assign to Shed: <span
+                                                                                                class="text-danger">*</span><i
+                                                                                                class="fa fa-info-circle"
+                                                                                                aria-hidden="true"
+                                                                                                title="Write down how many days after assign the livestock to shed you want to vaccinate."></i></label>
+                                                                                        <input type="number"
+                                                                                            class="form-control"
+                                                                                            name="vaccination_days[]"
+                                                                                            placeholder="Enter value for Vaccination Days">
                                                                                     </div>
-                                                                                    <div class="col-md-4 mb-3 d-flex flex-column align-items-start">
-                                                                                        <label for="shed_id_4" class="form-label">Vaccine Route: <span class="text-danger">*</span></label>
-                                                                                        <select class="form-select noselecttwo" name="vaccine_routing_id[]" aria-label="Routing" style="width: 230px;">
+                                                                                    <div
+                                                                                        class="col-md-4 mb-3 d-flex flex-column align-items-start">
+                                                                                        <label for="shed_id_4"
+                                                                                            class="form-label">Vaccine
+                                                                                            Route: <span
+                                                                                                class="text-danger">*</span></label>
+                                                                                        <select
+                                                                                            class="form-select noselecttwo"
+                                                                                            name="vaccine_routing_id[]"
+                                                                                            aria-label="Routing"
+                                                                                            style="width: 230px;">
                                                                                             <option selected>Select</option>
                                                                                             @if (isset($routings))
                                                                                                 @foreach ($routings as $routing)
-                                                                                                    <option value="{{ $routing->id }}">{{ $routing->name }}</option>
+                                                                                                    <option
+                                                                                                        value="{{ $routing->id }}">
+                                                                                                        {{ $routing->name }}
+                                                                                                    </option>
                                                                                                 @endforeach
                                                                                             @endif
                                                                                         </select>
                                                                                     </div>
                                                                                     <div class="col-md-4 mb-3">
-                                                                                        <label for="description">Description: <span class="text-danger">*</span></label>
-                                                                                        <input type="text" class="form-control" name="description[]" placeholder="Description">
+                                                                                        <label
+                                                                                            for="description">Description:
+                                                                                            <span
+                                                                                                class="text-danger">*</span></label>
+                                                                                        <input type="text"
+                                                                                            class="form-control"
+                                                                                            name="description[]"
+                                                                                            placeholder="Description">
                                                                                     </div>
                                                                                     <div class="col-md-12 mt-2">
                                                                                         <!-- Remove button -->
@@ -412,9 +438,9 @@
                                                     </div>
                                                 </div>
 
-                                                <button class="btn btn-dark btn-sm btn-addvariant"
-                                                    data-id="{{ $vaccine->id }}"><i class="fa fa-file"></i>Vaccine
-                                                    Wasted Reports</button>
+                                                <a href="{{ route('vaccine.wasted.details', $vaccine->id) }}">
+                                                    <button class="btn btn-dark btn-sm"><i class="fa fa-file"></i>Vaccine
+                                                        Wasted Reports</button></a>
                                         </tr>
                                     @endforeach
                                 @endif

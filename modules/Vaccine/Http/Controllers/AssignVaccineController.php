@@ -35,7 +35,6 @@ class AssignVaccineController extends Controller
                 return back()->with(['message' => 'Duplicate record.'], 400);
             }
 
-            // Combine the arrays into an array of associative arrays
             $vaccineDoses = array_map(function ($routing, $days, $description) {
                 return [
                     'vaccine_routing_id' => $routing,
@@ -66,6 +65,20 @@ class AssignVaccineController extends Controller
         } catch (\Exception $e) {
             Log::error('Error: ' . $e->getMessage());
             return back()->with(['error' => 'Failed to create vaccine Assign.'], 500);
+        }
+    }
+
+    public function destroy($id)
+
+    {
+        try {
+            $vaccineAssignDelete = AssignVaccine::findOrFail($id);
+
+            $vaccineAssignDelete->delete();
+
+            return back()->with(['message' => 'Vaccine Assign record deleted successfully'], 201);
+        } catch (\Exception $e) {
+            return back(['error' => 'Failed to delete Vaccine Assign record.'], 500);
         }
     }
 }

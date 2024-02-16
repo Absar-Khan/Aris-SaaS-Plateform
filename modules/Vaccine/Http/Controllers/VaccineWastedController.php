@@ -10,20 +10,6 @@ use Modules\Vaccine\Models\VaccineWasted;
 class VaccineWastedController extends Controller
 {
 
-    public function index()
-
-    {
-        return view('vaccine::index');
-    }
-
-
-    public function create()
-
-    {
-        return view('vaccine::create');
-    }
-
-
     public function store(Request $request, $id)
 
     {
@@ -44,44 +30,49 @@ class VaccineWastedController extends Controller
             ]);
 
             if ($vaccineWasted->wasRecentlyCreated) {
-                $vaccine->wasted_quantity += $quantity;
-                $vaccine->instock_quantity -= $quantity;
+                $vaccine->increment('wasted_quantity', $quantity);
+                $vaccine->decrement('instock_quantity', $quantity);
                 $vaccine->update();
             }
 
             return back()->with(['message' => 'Vaccine Wasted created/updated successfully'], 201);
         } catch (\Exception $e) {
-            return back()->with(['error' => 'Failed to create/update vaccine Wasted.'], 500);
+            return back()->with(['message' => 'Failed to create/update vaccine Wasted.'], 500);
         }
     }
 
-
-
-
-    public function show($id)
+    public function details($id)
 
     {
-        return view('vaccine::show');
+        try {
+            $wastedVaccines = VaccineWasted::where('vaccine_id', $id)->get();
+            $vaccine = Vaccine::FindOrFail($id);
+            return view('vaccine::wasted_details', compact('wastedVaccines', 'vaccine'));
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return abort(404);
+        }
     }
-
-
-    public function edit($id)
-
-    {
-        return view('vaccine::edit');
-    }
-
-
-    public function update(Request $request, $id)
-
-    {
-        //
-    }
-
 
     public function destroy($id)
 
     {
-        //
+        try {
+            $vaccineWastedDelete = VaccineWasted::findOrFail($id);
+
+            $Quantity = $vaccineWastedDelete->quantity;
+            $vaccineId = $vaccineWastedDelete->vaccine_id;
+            $vaccine = Vaccine::findOrFail($vaccineId);
+
+            $vaccineWastedDelete->delete();
+
+            if ($vaccineWastedDelete) {
+                $vaccine->decrement('wasted_quantity', $Quantity);
+                $vaccine->increment('instock_quantity', $Quantity);
+            }
+
+            return back()->with(['message' => 'Vaccine Wasted record deleted successfully']);
+        } catch (\Exception $e) {
+            return back()->with(['error' => 'Failed to delete Vaccine Wasted record.'])->withInput();
+        }
     }
 }

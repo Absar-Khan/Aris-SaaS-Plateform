@@ -89,7 +89,8 @@ class VaccineController extends Controller
     {
         try {
             $assignVaccines = AssignVaccine::where('vaccine_id',$id)->get();
-            return view('vaccine::details', compact('assignVaccines'));
+            $vaccine = Vaccine::FindOrFail($id);
+            return view('vaccine::details', compact('assignVaccines','vaccine'));
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return abort(404);
         }

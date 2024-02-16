@@ -8,6 +8,11 @@
     .btn-danger {
         color: white;
     }
+
+    .bg-primary-light {
+        background-color: #6db4ff;
+        /* Use the desired light color */
+    }
 </style>
 
 @section('content')
@@ -15,78 +20,42 @@
     </div>
 
     <div class="container-fluid mt--7">
-<div class="row mb-4">
+        <div class="row mb-4">
             <div class="col">
                 <!-- Order Cards -->
-                <div class="row">
-                    <div class="col-xl-3 col-lg-6 mb-4">
-                        <div class="card card-stats mb-4 mb-xl-0">
-                            <div class="card-body">
-                                <div class="row">
-                                    <div class="col">
-                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
-                                        <span class="h2 font-weight-bold mb-0">0</span>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
-                                            <i class="fas fa-shopping-basket"></i>
-                                        </div>
-                                    </div>
+                <div class="container mt-5">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="card">
+                                <div class="card-header text-center">
+                                    <strong>Vaccine Details</strong>
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-lg-6 mb-4">
-                        <div class="card card-stats mb-4 mb-xl-0">
-                            <div class="card-body">
-                                <div class="row">
-                                    <div class="col">
-                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
-                                        <span class="h2 font-weight-bold mb-0">0</span>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
-                                            <i class="fas fa-shopping-basket"></i>
-                                        </div>
-                                    </div>
+                                <div class="card-body">
+                                    <table class="table table-bordered">
+                                        <tbody>
+                                            <tr>
+                                                <td class="table__column_width"><strong>Vaccine Id</strong></td>
+                                                <td class="table__column_width">{{ $vaccine->id ?? '' }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="table__column_width"><strong>Vaccine Name</strong></td>
+                                                <td class="table__column_width">{{ $vaccine->name ?? '' }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="table__column_width"><strong>Vaccine Created at</strong></td>
+                                                <td class="table__column_width">{{ $vaccine->created_at ?? '' }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="table__column_width"><strong>Note</strong></td>
+                                                <td class="table__column_width">{{ $vaccine->description ?? '' }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="table__column_width"><strong>Vaccine Unit</strong></td>
+                                                <td class="table__column_width">{{ $vaccine->unit->name ?? '' }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
                                 </div>
-
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-lg-6 mb-4">
-                        <div class="card card-stats mb-4 mb-xl-0">
-                            <div class="card-body">
-                                <div class="row">
-                                    <div class="col">
-                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
-                                        <span class="h2 font-weight-bold mb-0">0</span>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
-                                            <i class="fas fa-shopping-basket"></i>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-lg-6 mb-4">
-                        <div class="card card-stats mb-4 mb-xl-0">
-                            <div class="card-body">
-                                <div class="row">
-                                    <div class="col">
-                                        <h5 class="card-title text-uppercase text-muted mb-0">Orders ( 30 days )</h5>
-                                        <span class="h2 font-weight-bold mb-0">0</span>
-                                    </div>
-                                    <div class="col-auto">
-                                        <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
-                                            <i class="fas fa-shopping-basket"></i>
-                                        </div>
-                                    </div>
-                                </div>
-
                             </div>
                         </div>
                     </div>
@@ -101,13 +70,6 @@
                         <div class="row align-items-center">
                             <div class="col-8">
                                 <h3 class="mb-0">View Vaccination Assign </h3>
-                            </div>
-
-                            <div class="col-4 text-right">
-                                <a href="#" class="btn btn-sm btn-primary" data-toggle="modal"
-                                    data-target="#livestockModal">
-                                    Add new Livestock
-                                </a>
                             </div>
                         </div>
                     </div>
@@ -130,7 +92,7 @@
                                 @if (isset($assignVaccines))
                                     @foreach ($assignVaccines as $index => $assign)
                                         <tr>
-                                            <td>1</td>
+                                            <td>{{ $index + 1 }}</td>
                                             <td>{{ $assign->variant->livestock->name }}</td>
                                             <td>{{ $assign->variant->title }}</td>
                                             <td>{{ count(json_decode($assign->vaccine_routing_id)) }}</td>
@@ -139,14 +101,72 @@
                                                     data-id="{{ $assign->id }}">Edit</button>
                                                 <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
                                                     data-bs-target="#confirmDeleteModal_{{ $assign->id }}">Delete</a>
-                                                <button class="btn btn-primary btn-sm btn-addvariant"
-                                                    data-id="{{ $assign->id }}">View Doses</button>
+                                                <a class="btn btn-primary btn-sm text-white" data-bs-toggle="modal"
+                                                    data-bs-target="#doseDetailModal_{{ $assign->id }}">View Doses</a>
+                                                <div class="modal fade" id="doseDetailModal_{{ $assign->id }}"
+                                                    tabindex="-1" aria-labelledby="doseDetailModalLabel"
+                                                    aria-hidden="true">
+                                                    <div class="modal-dialog modal-lg">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title">Modal Title
+                                                                </h5>
+                                                                <button type="button" class="close" data-bs-dismiss="modal"
+                                                                    aria-label="Close">
+                                                                    <span aria-hidden="true">&times;</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <!-- Your modal content goes here -->
+                                                                <div class="row">
+                                                                    <div class="col-md-12">
+                                                                        <table class="table bg-info-light">
+                                                                            <tbody><tr>
+                                                                                <td><strong>Vaccine Name:</strong> </td>
+                                                                                <td id="vaccineName">Ali</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td><strong>Vaccine Id:</strong> </td>
+                                                                                <td id="vaccineId">90562</td>
+                                                                            </tr>
+                                                                        </tbody></table>
+                                                                    </div>
+                                                                </div>
+                                                                <table class="table table-striped table-hover table-bordered mt-3">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th> SL. No. </th>
+                                                                            <th> Vaccination Day After </th>
+                                                                            <th> Vaccination Routes </th>
+                                                                            <th> Description </th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody class="viewP"><tr><td>1</td><td>7</td><td>Giving sweet-tasting liquids (orally)</td><td>Ali</td></tr></tbody>
+                                                                </table>
+                                                                <table class="table table-bordered table-responsive mt-3">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th class="bg-primary-light">
+                                                                                <strong class="text-danger"> Note</strong>: The vaccination dates mentioned above will then be added to the date of dispatch of the livestock to determine the vaccination date.                            </th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                </table>
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <button type="button" class="btn btn-secondary"
+                                                                    data-bs-dismiss="modal">Close</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </td>
+
+
 
                                             <div class="modal fade" id="confirmDeleteModal_{{ $assign->id }}"
                                                 tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
                                                 <div class="modal-dialog">
-                                                    <form action="{{ route('live-stock.destroy', $assign->id) }}"
+                                                    <form action="{{ route('vaccine.assign.destroy', $assign->id) }}"
                                                         method="POST">
                                                         @csrf
                                                         @method('DELETE')
@@ -216,8 +236,8 @@
     </div>
 
     <!-- Livestock Modal -->
-    <div class="modal fade" id="livestockEditModal" tabindex="-1" role="dialog" aria-labelledby="livestockEditModalLabel"
-        aria-hidden="true">
+    <div class="modal fade" id="livestockEditModal" tabindex="-1" role="dialog"
+        aria-labelledby="livestockEditModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -299,50 +319,49 @@
     @include('layouts.footers.auth')
 @endsection
 
-<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+@push('js')
+    <script>
+        $(document).ready(function() {
+            $('.btn-edit').click(function() {
+                var livestockId = $(this).data('id');
 
-<script>
-    $(document).ready(function() {
-        $('.btn-edit').click(function() {
-            var livestockId = $(this).data('id');
+                $.ajax({
+                    url: '/live-stock/edit/' + livestockId,
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(data) {
+                        $('#livestockEditId').val(data.id);
+                        $('#livestockEditName').val(data.name);
+                        $('#livestockEditDescription').val(data.description);
 
-            $.ajax({
-                url: '/live-stock/edit/' + livestockId,
-                type: 'GET',
-                dataType: 'json',
-                success: function(data) {
-                    $('#livestockEditId').val(data.id);
-                    $('#livestockEditName').val(data.name);
-                    $('#livestockEditDescription').val(data.description);
-
-                    $('#livestockEditModal').modal('show');
-                },
-                error: function(error) {
-                    console.log('Error fetching Livestock data: ' + JSON.stringify(error));
-                }
+                        $('#livestockEditModal').modal('show');
+                    },
+                    error: function(error) {
+                        console.log('Error fetching Livestock data: ' + JSON.stringify(error));
+                    }
+                });
             });
         });
-    });
 
-    $(document).ready(function() {
-        $('.btn-addvariant').click(function() {
-            var livestockId = $(this).data('id');
-            $.ajax({
-                url: '/livestock-variant/create/' + livestockId,
-                type: 'GET',
-                dataType: 'json', // Change the dataType to 'json'
-                success: function(data) {
-                    $('#livestockVariantId').val(data.id);
-                    $('#livestockVariantName').val(data.name);
+        $(document).ready(function() {
+            $('.btn-addvariant').click(function() {
+                var livestockId = $(this).data('id');
+                $.ajax({
+                    url: '/livestock-variant/create/' + livestockId,
+                    type: 'GET',
+                    dataType: 'json', // Change the dataType to 'json'
+                    success: function(data) {
+                        $('#livestockVariantId').val(data.id);
+                        $('#livestockVariantName').val(data.name);
 
-                    // Open the modal
-                    $('#variantModal').modal('show');
-                },
-                error: function(error) {
-                    console.log('Error fetching data: ' + JSON.stringify(error));
-                }
+                        // Open the modal
+                        $('#variantModal').modal('show');
+                    },
+                    error: function(error) {
+                        console.log('Error fetching data: ' + JSON.stringify(error));
+                    }
+                });
             });
         });
-    });
-</script>
+    </script>
+@endpush

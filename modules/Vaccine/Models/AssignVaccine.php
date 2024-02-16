@@ -27,16 +27,19 @@ class AssignVaccine extends Model
     ];
 
     public function variant()
+
     {
         return $this->belongsTo(LivestockVariant::class);
     }
 
     public function vaccine()
+
     {
-        return $this->belongsTo(Vaccine::class);
+        return $this->hasOne(Vaccine::class, 'id','vaccine_id');
     }
 
     public function vaccineRoute()
+
     {
         return $this->belongsTo(VaccineRouting::class);
     }
