@@ -52,7 +52,7 @@ class AssignVaccineController extends Controller
                 $vaccination_days[] = $vd['vaccination_days'] ;
                 $description[] = $vd['description'] ;
             }
-            // Insert a single row with JSON data
+
             AssignVaccine::create([
                 'vaccine_id' => $vaccine_id,
                 'variant_id' => $livestock_variant_id,
@@ -78,7 +78,7 @@ class AssignVaccineController extends Controller
 
             return back()->with(['message' => 'Vaccine Assign record deleted successfully'], 201);
         } catch (\Exception $e) {
-            return back(['error' => 'Failed to delete Vaccine Assign record.'], 500);
+            return back()->with(['error' => 'Failed to delete Vaccine Assign record.'], 500);
         }
     }
 }

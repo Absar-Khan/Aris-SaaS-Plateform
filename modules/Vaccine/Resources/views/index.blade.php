@@ -422,7 +422,7 @@
                                                                                 class="text-danger">*</span></label>
                                                                         <input type="text" class="form-control"
                                                                             name="quantity" id="wastedQuantity"
-                                                                            placeholder="Enter Title">
+                                                                            placeholder="Enter Quantity">
                                                                     </div>
 
                                                                     <div class="form-group mt-3">

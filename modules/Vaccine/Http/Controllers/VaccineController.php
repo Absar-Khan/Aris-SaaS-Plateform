@@ -23,7 +23,6 @@ class VaccineController extends Controller
 
 
     public function store(Request $request)
-
     {
         try {
             $validatedData = $request->validate([
@@ -46,7 +45,6 @@ class VaccineController extends Controller
 
 
     public function update(Request $request, $id)
-
     {
         try {
             $validatedData = $request->validate([
@@ -71,7 +69,6 @@ class VaccineController extends Controller
 
 
     public function destroy($id)
-
     {
         try {
             $vaccineDelete = Vaccine::findOrFail($id);
@@ -80,17 +77,16 @@ class VaccineController extends Controller
 
             return back()->with(['message' => 'Vaccine record deleted successfully'], 201);
         } catch (\Exception $e) {
-            return back(['error' => 'Failed to delete Vaccine record.'], 500);
+            return back()->with(['error' => 'Failed to delete Vaccine record.'], 500);
         }
     }
 
     public function details($id)
-
     {
         try {
-            $assignVaccines = AssignVaccine::where('vaccine_id',$id)->get();
+            $assignVaccines = AssignVaccine::where('vaccine_id', $id)->get();
             $vaccine = Vaccine::FindOrFail($id);
-            return view('vaccine::details', compact('assignVaccines','vaccine'));
+            return view('vaccine::details', compact('assignVaccines', 'vaccine'));
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return abort(404);
         }

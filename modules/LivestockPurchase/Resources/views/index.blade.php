@@ -113,8 +113,7 @@
                                 <a href="{{ route('livestock-purchase.create') }}" class="btn btn-sm btn-primary">
                                     Add new Livestock
                                 </a>
-                                <a href="#" class="btn btn-sm btn-info" data-toggle="modal"
-                                    data-target="#livestockModal">
+                                <a href="{{ route('shed.assign.index') }}" class="btn btn-sm btn-info">
                                     Assign to Shed
                                 </a>
                             </div>
@@ -189,29 +188,6 @@
                                 @endif
                             </tbody>
                         </table>
-                    </div>
-                    <div class="card-footer py-4">
-                        <nav class="d-flex justify-content-end" aria-label="...">
-                            <nav>
-                                <ul class="pagination">
-
-                                    <li class="page-item disabled" aria-disabled="true" aria-label="pagination.previous">
-                                        <span class="page-link" aria-hidden="true">‹</span>
-                                    </li>
-                                    <li class="page-item active" aria-current="page"><span class="page-link">1</span>
-                                    </li>
-                                    <li class="page-item"><a class="page-link"
-                                            href="http://127.0.0.1:8000/expenses/expenses?page=2">2</a></li>
-
-
-                                    <li class="page-item">
-                                        <a class="page-link" href="http://127.0.0.1:8000/expenses/expenses?page=2"
-                                            rel="next" aria-label="pagination.next">›</a>
-                                    </li>
-                                </ul>
-                            </nav>
-
-                        </nav>
                     </div>
                 </div>
             </div>

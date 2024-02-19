@@ -62,12 +62,13 @@
                                                     {{-- <a class="btn btn-block btn-danger btn-sm text-white"
                                                         style="height: 30px;" data-bs-toggle="modal"
                                                         data-bs-target="#confirmDeleteModal_">Delete</a> --}}
-                                                        <a class="btn btn-block btn-success btn-sm text-white"
+                                                    <a class="btn btn-block btn-success btn-sm text-white"
                                                         style="height: 30px;" data-bs-toggle="modal"
                                                         data-bs-target="#AddWasteModal_{{ $item->id }}">Add Waste</a>
-                                                        <a class="btn btn-block btn-warning btn-sm" href="{{route('productionlist.wastedetail',$item->id)}}">
-                                                            <i class="fa fa-eye"></i>
-                                                            ViewWaste</a>
+                                                    <a class="btn btn-block btn-warning btn-sm"
+                                                        href="{{ route('productionlist.wastedetail', $item->id) }}">
+                                                        <i class="fa fa-eye"></i>
+                                                        ViewWaste</a>
 
                                                 </div>
 
@@ -253,15 +254,15 @@
                                                                     <input type="number" min="0"
                                                                         class="form-control" name="production_quantity"
                                                                         id="livestockName" placeholder="Enter Name"
-                                                                        value="{{$item->quantity}}" readonly>
+                                                                        value="{{ $item->quantity }}" readonly>
                                                                 </div>
                                                             </div>
                                                             <div class="col-6">
                                                                 <div class="form-group">
                                                                     <label for="livestockName">Wasted Quantity:</label>
-                                                                    <input type="number" min="0" class="form-control"
-                                                                        name="wasted_quantity" id="livestockName"
-                                                                        placeholder="Enter Name"
+                                                                    <input type="number" min="0"
+                                                                        class="form-control" name="wasted_quantity"
+                                                                        id="livestockName" placeholder="Enter Name"
                                                                         value="">
                                                                 </div>
                                                             </div>
@@ -298,33 +299,8 @@
                     </tbody>
                     </table>
                 </div>
-                <div class="card-footer py-4">
-                    <nav class="d-flex justify-content-end" aria-label="...">
-                        <nav>
-                            <ul class="pagination">
-
-                                <li class="page-item disabled" aria-disabled="true" aria-label="pagination.previous">
-                                    <span class="page-link" aria-hidden="true">‹</span>
-                                </li>
-
-                                <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
-                                <li class="page-item"><a class="page-link"
-                                        href="http://agris.test/expenses/expenses?page=2">2</a></li>
-
-
-                                <li class="page-item">
-                                    <a class="page-link" href="http://agris.test/expenses/expenses?page=2" rel="next"
-                                        aria-label="pagination.next">›</a>
-                                </li>
-                            </ul>
-                        </nav>
-
-                    </nav>
-                </div>
             </div>
         </div>
-
-
 
         <div class="col-md-5">
             <div class="card shadow">
@@ -407,30 +383,6 @@
 
                         </tbody>
                     </table>
-                </div>
-                <div class="card-footer py-4">
-                    <nav class="d-flex justify-content-end" aria-label="...">
-                        <nav>
-                            <ul class="pagination">
-
-                                <li class="page-item disabled" aria-disabled="true" aria-label="pagination.previous">
-                                    <span class="page-link" aria-hidden="true">‹</span>
-                                </li>
-
-                                <li class="page-item active" aria-current="page"><span class="page-link">1</span>
-                                </li>
-                                <li class="page-item"><a class="page-link"
-                                        href="http://agris.test/expenses/expenses?page=2">2</a></li>
-
-
-                                <li class="page-item">
-                                    <a class="page-link" href="http://agris.test/expenses/expenses?page=2" rel="next"
-                                        aria-label="pagination.next">›</a>
-                                </li>
-                            </ul>
-                        </nav>
-
-                    </nav>
                 </div>
             </div>
         </div>

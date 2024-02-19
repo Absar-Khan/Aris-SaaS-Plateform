@@ -11,7 +11,12 @@
 
     .bg-primary-light {
         background-color: #6db4ff;
-        /* Use the desired light color */
+    }
+
+    .bg-info-light {
+        color: #0c5460;
+        background-color: #d1ecf1!important;
+        border-color: #bee5eb;
     }
 </style>
 
@@ -95,7 +100,13 @@
                                             <td>{{ $index + 1 }}</td>
                                             <td>{{ $assign->variant->livestock->name }}</td>
                                             <td>{{ $assign->variant->title }}</td>
-                                            <td>{{ count(json_decode($assign->vaccine_routing_id)) }}</td>
+                                            <td>
+                                                @php
+                                                    $vaccineRoutingId = json_decode($assign->vaccine_routing_id);
+                                                    $count = is_array($vaccineRoutingId) ? count($vaccineRoutingId) : 0;
+                                                @endphp
+                                                {{ $count }}
+                                            </td>
                                             <td>
                                                 <button class="btn btn-warning btn-sm btn-edit"
                                                     data-id="{{ $assign->id }}">Edit</button>
@@ -109,10 +120,10 @@
                                                     <div class="modal-dialog modal-lg">
                                                         <div class="modal-content">
                                                             <div class="modal-header">
-                                                                <h5 class="modal-title">Modal Title
+                                                                <h5 class="modal-title">View Doses
                                                                 </h5>
-                                                                <button type="button" class="close" data-bs-dismiss="modal"
-                                                                    aria-label="Close">
+                                                                <button type="button" class="close"
+                                                                    data-bs-dismiss="modal" aria-label="Close">
                                                                     <span aria-hidden="true">&times;</span>
                                                                 </button>
                                                             </div>
@@ -121,18 +132,23 @@
                                                                 <div class="row">
                                                                     <div class="col-md-12">
                                                                         <table class="table bg-info-light">
-                                                                            <tbody><tr>
-                                                                                <td><strong>Vaccine Name:</strong> </td>
-                                                                                <td id="vaccineName">Ali</td>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <td><strong>Vaccine Id:</strong> </td>
-                                                                                <td id="vaccineId">90562</td>
-                                                                            </tr>
-                                                                        </tbody></table>
+                                                                            <tbody>
+                                                                                <tr>
+                                                                                    <td><strong>Vaccine Name:</strong> </td>
+                                                                                    <td id="vaccineName">
+                                                                                        {{ $assign->vaccine->name }}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td><strong>Vaccine Id:</strong> </td>
+                                                                                    <td id="vaccineId">
+                                                                                        {{ $assign->vaccine->id }}</td>
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </table>
                                                                     </div>
                                                                 </div>
-                                                                <table class="table table-striped table-hover table-bordered mt-3">
+                                                                <table
+                                                                    class="table table-striped table-hover table-bordered mt-3">
                                                                     <thead>
                                                                         <tr>
                                                                             <th> SL. No. </th>
@@ -141,13 +157,28 @@
                                                                             <th> Description </th>
                                                                         </tr>
                                                                     </thead>
-                                                                    <tbody class="viewP"><tr><td>1</td><td>7</td><td>Giving sweet-tasting liquids (orally)</td><td>Ali</td></tr></tbody>
+                                                                    <tbody class="viewP">
+                                                                        @foreach (json_decode($assign->vaccine_routing_id) as $doseIndex => $vaccineRoutingId)
+                                                                            <tr>
+                                                                                <td>{{ $doseIndex + 1 }}</td>
+                                                                                <td>{{ json_decode($assign->vaccination_days)[$doseIndex] }}
+                                                                                </td>
+                                                                                <td>{{ $vaccineRoutingId }}</td>
+                                                                                <td>{{ json_decode($assign->description)[$doseIndex] }}
+                                                                                </td>
+                                                                            </tr>
+                                                                        @endforeach
+                                                                    </tbody>
                                                                 </table>
                                                                 <table class="table table-bordered table-responsive mt-3">
                                                                     <thead>
                                                                         <tr>
                                                                             <th class="bg-primary-light">
-                                                                                <strong class="text-danger"> Note</strong>: The vaccination dates mentioned above will then be added to the date of dispatch of the livestock to determine the vaccination date.                            </th>
+                                                                                <strong class="text-danger"> Note</strong>:
+                                                                                The vaccination dates mentioned above will
+                                                                                then be added to the date of dispatch of the
+                                                                                livestock to determine the vaccination date.
+                                                                            </th>
                                                                         </tr>
                                                                     </thead>
                                                                 </table>
@@ -160,7 +191,6 @@
                                                     </div>
                                                 </div>
                                             </td>
-
 
 
                                             <div class="modal fade" id="confirmDeleteModal_{{ $assign->id }}"
