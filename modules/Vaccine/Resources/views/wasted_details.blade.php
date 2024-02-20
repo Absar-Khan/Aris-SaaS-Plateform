@@ -38,7 +38,7 @@
                                             </tr>
                                             <tr>
                                                 <td class="table__column_width"><strong>Vaccine Created at</strong></td>
-                                                <td class="table__column_width">{{ $vaccine->created_at ?? '' }}</td>
+                                                <td class="table__column_width">{{ $vaccine->created_at->format('Y, M d') ?? '' }}</td>
                                             </tr>
                                             <tr>
                                                 <td class="table__column_width"><strong>Note</strong></td>
@@ -74,7 +74,7 @@
 
                     <div class="table-responsive">
                         <table class="table align-items-center table-flush">
-                            <thead class="thead-light">
+                            <thead class="thead-light table-header">
                                 <tr>
                                     <th>SL.NO</th>
                                     <th>Date</th>
@@ -88,12 +88,70 @@
                                     @foreach ($wastedVaccines as $index => $wasted)
                                         <tr>
                                             <td>{{ $index + 1 }}</td>
-                                            <td>{{ $wasted->created_at }}</td>
+                                            <td>{{ $wasted->created_at->format('Y, M d') }}</td>
                                             <td>{{ $wasted->quantity }}</td>
                                             <td>{{ $wasted->description }}</td>
                                             <td>
-                                                <button class="btn btn-warning btn-sm btn-edit"
-                                                    data-id="{{ $wasted->id }}">Edit</button>
+                                                    <a href="#" class="btn btn-warning btn-sm" data-toggle="modal"
+                                                    data-target="#editWastedVaccineModal_{{ $wasted->id }}">Edit</a>
+                                                    <!-- Add Wasted Modal -->
+                                                <div class="modal fade" id="editWastedVaccineModal_{{ $wasted->id }}"
+                                                    tabindex="-1" role="dialog"
+                                                    aria-labelledby="editWastedVaccineModalLabel" aria-hidden="true">
+                                                    <div class="modal-dialog" role="document">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="editWastedVaccineModalLabel">
+                                                                    Edit Wasted
+                                                                    Vaccine</h5>
+                                                                <button type="button" class="close"
+                                                                    data-dismiss="modal" aria-label="Close">
+                                                                    <span aria-hidden="true">&times;</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <form
+                                                                    action="{{ route('vaccine.wasted.update', $wasted->id) }}"
+                                                                    method="post">
+                                                                    @csrf
+                                                                    <div class="col-xs-12">
+                                                                        <div class="table-responsive">
+                                                                            <table
+                                                                                class="table table-striped table-hover table-bordered">
+                                                                                <tbody>
+                                                                                    <tr>
+                                                                                        <td width="50%">Vaccine Name:
+                                                                                            <b>{{ $vaccine->name }}</b>
+                                                                                        </td>
+                                                                                        <td width="50%">Stock Quantity:
+                                                                                            <b>{{ $vaccine->instock_quantity . ' (' . $vaccine->unit->name . ')' }}</b>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="form-group">
+                                                                        <label for="quantity">Quantity <span
+                                                                                class="text-danger">*</span></label>
+                                                                        <input type="number" class="form-control"
+                                                                            name="quantity"
+                                                                            value="{{ $wasted->quantity }}">
+                                                                    </div>
+
+                                                                    <div class="form-group mt-3">
+                                                                        <label for="vaccineDescription">Description <span
+                                                                                class="text-danger">*</span></label>
+                                                                        <textarea class="form-control" name="description" placeholder="Enter Description">{{ $wasted->description }}</textarea>
+                                                                    </div>
+                                                                    <button type="submit"
+                                                                        class="btn btn-primary">Save Changes</button>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                                 <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
                                                     data-bs-target="#confirmDeleteModal_{{ $wasted->id }}">Delete</a>
                                             </td>

@@ -11,13 +11,13 @@
             <i class="ni ni-tv-2 text-primary"></i> {{ __('Dashboard') }}
         </a>
     </li>
-    @if (!config('app.issd'))
+    {{-- @if (!config('app.issd'))
         <li class="nav-item">
             <a class="nav-link" href="/live">
                 <i class="ni ni-basket text-success"></i> {{ __('Live Orders') }}<div class="blob red"></div>
             </a>
         </li>
-    @endif
+    @endif --}}
     <li class="nav-item">
         <a class="nav-link" href="{{ route('live-stock.index') }}">
             <i class="fa fa-users text-info"></i> {{ __('Livestock') }}
@@ -76,7 +76,7 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('shed.assign.index') }}">
+                    <a class="nav-link" href="{{ route('vaccine.schedule.index') }}">
                         <i class="fa fa-arrow-right"></i> Vaccination Schedule
                     </a>
                 </li>
@@ -302,20 +302,21 @@
 
 
 
-    @if (!config('app.issd'))
+    {{-- @if (!config('app.issd'))
         <li class="nav-item">
             <a class="nav-link" href="{{ route('orders.index') }}">
                 <i class="ni ni-basket text-orange"></i> {{ __('Orders') }}
             </a>
         </li>
-    @endif
+    @endif --}}
 
-    <li class="nav-item">
+    {{-- <li class="nav-item">
         <a class="nav-link" href="{{ route('admin.restaurants.edit', auth()->user()->restorant->id) }}">
             <i class="ni ni-shop text-info"></i> {{ __('Restaurant') }}
         </a>
-    </li>
-    @if (!config('app.issd') && !config('settings.makePureSaaS', false))
+    </li> --}}
+
+    {{-- @if (!config('app.issd') && !config('settings.makePureSaaS', false))
         <li class="nav-item">
             <a class="nav-link" href="{{ route('items.index') }}">
                 <i class="ni ni-collection text-pink"></i> {{ __('Menu') }}
@@ -328,15 +329,12 @@
                 <i class="ni ni-single-02 text-blue"></i> {{ __('Clients') }}
             </a>
         </li>
-    @endif
+    @endif --}}
 
 
-    @if (!config('settings.makePureSaaS', false))
+    {{-- @if (!config('settings.makePureSaaS', false))
         @if (config('app.isqrsaas') && (!config('settings.qrsaas_disable_odering') || config('settings.enable_guest_log')))
-            @if (
-                !config('settings.is_whatsapp_ordering_mode') ||
-                    in_array('poscloud', config('global.modules', [])) ||
-                    in_array('deliveryqr', config('global.modules', [])))
+            @if (!config('settings.is_whatsapp_ordering_mode') || in_array('poscloud', config('global.modules', [])) || in_array('deliveryqr', config('global.modules', [])))
                 @if (!config('app.isag') && !config('app.issd'))
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('admin.restaurant.tables.index') }}">
@@ -352,11 +350,11 @@
                 </a>
             </li>
         @endif
-    @endif
+    @endif --}}
 
 
     <!-- Exrta menus -->
-    @foreach (auth()->user()->getExtraMenus() as $menu)
+    {{-- @foreach (auth()->user()->getExtraMenus() as $menu)
         @if (isset($menu['isGroup']) && $menu['isGroup'])
             <a class="nav-link" href="#navbar-{{ $menu['id'] }}" data-toggle="collapse" role="button"
                 aria-expanded="false" aria-controls="navbar-{{ $menu['id'] }}">
@@ -383,10 +381,10 @@
                 </a>
             </li>
         @endif
-    @endforeach
+    @endforeach --}}
 
 
-    @if (config('app.isqrexact') && !config('settings.makePureSaaS', false))
+    {{-- @if (config('app.isqrexact') && !config('settings.makePureSaaS', false))
         <li class="nav-item">
             <a class="nav-link" href="{{ route('qr') }}">
                 <i class="ni ni-mobile-button text-red"></i> {{ __('QR Builder') }}
@@ -401,9 +399,7 @@
         @endif
     @endif
 
-    @if (config('settings.is_agris_mode') ||
-            config('settings.is_whatsapp_ordering_mode') ||
-            in_array('poscloud', config('global.modules', [])))
+    @if (config('settings.is_agris_mode') || config('settings.is_whatsapp_ordering_mode') || in_array('poscloud', config('global.modules', [])))
         @if (!in_array('deliveryqr', config('global.modules', [])))
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('admin.restaurant.simpledelivery.index') }}">
@@ -411,9 +407,9 @@
                 </a>
             </li>
         @endif
-    @endif
+    @endif --}}
 
-    @if (config('settings.enable_pricing'))
+    {{-- @if (config('settings.enable_pricing'))
         <li class="nav-item">
             <a class="nav-link" href="{{ route('plans.current') }}">
                 <i class="ni ni-credit-card text-orange"></i> {{ __('Plan') }}
@@ -434,11 +430,11 @@
                 <i class="ni ni-send text-green"></i> {{ __('Share') }}
             </a>
         </li>
-    @endif
+    @endif --}}
 
 
 </ul>
-@if (config('vendorlinks.enable', false))
+{{-- @if (config('vendorlinks.enable', false))
     <hr class="my-3">
     <h6 class="navbar-heading p-0 text-muted">
         <span class="docs-normal">{{ __(config('vendorlinks.name', '')) }}</span>
@@ -469,4 +465,4 @@
         @endif
 
     </ul>
-@endif
+@endif --}}

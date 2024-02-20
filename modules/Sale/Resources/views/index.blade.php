@@ -116,7 +116,7 @@
 
                     <div id="example" class="table-responsive table table-striped">
                         <table class="table align-items-center table-flush">
-                            <thead class="thead-light">
+                            <thead class="thead-light table-header">
                                 <tr>
                                     <th>SL.NO</th>
                                     <th>Sale Date</th>

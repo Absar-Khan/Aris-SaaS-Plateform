@@ -125,7 +125,7 @@
 
                     <div id="example" class="table-responsive table table-striped">
                         <table class="table align-items-center table-flush">
-                            <thead class="thead-light">
+                            <thead class="thead-light table-header">
                                 <tr>
                                     <th>SL.NO</th>
                                     <th>Purchase Bill</th>
@@ -141,7 +141,7 @@
                                         <tr>
                                             <td>{{ $purchase->id }}</td>
                                             <td>{{ $purchase->bill_no }}</td>
-                                            <td>{{ \Carbon\Carbon::parse($purchase->purchased_date)->format('d/m/Y')}}</td>
+                                            <td>{{ \Carbon\Carbon::parse($purchase->purchased_date)->format('Y, M d')}}</td>
                                             <td>{{ optional($purchase->suppliers)->name }}</td>
                                             <td>{{ $purchase->total }}</td>
 

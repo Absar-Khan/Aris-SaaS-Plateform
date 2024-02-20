@@ -39,7 +39,7 @@ class VaccineController extends Controller
 
             return back()->with(['message' => 'Vaccine created successfully'], 201);
         } catch (\Exception $e) {
-            return back(['error' => 'Failed to create vaccine.'], 500);
+            return back()->with(['error' => 'Failed to create vaccine.'], 500);
         }
     }
 
@@ -86,7 +86,10 @@ class VaccineController extends Controller
         try {
             $assignVaccines = AssignVaccine::where('vaccine_id', $id)->get();
             $vaccine = Vaccine::FindOrFail($id);
-            return view('vaccine::details', compact('assignVaccines', 'vaccine'));
+            $units = Unit::latest()->get();
+            $livestocks = LiveStockModel::latest()->get();
+            $routings = VaccineRouting::latest()->get();
+            return view('vaccine::details', compact('assignVaccines', 'vaccine','units','livestocks','routings'));
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return abort(404);
         }

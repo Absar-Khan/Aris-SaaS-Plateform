@@ -45,7 +45,7 @@
 
                     <div id="example" class="table-responsive table table-striped">
                         <table class="table align-items-center table-flush">
-                            <thead class="thead-light">
+                            <thead class="thead-light table-header">
                                 <tr>
                                     <th>SL.NO</th>
                                     <th>Route Name</th>
@@ -75,7 +75,7 @@
                                                                 <h5 class="modal-title" id="EditVaccineRoutingModalLabel">
                                                                     Edit Vaccine Route</h5>
                                                                 <button type="button" class="close"
-                                                                    data-bs-dismiss="modal" aria-label="Close">
+                                                                    data-dismiss="modal" aria-label="Close">
                                                                     <span aria-hidden="true">&times;</span>
                                                                 </button>
                                                             </div>

@@ -20,7 +20,7 @@
         </div>
 
         <table class="table mt-4">
-            <thead>
+            <thead class="table-header">
                 <tr>
                     {{-- <th scope="col">#</th> --}}
                     <th scope="col">Product Name</th>

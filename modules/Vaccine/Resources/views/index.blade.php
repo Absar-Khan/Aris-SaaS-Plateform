@@ -78,7 +78,7 @@
 
                     <div id="example" class="table-responsive table table-striped">
                         <table class="table align-items-center table-flush">
-                            <thead class="thead-light">
+                            <thead class="thead-light table-header">
                                 <tr>
                                     <th>SL.NO</th>
                                     <th>Vaccine ID</th>
@@ -120,8 +120,8 @@
                                                             <div class="modal-header">
                                                                 <h5 class="modal-title" id="EditShedModalLabel">Update
                                                                     Vaccine</h5>
-                                                                <button type="button" class="close"
-                                                                    data-bs-dismiss="modal" aria-label="Close">
+                                                                <button type="button" class="close" data-dismiss="modal"
+                                                                    aria-label="Close">
                                                                     <span aria-hidden="true">&times;</span>
                                                                 </button>
                                                             </div>
@@ -409,7 +409,7 @@
                                                                                             <b>{{ $vaccine->name }}</b>
                                                                                         </td>
                                                                                         <td width="50%">Stock Quantity:
-                                                                                            <b>{{ $vaccine->assigned_quantity }}</b>
+                                                                                            <b>{{ $vaccine->instock_quantity . ' (' . $vaccine->unit->name . ')' }}</b>
                                                                                         </td>
                                                                                     </tr>
                                                                                 </tbody>
@@ -439,7 +439,8 @@
                                                 </div>
 
                                                 <a href="{{ route('vaccine.wasted.details', $vaccine->id) }}">
-                                                    <button class="btn btn-dark btn-sm"><i class="fa fa-file"></i>Vaccine
+                                                    <button class="btn btn-danger btn-sm"><i
+                                                            class="fa fa-file"></i>Vaccine
                                                         Wasted Reports</button></a>
                                         </tr>
                                     @endforeach

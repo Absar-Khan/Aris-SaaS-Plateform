@@ -76,7 +76,7 @@
                     <h3 class="mb-0">Client management</h3>
                 </div>
         </div>
-        <thead class="thead-light">
+        <thead class="thead-light table-header">
             <tr>
                 <th>Name</th>
                 <th>Sale Type</th>
@@ -199,33 +199,6 @@
             {{-- @endforeach --}}
         </tbody>
         </table>
-        <div class="card-footer py-4">
-            <nav class="d-flex justify-content-end" aria-label="...">
-                <nav>
-                    <ul class="pagination">
-
-                        <li class="page-item disabled" aria-disabled="true" aria-label="pagination.previous">
-                            <span class="page-link" aria-hidden="true">‹</span>
-                        </li>
-
-
-
-
-
-                        <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
-                        <li class="page-item"><a class="page-link"
-                                href="http://agris.test/expenses/expenses?page=2">2</a></li>
-
-
-                        <li class="page-item">
-                            <a class="page-link" href="http://agris.test/expenses/expenses?page=2" rel="next"
-                                aria-label="pagination.next">›</a>
-                        </li>
-                    </ul>
-                </nav>
-
-            </nav>
-        </div>
         <footer class="footer">
             <div class="row align-items-center justify-content-xl-between">
             </div>

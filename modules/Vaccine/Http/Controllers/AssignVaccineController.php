@@ -68,6 +68,52 @@ class AssignVaccineController extends Controller
         }
     }
 
+    public function update(Request $request, $assign_id)
+
+    {
+        try {
+            $validatedData = $request->validate([
+                'livestock_variant_id' => 'required|integer',
+                'vaccine_routing_id' => 'required|array',
+                'vaccine_routing_id.*' => 'required|integer',
+                'vaccination_days' => 'required|array',
+                'vaccination_days.*' => 'required|integer',
+                'description' => 'nullable|array',
+                'description.*' => 'nullable|string|max:1000',
+            ]);
+
+            $vaccineDoses = array_map(function ($routing, $days, $description) {
+                return [
+                    'vaccine_routing_id' => $routing,
+                    'vaccination_days' => $days,
+                    'description' => $description,
+                ];
+            }, $validatedData['vaccine_routing_id'], $validatedData['vaccination_days'], $validatedData['description']);
+
+
+            $vaccine_routing_id = [];
+            $vaccination_days = [];
+            $description = [];
+            foreach($vaccineDoses as $vd){
+                $vaccine_routing_id[] = $vd['vaccine_routing_id'] ;
+                $vaccination_days[] = $vd['vaccination_days'] ;
+                $description[] = $vd['description'] ;
+            }
+
+            $assignVaccine = AssignVaccine::findOrFail($assign_id);
+            $assignVaccine->vaccine_routing_id = json_encode($vaccine_routing_id);
+            $assignVaccine->vaccination_days = json_encode($vaccination_days);
+            $assignVaccine->description = json_encode($description);
+
+            $assignVaccine->update();
+
+            return back()->with(['message' => 'Vaccine Assign created successfully'], 201);
+        } catch (\Exception $e) {
+            Log::error('Error: ' . $e->getMessage());
+            return back()->with(['error' => 'Failed to create vaccine Assign.'], 500);
+        }
+    }
+
     public function destroy($id)
 
     {

@@ -73,7 +73,7 @@
     			<div class="panel-body">
     				<div class="table-responsive">
     					<table class="table table-condensed">
-    						<thead>
+    						<thead class="table-header">
                                 <tr>
                                     <td><strong>S.No.</strong></td>
         							<td><strong>LiveStock Name</strong></td>

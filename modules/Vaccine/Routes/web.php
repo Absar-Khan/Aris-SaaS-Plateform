@@ -50,11 +50,18 @@ Route::group([
             Route::post('/store/{id}', 'VaccineWastedController@store')->name('store');
             Route::get('/details/{id}', 'VaccineWastedController@details')->name('details');
             Route::delete('/destroy/{id}', 'VaccineWastedController@destroy')->name('destroy');
+            Route::post('/update/{id}', 'VaccineWastedController@update')->name('update');
         });
 
         Route::prefix('assign')->name('assign.')->group(function () {
             Route::post('/store/{id}', 'AssignVaccineController@store')->name('store');
             Route::delete('/destroy/{id}', 'AssignVaccineController@destroy')->name('destroy');
+            Route::post('/update/{id}', 'AssignVaccineController@update')->name('update');
+        });
+
+        Route::prefix('schedule')->name('schedule.')->group(function () {
+            Route::get('/', 'VaccineScheduleController@index')->name('index');
+            Route::get('/details', 'VaccineScheduleController@show')->name('details');
         });
     });
 });
