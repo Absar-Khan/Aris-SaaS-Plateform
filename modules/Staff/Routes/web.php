@@ -15,10 +15,10 @@ Route::prefix('staff')->group(function() {
     Route::get('/', 'StaffController@index');
 });
 Route::group([
-    'middleware' => ['web','impersonate'],
+    'middleware' => ['web','auth', 'impersonate'],
     'namespace' => 'Modules\Staff\Http\Controllers'
 ],function(){
-    
+
     Route::prefix('staff')->name('staff.')->group(function(){
 
         //staff
@@ -41,7 +41,7 @@ Route::group([
         Route::get('/delete/payment/{id}','StaffPaymentController@destroy')->name('destroy');
         Route::get('/edit/payment/{id}','StaffPaymentController@edit')->name('edit');
         Route::post('/update/payment/{id}','StaffPaymentController@update')->name('update');
-        
+
     });
-  
+
 });

@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::group([
-    'middleware' => ['web', 'impersonate'],
+    'middleware' => ['web','auth', 'impersonate'],
     'namespace' => 'Modules\Vaccine\Http\Controllers'
 ], function () {
     Route::prefix('vaccine')->name('vaccine.')->group(function () {
@@ -61,7 +61,7 @@ Route::group([
 
         Route::prefix('schedule')->name('schedule.')->group(function () {
             Route::get('/', 'VaccineScheduleController@index')->name('index');
-            Route::get('/details', 'VaccineScheduleController@show')->name('details');
+            Route::get('/details/{shed_id}', 'VaccineScheduleController@show')->name('details');
         });
     });
 });

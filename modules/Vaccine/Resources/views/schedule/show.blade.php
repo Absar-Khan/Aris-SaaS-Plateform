@@ -163,10 +163,8 @@
                     </div>
                 </div>
             </div>
-
         </div>
 
-        <!-- The rest of your code remains unchanged -->
         <div class="row mt-5">
             <div class="col">
                 <div class="card shadow">
@@ -196,291 +194,49 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>1</td>
-                                    <td>2024-02-19</td>
-                                    <td><strong>1:</strong>FON-1</td>
-                                    <td>Davis Short</td>
-                                    <td>Asperiores accusanti</td>
-                                    <td>10</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td>3</td>
-                                    <th>Abid</th>
-                                    <td>2</td>
-                                    <td>6</td>
-                                    <td>5</td>
-                                    <td>
-                                        <div class="row">
-                                            <div class="col-md-8">
-                                                <p class="button bg-danger-light mb-0">
-                                                    1980-07-04</p>
-                                            </div>
-                                            <div class="col-md-3" style="margin-left: -23px;">
-                                                <p class="button bg-info-light mb-0">
-                                                    5</p>
-                                            </div>
-                                        </div>
-                                        <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
-                                            data-bs-target="#editDeathModal_1_1"><i class="fas fa-edit"></i>Edit</button>
+                                @if (isset($shedData))
+                                    @foreach ($shedData as $index => $data)
+                                        <tr>
+                                            <td>{{ $index + 1 }}</td>
+                                            <td>{{ $data['assignment']->assigned_date }}</td>
+                                            <td>{!! '<strong>' . $data['assignment']->batch_no . ':</strong>' . $data['assignment']->batch_title !!}</td>
+                                            <td>{{ $data['assignment']->variant->livestock->name }}</td>
+                                            <td>{{ $data['assignment']->variant->title }}</td>
+                                            <td>{{ $data['assignment']->assigned_quantity }}</td>
+                                            <td>{{ $data['assignment']->sale_quantity }}</td>
+                                            <td>{{ $data['assignment']->death_quantity }}</td>
+                                            <td>{{ $data['assignment']->instock_quantity }}</td>
+                                            <td>{{ $data['vaccine_details']->vaccine->name ?? 'N/A' }}</td>
+                                            <td>{{ $data['vaccine_details']->vaccine->assigned_quantity ?? 'N/A' }}</td>
+                                            <td>{{ optional($data['vaccine_details'])->created_at ? $data['vaccine_details']->created_at->format('Y, M d') : 'N/A' }}
+                                            </td>
+                                            <td>
+                                                @php
+                                                    $vaccineDetails = $data['vaccine_details'];
+                                                @endphp
 
+                                                @if ($vaccineDetails)
+                                                    @php
+                                                        $vaccineRoutingId = json_decode($vaccineDetails->vaccine_routing_id);
+                                                    @endphp
 
-                                        <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
-                                            data-bs-target="#confirmDeleteModal_1"><i class="fas fa-trash"></i>Delete</a>
+                                                    {{ isset($vaccineRoutingId[0]) ? \Modules\Vaccine\Models\VaccineRouting::find($vaccineRoutingId[0])->name : 'N/A' }}
+                                                @else
+                                                    N/A
+                                                @endif
+                                            </td>
 
-                                        <div class="modal fade" id="confirmDeleteModal_1" tabindex="-1"
-                                            aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
-                                            <div class="modal-dialog">
-                                                <form action="http://127.0.0.1:8000/shed/death/destroy/1" method="POST">
-                                                    <input type="hidden" name="_token"
-                                                        value="tAYdJ7ZKMbhxbttgehZ027N2etxg3PwQQd2O8NaP"> <input
-                                                        type="hidden" name="_method" value="DELETE">
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h5 class="modal-title" id="confirmDeleteModalLabel">
-                                                                Confirm Delete
-                                                            </h5>
-                                                            <button type="button" class="close" data-bs-dismiss="modal"
-                                                                aria-label="Close">
-                                                                <span aria-hidden="true">×</span>
-                                                            </button>
-                                                        </div>
-                                                        <div class="modal-body">
-                                                            Are you sure you want to delete this
-                                                            data?
-                                                        </div>
-                                                        <div class="modal-footer">
-                                                            <button type="button" class="btn btn-secondary"
-                                                                data-bs-dismiss="modal">Cancel</button>
-                                                            <button type="submit" class="btn btn-danger">Delete</button>
-                                                        </div>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                        </div>
-                                        <br>
-                                        <div class="bg-primary-light">
-                                            <strong>Note</strong>: Accusamus mollitia s
-                                        </div>
-                                    </td>
-
-                                    <td>
-                                        <button type="button" class="btn btn-primary btn-sm bg-primary-light">
-                                            <i class="fa-solid fa-person-running"></i>Running</button>
-                                    </td>
-                                </tr>
-
+                                            <td>pending</td>
+                                            <td>
+                                                <button type="button" class="btn btn-primary btn-sm bg-primary-light">
+                                                    <i class="fa-solid fa-person-running"></i>Running</button>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                @endif
                             </tbody>
                         </table>
                     </div>
-
-                    {{-- Add Model --}}
-
-                    {{-- @foreach ($deaths as $index => $death)
-                        <div class="modal fade" id="AddDeathModal_{{ $death->id }}" tabindex="-1" role="dialog"
-                            aria-labelledby="AddDeathModalLabel" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-scrollable" style="width:1250px;" role="document">
-                                <div class="modal-content" style="width:750px;">
-                                    <div class="modal-header bg-info">
-                                        <div class="col-8">
-                                            <h4 class="modal-title"><strong><i class="fas fa-plus-circle"></i>
-                                                    Add Death</strong></h4>
-                                        </div>
-                                        <div class="col-4 text-right">
-                                            <button type="button" class="close" data-bs-dismiss="modal"
-                                                aria-hidden="true">×</button>
-                                        </div>
-                                    </div>
-
-                                    <form action="{{ route('shed.death.store', $death->id) }}" method="post">
-                                        @csrf
-
-                                        <div class="modal-body">
-                                            <table class="table table-bordered table-hover table-sm">
-                                                <tbody>
-                                                    <tr>
-                                                        <td width="50%">Shed No. & Title: </td>
-                                                        <td id="livestock_name" width="50%">
-                                                            {!! '<strong>' . $death->shed->sh_no . ':</strong>' . $death->shed->title !!}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>Batch Number:</td>
-                                                        <td id="livestock_type">
-                                                            {{ $death->batch_no }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>Livestock Name:</td>
-                                                        <td id="livestock_quantity_value">
-                                                            {{ $death->variant->livestock->name }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>Livestock Variant:
-                                                        </td>
-                                                        <td id="available_quantity">
-                                                            {{ $death->variant->title }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>Total Quantity (Pcs):
-                                                        </td>
-                                                        <td id="available_quantity">
-                                                            {{ $death->assigned_quantity }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td> Available Quantity (Pcs):
-                                                        </td>
-                                                        <td id="available_quantity">
-                                                            {{ $death->instock_quantity }}
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                            <div class="row mt-3">
-                                                <div class="col-md-6">
-                                                    <div class="mb-3 d-flex flex-column align-items-start">
-                                                        <label class="form-label">Death Quantity:</label>
-                                                        <td>
-                                                            <input class="form-control" type="number"
-                                                                name="death_quantity" id="death_quantity"
-                                                                data-available-quantity={{ $death->instock_quantity }}>
-                                                        </td>
-                                                    </div>
-                                                </div>
-
-                                                <div class="col-md-6">
-                                                    <div class="mb-3 d-flex flex-column align-items-start">
-                                                        <label class="form-label">Death Date:</label>
-                                                        <input class="form-control" type="date" name="death_date"
-                                                            id="death_date" value="{{ now()->format('Y-m-d') }}">
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="form-group mt-3">
-                                                <label for="exampleInputEmail1">Description:</label>
-                                                <textarea name="death_reason" class="form-control" id="" rows="5" placeholder="Enter Death Reason"
-                                                    style="height: auto !important;"></textarea>
-                                            </div>
-                                        </div>
-                                        <div class="form-group mt-2 mr-3 text-right">
-                                            <button type="submit" class="btn btn-primary">Submit</button>
-                                        </div>
-
-                                    </form>
-
-                                </div>
-                            </div>
-                        </div>
-
-
-                        @foreach ($death->deaths as $shed_death)
-                            <div class="modal fade" id="editDeathModal_{{ $death->id }}_{{ $shed_death->id }}"
-                                tabindex="-1" role="dialog" aria-labelledby="AddDeathModalLabel" aria-hidden="true">
-                                <div class="modal-dialog modal-dialog-scrollable" style="width:1250px;" role="document">
-                                    <div class="modal-content" style="width:750px;">
-                                        <div class="modal-header bg-info">
-                                            <div class="col-8">
-                                                <h4 class="modal-title"><strong><i class="fas fa-plus-circle"></i>
-                                                        Edit Death</strong></h4>
-                                            </div>
-                                            <div class="col-4 text-right">
-                                                <button type="button" class="close" data-bs-dismiss="modal"
-                                                    aria-hidden="true">×</button>
-                                            </div>
-                                        </div>
-
-                                        <form action="{{ route('shed.death.update', $shed_death->id) }}" method="post">
-                                            @csrf
-
-                                            <div class="modal-body">
-                                                <table class="table table-bordered table-hover table-sm">
-                                                    <tbody>
-                                                        <tr>
-                                                            <td width="50%">Shed No. & Title: </td>
-                                                            <td id="livestock_name" width="50%">
-                                                                {!! '<strong>' . $shed_death->shed_assign->shed->sh_no . ':</strong>' . $shed_death->shed_assign->shed->title !!}
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>Batch Number:</td>
-                                                            <td id="livestock_type">
-                                                                {{ $shed_death->shed_assign->batch_no }}
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>Livestock Name:</td>
-                                                            <td id="livestock_quantity_value">
-                                                                {{ $shed_death->shed_assign->variant->livestock->name }}
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>Livestock Variant:
-                                                            </td>
-                                                            <td id="available_quantity">
-                                                                {{ $shed_death->shed_assign->variant->title }}
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>Total Quantity (Pcs):
-                                                            </td>
-                                                            <td id="available_quantity">
-                                                                {{ $shed_death->shed_assign->assigned_quantity }}
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td> Available Quantity (Pcs):
-                                                            </td>
-                                                            <td id="available_quantity">
-                                                                {{ $shed_death->shed_assign->instock_quantity }}
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-                                                <div class="row mt-3">
-                                                    <div class="col-md-6">
-                                                        <div class="mb-3 d-flex flex-column align-items-start">
-                                                            <label class="form-label">Death Quantity:</label>
-                                                            <td>
-                                                                <input class="form-control" type="number"
-                                                                    name="death_quantity" id="death_quantity"
-                                                                    value="{{ $shed_death->quantity }}"
-                                                                    data-available-quantity={{ $shed_death->shed_assign->instock_quantity }}>
-                                                            </td>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="col-md-6">
-                                                        <div class="mb-3 d-flex flex-column align-items-start">
-                                                            <label class="form-label">Death Date:</label>
-                                                            <input class="form-control" type="date" name="death_date"
-                                                                id="death_date"
-                                                                value="{{ $shed_death->date ?? now()->format('Y-m-d') }}">
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <div class="form-group mt-3">
-                                                    <label for="exampleInputEmail1">Description:</label>
-                                                    <textarea name="death_reason" class="form-control" id="" rows="5" placeholder="Enter Death Reason"
-                                                        style="height: auto !important;">{{ $shed_death->reason }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="form-group mt-2 mr-3 text-right">
-                                                <button type="submit" class="btn btn-primary">Submit</button>
-                                            </div>
-
-                                        </form>
-
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
-                    @endforeach --}}
-
                 </div>
             </div>
         </div>

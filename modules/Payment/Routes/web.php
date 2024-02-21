@@ -17,7 +17,7 @@ Route::prefix('payment')->group(function() {
     Route::get('/', 'PaymentController@index');
 });
 Route::group([
-    'middleware' => ['web','impersonate'],
+    'middleware' => ['web','auth', 'impersonate'],
     'namespace' => 'Modules\Payment\Http\Controllers'
 ],function(){
     Route::prefix('payment')->name('payment.')->group(function(){

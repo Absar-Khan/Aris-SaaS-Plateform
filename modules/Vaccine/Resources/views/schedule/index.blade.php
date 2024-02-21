@@ -56,91 +56,48 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                {{-- @if (isset($shed_assigns))
-                                    @foreach ($shed_assigns as $index => $shed_assign)
+                                @if (isset($vaccination_schedules))
+                                    @foreach ($vaccination_schedules as $index => $schedule)
                                         <tr>
                                             <td>{{ $index + 1 }}</td>
-                                            <td>{!! '<strong>' . $shed_assign->shed->sh_no . ':</strong>' . $shed_assign->shed->title !!}</td>
-                                            <td>{{ $shed_assign->total_assigned_quantity }}</td>
-                                            <td>{{ $shed_assign->total_sale_quantity }}</td>
-                                            <td>{{ $shed_assign->total_death_quantity }}</td>
-                                            <td>{{ $shed_assign->total_instock_quantity }}</td>
-                                            <td class="table_text_middle ">
-                                                <span class="button bg-success-light">{{ $shed_assign->shed_count }}</span>
+                                            <td>{{ $schedule->title }}</td>
+                                            <td>{{ $schedule->assignSheds->sum('assigned_quantity') }}</td>
+                                            <td>{{ $schedule->assignSheds->sum('sale_quantity') }}</td>
+                                            <td>{{ $schedule->assignSheds->sum('death_quantity') }}</td>
+                                            <td>{{ $schedule->assignSheds->sum('instock_quantity') }}</td>
+                                            <td>
+                                                @if ($schedule->assignSheds->max('last_vaccine_issue_date'))
+                                                    {{ $schedule->assignSheds->max('last_vaccine_issue_date') }}
+                                                @else
+                                                    No Vaccination Date
+                                                @endif
+                                            </td>
+
+                                            <td>
+                                                @if ($schedule->assignSheds->max('last_vaccinated'))
+                                                    {{ $schedule->assignSheds->max('last_vaccinated') }}
+                                                @else
+                                                    No vaccinated yet
+                                                @endif
+                                            </td>
+
+                                            <td>
+                                                @if ($schedule->assignSheds->max('next_vaccination'))
+                                                    {{ $schedule->assignSheds->max('next_vaccination') }}
+                                                @else
+                                                    No vaccination date
+                                                @endif
                                             </td>
 
                                             <td>
                                                 <a
-                                                    href="{{ route('shed.death.show', ['sh_id' => $shed_assign->shed_id]) }}">
-                                                    <button class="btn btn-info btn-sm">Death Details</button>
+                                                    href="{{ route('vaccine.schedule.details', ['shed_id' => $schedule->id]) }}">
+                                                    <button class="btn btn-info btn-sm">Vaccine Schedule</button>
                                                 </a>
+                                            </td>
                                         </tr>
                                     @endforeach
-                                @endif --}}
-
-                                <tr class="odd">
-                                    <td class=" "> 1</td>
-                                    <td class=" "> <strong>0001:</strong> Ilorin 1</td>
-                                    <td class=" ">
-                                        71 </td>
-                                    <td class=" ">
-                                        40 </td>
-                                    <td class=" ">
-                                        10 </td>
-                                    <td class=" ">21 </td>
-                                    <!-- Next Vaccination Day in shed -->
-                                    <td class=" ">
-                                        No Vaccination Date </td>
-
-                                    <!-- Last Vaccine Issued by shed -->
-                                    <td class=" ">
-                                        No Vaccinated Yet </td>
-
-                                    <!-- Next Vaccination Day in shed -->
-                                    <td class=" ">
-                                        <span class="badge bg-primary-light">05-04-2024, Friday </span>
-                                    </td>
-
-
-                                    <td class=" ">
-                                        <a href="{{ route('vaccine.schedule.details') }}">
-                                            <button class="btn btn-info btn-sm"><i class="fa fa-eye"></i>Vaccine
-                                                Schedule</button>
-                                        </a>
-                                    </td>
-                                </tr>
-
-                                <tr class="odd">
-                                    <td class=" "> 1</td>
-                                    <td class=" "> <strong>0001:</strong> Ilorin 1</td>
-                                    <td class=" ">
-                                        71 </td>
-                                    <td class=" ">
-                                        40 </td>
-                                    <td class=" ">
-                                        10 </td>
-                                    <td class=" ">21 </td>
-                                    <!-- Next Vaccination Day in shed -->
-                                    <td class=" ">
-                                        No Vaccination Date </td>
-
-                                    <!-- Last Vaccine Issued by shed -->
-                                    <td class=" ">
-                                        No Vaccinated Yet </td>
-
-                                    <!-- Next Vaccination Day in shed -->
-                                    <td class=" ">
-                                        <span class="badge bg-primary-light">05-04-2024, Friday </span>
-                                    </td>
-
-
-                                    <td class=" ">
-                                        <a href="#">
-                                            <button class="btn btn-info btn-sm"><i class="fa fa-eye"></i>Vaccine
-                                                Schedule</button>
-                                        </a>
-                                    </td>
-                                </tr>
+                                @endif
                             </tbody>
                         </table>
                     </div>

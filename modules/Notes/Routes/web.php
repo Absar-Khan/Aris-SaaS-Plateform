@@ -18,16 +18,16 @@ Route::prefix('notes')->group(function() {
 Route::group([
     'namespace' => 'Modules\Notes\Http\Controllers'
 ], function () {
-    Route::prefix('publicnote')->group(function() { 
+    Route::prefix('publicnote')->group(function() {
             Route::get('/{note}', 'Main@show')->name('notes.show');
     });
 });
 
 Route::group([
-    'middleware' =>[ 'web','impersonate'],
+    'middleware' => ['web','auth', 'impersonate'],
     'namespace' => 'Modules\Notes\Http\Controllers'
 ], function () {
-    Route::prefix('notes')->group(function() { 
+    Route::prefix('notes')->group(function() {
             Route::get('/new', 'Main@new')->name('notes.index');
             Route::get('/edit/{note}', 'Main@edit')->name('notes.edit');
             Route::put('/update/{note}', 'Main@update')->name('notes.update');

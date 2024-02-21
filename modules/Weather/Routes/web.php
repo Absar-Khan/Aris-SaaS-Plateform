@@ -16,12 +16,12 @@ Route::group([
 ], function () {
     Route::prefix('weather')->group(function() {
         Route::group([
-            'middleware' =>[ 'web','impersonate'],
+            'middleware' => ['web','auth', 'impersonate'],
         ], function () {
             Route::get('/weather/{lat}/{lng}', 'Main@getWeatherForLatLng')->name('weather.getweather');
             Route::get('/forecast/{lat}/{lng}', 'Main@getForecastForLatLng')->name('weather.getforecast');
         });
-        
+
     });
 });
 
