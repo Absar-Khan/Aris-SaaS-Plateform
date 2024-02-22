@@ -84,8 +84,6 @@
     </div>
     </div>
 
-
-
     </div>
     <div class="table-responsive">
 
@@ -93,6 +91,7 @@
             <div class="col-12 d-flex justify-content-end">
                 <a href="{{ route('staff.staffpayment.create') }}" class="btn btn-primary btn-sm">Add Payment</a>
             </div>
+
 
     </div>
     <thead class="thead-light">

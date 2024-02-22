@@ -12,6 +12,9 @@ use Modules\FoodHistory\Models\FoodList;
 use Modules\FoodHistory\Models\AssignBatch;
 use Modules\Food\Models\FoodList as ModelsFoodList;
 use Modules\FoodHistory\Models\AssignBatch as ModelsAssignBatch;
+use Modules\FoodHistory\Models\FoodDistribute;
+use Modules\FoodHistory\Models\FoodPurchase;
+use Modules\FoodHistory\Models\FoodWaste;
 
 class FoodHistoryController extends Controller
 {
@@ -131,7 +134,7 @@ class FoodHistoryController extends Controller
     {
         $food = FoodList::find($id);
         $batch = AssignBatch::where('foodlist_id', $id)->get();
-        $foodpurchase = FoodPurchase::where('foodlist_id', $id)->get();
+        $foodpurchase =FoodPurchase::where('foodlist_id', $id)->get();
 
         foreach ($foodpurchase as $item) {
             $item->distributed = FoodDistribute::where('foodlist_id', $id)->sum('distribute_quantity');
