@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => __('Livestock')])
 
 @section('admin_title')
-{{ __('Livestock') }}
+{{ __('Update Staff') }}
 @endsection
 
 @section('content')
@@ -16,65 +16,51 @@
                                 <div class="col-8">
                                     <h3 class="mb-0">Update Staff</h3>
                                 </div>
-
                                 <div class="col-4 text-right">
-                                    <a href="{{route('staff.index')}}"
-                                        class="btn btn-sm btn-primary">Back</a>
+                                    <a href="{{ route('staff.index') }}" class="btn btn-sm btn-info">Back</a>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="col-12">
-                        </div>
-
                         <div class="card-body">
-                            <form action="{{route('staff.update',$staff->id)}}" method="POST"
-                                enctype="multipart/form-data">
-                               @csrf
+                            <form action="{{ route('staff.update', $staff->id) }}" method="POST" enctype="multipart/form-data">
+                                @csrf
                                 <div class="row">
-                                    <div id="form-group-date" class="form-group col-md-4">
-                                        <label class="form-control-label" for="date">Name</label>
-                                        <input step=".01" type="text" name="name" id="date"
-                                            class="form-control form-control   " placeholder="name" value="{{old('name',$staff->name)}}"
-                                            required="">
+                                    <div class="form-group col-md-4">
+                                        <label for="name">Name</label>
+                                        <input type="text" name="name" id="name" class="form-control" placeholder="Name" value="{{ old('name', $staff->name) }}" required>
                                     </div>
-                                    <div id="form-group-amount" class="form-group col-md-4">
-                                        <label class="form-control-label" for="amount">Email</label>
-                                        <input step=".01" type="text" name="email" id="amount"
-                                            class="form-control form-control   " placeholder="email" value="{{old('name',$staff->email)}}" required=""
-                                            fdprocessedid="5dojqk">
+                                    <div class="form-group col-md-4">
+                                        <label for="email">Email</label>
+                                        <input type="text" name="email" id="email" class="form-control" placeholder="Email" value="{{ old('email', $staff->email) }}" required>
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="reference">Phone</label>
-                                        <input step=".01" type="number" name="phone" id="reference"
-                                            class="form-control form-control   " placeholder="phone" value="{{old('phone',$staff->phone)}}"
-                                            required="" fdprocessedid="ikjs6">
+                                    <div class="form-group col-md-4">
+                                        <label for="phone">Phone</label>
+                                        <input type="number" name="phone" id="phone" class="form-control" placeholder="Phone" value="{{ old('phone', $staff->phone) }}" required>
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="reference">Address</label>
-                                        <input step=".01" type="text" name="address" id="reference"
-                                            class="form-control form-control   " placeholder="address" value="{{old('name',$staff->address)}}"
-                                            required="" fdprocessedid="ikjs6">
+                                    <div class="form-group col-md-4">
+                                        <label for="address">Address</label>
+                                        <input type="text" name="address" id="address" class="form-control" placeholder="Address" value="{{ old('address', $staff->address) }}" required>
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="reference">Description</label>
-                                        <input step=".01" type="text" name="description" id="reference"
-                                            class="form-control form-control   " placeholder="description" value="{{old('name',$staff->description)}}"
-                                            required="" fdprocessedid="ikjs6">
+                                    <div class="form-group col-md-4">
+                                        <label for="description">Description</label>
+                                        <input type="text" name="description" id="description" class="form-control" placeholder="Description" value="{{ old('description', $staff->description) }}" required>
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="reference">Old Image</label>
-                                      <img height="50px" width="50px" src="/StaffPhotos/{{$staff->image}}" alt="">
+                                    <div class="form-group col-md-4">
+                                        <label for="image">Image</label>
+                                        <div class="custom-file">
+                                            <input type="file" name="image" id="image" class="custom-file-input" required>
+                                            <label class="custom-file-label" for="image">Choose file</label>
+                                        </div>
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="reference">Image</label>
-                                        <input step=".01" type="file" name="image" id="reference"
-                                            class="form-control form-control   " placeholder="image" value=""
-                                            required="" fdprocessedid="ikjs6">
+                                    <div class="form-group col-md-4">
+                                        <label for="oldImage">Old Image</label>
+                                        <img height="150px" width="200px" class="d-block mt-2" src="/StaffPhotos/{{ $staff->image }}">
                                     </div>
-                                    
                                 </div>
-                                <button type="submit" class="btn btn-primary" fdprocessedid="06va5">Update</button>
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary">Update</button>
+                                </div>
                             </form>
                         </div>
                     </div>

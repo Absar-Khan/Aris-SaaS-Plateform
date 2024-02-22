@@ -4,10 +4,7 @@ namespace Modules\Supplier\Http\Controllers;
 
 use App\Models\Supplier;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
-use Modules\Food\Models\FoodPurchase;
-use Modules\Food\Models\FoodSupplier;
 use Modules\LivestockPurchase\Models\LivestockPurchase;
 use Modules\Supplier\Models\SupplierPayment;
 
@@ -26,8 +23,8 @@ class SupplierController extends Controller
         $purchase = LivestockPurchase::where('supplier_id', $id)->get();
 
         foreach ($purchase as $item) {
-            $item->amount = SupplierPayment::where('purchase_id',$item->id)->sum('amount');
-            $item->count = SupplierPayment::where('purchase_id',$item->id)->count();
+            $item->amount = SupplierPayment::where('purchase_id', $item->id)->sum('amount');
+            $item->count = SupplierPayment::where('purchase_id', $item->id)->count();
             $item->due_amount = $item->total - $item->amount;
         }
         return view('supplier::ledger.index', compact('sup', 'purchase'));
@@ -36,7 +33,8 @@ class SupplierController extends Controller
     public function CreatePayment($id)
     {
         $purchase = LivestockPurchase::find($id);
-        $purchase->amount = SupplierPayment::where('purchase_id',$purchase->id)->sum('amount');;
+        $purchase->amount = SupplierPayment::where('purchase_id', $purchase->id)->sum('amount');
+        ;
         $purchase->due_amount = $purchase->total - $purchase->amount;
         return view('supplier::ledger.create_payment', compact('purchase'));
     }
@@ -44,7 +42,6 @@ class SupplierController extends Controller
     public function AddPayment(Request $request)
     {
 
-        // dd($request->all());
         $request->validate([
             'amount' => 'required|integer',
             'paid_by' => 'required',
@@ -54,7 +51,7 @@ class SupplierController extends Controller
 
         $payment = new SupplierPayment;
         $payment->supplier_id = $request->supplier_id;
-        $payment->purchase_id=$request->purchase_id;
+        $payment->purchase_id = $request->purchase_id;
         $payment->amount = $request->amount;
         $payment->paid_by = $request->paid_by;
         $payment->ref_no = $request->ref_no;
@@ -69,9 +66,9 @@ class SupplierController extends Controller
     }
     public function viewpayment($id)
     {
-        $purchase=LivestockPurchase::find($id);
-        $payment=SupplierPayment::where('purchase_id',$id)->get();
-        return view('supplier::ledger.viewpayment',compact('purchase','payment'));
+        $purchase = LivestockPurchase::find($id);
+        $payment = SupplierPayment::where('purchase_id', $id)->get();
+        return view('supplier::ledger.viewpayment', compact('purchase', 'payment'));
     }
 
     public function updatepayment(Request $request, $id)
@@ -85,7 +82,6 @@ class SupplierController extends Controller
         $data->description = $request->description;
         $data->save();
         return redirect()->back()->with('success', 'Payment Added Successfully!');
-        // dd($request->all());
     }
     public function paymentdelete($id)
     {
@@ -114,7 +110,7 @@ class SupplierController extends Controller
             $sup->image = $imagename;
             $sup->save();
         }
-        return redirect()->route('supplier.index');
+        return redirect()->route('supplier.index')->with('message', 'Data stored successfully!');
     }
 
 
@@ -123,13 +119,11 @@ class SupplierController extends Controller
         return view('supplier::show');
     }
 
-
     public function edit($id)
     {
         $sup = Supplier::find($id);
         return view('supplier::supplier.edit_supplier', compact('sup'));
     }
-
 
     public function update(Request $request, $id)
     {
@@ -146,14 +140,13 @@ class SupplierController extends Controller
             $sup->image = $imagename;
             $sup->save();
         }
-        return redirect()->route('supplier.index');
+        return redirect()->route('supplier.index')->with('message', 'Data updated successfully!');
     }
-
 
     public function destroy($id)
     {
         $sup = Supplier::find($id);
         $sup->delete();
-        return redirect()->back();
+        return redirect()->back()->with('message', 'Data deleted successfully!');
     }
 }

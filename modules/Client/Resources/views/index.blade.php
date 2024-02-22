@@ -1,8 +1,9 @@
 @extends('layouts.app', ['title' => __('Livestock')])
 
 @section('admin_title')
-    {{ __('Livestock') }}
+    {{ __('Client') }}
 @endsection
+
 @section('content')
     <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8 mt--4">
     </div>
@@ -13,11 +14,12 @@
                     <div class="card-header border-0">
                         <div class="row align-items-center">
                             <div class="col-8">
-                                <h3 class="mb-0">Client management</h3>
+                                <h3 class="mb-0">Client Lists</h3>
                             </div>
 
                             <div class="col-4 text-right">
-                                <a href="{{ route('client.create') }}" class="btn btn-sm btn-primary">Add new Client</a>
+                                <a href="{{ route('client.create') }}" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-plus-circle"></i>Add New Client</a>
 
                             </div>
                         </div>
@@ -26,7 +28,7 @@
                     <div class="col-12">
                     </div>
 
-                    <div class="table-responsive">
+                    <div id="example" class="table-responsive table table-striped">
                         <table class="table align-items-center table-flush">
                             <thead class="thead-light table-header">
                                 <tr>
@@ -42,26 +44,50 @@
                             <tbody>
                                 @foreach ($client as $cl)
                                     <tr>
-
                                         <td>{{ $cl->name }}</td>
-
                                         <td>{{ $cl->email }}</td>
-
                                         <td>{{ $cl->phone }}</td>
-
                                         <td>{{ $cl->address }}</td>
-
                                         <td>{{ $cl->description }}</td>
                                         <td><img height="50px;" width="50px;" src="/Images/{{ $cl->image }}"></td>
-
                                         <td>
-                                            <a href="{{ route('client.edit', $cl->id) }}"
-                                                class="btn btn-primary btn-sm">Edit</a>
-                                            <a href="{{ route('client.destroy', $cl->id) }}"
-                                                class="btn btn-danger btn-sm">Delete</a>
-                                            <a href="{{ route('client.show', $cl->id) }}"
-                                                class="btn btn-primary btn-sm">Ledger</a>
+                                            <a href="{{ route('client.edit', $cl->id) }}" class="btn btn-warning btn-sm">
+                                                <i class="fas fa-edit"></i>Edit</a>
+                                            <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
+                                                data-bs-target="#confirmDeleteModal_{{ $cl->id }}">
+                                                <i class="fas fa-trash"></i>Delete</a>
+                                            <a href="#" class="btn btn-info btn-sm">
+                                                <i class="fas fa-briefcase"></i> Ledger</a>
                                         </td>
+                                        <div class="modal fade" id="confirmDeleteModal_{{ $cl->id }}" tabindex="-1"
+                                            aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+                                            <div class="modal-dialog">
+                                                <form action="{{ route('client.destroy', $cl->id) }}" method="POST">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title" id="confirmDeleteModalLabel">
+                                                                Confirm Delete
+                                                            </h5>
+                                                            <button type="button" class="close" data-bs-dismiss="modal"
+                                                                aria-label="Close">
+                                                                <span aria-hidden="true">&times;</span>
+                                                            </button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            Are you sure you want to delete this
+                                                            data?
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary"
+                                                                data-bs-dismiss="modal">Cancel</button>
+                                                            <button type="submit" class="btn btn-danger">Delete</button>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
                                     </tr>
                                 @endforeach
                             </tbody>
