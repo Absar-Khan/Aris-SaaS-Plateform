@@ -2,12 +2,9 @@
 
 namespace Modules\Vaccine\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Modules\Shed\Models\Shed;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 use Modules\Shed\Models\ShedAssign;
-use Modules\Vaccine\Models\AssignVaccine;
 
 class VaccineScheduleController extends Controller
 {
@@ -48,16 +45,6 @@ class VaccineScheduleController extends Controller
         return view('vaccine::schedule.index', ['vaccination_schedules' => $vaccination_schedules]);
     }
 
-    public function create()
-    {
-        return view('vaccine::create');
-    }
-
-    public function store(Request $request)
-    {
-        //
-    }
-
     public function show($shed_id)
     {
         $shed_assign = ShedAssign::select('shed_id')
@@ -89,23 +76,6 @@ class VaccineScheduleController extends Controller
             ];
         }
 
-
         return view('vaccine::schedule.show', compact('shed', 'shedData', 'shed_assign'));
-    }
-
-
-    public function edit($id)
-    {
-        return view('vaccine::edit');
-    }
-
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    public function destroy($id)
-    {
-        //
     }
 }

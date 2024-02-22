@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => __('Livestock')])
 
 @section('admin_title')
-    {{ __('Livestock') }}
+    {{ __('Staff') }}
 @endsection
 
 @section('content')
@@ -14,11 +14,12 @@
                     <div class="card-header border-0">
                         <div class="row align-items-center">
                             <div class="col-8">
-                                <h3 class="mb-0">Staff management</h3>
+                                <h3 class="mb-0">Staff Lists</h3>
                             </div>
 
                             <div class="col-4 text-right">
-                                <a href="{{ route('staff.create') }}" class="btn btn-sm btn-primary">Add new Staff</a>
+                                <a href="{{ route('staff.create') }}" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-plus-circle"></i>Add New Staff</a>
 
                             </div>
                         </div>
@@ -27,7 +28,7 @@
                     <div class="col-12">
                     </div>
 
-                    <div class="table-responsive">
+                    <div id="example" class="table-responsive table table-striped">
                         <table class="table align-items-center table-flush">
                             <thead class="thead-light table-header">
                                 <tr>
@@ -42,26 +43,63 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($stf as $staff)
-                                    <tr>
-                                        <td>{{ $staff->name }}</td>
-                                        <td>{{ $staff->email }}</td>
-                                        <td>{{ $staff->phone }}</td>
-                                        <td>{{ $staff->address }}</td>
-                                        <td>{{ $staff->receivable_amount }}</td>
-                                        <td>{{ $staff->description }}</td>
-                                        <td><img height="50px" width="50px" src="/StaffPhotos/{{ $staff->image }}"></td>
+                                @if (isset($stf))
+                                    @foreach ($stf as $staff)
+                                        <tr>
+                                            <td>{{ $staff->name }}</td>
+                                            <td>{{ $staff->email }}</td>
+                                            <td>{{ $staff->phone }}</td>
+                                            <td>{{ $staff->address }}</td>
+                                            <td>{{ $staff->receivable_amount }}</td>
+                                            <td>{{ $staff->description }}</td>
+                                            <td><img height="50px" width="50px" src="/StaffPhotos/{{ $staff->image }}">
+                                            </td>
 
-                                        <td>
-                                            <a href="{{ route('staff.edit', $staff->id) }}"
-                                                class="btn btn-primary btn-sm">Edit</a>
-                                            <a href="{{ route('staff.destroy', $staff->id) }}"
-                                                class="btn btn-danger btn-sm">Delete</a>
-                                            <a href="{{ route('staff.show', $staff->id) }}"
-                                                class="btn btn-primary btn-sm">Payment</a>
-                                        </td>
-                                    </tr>
-                                @endforeach
+                                            <td>
+                                                <a href="{{ route('staff.edit', $staff->id) }}"
+                                                    class="btn btn-warning btn-sm">
+                                                    <i class="fas fa-edit"></i>Edit</a>
+                                                <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
+                                                    data-bs-target="#confirmDeleteModal_{{ $staff->id }}">
+                                                    <i class="fas fa-trash"></i>Delete</a>
+                                                <a href="{{ route('staff.show', $staff->id) }}"
+                                                    class="btn btn-info btn-sm">
+                                                    <i class="fas fa-credit-card"></i>Payment</a>
+                                            </td>
+
+                                            <div class="modal fade" id="confirmDeleteModal_{{ $staff->id }}"
+                                                tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <form action="{{ route('staff.destroy', $staff->id) }}" method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="confirmDeleteModalLabel">
+                                                                    Confirm Delete
+                                                                </h5>
+                                                                <button type="button" class="close"
+                                                                    data-bs-dismiss="modal" aria-label="Close">
+                                                                    <span aria-hidden="true">&times;</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                Are you sure you want to delete this
+                                                                data?
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <button type="button" class="btn btn-secondary"
+                                                                    data-bs-dismiss="modal">Cancel</button>
+                                                                <button type="submit"
+                                                                    class="btn btn-danger">Delete</button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </tr>
+                                    @endforeach
+                                @endif
                             </tbody>
                         </table>
                     </div>

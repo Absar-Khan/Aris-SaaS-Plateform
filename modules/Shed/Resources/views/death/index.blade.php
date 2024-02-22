@@ -98,12 +98,6 @@
             </div>
         </div>
 
-        @if (session()->has('message'))
-            <div class="alert alert-success">
-                {{ session()->get('message') }}
-            </div>
-        @endif
-
         <div class="row">
             <div class="col">
                 <div class="card shadow">

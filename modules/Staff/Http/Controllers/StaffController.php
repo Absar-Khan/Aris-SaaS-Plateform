@@ -14,8 +14,8 @@ class StaffController extends Controller
 
     public function index()
     {
-        $stf=Staff::all();
-        return view('staff::index',compact('stf'));
+        $stf = Staff::all();
+        return view('staff::index', compact('stf'));
     }
 
 
@@ -27,65 +27,60 @@ class StaffController extends Controller
 
     public function store(Request $request)
     {
-        $stf=new Staff;
-        $stf->name=$request->name;
-        $stf->email=$request->email;
-        $stf->phone=$request->phone;
-        $stf->address=$request->address;
-        $stf->receivable_amount=$request->receivable_amount;
-        $stf->description=$request->description;
-        if($request->hasFile('image'))
-        {
-            $image=$request->file('image');
-            $imagename=time().'.'.$image->getClientOriginalExtension();
-            $image->move('StaffPhotos',$imagename);
-            $stf->image=$imagename;
+        $stf = new Staff;
+        $stf->name = $request->name;
+        $stf->email = $request->email;
+        $stf->phone = $request->phone;
+        $stf->address = $request->address;
+        $stf->receivable_amount = $request->receivable_amount;
+        $stf->description = $request->description;
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $imagename = time() . '.' . $image->getClientOriginalExtension();
+            $image->move('StaffPhotos', $imagename);
+            $stf->image = $imagename;
             $stf->save();
         }
-    return redirect()->route('staff.index');
+        return redirect()->route('staff.index')->with('message', 'Data stored successfully!');
     }
 
 
     public function show($id)
     {
-
-        $payment=StaffPayment::all();
-        // dd($payment);
-        $staff=Staff::find($id);
-        return view('staff::staff.show_staff_payment',compact('staff','payment'));
+        $payment = StaffPayment::all();
+        $staff = Staff::find($id);
+        return view('staff::staff.show_staff_payment', compact('staff', 'payment'));
     }
 
     public function edit($id)
     {
-        $staff=Staff::find($id);
-        return view('staff::staff.edit_staff',compact('staff'));
+        $staff = Staff::find($id);
+        return view('staff::staff.edit_staff', compact('staff'));
     }
 
     public function update(Request $request, $id)
     {
-        $staff=Staff::find($id);
-        $staff->name=$request->name;
-        $staff->email=$request->email;
-        $staff->phone=$request->phone;
-        $staff->address=$request->address;
-        $staff->description=$request->description;
-        if($request->hasFile('image'))
-        {
-            $image=$request->file('image');
-            $imagename=time().'.'.$image->getClientOriginalExtension();
-            $image->move('StaffPhotos',$imagename);
-            $staff->image=$imagename;
+        $staff = Staff::find($id);
+        $staff->name = $request->name;
+        $staff->email = $request->email;
+        $staff->phone = $request->phone;
+        $staff->address = $request->address;
+        $staff->description = $request->description;
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $imagename = time() . '.' . $image->getClientOriginalExtension();
+            $image->move('StaffPhotos', $imagename);
+            $staff->image = $imagename;
             $staff->save();
         }
-    return redirect()->route('staff.index');
+        return redirect()->route('staff.index')->with('message', 'Data updated successfully!');
     }
-
 
     public function destroy($id)
     {
-        $staff=Staff::find($id);
+        $staff = Staff::find($id);
         $staff->delete();
-        return redirect()->back();
+        return back()->with('message', 'Data deleted successfully!');
     }
     public function report()
     {
@@ -118,15 +113,15 @@ class StaffController extends Controller
         $year = $request->input('year');
         $month = $request->input('month');
         $staff = StaffPayment::with('staff')->whereYear('created_at', '=', $year)
-                ->whereMonth('created_at', '=', $month)
-                ->get();
+            ->whereMonth('created_at', '=', $month)
+            ->get();
         return response()->json($staff);
     }
     public function DateToDate(Request $request)
     {
-        $startdate=$request->input('startdate');
-        $enddate=$request->input('enddate');
-        $payment=StaffPayment::with('staff')->whereBetween('created_at',[$startdate,$enddate])->get();
+        $startdate = $request->input('startdate');
+        $enddate = $request->input('enddate');
+        $payment = StaffPayment::with('staff')->whereBetween('created_at', [$startdate, $enddate])->get();
         return response()->json($payment);
     }
 }
