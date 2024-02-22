@@ -72,7 +72,7 @@
             <div class="row mt-5">
                 <div class="col-md-9">
                     <table id="livestockTable" class="table">
-                        <thead class="table-success">
+                        <thead class="table-success table-header">
                             <tr>
                                 <th scope="col">ID</th>
                                 <th scope="col">product Name</th>

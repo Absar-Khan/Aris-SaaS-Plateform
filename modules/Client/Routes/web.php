@@ -15,7 +15,7 @@ Route::prefix('client')->group(function() {
     Route::get('/', 'ClientController@index');
 });
 Route::group([
-    'middleware' => ['web','impersonate'],
+    'middleware' => ['web','auth', 'impersonate'],
     'namespace' => 'Modules\Client\Http\Controllers'
 ],function(){
 

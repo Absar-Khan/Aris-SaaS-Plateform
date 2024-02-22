@@ -17,7 +17,7 @@ Route::prefix('setting')->group(function () {
     Route::get('/', 'SettingController@index');
 });
 Route::group([
-    'middleware' => ['web', 'impersonate'],
+    'middleware' => ['web','auth', 'impersonate'],
     'namespace' => 'Modules\Setting\Http\Controllers'
 ], function () {
 

@@ -17,14 +17,13 @@ class CreateAssignVaccinesTable extends Migration
             $table->id();
             $table->unsignedBigInteger('variant_id');
             $table->unsignedBigInteger('vaccine_id');
-            $table->unsignedBigInteger('vaccine_routing_id');
-            $table->string('vaccination_days');
-            $table->text('description')->nullable();
+            $table->json('vaccine_routing_id');
+            $table->json('vaccination_days');
+            $table->json('description')->nullable();
             $table->timestamps();
 
             $table->foreign('variant_id')->references('id')->on('livestock_variants')->onDelete('cascade');
             $table->foreign('vaccine_id')->references('id')->on('vaccines')->onDelete('cascade');
-            $table->foreign('vaccine_routing_id')->references('id')->on('vaccine_routings')->onDelete('cascade');
         });
     }
 

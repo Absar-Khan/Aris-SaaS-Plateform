@@ -23,8 +23,10 @@
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col">
-                                                <h5 class="card-title text-uppercase text-muted mb-0">Total Recieveable Amount</h5>
-                                                <span class="h2 font-weight-bold mb-0">{{ isset($totalamount) ? '$ ' . $totalamount : $totalamount }}</span>
+                                                <h5 class="card-title text-uppercase text-muted mb-0">Total Recieveable
+                                                    Amount</h5>
+                                                <span
+                                                    class="h2 font-weight-bold mb-0">{{ isset($totalamount) ? '$ ' . $totalamount : $totalamount }}</span>
                                             </div>
                                             <div class="col-auto">
                                                 <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
@@ -41,8 +43,10 @@
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col">
-                                                <h5 class="card-title text-uppercase text-muted mb-0">Total Recieved Amount</h5>
-                                                <span class="h2 font-weight-bold mb-0">{{ isset($totalamount) ? '$ ' . $totalamount : $totalamount }}</span>
+                                                <h5 class="card-title text-uppercase text-muted mb-0">Total Recieved Amount
+                                                </h5>
+                                                <span
+                                                    class="h2 font-weight-bold mb-0">{{ isset($totalamount) ? '$ ' . $totalamount : $totalamount }}</span>
                                             </div>
                                             <div class="col-auto">
                                                 <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
@@ -60,7 +64,8 @@
                                         <div class="row">
                                             <div class="col">
                                                 <h5 class="card-title text-uppercase text-muted mb-0">Total Dues Amount</h5>
-                                                <span class="h2 font-weight-bold mb-0">{{ isset($dueamount) ? '$ ' . $dueamount : $dueamount }}</span>
+                                                <span
+                                                    class="h2 font-weight-bold mb-0">{{ isset($dueamount) ? '$ ' . $dueamount : $dueamount }}</span>
                                             </div>
                                             <div class="col-auto">
                                                 <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
@@ -81,7 +86,7 @@
 
                     <div class="table-responsive">
                         <table class="table align-items-center table-flush">
-                            <thead class="thead-light">
+                            <thead class="thead-light table-header">
                                 <tr>
                                     <th>S.No</th>
                                     <th>Client</th>
@@ -90,7 +95,7 @@
                                     <th>Due</th>
                                     <th>Actions</th>
                                 </tr>
-                             </thead>
+                            </thead>
                             <tbody>
                                 @foreach ($clients as $cl)
                                     <tr>
@@ -111,33 +116,6 @@
                                 @endforeach
                             </tbody>
                         </table>
-                    </div>
-                    <div class="card-footer py-4">
-                        <nav class="d-flex justify-content-end" aria-label="...">
-                            <nav>
-                                <ul class="pagination">
-
-                                    <li class="page-item disabled" aria-disabled="true" aria-label="pagination.previous">
-                                        <span class="page-link" aria-hidden="true">‹</span>
-                                    </li>
-
-
-
-
-
-                                    <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
-                                    <li class="page-item"><a class="page-link"
-                                            href="http://agris.test/expenses/expenses?page=2">2</a></li>
-
-
-                                    <li class="page-item">
-                                        <a class="page-link" href="http://agris.test/expenses/expenses?page=2"
-                                            rel="next" aria-label="pagination.next">›</a>
-                                    </li>
-                                </ul>
-                            </nav>
-
-                        </nav>
                     </div>
                 </div>
             </div>

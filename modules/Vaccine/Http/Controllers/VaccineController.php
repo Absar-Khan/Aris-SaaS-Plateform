@@ -23,7 +23,6 @@ class VaccineController extends Controller
 
 
     public function store(Request $request)
-
     {
         try {
             $validatedData = $request->validate([
@@ -40,13 +39,12 @@ class VaccineController extends Controller
 
             return back()->with(['message' => 'Vaccine created successfully'], 201);
         } catch (\Exception $e) {
-            return back(['error' => 'Failed to create vaccine.'], 500);
+            return back()->with(['error' => 'Failed to create vaccine.'], 500);
         }
     }
 
 
     public function update(Request $request, $id)
-
     {
         try {
             $validatedData = $request->validate([
@@ -71,7 +69,6 @@ class VaccineController extends Controller
 
 
     public function destroy($id)
-
     {
         try {
             $vaccineDelete = Vaccine::findOrFail($id);
@@ -80,16 +77,19 @@ class VaccineController extends Controller
 
             return back()->with(['message' => 'Vaccine record deleted successfully'], 201);
         } catch (\Exception $e) {
-            return back(['error' => 'Failed to delete Vaccine record.'], 500);
+            return back()->with(['error' => 'Failed to delete Vaccine record.'], 500);
         }
     }
 
     public function details($id)
-
     {
         try {
-            $vaccine = Vaccine::with('assignVaccines')->findOrFail($id);
-            return view('vaccine::details', compact('vaccine'));
+            $assignVaccines = AssignVaccine::where('vaccine_id', $id)->get();
+            $vaccine = Vaccine::FindOrFail($id);
+            $units = Unit::latest()->get();
+            $livestocks = LiveStockModel::latest()->get();
+            $routings = VaccineRouting::latest()->get();
+            return view('vaccine::details', compact('assignVaccines', 'vaccine','units','livestocks','routings'));
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return abort(404);
         }

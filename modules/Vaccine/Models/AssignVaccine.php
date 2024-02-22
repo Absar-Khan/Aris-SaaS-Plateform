@@ -20,18 +20,26 @@ class AssignVaccine extends Model
         'description',
     ];
 
-    // Add relationships if necessary
+    protected $casts = [
+        'vaccine_routing_id' => 'json',
+        'vaccination_days' => 'json',
+        'description' => 'json',
+    ];
+
     public function variant()
+
     {
         return $this->belongsTo(LivestockVariant::class);
     }
 
     public function vaccine()
+
     {
-        return $this->belongsTo(Vaccine::class);
+        return $this->hasOne(Vaccine::class, 'id','vaccine_id');
     }
 
     public function vaccineRoute()
+
     {
         return $this->belongsTo(VaccineRouting::class);
     }

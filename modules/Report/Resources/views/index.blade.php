@@ -22,7 +22,7 @@
                 </div>
                 <div class=" table-scrollable">
                     <table class="table text-black">
-                        <thead class="text-black sticky-top">
+                        <thead class="text-black sticky-top table-header">
                             <tr>
                                 <th scope="col">SL.No</th>
                                 <th scope="col">Name</th>
@@ -50,7 +50,7 @@
                 </div>
                 <div class="table-scrollable">
                     <table class="table text-black">
-                        <thead class="text-black sticky-top">
+                        <thead class="text-black sticky-top table-header">
                             <tr>
                                 <th scope="col">SL.No</th>
                                 <th class="col">Name</th>
@@ -122,7 +122,7 @@
                 </form>
                 <div class=" table-scrollable">
                     <table class="table text-black" id="searchResults">
-                        <thead class="text-black sticky-top">
+                        <thead class="text-black sticky-top table-header">
                             <tr>
                                 <th scope="col">SL.No</th>
                                 <th scope="col">Name</th>
@@ -167,7 +167,7 @@
                 </form>
                 <div class="table-scrollable">
                     <table class="table text-black" id="datatable">
-                        <thead class="text sticky-top">
+                        <thead class="text sticky-top table-header">
                             <tr>
                                 <th scope="col">SL.No</th>
                                 <th scope="col">Name</th>
@@ -182,7 +182,6 @@
                                     <td>{{ $item->recieve_amount }}</td>
                                 </tr>
                             @endforeach
-
                             <!-- Add more rows as needed -->
                         </tbody>
                     </table>
@@ -220,7 +219,7 @@
 
                 <div class="table-scrollable">
                     <table class="table text-black" id="reportBody">
-                        <thead class="text sticky-top">
+                        <thead class="text sticky-top table-header">
                             <tr>
                                 <th scope="col">Month</th>
                                 <th scope="col">Receivable amount</th>
@@ -234,9 +233,6 @@
                                     <td>--</td>
                                     <td>--</td>
                                 </tr>
-
-
-                            <!-- Add more rows as needed -->
                         </tbody>
                     </table>
                 </div>

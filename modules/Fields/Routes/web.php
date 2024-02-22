@@ -16,10 +16,10 @@ Route::prefix('fields')->group(function() {
 });
 
 Route::group([
-    'middleware' =>[ 'web','impersonate'],
+    'middleware' => ['web','auth', 'impersonate'],
     'namespace' => 'Modules\Fields\Http\Controllers'
 ], function () {
-    Route::prefix('fields')->group(function() { 
+    Route::prefix('fields')->group(function() {
             Route::get('/list', 'Main@index')->name('fields.index');
             Route::post('/list', 'Main@store')->name('fields.store');
             Route::get('/remove/{field}', 'Main@remove')->name('fields.remove');

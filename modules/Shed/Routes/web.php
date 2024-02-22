@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::group([
-    'middleware' => ['web','impersonate'],
+    'middleware' => ['web','auth', 'impersonate'],
     'namespace' => 'Modules\Shed\Http\Controllers'
 ], function () {
     Route::prefix('shed')->name('shed.')->group(function() {

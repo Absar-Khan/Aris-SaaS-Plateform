@@ -27,7 +27,7 @@
 
                 <div class="table-responsive">
                     <table class="table align-items-center table-flush">
-                        <thead class="thead-light">
+                        <thead class="thead-light table-header">
                             <tr>
                                 <th>Production Date</th>
                                 <th>Shed</th>
