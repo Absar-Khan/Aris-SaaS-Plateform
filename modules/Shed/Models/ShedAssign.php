@@ -10,6 +10,7 @@ use Modules\LivestockVariant\Models\LivestockVariant;
 use Modules\Production\Models\AssignProduct;
 use Modules\Production\Models\ProductionStock;
 use Modules\Production\Models\Reproduction;
+use Modules\Vaccine\Models\AssignVaccine;
 
 class ShedAssign extends Model
 {
@@ -77,5 +78,10 @@ class ShedAssign extends Model
     public function assignbatch()
     {
         return $this->hasMany(Assignbatch::class);
+    }
+
+    public function assignVaccine()
+    {
+        return $this->belongsTo(AssignVaccine::class, 'livestock_variant_id', 'variant_id');
     }
 }

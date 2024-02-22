@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::group([
-    'middleware' => ['web', 'impersonate'],
+    'middleware' => ['web','auth', 'impersonate'],
     'namespace' => 'Modules\Sale\Http\Controllers'
 ], function () {
     Route::prefix('sale')->name('sale.')->group(function () {

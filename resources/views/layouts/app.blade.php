@@ -47,6 +47,13 @@
         {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css"> --}}
         {{-- <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css"> --}}
         <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.css" >
+
+        <style>
+            .table-header tr th {
+                font-weight: bold!important;
+                color: black!important;
+        }
+        </style>
         @yield('head')
         @laravelPWA
         @include('layouts.rtl')
@@ -146,8 +153,8 @@
         <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
         <script>
-         @if(Session::has('message'))
-         var type = "{{ Session::get('alert-type','info') }}"
+         @if (Session::has('message'))
+         var type = "{{ Session::get('alert-type', 'info') }}"
          switch(type){
             case 'info':
             toastr.info(" {{ Session::get('message') }} ");
@@ -175,8 +182,7 @@
             var PUSHER_APP_KEY = "{{ config('broadcasting.connections.pusher.key') }}";
             var PUSHER_APP_CLUSTER = "{{ config('broadcasting.connections.pusher.options.cluster') }}";
         </script>
-        @if (auth()->user() != null &&
-                auth()->user()->hasRole('staff'))
+        @if (auth()->user() != null && auth()->user()->hasRole('staff'))
             <script>
                 //When staff, use the owner
                 USER_ID = '{{ auth()->user()->restaurant->user_id }}';

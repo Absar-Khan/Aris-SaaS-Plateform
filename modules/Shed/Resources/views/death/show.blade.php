@@ -73,7 +73,7 @@
         <div class="row">
             <div class="col-4">
                 <div class="card">
-                    <div class="card-header bg-info text-white">
+                    <div class="card-header bg-info text-white text-center">
                         <h5 class="mb-0">Basic Information</h5>
                     </div>
                     <div class="card-body">
@@ -186,7 +186,7 @@
 
                     <div class="table-responsive">
                         <table class="table align-items-center table-flush">
-                            <thead class="thead-light">
+                            <thead class="thead-light table-header">
                                 <tr>
                                     <th>SL.NO</th>
                                     <th>Assigned Date</th>

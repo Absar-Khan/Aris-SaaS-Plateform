@@ -88,7 +88,7 @@
                         <div class="card shadow">
                             <div class="table-responsive">
                                 <table class="table align-items-center table-flush">
-                                    <thead class="thead-light">
+                                    <thead class="thead-light table-header">
                                         <tr>
                                             <th>Purchased Date</th>
                                             <th>Purchased Type</th>
@@ -209,36 +209,6 @@
                                         @endforeach
                                     </tbody>
                                 </table>
-                            </div>
-
-                            <div class="card-footer py-4">
-                                <nav class="d-flex justify-content-end" aria-label="...">
-                                    <nav>
-                                        <ul class="pagination">
-
-                                            <li class="page-item disabled" aria-disabled="true"
-                                                aria-label="pagination.previous">
-                                                <span class="page-link" aria-hidden="true">‹</span>
-                                            </li>
-
-
-
-
-
-                                            <li class="page-item active" aria-current="page"><span
-                                                    class="page-link">1</span></li>
-                                            <li class="page-item"><a class="page-link"
-                                                    href="http://localhost:8000/expenses/expenses?page=2">2</a></li>
-
-
-                                            <li class="page-item">
-                                                <a class="page-link" href="http://localhost:8000/expenses/expenses?page=2"
-                                                    rel="next" aria-label="pagination.next">›</a>
-                                            </li>
-                                        </ul>
-                                    </nav>
-
-                                </nav>
                             </div>
                         </div>
                     </div>

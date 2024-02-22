@@ -14,7 +14,7 @@ use illuminate\Support\Facades\Route;
 
 
 Route::group([
-    'middleware' => ['web', 'impersonate'],
+    'middleware' => ['web','auth', 'impersonate'],
     'namespace' => 'Modules\Report\Http\Controllers'
 ], function () {
 

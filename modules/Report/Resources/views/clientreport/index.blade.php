@@ -28,7 +28,7 @@
                 </div>
                 <div class=" table-scrollable">
                     <table class="table text-black">
-                        <thead class="text-black sticky-top">
+                        <thead class="text-black sticky-top table-header">
                             <tr>
                                 <th scope="col">SL.No</th>
                                 <th scope="col">Name</th>
@@ -57,7 +57,7 @@
                 </div>
                 <div class="table-scrollable">
                     <table class="table text-black">
-                        <thead class="text-black sticky-top">
+                        <thead class="text-black sticky-top table-header">
                             <tr>
                                 <th scope="col">SL.No</th>
                                 <th class="col">Name</th>

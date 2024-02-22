@@ -31,7 +31,7 @@
                             </div>
                             <div class="col-6 text-right">
                                 <a href="{{ route('vaccine.purchase.create') }}"><button class="btn btn-sm btn-primary"><i
-                                            class="fa fa-plus"></i> Vaccine Purchase</button></a>
+                                            class="fas fa-plus-circle"></i> Vaccine Purchase</button></a>
                             </div>
                         </div>
                     </div>
@@ -41,7 +41,7 @@
 
                     <div id="example" class="table-responsive table table-striped">
                         <table class="table align-items-center table-flush">
-                            <thead class="thead-light">
+                            <thead class="thead-light table-header">
                                 <tr>
                                     <th>SL.NO</th>
                                     <th>Purchase Date</th>
@@ -58,7 +58,7 @@
                                             <td>{{ $index + 1 }}</td>
                                             <td>{{ $purchase->purchased_date }}</td>
                                             <td>{{ $purchase->supplier->name ?? 'N/A' }}</td>
-                                            <td>{{ $purchase->total }}</td>
+                                            <td>GHS{{ $purchase->total }}</td>
                                             <td>
                                                 <a href="{{ route('vaccine.purchase.edit', $purchase->id) }}"
                                                     class="btn btn-warning btn-sm">Edit</a>

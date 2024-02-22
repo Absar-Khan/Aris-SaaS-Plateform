@@ -60,35 +60,6 @@
                 </ul>
             </div>
         </div>
-    </div>
-</div> --}}
-    <div class="container-fluid mt-5">
-        <div class="row">
-            <div class="col-lg-12 col-md-12 col-sm-12">
-                <div class="new__cards__auto card__box">
-                    <div>
-                        <p><strong>Basic Information</strong></p>
-                    </div>
-                    <table class="table">
-                        <tbody>
-                            <tr>
-                                <td width="10%">
-                                    <img class="img-square" style="height: 140px; width: 140px; border-radius: 5px;"
-                                        src="/Images/{{ $client->image }}" alt="No img">
-                                </td>
-                                <td width="20%">
-                                    <p><strong>Client:</strong>{{ $client->name }}</p>
-                                    <p><strong>E-mail:</strong>{{ $client->email }}</p>
-                                    <p><strong>Phone:</strong>{{ $client->phone }}</p>
-                                    <p><strong>Address:</strong>{{ $client->address }}</p>
-                                </td>
-                                <td width="20%">
-                                    <div class="text-center">
-                                        <ul class="social__icon">
-                                            <li class="icon">
-                                                <span><i class="fas fa-money-bill-alt"></i></span>
-                                            </li>
-                                        </ul>
                                     </div>
                                     <div class="text-center">
                                         <p>Total Receivable Amount</p>
@@ -139,55 +110,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <div class="col-12">
-                    </div>
-
-                    <div class="table-responsive">
-                        <table class="table align-items-center table-flush">
-                            <thead class="thead-light">
-                                <tr>
-                                    <th>Sale Date</th>
-                                    <th>Total Receivable Amount</th>
-                                    <th>Received Amount</th>
-                                    <th>Due Amount</th>
-                                    <th>Payment Status</th>
-                                    <th>Payment Count</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-
-                                <tr>
-
-                                    <td>--</td>
-                                    <td>--</td>
-                                    <td>--</td>
-                                    <td>--</td>
-                                    <td>--</td>
-                                    <td>--</td>
-
-                                    <td class="text-white">
-                                        <a class="btn btn-primary btn-sm">
-                                            <i class="fa fa-plus"></i>
-                                            Add Payment</a>
-                                        <a class="btn btn-success btn-sm">
-                                            <i class="fa fa-eye"></i>
-                                            View Payment</a>
-                                        <a class="btn btn-info btn-sm">
-                                            <i class="fa fa-file"></i>
-                                            Invoice</a>
-                                    </td>
-                                </tr>
-
-                            </tbody>
-                        </table>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
         <footer class="footer">
             <div class="row align-items-center justify-content-xl-between">
             </div>

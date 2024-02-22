@@ -16,12 +16,12 @@ Route::prefix('expenses')->group(function() {
 });
 
 Route::group([
-    'middleware' => ['web','impersonate'],
+    'middleware' => ['web','auth', 'impersonate'],
     'namespace' => 'Modules\Expenses\Http\Controllers'
 ], function () {
     Route::prefix('expenses')->group(function() {
 
-        
+
 
          // Expenses
          Route::prefix('expenses')->name('expenses.expenses.')->group(function() {

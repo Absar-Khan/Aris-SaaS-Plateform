@@ -59,7 +59,7 @@
     			<div class="panel-body">
     				<div class="table-responsive">
     					<table class="table table-condensed">
-    						<thead>
+    						<thead class="table-header">
                                 <tr>
         							<td><strong>Food Name</strong></td>
         							<td class="text-center"><strong>Unit Price</strong></td>

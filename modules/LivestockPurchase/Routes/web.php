@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::group([
-    'middleware' => ['web','impersonate'],
+    'middleware' => ['web','auth', 'impersonate'],
     'namespace' => 'Modules\LivestockPurchase\Http\Controllers'
 ], function () {
     Route::prefix('livestock-purchase')->group(function() {
