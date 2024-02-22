@@ -8,158 +8,151 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Food\Models\FoodPurchase;
 use Modules\Food\Models\FoodSupplier;
+use Modules\LivestockPurchase\Models\LivestockPurchase;
 use Modules\Supplier\Models\SupplierPayment;
 
 class SupplierController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Response
-     */
+
     public function index()
     {
-        $sp=Supplier::all();
-        return view('supplier::index',compact('sp'));
+        $sp = Supplier::all();
+        return view('supplier::index', compact('sp'));
     }
 
     public function ledgerview($id)
     {
-        $sup=Supplier::find($id);
-        $supp=SupplierPayment::where('supplier_id',$id)->first();
-        $dueamount=SupplierPayment::where('supplier_id',$id)->sum('due_amount');
-        $payamount=SupplierPayment::where('supplier_id',$id)->sum('amount');
-        $count=SupplierPayment::where('supplier_id',$id)->count('amount');
-        // dd($dueamount);
-        return view('supplier::ledger.index',compact('sup','supp','dueamount','payamount','count'));
+        $sup = Supplier::find($id);
+        $purchase = LivestockPurchase::where('supplier_id', $id)->get();
+
+        foreach ($purchase as $item) {
+            $item->amount = SupplierPayment::where('purchase_id',$item->id)->sum('amount');
+            $item->count = SupplierPayment::where('purchase_id',$item->id)->count();
+            $item->due_amount = $item->total - $item->amount;
+        }
+        return view('supplier::ledger.index', compact('sup', 'purchase'));
     }
 
-    public function storepayment(Request $request){
-        $data=new SupplierPayment();
-        // dd($request->id);
-        $data->supplier_id=$request->id;
-        $data->date=$request->date;
-        $data->amount=$request->sub_total;
-        $data->paid_by=$request->payment_type;
-        $data->ref_no=$request->ref_no;
-        $data->description=$request->description;
-        $data->save();
-        return redirect()->back()->with('success','Payment Added Successfully!');
+    public function CreatePayment($id)
+    {
+        $purchase = LivestockPurchase::find($id);
+        $purchase->amount = SupplierPayment::where('purchase_id',$purchase->id)->sum('amount');;
+        $purchase->due_amount = $purchase->total - $purchase->amount;
+        return view('supplier::ledger.create_payment', compact('purchase'));
     }
 
+    public function AddPayment(Request $request)
+    {
+
+        // dd($request->all());
+        $request->validate([
+            'amount' => 'required|integer',
+            'paid_by' => 'required',
+            'ref_no' => 'required|integer',
+            'description' => 'required|string'
+        ]);
+
+        $payment = new SupplierPayment;
+        $payment->supplier_id = $request->supplier_id;
+        $payment->purchase_id=$request->purchase_id;
+        $payment->amount = $request->amount;
+        $payment->paid_by = $request->paid_by;
+        $payment->ref_no = $request->ref_no;
+        $payment->date = $request->date;
+        $payment->description = $request->description;
+        $payment->save();
+        $notify = array(
+            'message' => 'Payment Added Successfully...!',
+            'alert-type' => 'success'
+        );
+        return back()->with($notify);
+    }
     public function viewpayment($id)
     {
-        // dd('test');
-        $sup=Supplier::find($id);
-        $supplierinfo=SupplierPayment::where('supplier_id',$id)->get();
-        $dueamount=SupplierPayment::where('supplier_id',$id)->sum('due_amount');
-        $payamount=SupplierPayment::where('supplier_id',$id)->sum('amount');
-        $count=SupplierPayment::where('supplier_id',$id)->count('amount');
-        return view('supplier::ledger.viewpayment',compact('sup','supplierinfo','dueamount','payamount','count'));
+        $purchase=LivestockPurchase::find($id);
+        $payment=SupplierPayment::where('purchase_id',$id)->get();
+        return view('supplier::ledger.viewpayment',compact('purchase','payment'));
     }
 
-    public function updatepayment(Request $request, $id){
-        $data=SupplierPayment::find($id);
-        $data->supplier_id=$request->id;
-        $data->date=$request->date;
-        $data->amount=$request->sub_total;
-        $data->paid_by=$request->payment_type;
-        $data->ref_no=$request->ref_no;
-        $data->description=$request->description;
+    public function updatepayment(Request $request, $id)
+    {
+        $data = SupplierPayment::find($id);
+        $data->supplier_id = $request->id;
+        $data->date = $request->date;
+        $data->amount = $request->sub_total;
+        $data->paid_by = $request->payment_type;
+        $data->ref_no = $request->ref_no;
+        $data->description = $request->description;
         $data->save();
-        return redirect()->back()->with('success','Payment Added Successfully!');
+        return redirect()->back()->with('success', 'Payment Added Successfully!');
         // dd($request->all());
     }
-    public function paymentdelete($id){
+    public function paymentdelete($id)
+    {
         SupplierPayment::destroy($id);
         return redirect()->back();
     }
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
+
     public function create()
     {
         return view('supplier::supplier.create_supplier');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Response
-     */
+
     public function store(Request $request)
     {
-        $sup=new Supplier;
-        $sup->name=$request->name;
-        $sup->email=$request->email;
-        $sup->phone=$request->phone;
-        $sup->address=$request->address;
-        $sup->description=$request->description;
-        if($request->hasFile('image'))
-        {
-            $image=$request->file('image');
-            $imagename=time().'.'.$image->getClientOriginalExtension();
-            $image->move('Photos',$imagename);
-            $sup->image=$imagename;
+        $sup = new Supplier;
+        $sup->name = $request->name;
+        $sup->email = $request->email;
+        $sup->phone = $request->phone;
+        $sup->address = $request->address;
+        $sup->description = $request->description;
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $imagename = time() . '.' . $image->getClientOriginalExtension();
+            $image->move('Photos', $imagename);
+            $sup->image = $imagename;
             $sup->save();
         }
         return redirect()->route('supplier.index');
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
+
     public function show($id)
     {
         return view('supplier::show');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
+
     public function edit($id)
     {
-        $sup=Supplier::find($id);
-        return view('supplier::supplier.edit_supplier',compact('sup'));
+        $sup = Supplier::find($id);
+        return view('supplier::supplier.edit_supplier', compact('sup'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
+
     public function update(Request $request, $id)
     {
-        $sup=Supplier::find($id);
-        $sup->name=$request->name;
-        $sup->email=$request->email;
-        $sup->phone=$request->phone;
-        $sup->address=$request->address;
-        $sup->description=$request->description;
-        if($request->hasFile('image'))
-        {
-            $image=$request->file('image');
-            $imagename=time().'.'.$image->getClientOriginalExtension();
-            $image->move('Photos',$imagename);
-            $sup->image=$imagename;
+        $sup = Supplier::find($id);
+        $sup->name = $request->name;
+        $sup->email = $request->email;
+        $sup->phone = $request->phone;
+        $sup->address = $request->address;
+        $sup->description = $request->description;
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $imagename = time() . '.' . $image->getClientOriginalExtension();
+            $image->move('Photos', $imagename);
+            $sup->image = $imagename;
             $sup->save();
         }
         return redirect()->route('supplier.index');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Response
-     */
+
     public function destroy($id)
     {
-        $sup=Supplier::find($id);
+        $sup = Supplier::find($id);
         $sup->delete();
         return redirect()->back();
     }

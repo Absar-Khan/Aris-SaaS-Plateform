@@ -16,7 +16,7 @@ class CreateSupplierPaymentsTable extends Migration
         Schema::create('supplier_payments', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->foreignId('supplier_id')->constrained('suppliers')->cascadeOnDelete();
-            $table->string('due_amount');
+            $table->foreignId('purchase_id')->constrained('livestock_purchases')->cascadeOnDelete();
             $table->string('amount');
             $table->string('paid_by');
             $table->string('ref_no');

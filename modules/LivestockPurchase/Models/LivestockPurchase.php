@@ -33,7 +33,7 @@ class LivestockPurchase extends Model
     public function suppliers()
 
     {
-        return $this->hasOne(Supplier::class, 'id','supplier_id');
+        return $this->belongsTo(Supplier::class,'supplier_id','id');
     }
 
     public function livestock()
@@ -46,6 +46,11 @@ class LivestockPurchase extends Model
 
     {
         return $this->hasOne(LivestockVariant::class, 'id','livestock_variant_id');
+    }
+
+    public function supplierpayment()
+    {
+        return $this->hasMany(SupplierPayment::class);
     }
 
 }

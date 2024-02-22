@@ -13,11 +13,6 @@ use Illuminate\Support\Facades\Route;
 */
 
 
-
-    Route::prefix('supplier')->group(function() {
-        Route::get('/', 'SupplierController@index');
-
-    });
     Route::group([
         'middleware' => ['web','impersonate'],
         'namespace' => 'Modules\Supplier\Http\Controllers'
@@ -29,16 +24,17 @@ use Illuminate\Support\Facades\Route;
                 Route::get('/','SupplierController@index')->name('index');
                 Route::get('/create/supplier','SupplierController@create')->name('create');
                 Route::post('/add/supplier','SupplierController@store')->name('store');
-                Route::get('/delete/supplier{id}','SupplierController@destroy')->name('destroy');
-                Route::get('/edit/supplier{id}','SupplierController@edit')->name('edit');
-                Route::post('/update/supplier{id}','SupplierController@update')->name('update');
+                Route::get('/delete/supplier/{id}','SupplierController@destroy')->name('destroy');
+                Route::get('/edit/supplier/{id}','SupplierController@edit')->name('edit');
+                Route::post('/update/supplier/{id}','SupplierController@update')->name('update');
+                Route::get('/create/payment/{id}','SupplierController@CreatePayment')->name('payment');
+                Route::post('/add/payment','SupplierController@AddPayment')->name('addpayment');
 
             });
               //Ledger
               Route::prefix('ledger')->name('supplier.')->group(function(){
                 Route::get('/{id}','SupplierController@ledgerview')->name('ledger.index');
                 Route::get('/view/payment/{id}','SupplierController@viewpayment')->name('view.payment');
-                Route::post('/add/payment','SupplierController@storepayment')->name('payment.store');
                 Route::put('/update/payment/{id}','SupplierController@updatepayment')->name('payment.update');
                 Route::Delete('/delete/payment{id}','SupplierController@paymentdelete')->name('payment.delete');
 

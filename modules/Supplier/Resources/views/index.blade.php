@@ -54,7 +54,7 @@
                                         <td>{{$sup->address}}</td>
 
                                         <td>{{$sup->description}}</td>
-                                        <td><img height="100px" width="100px" src="/photos/{{$sup->image}}"></td>
+                                        <td><img height="50px" width="50px" src="/photos/{{$sup->image}}"></td>
 
                                         <td>
                                             <a href="{{route('supplier.edit',$sup->id)}}"

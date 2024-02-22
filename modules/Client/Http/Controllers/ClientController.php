@@ -7,33 +7,23 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Client\Models\Client;
 use Modules\Client\Models\ClientPayment;
+use Modules\Sale\Models\LivestockSale;
+use Modules\Sale\Models\Sale;
 
 class ClientController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Response
-     */
+
     public function index()
     {
         $client=Client::all();
         return view('client::index',compact('client'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
     public function create()
     {
         return view('client::client.create_client');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Response
-     */
     public function store(Request $request)
     {
         $cl=new Client;
@@ -54,23 +44,14 @@ class ClientController extends Controller
 
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
+
     public function show($id)
     {
-        $clp=ClientPAyment::where('client_id',$id)->first();
         $client=Client::find($id);
-        return view('client::client.show_client',compact('client','clp','id'));
+        $sale=Sale::where('client_id',$client->id);
+        return view('client::client.show_client',compact('client','sale'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
     public function edit($id)
     {
         $client=Client::find($id);
@@ -119,12 +100,7 @@ class ClientController extends Controller
         ClientPayment::destroy($id);
         return redirect()->back();
     }
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
+
     public function update(Request $request, $id)
     {
         $client=Client::find($id);
@@ -144,11 +120,7 @@ class ClientController extends Controller
         return redirect()->route('client.index');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Response
-     */
+
     public function destroy($id)
     {
         $clt=Client::find($id);
