@@ -119,10 +119,42 @@
                                                 <a href="{{ route('staff.staffpayment.edit', $pay->id) }}"
                                                     class="btn btn-warning btn-sm">
                                                     <i class="fas fa-edit"></i>Edit</a>
-                                                <a href="{{ route('staff.staffpayment.destroy', $pay->id) }}"
-                                                    class="btn btn-danger btn-sm">
+                                                <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
+                                                    data-bs-target="#confirmDeleteModal_{{ $pay->id }}">
                                                     <i class="fas fa-trash"></i>Delete</a>
                                             </td>
+
+                                            <div class="modal fade" id="confirmDeleteModal_{{ $pay->id }}"
+                                                tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <form action="{{ route('staff.staffpayment.destroy', $pay->id) }}"
+                                                        method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="confirmDeleteModalLabel">
+                                                                    Confirm Delete
+                                                                </h5>
+                                                                <button type="button" class="close"
+                                                                    data-bs-dismiss="modal" aria-label="Close">
+                                                                    <span aria-hidden="true">&times;</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                Are you sure you want to delete this
+                                                                data?
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <button type="button" class="btn btn-secondary"
+                                                                    data-bs-dismiss="modal">Cancel</button>
+                                                                <button type="submit"
+                                                                    class="btn btn-danger">Delete</button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
                                         </tr>
                                     @endforeach
                                 @endif

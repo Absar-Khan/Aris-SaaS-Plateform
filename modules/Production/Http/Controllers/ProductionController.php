@@ -3,10 +3,8 @@
 namespace Modules\Production\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Production\Models\ProductionCategory;
-use Modules\Shed\Models\ShedAssign;
 
 class ProductionController extends Controller
 {
@@ -29,7 +27,7 @@ class ProductionController extends Controller
         $category->name=$request->name;
         $category->description=$request->description;
         $category->save();
-        return redirect()->route('production.index');
+        return redirect()->route('production.index')->with('message', 'Data stored successfully!');
     }
 
     public function show($id)
@@ -52,7 +50,7 @@ class ProductionController extends Controller
         $category->name=$request->name;
         $category->description=$request->description;
         $category->save();
-        return redirect()->route('production.index');
+        return redirect()->route('production.index')->with('message', 'Data updated successfully!');
     }
 
 
@@ -60,6 +58,6 @@ class ProductionController extends Controller
     {
         $category=ProductionCategory::find($id);
         $category->delete();
-        return redirect()->back();
+        return redirect()->back()->with('message', 'Data deleted successfully!');
     }
 }

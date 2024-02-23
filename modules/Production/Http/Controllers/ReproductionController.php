@@ -13,14 +13,12 @@ use Modules\Shed\Models\ShedAssign;
 class ReproductionController extends Controller
 {
     public function index()
-
     {
         $reproduction = Reproduction::all();
         return view('production::reproduction.index', compact('reproduction'));
     }
 
     public function create()
-
     {
         $shed = Shed::all();
         $assign = ShedAssign::all();
@@ -30,7 +28,6 @@ class ReproductionController extends Controller
     }
 
     public function store(Request $request)
-
     {
         $request->validate([
 
@@ -58,10 +55,7 @@ class ReproductionController extends Controller
         $reproduction->assign_date = $request->assign_date;
         $reproduction->description = $request->description;
         $reproduction->save();
-        $notification = array(
-            'message' => 'Reproduction Birth record Added Successfully',
-            'alert-type' => 'success'
-        );
+
         $assign = new ShedAssign;
         $assign->livestock_id = $request->livestock_id;
         $assign->livestock_variant_id = $request->variant_id;
@@ -72,18 +66,16 @@ class ReproductionController extends Controller
         $assign->assigned_date = $request->assign_date;
         $assign->description = $request->description;
         $assign->save();
-        return redirect()->route('reproduction.index')->with($notification);
+        return redirect()->route('reproduction.index')->with('message', 'Data stored successfully!');
     }
 
     public function show($id)
-
     {
         $repo = Reproduction::find($id);
         return view('production::reproduction.show', compact('repo'));
     }
 
     public function edit($id)
-
     {
         $shed = Shed::all();
         $repo = Reproduction::find($id);
@@ -91,7 +83,6 @@ class ReproductionController extends Controller
     }
 
     public function update(Request $request, $id)
-
     {
         $request->validate([
 
@@ -118,11 +109,6 @@ class ReproductionController extends Controller
         $repo->selling_price = $request->selling_price;
         $repo->assign_date = $request->assign_date;
         $repo->description = $request->description;
-        $repo->save();
-        $notification = array(
-            'message' => 'Record Updated Successfully',
-            'alert-type' => 'success'
-        );
 
         $assignShedId = $repo->shedassign_id;
         $assign = ShedAssign::find($assignShedId);
@@ -135,27 +121,20 @@ class ReproductionController extends Controller
         $assign->assigned_date = $request->assign_date;
         $assign->description = $request->description;
         $assign->save();
-        return redirect()->route('reproduction.index')->with($notification);
+        return redirect()->route('reproduction.index')->with('message', 'Data updated successfully!');
     }
 
     public function destroy($id)
-
     {
-
         $reproduction = Reproduction::find($id);
         $shedAssignId = $reproduction->shedassign_id;
         ShedAssign::find($shedAssignId)->delete();
         $reproduction->delete();
-        $notify = array(
-            'message' => 'Record Deleted Sucessfully',
-            'alert-type' => 'success'
-        );
-        return redirect()->route('reproduction.index')->with($notify);
+        return redirect()->route('reproduction.index')->with('message', 'Data deleted successfully!');
     }
 
 
     public function fetchBatchTitles(Request $request)
-
     {
         $shedId = $request->input('shed_id');
 
@@ -166,7 +145,6 @@ class ReproductionController extends Controller
 
 
     public function fetchLivestockVariant(Request $request)
-
     {
         $batchId = $request->input('batch_id');
         $assignShedData = ShedAssign::where('id', $batchId)->with(['livestock', 'variant'])->first();
@@ -193,7 +171,6 @@ class ReproductionController extends Controller
 
 
     public function getNextBatchNumber($shedId)
-
     {
         $nextBatchNumber = ShedAssign::where('shed_id', $shedId)->count() + 1;
         $shed = Shed::find($shedId);
@@ -242,7 +219,6 @@ class ReproductionController extends Controller
         return response()->json($data);
     }
     public function finalNextBatchNumber($shedId)
-
     {
         $nextBatchNumber = ShedAssign::where('shed_id', $shedId)->count() + 1;
         $shed = Shed::find($shedId);
