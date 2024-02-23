@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => __('Livestock')])
 
 @section('admin_title')
-    {{ __('Livestock') }}
+    {{ __('Production Category') }}
 @endsection
 <style>
     .btn-danger {
@@ -18,11 +18,12 @@
                     <div class="card-header border-0">
                         <div class="row align-items-center">
                             <div class="col-8">
-                                <h3 class="mb-0">Production Category management</h3>
+                                <h3 class="mb-0">Production Category Lists</h3>
                             </div>
 
                             <div class="col-4 text-right">
-                                <a href="{{ route('production.create') }}" class="btn btn-sm btn-primary">Add new
+                                <a href="{{ route('production.create') }}" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-plus-circle"></i>Add new
                                     Category</a>
 
                             </div>
@@ -48,9 +49,11 @@
                                         <td>{{ $categories->description }}</td>
                                         <td>
                                             <a href="{{ route('production.edit', $categories->id) }}"
-                                                class="btn btn-primary btn-sm">Edit</a>
+                                                class="btn btn-warning btn-sm">
+                                                <i class="fas fa-edit"></i>Edit</a>
                                             <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
-                                                data-bs-target="#confirmDeleteModal_{{ $categories->id }}">Delete</a>
+                                                data-bs-target="#confirmDeleteModal_{{ $categories->id }}">
+                                                <i class="fas fa-trash"></i>Delete</a>
                                         </td>
                                     </tr>
                                     <div class="modal fade" id="confirmDeleteModal_{{ $categories->id }}" tabindex="-1"

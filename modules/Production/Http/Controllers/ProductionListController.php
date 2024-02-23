@@ -3,9 +3,7 @@
 namespace Modules\Production\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 use Modules\Client\Models\Client;
 use Modules\Production\Models\AssignProduct;
 use Modules\Production\Models\Product;
@@ -16,48 +14,46 @@ use Modules\Production\Models\ProductSalePurchase;
 use Modules\Setting\Models\Unit;
 use Modules\Shed\Models\Shed;
 use Modules\Shed\Models\ShedAssign;
-use PhpParser\Node\Expr\Assign;
 
 class ProductionListController extends Controller
 {
 
     public function index()
     {
-        return view ('production::index');
+        return view('production::index');
     }
     public function AllList()
     {
-        // $assign=AssignProduct::with('product','shedassign.shed')->get();
-        $product=Product::all();
-        $assign=AssignProduct::all();
-        foreach($assign as $item)
-        {
-            $item->instock=ProductionStock::where('product_id',$item->product_id)->sum('production_quantity');
-            $item->totalwaste=ProductionWaste::where('product_id',$item->product_id)->sum('wasted_quantity');
-            $item->total=$item->instock-$item->totalwaste;
-            $item->quantity=$item->total;
+        $product = Product::all();
+        $assign = AssignProduct::all();
+        foreach ($assign as $item) {
+            $item->instock = ProductionStock::where('product_id', $item->product_id)->sum('production_quantity');
+            $item->totalwaste = ProductionWaste::where('product_id', $item->product_id)->sum('wasted_quantity');
+            $item->total = $item->instock - $item->totalwaste;
+            $item->quantity = $item->total;
         }
-        return view('production::productionlist.all_productionlist',compact('product','assign'));
+        return view('production::productionlist.all_productionlist', compact('product', 'assign'));
     }
 
     public function create()
     {
-        $category=ProductionCategory::all();
-        $unit=Unit::all();
-        return view('production::productionlist.add_product',compact('category','unit'));
+        $category = ProductionCategory::all();
+        $unit = Unit::all();
+        return view('production::productionlist.add_product', compact('category', 'unit'));
     }
 
 
     public function store(Request $request)
     {
-        $product=new Product;
-        $product->productioncategory_id=$request->productioncategory_id;
-        $product->unit_id=$request->unit_id;
-        $product->name=$request->name;
-        $product->selling_price=$request->selling_price;
-        $product->description=$request->description;
+        $product = new Product;
+        $product->productioncategory_id = $request->productioncategory_id;
+        ;
+        $product->unit_id = $request->unit_id;
+        $product->name = $request->name;
+        $product->selling_price = $request->selling_price;
+        $product->description = $request->description;
         $product->save();
-        return redirect()->route('productionlist.alllist');
+        return redirect()->route('productionlist.alllist')->with('message', 'Data stored successfully!');
     }
 
 
@@ -69,72 +65,169 @@ class ProductionListController extends Controller
 
     public function edit($id)
     {
-        $category=ProductionCategory::all();
-        $unit=Unit::all();
-        $product=Product::find($id);
-        return view('production::productionlist.edit',compact('product','category','unit'));
+        $category = ProductionCategory::all();
+        $unit = Unit::all();
+        $product = Product::find($id);
+        return view('production::productionlist.edit', compact('product', 'category', 'unit'));
     }
 
 
     public function update(Request $request, $id)
     {
-        $product=Product::find($id);
-        $product->productioncategory_id=$request->productioncategory_id;
-        $product->unit_id=$request->unit_id;
-        $product->name=$request->name;
-        $product->selling_price=$request->selling_price;
-        $product->description=$request->description;
+        $product = Product::find($id);
+        $product->productioncategory_id = $request->productioncategory_id;
+        ;
+        $product->unit_id = $request->unit_id;
+        $product->name = $request->name;
+        $product->selling_price = $request->selling_price;
+        $product->description = $request->description;
         $product->save();
-        return redirect()->route('productionlist.alllist');
+        return redirect()->route('productionlist.alllist')->with('message', 'Data updated successfully!');
     }
 
     public function destroy($id)
     {
         Product::find($id)
             ->delete();
-        return redirect()->back();
+        return redirect()->back()->with('message', 'Data deleted successfully!');
     }
     public function AssignProduct($id)
     {
-        $assign=ShedAssign::all();
-        $shed=Shed::all();
-        $product=Product::find($id);
-        return view('production::productionlist.assign_product',compact('product','shed','assign'));
+        $assign = ShedAssign::all();
+        $shed = Shed::all();
+        $product = Product::find($id);
+        return view('production::productionlist.assign_product', compact('product', 'shed', 'assign'));
     }
     public function ProductDetail($id)
     {
-       $product=Product::find($id);
-       return view('production::productionlist.details',compact('product'));
+        $product = Product::find($id);
+        return view('production::productionlist.details', compact('product'));
     }
 
     public function fetchBatchTitles(Request $request)
-{
-    $shedId = $request->input('shed_id');
+    {
+        $shedId = $request->input('shed_id');
 
-    $batches = ShedAssign::where('shed_id', $shedId)->pluck('batch_title', 'id');
+        $batches = ShedAssign::where('shed_id', $shedId)->pluck('batch_title', 'id');
 
-    return response()->json(['batches' => $batches]);
-}
-public function AddAssignProduct(Request $request)
-{
-    $assign=new AssignProduct;
-    $assign->Product_id=$request->product_id;
-    $assign->shedassign_id=$request->shedassign_id;
-    $assign->description=$request->description;
-    $assign->save();
-    return redirect()->route('productionlist.alllist');
-}
-public function ProductSale()
-{
+        return response()->json(['batches' => $batches]);
+    }
+    public function AddAssignProduct(Request $request)
+    {
+        $assign = new AssignProduct;
+        $assign->Product_id = $request->product_id;
+        $assign->shedassign_id = $request->shedassign_id;
+        $assign->description = $request->description;
+        $assign->save();
+        return redirect()->route('productionlist.alllist')->with('message', 'Data stored successfully!');
+    }
+    public function ProductSale()
+    {
 
-    $client=Client::all();
-    $product=Product::all();
-    return view('production::productionlist.create_product_sale',compact('product','client'));
-}
-public function PurchaseProductSale(Request $request)
+        $client = Client::all();
+        $product = Product::all();
+        return view('production::productionlist.create_product_sale', compact('product', 'client'));
+    }
+    public function PurchaseProductSale(Request $request)
+    { {
+            try {
+                $validatedData = $request->validate([
+                    'product_id' => 'required|numeric',
+                    'unit_price' => 'required|numeric',
+                    'quantity' => 'required|numeric',
+                    'discount' => 'required|numeric',
+                    'total' => 'required|numeric',
+                ]);
 
-{
+                $ProductSalePurchase = ProductSalePurchase::create($validatedData);
+                $ProductSalePurchase->load('product');
+                return response()->json(['success' => true, 'message' => 'Product purchase saved successfully', 'data' => $ProductSalePurchase], 200);
+            } catch (\Exception $e) {
+                return response()->json(['success' => false, 'message' => 'Error saving Product Sale purchase', 'error' => $e->getMessage()], 500);
+            }
+        }
 
+    }
+
+    public function FinalProductSale(Request $request)
+    {
+        try {
+            $lastRecord = ProductSalePurchase::latest()->first();
+            $updateRecord = ProductSalePurchase::find($lastRecord->id);
+            $updateRecord->client_id = $request->client_id;
+            $updateRecord->purchase_date = $request->purchase_date;
+            $updateRecord->note = $request->note;
+
+            $updateRecord->update();
+
+            return response()->json(['success' => true, 'message' => 'Record Saved Successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Error saving record: ' . $e->getMessage()]);
+        }
+    }
+    public function DeleteProductSale($id)
+    {
+        try {
+            $product = ProductSalePurchase::findOrFail($id);
+
+            $product->delete();
+
+            return response()->json(['success' => true, 'message' => 'productsale purchase record deleted successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Failed to delete productsale purchase record']);
+        }
+    }
+
+    //Assign Product List Functions
+    public function AssignProductList()
+    {
+
+        $purchase = ProductSalePurchase::with('client')->get();
+        return view('production::assignproductlist.show', compact('purchase'));
+    }
+    public function ViewProductList($id)
+    {
+        $purchase = ProductSalePurchase::find($id);
+        return view('production::assignproductlist.viewdetail', compact('purchase'));
+    }
+    public function DeleteProductList($id)
+    {
+        $purchase = ProductSalePurchase::find($id);
+        $purchase->delete();
+        return back()->with('message', 'Data Deleted Successfully!');
+    }
+    public function Invoice($id)
+    {
+        $purchase = ProductSalePurchase::find($id);
+        return view('production::assignproductlist.invoice', compact('purchase'));
+    }
+    public function EditProductList($id)
+    {
+        $product = Product::latest()->get();
+        $client = Client::latest()->get();
+        $purchase = ProductSalePurchase::find($id);
+        return view('production::assignproductlist.edit', compact('purchase', 'client', 'product'));
+    }
+    public function getDetails($id)
+    {
+        try {
+            $purchase = ProductSalePurchase::with('product')->findOrFail($id);
+            $data = [
+                'id' => $purchase->id,
+                'name' => $purchase->product->name ?? '',
+                'unit_price' => $purchase->unit_price ?? '',
+                'quantity' => $purchase->quantity ?? '',
+                'discount' => $purchase->discount ?? '',
+                'total' => $purchase->total ?? '',
+            ];
+
+            return response()->json(['success' => true, 'data' => $data]);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()]);
+        }
+    }
+
+    public function UpdateDetails(Request $request, $id)
     {
         try {
             $validatedData = $request->validate([
@@ -145,265 +238,139 @@ public function PurchaseProductSale(Request $request)
                 'total' => 'required|numeric',
             ]);
 
-            $ProductSalePurchase = ProductSalePurchase::create($validatedData);
-            $ProductSalePurchase->load('product');
-            return response()->json(['success' => true, 'message' => 'Product purchase saved successfully', 'data' => $ProductSalePurchase], 200);
+            $Purchase = ProductSalePurchase::updateOrCreate(
+                ['id' => $id],
+                $validatedData
+            );
+
+            $Purchase->load('product');
+
+            return response()->json(['success' => true, 'message' => 'Livestock purchase saved successfully', 'data' => $Purchase], 200);
         } catch (\Exception $e) {
-            return response()->json(['success' => false, 'message' => 'Error saving Product Sale purchase', 'error' => $e->getMessage()], 500);
+            return response()->json(['success' => false, 'message' => 'Error saving livestock purchase', 'error' => $e->getMessage()], 500);
+        }
+
+    }
+    public function finalUpdate(Request $request, $id)
+    {
+        try {
+            $purchaseRecord = ProductSalePurchase::find($id);
+
+            if (!$purchaseRecord) {
+                return response()->json(['success' => false, 'message' => 'No records found to update']);
+            }
+            $purchaseRecord->update([
+                'client_id' => $request->client_id,
+                'purchase_date' => $request->purchase_date,
+                'note' => $request->note,
+            ]);
+
+            return response()->json(['success' => true, 'message' => 'Record Updated Successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Error updating record: ' . $e->getMessage()]);
         }
     }
-
-}
-
-public function FinalProductSale(Request $request)
-{
-    try {
-        $lastRecord = ProductSalePurchase::latest()->first();
-        $updateRecord = ProductSalePurchase::find($lastRecord->id);
-        $updateRecord->client_id = $request->client_id;
-        $updateRecord->purchase_date = $request->purchase_date;
-        $updateRecord->note = $request->note;
-
-        $updateRecord->update();
-
-        return response()->json(['success' => true, 'message' => 'Record Saved Successfully']);
-    } catch (\Exception $e) {
-        return response()->json(['success' => false, 'message' => 'Error saving record: ' . $e->getMessage()]);
+    public function CreateStock()
+    {
+        return view('production::assignproductlist.create_stock');
     }
-}
-public function DeleteProductSale($id)
 
-{
-    try {
-        $product = ProductSalePurchase::findOrFail($id);
-
-        $product->delete();
-
-        return response()->json(['success' => true, 'message' => 'productsale purchase record deleted successfully']);
-    } catch (\Exception $e) {
-        return response()->json(['success' => false, 'message' => 'Failed to delete productsale purchase record']);
-    }
-}
-
-//Assign Product List Functions
-public function AssignProductList()
-{
-
-    $purchase=ProductSalePurchase::with('client')->get();
-    return view('production::assignproductlist.show',compact('purchase'));
-}
-public function ViewProductList($id)
-{
-    $purchase=ProductSalePurchase::find($id);
-    return view('production::assignproductlist.viewdetail',compact('purchase'));
-}
-public function DeleteProductList($id)
-{
-
-    $purchase=ProductSalePurchase::find($id);
-    $purchase->delete();
-    return back()->with('message', 'Data Deleted Successfully!');
-}
-public function Invoice($id)
-{
-    $purchase=ProductSalePurchase::find($id);
-    return view('production::assignproductlist.invoice',compact('purchase'));
-}
-public function EditProductList($id)
-{
-    $product=Product::all();
-    $client=Client::all();
-    $purchase=ProductSalePurchase::find($id);
-    return view('production::assignproductlist.edit',compact('purchase','client','product'));
-}
-public function getDetails($id)
-{
-    try {
-        $purchase = ProductSalePurchase::with('product')->findOrFail($id);
-        $data = [
-            'id' => $purchase->id,
-            'name' => $purchase->product->name ?? '',
-            'unit_price' => $purchase->unit_price ?? '',
-            'quantity' => $purchase->quantity ?? '',
-            'discount' => $purchase->discount ?? '',
-            'total' => $purchase->total ?? '',
-        ];
-
-        return response()->json(['success' => true, 'data' => $data]);
-    } catch (\Exception $e) {
-        return response()->json(['success' => false, 'message' => $e->getMessage()]);
-    }
-}
-
-public function UpdateDetails(Request $request,$id)
-{
-    try {
-        $validatedData = $request->validate([
-            'product_id' => 'required|numeric',
-            'unit_price' => 'required|numeric',
-            'quantity' => 'required|numeric',
-            'discount' => 'required|numeric',
-            'total' => 'required|numeric',
+    public function AddStock(Request $request)
+    {
+        $request->validate([
+            'production_quantity' => 'required|numeric',
+            'date' => 'required|date',
+            'description' => 'required|string'
         ]);
-
-        $Purchase = ProductSalePurchase::updateOrCreate(
-            ['id' => $id],
-            $validatedData
+        $stock = new ProductionStock;
+        $stock->assignproduct_id = $request->assignproduct_id;
+        $stock->product_id = $request->product_id;
+        $stock->production_quantity = $request->production_quantity;
+        $stock->date = $request->date;
+        $stock->description = $request->description;
+        $stock->save();
+        $notification = array(
+            'message' => 'Stock Record Added Successfuly ',
+            'alert-type' => 'success'
         );
-
-        $Purchase->load('product');
-
-        return response()->json(['success' => true, 'message' => 'Livestock purchase saved successfully', 'data' => $Purchase], 200);
-    } catch (\Exception $e) {
-        return response()->json(['success' => false, 'message' => 'Error saving livestock purchase', 'error' => $e->getMessage()], 500);
+        return back()->with($notification);
     }
 
-}
-public function finalUpdate(Request $request,$id)
-{
-    try {
-        $purchaseRecord = ProductSalePurchase::find($id);
+    public function StockDetail($id)
+    {
 
-        if (!$purchaseRecord) {
-            return response()->json(['success' => false, 'message' => 'No records found to update']);
-        }
-        $purchaseRecord->update([
-            'client_id' => $request->client_id,
-            'purchase_date' => $request->purchase_date,
-            'note' => $request->note,
+        $assign = AssignProduct::find($id);
+        $stock = ProductionStock::where('product_id', $assign->product_id)->get();
+        return view('production::assignproductlist.stock_detail', compact('assign', 'stock'));
+    }
+
+    public function EditStockDetail($stock_id, $assign_id)
+    {
+        $stock = ProductionStock::find($stock_id);
+        return view('production::assignproductlist.edit_stock_detail', compact('stock', 'assign_id'));
+    }
+    public function DeleteStockDetail($id)
+    {
+        $stock = ProductionStock::find($id);
+        $stock->delete()->with('message', 'Data deleted successfully!');
+    }
+    public function UpdateStock(Request $request, $stock_id, $assign_id)
+    {
+
+        $stock = ProductionStock::find($stock_id);
+        $stock->production_quantity = $request->production_quantity;
+        $stock->date = $request->date;
+        $stock->description = $request->description;
+        $stock->save();
+        return redirect()->route('productionlist.stockdetail', ['id' => $assign_id])->with('message', 'Data updated successfully!');
+
+    }
+
+    public function AddWaste(Request $request)
+    {
+        $request->validate([
+            'wasted_quantity' => 'required|integer',
+            'wasted_date' => 'required',
+            'note' => 'required|string'
         ]);
-
-        return response()->json(['success' => true, 'message' => 'Record Updated Successfully']);
-    } catch (\Exception $e) {
-        return response()->json(['success' => false, 'message' => 'Error updating record: ' . $e->getMessage()]);
+        $waste = new ProductionWaste;
+        $waste->assignproduct_id = $request->assignproduct_id;
+        $waste->product_id = $request->product_id;
+        $waste->wasted_quantity = $request->wasted_quantity;
+        $waste->wasted_date = $request->wasted_date;
+        $waste->note = $request->note;
+        $waste->save();
+        return back()->with('message', 'Data stored successfully!');
     }
-}
-Public function CreateStock()
-{
-    return view('production::assignproductlist.create_stock');
-}
+    public function WasteDetail($id)
+    {
+        $assign = AssignProduct::find($id);
+        $waste = ProductionWaste::where('product_id', $assign->product_id)->get();
+        return view('production::assignproductlist.waste_detail', compact('assign', 'waste'));
+    }
+    public function EditDetail($waste_id, $assign_id)
+    {
+        $waste = productionWaste::find($waste_id);
+        $instock = ProductionStock::where('product_id', $waste->product_id)->sum('production_quantity');
+        $totalwaste = ProductionWaste::where('product_id', $waste->product_id)->sum('wasted_quantity');
+        $total = $instock - $totalwaste;
+        $waste->quantity = $total;
+        return view('production::assignproductlist.edit_waste_detail', compact('waste', 'assign_id'));
+    }
+    public function UpdateDetail(Request $request, $waste_id, $assign_id)
+    {
+        $waste = productionWaste::find($waste_id);
+        $waste->wasted_quantity = $request->wasted_quantity;
+        $waste->wasted_date = $request->wasted_date;
+        $waste->note = $request->note;
+        $waste->save();
+        return redirect()->route('productionlist.wastedetail', ['id' => $assign_id])->with('message', 'Data stored successfully!');
+    }
 
-public function AddStock(Request $request)
-{
-    // dd($request->all());
-    $request->validate([
-        'production_quantity'=>'required|numeric',
-        'date'=>'required|date',
-        'description'=>'required|string'
-    ]);
-   $stock=new ProductionStock;
-   $stock->assignproduct_id=$request->assignproduct_id;
-   $stock->product_id=$request->product_id;
-   $stock->production_quantity=$request->production_quantity;
-   $stock->date=$request->date;
-   $stock->description=$request->description;
-   $stock->save();
-   $notification=array(
-             'message'=>'Stock Record Added Successfuly ',
-             'alert-type'=>'success'
-   );
-   return back()->with($notification);
-}
-
-public function StockDetail($id)
-{
-
-  $assign=AssignProduct::find($id);
-  $stock=ProductionStock::where('product_id',$assign->product_id)->get();
- return view('production::assignproductlist.stock_detail',compact('assign','stock'));
-}
-
-public function EditStockDetail($stock_id, $assign_id)
-{
-    $stock=ProductionStock::find($stock_id);
-    return view('production::assignproductlist.edit_stock_detail',compact('stock','assign_id'));
-}
-public function DeleteStockDetail($id)
-{
-    $stock=ProductionStock::find($id);
-    $stock->delete();
-    $notification=array(
-                'message'=>'Stock detail deleted successfuly..!',
-                'alert-type'=>'danger'
-    );
-    return back()->with($notification);
-}
-public function UpdateStock(Request $request,$stock_id, $assign_id)
-{
-
-   $stock=ProductionStock::find($stock_id);
-   $stock->production_quantity=$request->production_quantity;
-   $stock->date=$request->date;
-   $stock->description=$request->description;
-   $stock->save();
-   $notify=array(
-             'message'=>'Stock Record updated Successfuly ',
-             'alert-type'=>'success'
-   );
-   return redirect()->route('productionlist.stockdetail',['id'=>$assign_id])->with($notify);
-
-}
-
-public function AddWaste(Request $request)
-{
-    $request->validate([
-                'wasted_quantity'=>'required|integer',
-                'wasted_date'=>'required',
-                'note'=>'required|string'
-    ]);
-    $waste= new ProductionWaste;
-    $waste->assignproduct_id=$request->assignproduct_id;
-    $waste->product_id=$request->product_id;
-    $waste->wasted_quantity=$request->wasted_quantity;
-    $waste->wasted_date=$request->wasted_date;
-    $waste->note=$request->note;
-    $waste->save();
-    $notify=array
-    (
-            'message'=>'Wasted Quantity Added Successfully..!',
-            'alert-type'=>'success'
-    );
-    return back()->with($notify);
-}
-public function WasteDetail($id)
-{
-    $assign=AssignProduct::find($id);
-    $waste=ProductionWaste::where('product_id',$assign->product_id)->get();
-    return view('production::assignproductlist.waste_detail',compact('assign','waste'));
-}
- public function EditDetail($waste_id, $assign_id)
- {
-        $waste=productionWaste::find($waste_id);
-        $instock=ProductionStock::where('product_id',$waste->product_id)->sum('production_quantity');
-        $totalwaste=ProductionWaste::where('product_id',$waste->product_id)->sum('wasted_quantity');
-        $total=$instock-$totalwaste;
-        $waste->quantity=$total;
-    return view('production::assignproductlist.edit_waste_detail',compact('waste','assign_id'));
- }
- public function UpdateDetail(Request $request,$waste_id, $assign_id)
- {
-    $waste=productionWaste::find($waste_id);
-    $waste->wasted_quantity=$request->wasted_quantity;
-    $waste->wasted_date=$request->wasted_date;
-    $waste->note=$request->note;
-    $waste->save();
-    $notify=array
-    (
-            'message'=>'Wasted Quantity Updated Successfully..!',
-            'alert-type'=>'success'
-    );
-    return redirect()->route('productionlist.wastedetail',['id'=>$assign_id])->with($notify);
- }
-
- public function DeleteWasteDetail($id)
- {
-    $waste=ProductionWaste::find($id);
-    $waste->delete();
-    $notify=array
-    (
-            'message'=>'Wasted Quantity Deleted Successfully..!',
-            'alert-type'=>'success'
-    );
-    return back()->with($notify);
- }
+    public function DeleteWasteDetail($id)
+    {
+        $waste = ProductionWaste::find($id);
+        $waste->delete();
+        return back()->with('message', 'Data deleted successfully!');
+    }
 }

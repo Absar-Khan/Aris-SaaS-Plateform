@@ -25,7 +25,7 @@ Route::group([
            Route::get('/','StaffController@index')->name('index');
            Route::get('/create/staff','StaffController@create')->name('create');
            Route::post('/add/staff','StaffController@store')->name('store');
-           Route::get('/delete/staff/{id}','StaffController@destroy')->name('destroy');
+           Route::delete('/delete/staff/{id}','StaffController@destroy')->name('destroy');
            Route::get('/edit/staff/{id}','StaffController@edit')->name('edit');
            Route::post('/update/staff/{id}','StaffController@update')->name('update');
            Route::get('/show/payment/{id}','StaffController@show')->name('show');
@@ -38,7 +38,7 @@ Route::group([
         //staff payment
         Route::get('/create/payment','StaffPaymentController@create')->name('create');
         Route::post('/add/payment','StaffPaymentController@store')->name('store');
-        Route::get('/delete/payment/{id}','StaffPaymentController@destroy')->name('destroy');
+        Route::delete('/delete/payment/{id}','StaffPaymentController@destroy')->name('destroy');
         Route::get('/edit/payment/{id}','StaffPaymentController@edit')->name('edit');
         Route::post('/update/payment/{id}','StaffPaymentController@update')->name('update');
 

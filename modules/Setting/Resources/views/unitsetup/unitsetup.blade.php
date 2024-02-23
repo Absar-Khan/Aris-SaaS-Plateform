@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => __('Settings | Livestock')])
 
 @section('admin_title')
-    {{ __('List Product Unit') }}
+    {{ __('Product Unit') }}
 @endsection
 
 <style>
@@ -27,12 +27,12 @@
                     <div class="card-header border-0">
                         <div class="row align-items-center">
                             <div class="col-6">
-                                <h3 class="mb-0">List Product Unit</h3>
+                                <h3 class="mb-0">Product Unit Lists</h3>
                             </div>
                             <div class="col-6 text-right">
                                 <a href="#" class="btn btn-sm btn-primary" data-toggle="modal"
-                                    data-target="#AddUnitModal"><i class="fa fa-plus"></i>
-                                    Add new Unit
+                                    data-target="#AddUnitModal"><i class="fas fa-plus-circle"></i>
+                                    Add New Unit
                                 </a>
                             </div>
                         </div>
@@ -43,13 +43,12 @@
 
                     <div id="example" class="table-responsive table table-striped">
                         <table class="table align-items-center table-flush">
-                            <thead class="thead-light">
+                            <thead class="thead-light table-header">
                                 <tr>
                                     <th>Sl.No.</th>
                                     <th>Unit Name</th>
                                     <th>Note</th>
                                     <th>Options</th>
-
                                 </tr>
                             </thead>
 
@@ -60,10 +59,12 @@
                                         <td>{{ $unit->name }}</td>
                                         <td>{{ $unit->description }}</td>
                                         <td>
-                                            <a href="" class="btn btn-secondary btn-sm" data-toggle="modal"
-                                                data-target="#EditUnitModal_{{ $unit->id }}">Edit</a>
+                                            <a href="" class="btn btn-warning btn-sm" data-toggle="modal"
+                                                data-target="#EditUnitModal_{{ $unit->id }}">
+                                                <i class="fas fa-edit"></i>Edit</a>
                                             <a href="" class="btn btn-danger btn-sm" data-toggle="modal"
-                                                data-target="#DeleteUnitModal_{{ $unit->id }}">Delete</a>
+                                                data-target="#DeleteUnitModal_{{ $unit->id }}">
+                                                <i class="fas fa-trash"></i>Delete</a>
                                         </td>
                                     </tr>
                                     <div class="modal fade" id="EditUnitModal_{{ $unit->id }}" tabindex="-1"

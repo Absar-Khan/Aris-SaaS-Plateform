@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => __('Livestock')])
 
 @section('admin_title')
-{{ __('Livestock') }}
+{{ __('Update Supplier') }}
 @endsection
 
 @section('content')
@@ -14,68 +14,53 @@
                         <div class="card-header border-0">
                             <div class="row align-items-center">
                                 <div class="col-8">
-                                    <h3 class="mb-0">New Supplier</h3>
+                                    <h3 class="mb-0">Update Supplier</h3>
                                 </div>
-
                                 <div class="col-4 text-right">
-                                    <a href="{{ route('supplier.index')}}" class="btn btn-sm btn-primary">Back</a>
+                                    <a href="{{ route('supplier.index') }}" class="btn btn-sm btn-info">Back</a>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="col-12">
-                        </div>
-
                         <div class="card-body">
-                            <form action="{{route('supplier.update',$sup->id)}}" method="POST" enctype="multipart/form-data">
-                                <input type="hidden" name="_token" value="dBPsKwEeOdSZQr77Gn3nbmG7DpGOEK2amN2TJC1h">
+                            <form action="{{ route('supplier.update', $sup->id) }}" method="POST" enctype="multipart/form-data">
+                                @csrf
                                 <div class="row">
-                                    <div id="form-group-date" class="form-group col-md-4">
-                                        <label class="form-control-label" for="name">Name</label>
-                                        <input step=".01" type="text" name="name" id="date"
-                                            class="form-control form-control   " placeholder="Name" value="{{old('name',$sup->name)}}"
-                                            required="">
+                                    <div class="form-group col-md-4">
+                                        <label for="name">Name</label>
+                                        <input type="text" name="name" id="name" class="form-control" placeholder="Name" value="{{ old('name', $sup->name) }}" required>
                                     </div>
-                                    <div id="form-group-amount" class="form-group col-md-4">
-                                        <label class="form-control-label" for="email">Email</label>
-                                        <input step=".01" type="text" name="email" id="email"
-                                            class="form-control form-control   " placeholder="email" value="{{old('email',$sup->email)}}"
-                                            required="">
+                                    <div class="form-group col-md-4">
+                                        <label for="email">Email</label>
+                                        <input type="text" name="email" id="email" class="form-control" placeholder="Email" value="{{ old('email', $sup->email) }}" required>
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="phone">Phone</label>
-                                        <input step=".01" type="number" name="phone" id="reference"
-                                            class="form-control form-control   " placeholder="Reference" value="{{old('phone',$sup->phone)}}"
-                                            required="">
+                                    <div class="form-group col-md-4">
+                                        <label for="phone">Phone</label>
+                                        <input type="number" name="phone" id="phone" class="form-control" placeholder="Phone" value="{{ old('phone', $sup->phone) }}" required>
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="address">Address</label>
-                                        <input step=".01" type="text" name="address" id="reference"
-                                            class="form-control form-control   " placeholder="address" value="{{old('address',$sup->address)}}"
-                                            required="">
+                                    <div class="form-group col-md-4">
+                                        <label for="address">Address</label>
+                                        <input type="text" name="address" id="address" class="form-control" placeholder="Address" value="{{ old('address', $sup->address) }}" required>
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-8">
-                                        <label class="form-control-label" for="description">Description</label>
-                                        <input step=".01" type="text" name="description" id="reference"
-                                            class="form-control form-control   " placeholder="description" value="{{old('description',$sup->description)}}"
-                                            required="">
+                                    <div class="form-group col-md-4">
+                                        <label for="description">Description</label>
+                                        <input type="text" name="description" id="description" class="form-control" placeholder="Description" value="{{ old('description', $sup->description) }}" required>
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="image">Old Image</label>
-                                        <div class="mb-2">
-                                         <img width="50px;" height="50px;" src="/photos/{{$sup->image}}" class="img-thumbnail" alt="Old Image">
+                                    <div class="form-group col-md-4">
+                                        <label for="image">Image</label>
+                                        <div class="custom-file">
+                                            <input type="file" name="image" id="image" class="custom-file-input" required>
+                                            <label class="custom-file-label" for="image">Choose file</label>
                                         </div>
                                     </div>
-                                    
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="image">Image</label>
-                                        <input step=".01" type="file" name="image" id="reference"
-                                            class="form-control form-control   " placeholder="image" value="{{old('image',$sup->image)}}"
-                                            required="">
+                                    <div class="form-group col-md-4">
+                                        <label for="oldImage">Old Image</label>
+                                        <img height="150px" width="200px" class="d-block mt-2" src="/Photos/{{ $sup->image }}">
                                     </div>
-                                    
                                 </div>
-                                <button type="submit" class="btn btn-primary">Update</button>
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary">Update</button>
+                                </div>
                             </form>
                         </div>
                     </div>
@@ -87,4 +72,4 @@
                 </div>
             </footer>
         </div>
-        @endsection
+@endsection

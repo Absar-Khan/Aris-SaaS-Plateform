@@ -1,132 +1,172 @@
 @extends('layouts.app', ['title' => __('Livestock')])
 
 @section('admin_title')
-    {{ __('Livestock') }}
+    {{ __('Staff Payment Lists') }}
 @endsection
 
 @section('content')
     <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8 mt--4">
     </div>
 
-    <div class="container-fluid mt-5">
+    <div class="container-fluid mt--7">
 
         <div class="row">
-            <div class="col">
-                <div class="card shadow">
-                    <div class="card-header border-0">
-                        <div class="col-md-12">
-                            <!-- Staff Basic Information -->
-
-                            {{-- <div class="row">
-                            <div class="col-md-6 align-self-start "> --}}
-                            <div class="col-8">
-                                <h3 class="mb-2" style="margin-left: -40px;">Staff Payment</h3>
-                            </div>
-                            @if (isset($staff) && !empty($staff))
-                                <p class="text-center fw-bold" style="font-weight: 800;margin-left:-900px;">Basic
-                                    Information</p>
-                                <div class="row">
-                                    <div class="col-2">
-                                        <img class="img-square" style="height: 120px; width: 120px; border-radius: 5px;"
-                                            src="/StaffPhotos/{{ $staff->image }}">
-                                    </div>
-
-                                    <div class="col-3">
-                                        <p><strong>Staff Name:</strong>{{ $staff->name }}</p>
-                                        <p><strong>E-mail:</strong>{{ $staff->email }}</p>
-                                        <p><strong>Phone:</strong>{{ $staff->phone }}</p>
-                                        <p><strong>Address:</strong>{{ $staff->address }}</p>
-                                    </div>
-                                    <div class="col-3 offset-md-1">
-                                        <ul class="social__icon">
-                                            <li class="icon">
-                                                <span><i class="fas fa-money-bill"></i></span>
-                                            </li>
-                                        </ul>
-                                        <div>
-                                            <p>Total Payment Amount</p>
-                                            <!-- You can dynamically replace the amount below with your actual payment amount -->
-                                            <h3>UGX565,896.00</h3>
-                                        </div>
-                                    </div>
-                                    <div class="col-2 offset-md-1">
-                                        <ul class="social__icon">
-                                            <li class="icon">
-                                                <span><i class="fas fa-money-bill"></i></span>
-                                            </li>
-                                        </ul>
-                                        <div>
-                                            <p>Payment Count</p>
-                                            <!-- You can dynamically replace the amount below with your actual payment amount -->
-                                            <h3>UGX565,896.00</h3>
-                                        </div>
-                                    </div>
-                                </div>
-                        </div>
-
-
+            <div class="col-6">
+                <div class="card">
+                    <div class="card-header bg-info text-white text-center">
+                        <h5 class="mb-0">Basic Information</h5>
                     </div>
-                    @endif
-                    <div class="col-md-6 align-self-start">
-
-                        <div>
-
-
-
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Staff Name:</th>
+                                        <td>{{ $staff->name }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">E-mail:</th>
+                                        <td>{{ $staff->email }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Phone:</th>
+                                        <td>{{ $staff->phone }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Address:</th>
+                                        <td>{{ $staff->address }} (Pcs)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
 
-
-        </div>
-    </div>
-    </div>
-    </div>
-
-    </div>
-    <div class="table-responsive">
-
-        <table class="table align-items-center table-flush">
-            <div class="col-12 d-flex justify-content-end">
-                <a href="{{ route('staff.staffpayment.create') }}" class="btn btn-primary btn-sm">Add Payment</a>
+            <div class="col-6">
+                <div class="card" style="height: 315px;">
+                    <div class="card-header bg-success text-white text-center">
+                        <h5 class="mb-0">Payment Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Total Payment Amount:</th>
+                                        <td>UGX565,896.00</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Payment Count:</th>
+                                        <td>UGX565,896.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
             </div>
-
-
-    </div>
-    <thead class="thead-light">
-        <tr>
-            <th>Name</th>
-            <th>Payment Date</th>
-            <th>Receive Amount</th>
-            <th>Paid By</th>
-            <th>Cheque No</th>
-            <th>Reference</th>
-            <th>Description</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach ($payment as $pay)
-            <tr>
-                <td>{{ $pay->staff->name }}</td>
-                <td>{{ $pay->date }}</td>
-                <td>{{ $pay->recieve_amount }}</td>
-                <td>{{ $pay->Paid_by }}</td>
-                <td>{{ $pay->checque_no }}</td>
-                <td>{{ $pay->reference }}</td>
-                <td>{{ $pay->description }}</td>
-                <td>
-                    <a href="{{ route('staff.staffpayment.edit', $pay->id) }}" class="btn btn-primary btn-sm">Edit</a>
-                    <a href="{{ route('staff.staffpayment.destroy', $pay->id) }}" class="btn btn-danger btn-sm">Delete</a>
-                </td>
-            </tr>
-        @endforeach
-    </tbody>
-    </table>
-    <footer class="footer">
-        <div class="row align-items-center justify-content-xl-between">
         </div>
-    </footer>
+
+
+        <div class="row mt-5">
+            <div class="col">
+                <div class="card shadow">
+                    <div class="card-header border-0">
+                        <div class="row align-items-center">
+                            <div class="col-8">
+                                <h3 class="mb-0">Staff Payment Lists</h3>
+                            </div>
+
+                            <div class="col-4 text-right">
+                                <a href="{{ route('staff.staffpayment.create') }}" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-plus-circle"></i>
+                                    Add Payment
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                    </div>
+
+                    <div id="example" class="table-responsive table table-striped">
+                        <table class="table align-items-center table-flush">
+                            <thead class="thead-light table-header">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Payment Date</th>
+                                    <th>Receive Amount</th>
+                                    <th>Paid By</th>
+                                    <th>Cheque No</th>
+                                    <th>Reference</th>
+                                    <th>Description</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (isset($payment))
+                                    @foreach ($payment as $pay)
+                                        <tr>
+                                            <td>{{ $pay->staff->name }}</td>
+                                            <td>{{ $pay->date }}</td>
+                                            <td>{{ $pay->recieve_amount }}</td>
+                                            <td>{{ $pay->Paid_by }}</td>
+                                            <td>{{ $pay->checque_no }}</td>
+                                            <td>{{ $pay->reference }}</td>
+                                            <td>{{ $pay->description }}</td>
+                                            <td>
+                                                <a href="{{ route('staff.staffpayment.edit', $pay->id) }}"
+                                                    class="btn btn-warning btn-sm">
+                                                    <i class="fas fa-edit"></i>Edit</a>
+                                                <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
+                                                    data-bs-target="#confirmDeleteModal_{{ $pay->id }}">
+                                                    <i class="fas fa-trash"></i>Delete</a>
+                                            </td>
+
+                                            <div class="modal fade" id="confirmDeleteModal_{{ $pay->id }}"
+                                                tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <form action="{{ route('staff.staffpayment.destroy', $pay->id) }}"
+                                                        method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="confirmDeleteModalLabel">
+                                                                    Confirm Delete
+                                                                </h5>
+                                                                <button type="button" class="close"
+                                                                    data-bs-dismiss="modal" aria-label="Close">
+                                                                    <span aria-hidden="true">&times;</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                Are you sure you want to delete this
+                                                                data?
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <button type="button" class="btn btn-secondary"
+                                                                    data-bs-dismiss="modal">Cancel</button>
+                                                                <button type="submit"
+                                                                    class="btn btn-danger">Delete</button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </tr>
+                                    @endforeach
+                                @endif
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="footer">
+            <div class="row align-items-center justify-content-xl-between">
+            </div>
+        </footer>
     </div>
 @endsection

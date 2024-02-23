@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Route;
                 Route::get('/','SupplierController@index')->name('index');
                 Route::get('/create/supplier','SupplierController@create')->name('create');
                 Route::post('/add/supplier','SupplierController@store')->name('store');
-                Route::get('/delete/supplier/{id}','SupplierController@destroy')->name('destroy');
+                Route::delete('/delete/supplier/{id}','SupplierController@destroy')->name('destroy');
                 Route::get('/edit/supplier/{id}','SupplierController@edit')->name('edit');
                 Route::post('/update/supplier/{id}','SupplierController@update')->name('update');
                 Route::get('/create/payment/{id}','SupplierController@CreatePayment')->name('payment');

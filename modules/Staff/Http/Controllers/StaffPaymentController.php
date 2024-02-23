@@ -37,8 +37,7 @@ class StaffPaymentController extends Controller
         $payment->description=$request->description;
         $payment->sale_type=$request->sale_type;
         $payment->save();
-        return redirect()->route('staff.show', $request->staff_id);
-
+        return redirect()->route('staff.show', $request->staff_id)->with('message', 'Data stored successfully!');
     }
 
     public function show($id)
@@ -66,7 +65,7 @@ class StaffPaymentController extends Controller
         $pay->description=$request->description;
         $pay->sale_type=$request->sale_type;
         $pay->save();
-        return redirect()->route('staff.show', $request->staff_id);
+        return redirect()->route('staff.show', $request->staff_id)->with('message', 'Data updated successfully!');
     }
 
 
@@ -74,6 +73,6 @@ class StaffPaymentController extends Controller
     {
         $pay=StaffPayment::find($id);
         $pay->delete();
-        return redirect()->back();
+        return redirect()->back()->with('message', 'Data deleted successfully!');
     }
 }
