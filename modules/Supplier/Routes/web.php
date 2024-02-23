@@ -29,15 +29,14 @@ use Illuminate\Support\Facades\Route;
                 Route::post('/update/supplier/{id}','SupplierController@update')->name('update');
                 Route::get('/create/payment/{id}','SupplierController@CreatePayment')->name('payment');
                 Route::post('/add/payment','SupplierController@AddPayment')->name('addpayment');
-
+                Route::get('/edit/payment/{id}','SupplierController@EditPayment')->name('edit.payment');
+                Route::post('/update/payment/{id}','SupplierController@UpdatePayment')->name('update.payment');
+                Route::get('/delete/payment/{id}','SupplierController@DeletePayment')->name('delete.payment');
             });
               //Ledger
               Route::prefix('ledger')->name('supplier.')->group(function(){
                 Route::get('/{id}','SupplierController@ledgerview')->name('ledger.index');
                 Route::get('/view/payment/{id}','SupplierController@viewpayment')->name('view.payment');
-                Route::put('/update/payment/{id}','SupplierController@updatepayment')->name('payment.update');
-                Route::Delete('/delete/payment{id}','SupplierController@paymentdelete')->name('payment.delete');
-
             });
 
            });

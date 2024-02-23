@@ -36,7 +36,6 @@
                         <thead class="thead-light table-header">
                             <tr>
                                 <th>Food Name</th>
-                                <th>Assign shed and Batch</th>
                                 <th>Total Purchase</th>
                                 <th>Distribute</th>
                                 <th>Total Wasted</th>
@@ -48,7 +47,6 @@
                             @foreach ($food as $item)
                                 <tr>
                                     <td>{{ $item->foodlist->name }}</td>
-                                    <td>--</td>
                                     <td>{{ $item->total . '.' . $item->foodlist->unit->name }}</td>
                                     <td>{{$item->totalDistributed}}</td>
                                     <td>{{$item->totalwasted}}</td>

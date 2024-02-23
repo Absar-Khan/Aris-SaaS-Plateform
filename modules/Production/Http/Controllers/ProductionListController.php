@@ -192,7 +192,6 @@ class ProductionListController extends Controller
     }
     public function DeleteProductList($id)
     {
-
         $purchase = ProductSalePurchase::find($id);
         $purchase->delete();
         return back()->with('message', 'Data Deleted Successfully!');

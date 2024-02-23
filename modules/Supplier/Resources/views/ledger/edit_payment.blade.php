@@ -1,0 +1,80 @@
+@extends('layouts.app', ['title' => __('Livestock')])
+
+@section('admin_title')
+{{ __('Livestock') }}
+@endsection
+
+@section('content')
+<div class="header bg-gradient-primary pb-8 pt-5 pt-md-8 mt--4">
+        </div>
+        <div class="container-fluid mt--7">
+            <div class="row">
+                <div class="col">
+                    <div class="card shadow">
+                        <div class="card-header border-0">
+                            <div class="row align-items-center">
+                                <div class="col-8">
+                                    <h3 class="mb-0">Update Payment</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                        </div>
+
+                        <div class="card-body">
+                            <form action="{{route('supplier.update.payment',$payment->id)}}" method="POST"
+                                enctype="multipart/form-data">
+                                @csrf
+                                <div class="row">
+                                    <div id="form-group-amount" class="form-group col-md-12">
+                                        <label class="form-control-label" for="amount">Supplier Name*</label>
+                                        <input step=".01" type="text" name="recieve_amount" id="amount"
+                                            class="form-control form-control" value="{{$payment->supplier->name}}" required=""
+                                           readonly >
+                                    </div>
+                                    <div id="form-group-amount" class="form-group col-md-6">
+                                        <label class="form-control-label" for="amount">Amount*</label>
+                                        <input step=".01" type="number" min="0" name="amount" id="amount"
+                                            class="form-control form-control   " placeholder="receive amount" value="{{$payment->amount}}" required=""
+                                            >
+                                    </div>
+                                    <div id="form-group-reference" class="form-group col-md-6">
+                                        <label class="form-control-label" for="reference">Paid by</label>
+                                        <select name="paid_by" style="width: 470px;">
+                                            <option value="cash">Cash</option>
+                                            <option value="cheque">Cheque</option>
+                                            <option value="other">other</option>
+                                        </select>
+                                    </div>
+                                    <div id="form-group-reference" class="form-group col-md-6">
+                                        <label class="form-control-label" for="reference">Reference No*</label>
+                                        <input step=".01" type="number" min="0" name="ref_no" id="reference"
+                                            class="form-control form-control   " placeholder="reference" value="{{$payment->ref_no}}"
+                                            required="">
+                                    </div>
+                                    <div id="form-group-reference" class="form-group col-md-6">
+                                        <label class="form-control-label" for="reference">Date</label>
+                                        <input step=".01" type="date" name="date" id="reference"
+                                            class="form-control form-control" placeholder="date" value="{{$payment->date}}"
+                                            required="" >
+                                    </div>
+                                    <div id="form-group-reference" class="form-group col-md-12">
+                                        <label class="form-control-label" for="reference">Description</label>
+                                        <textarea step=".01" name="description" id="reference" class="form-control form-control" placeholder="description" required="">{{$payment->description}}</textarea>
+
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" fdprocessedid="06va5">Update Payment</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <div class="row align-items-center justify-content-xl-between">
+                </div>
+            </footer>
+        </div>
+@endsection

@@ -71,7 +71,7 @@ class SupplierController extends Controller
         return view('supplier::ledger.viewpayment', compact('purchase', 'payment'));
     }
 
-    public function updatepayment(Request $request, $id)
+    public function EditPayment($id)
     {
         $data = SupplierPayment::find($id);
         $data->supplier_id = $request->id;
@@ -83,10 +83,33 @@ class SupplierController extends Controller
         $data->save();
         return redirect()->back()->with('success', 'Payment Added Successfully!');
     }
-    public function paymentdelete($id)
+
+    public function UpdatePayment(Request $request,$id)
     {
-        SupplierPayment::destroy($id);
-        return redirect()->back();
+
+        $payment=SupplierPayment::find($id);
+        $payment->amount = $request->amount;
+        $payment->paid_by = $request->paid_by;
+        $payment->ref_no = $request->ref_no;
+        $payment->date = $request->date;
+        $payment->description = $request->description;
+        $payment->save();
+        $notify=array(
+                'message'=>'Record Updated Successfully..!',
+                'alert-type'=>'success'
+        );
+        return redirect()->route('supplier.view.payment',['id' => $payment->id])->with($notify);
+    }
+
+    public function DeletePayment($id)
+    {
+       $payment=SupplierPayment::find($id);
+       $payment->delete();
+       $notify=array(
+        'message'=>'Record Deleted Successfully..!',
+        'alert-type'=>'success'
+        );
+        return back()->with($notify);
     }
 
     public function create()
