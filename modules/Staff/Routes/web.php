@@ -38,7 +38,7 @@ Route::group([
         //staff payment
         Route::get('/create/payment','StaffPaymentController@create')->name('create');
         Route::post('/add/payment','StaffPaymentController@store')->name('store');
-        Route::get('/delete/payment/{id}','StaffPaymentController@destroy')->name('destroy');
+        Route::delete('/delete/payment/{id}','StaffPaymentController@destroy')->name('destroy');
         Route::get('/edit/payment/{id}','StaffPaymentController@edit')->name('edit');
         Route::post('/update/payment/{id}','StaffPaymentController@update')->name('update');
 

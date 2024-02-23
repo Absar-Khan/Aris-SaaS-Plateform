@@ -15,7 +15,6 @@ class LivestockSaleController extends Controller
 {
 
     public function index()
-
     {
         $livestock_sales = Sale::latest()->get();
         return view('sale::index', compact('livestock_sales'));
@@ -23,24 +22,25 @@ class LivestockSaleController extends Controller
 
 
     public function create()
-
     {
         $sheds = Shed::all();
         $assign_sheds = ShedAssign::all();
         $livestocks = LiveStockModel::all();
         $variants = LivestockVariant::all();
         $clients = Client::all();
-        return view('sale::create', compact(
-            'sheds',
-            'assign_sheds',
-            'livestocks',
-            'variants',
-            'clients'
-        ));
+        return view(
+            'sale::create',
+            compact(
+                'sheds',
+                'assign_sheds',
+                'livestocks',
+                'variants',
+                'clients'
+            )
+        );
     }
 
     public function getInstockQuantity(Request $request)
-
     {
         $batchId = $request->input('batch_id');
 
@@ -50,9 +50,7 @@ class LivestockSaleController extends Controller
     }
 
 
-
     public function store(Request $request)
-
     {
         try {
             $validatedData = $request->validate([
@@ -86,7 +84,6 @@ class LivestockSaleController extends Controller
     }
 
     public function deleteSale($id)
-
     {
         try {
             $livestockSale = Sale::findOrFail($id);
@@ -107,15 +104,12 @@ class LivestockSaleController extends Controller
     }
 
     public function finalStore(Request $request)
-
     {
         try {
             $request->validate([
-                'batch_id' => 'required|numeric',
-                'unit_price' => 'required|numeric',
-                'sale_quantity' => 'required|numeric',
-                'discount' => 'required|numeric',
-                'total' => 'required|numeric',
+                'client_id' => 'required|numeric',
+                'sale_date' => 'required|date',
+                'note' => 'required|string',
             ]);
             $lastRecord = Sale::latest()->first();
             $updateRecord = $lastRecord::find($lastRecord->id);
@@ -133,14 +127,12 @@ class LivestockSaleController extends Controller
 
 
     public function show($id)
-
     {
         return view('sale::show');
     }
 
 
     public function edit($id)
-
     {
         $sheds = Shed::all();
         $assign_sheds = ShedAssign::all();
@@ -148,18 +140,20 @@ class LivestockSaleController extends Controller
         $variants = LivestockVariant::all();
         $clients = Client::all();
         $editSale = Sale::findOrFail($id);
-        return view('sale::edit', compact(
-            'sheds',
-            'assign_sheds',
-            'livestocks',
-            'variants',
-            'clients',
-            'editSale'
-        ));
+        return view(
+            'sale::edit',
+            compact(
+                'sheds',
+                'assign_sheds',
+                'livestocks',
+                'variants',
+                'clients',
+                'editSale'
+            )
+        );
     }
 
     public function getDetails($id)
-
     {
         try {
             $livestockSale = Sale::with(['shed_assign'])->findOrFail($id);
@@ -184,7 +178,6 @@ class LivestockSaleController extends Controller
 
 
     public function update(Request $request, $id)
-
     {
         try {
             $validatedData = $request->validate([
@@ -200,8 +193,10 @@ class LivestockSaleController extends Controller
             $shedAssignId = $validatedData['batch_id'];
             $ShedAssign = ShedAssign::findOrFail($shedAssignId);
 
+            $quantity = $validatedData['sale_quantity'];
+
             $livestockSale->unit_price = $validatedData['unit_price'];
-            $livestockSale->quantity = $validatedData['sale_quantity'];
+            $livestockSale->quantity = $quantity;
             $livestockSale->discount = $validatedData['discount'];
             $livestockSale->total = $validatedData['total'];
             $livestockSale->update();
@@ -211,15 +206,14 @@ class LivestockSaleController extends Controller
 
             $livestockSale->load(['shed_assign', 'shed_assign.livestock', 'shed_assign.variant']);
 
-            return response()->json(['success' => true, 'message' => 'Livestock purchase saved successfully', 'data' => $livestockPurchase], 200);
+            return response()->json(['success' => true, 'message' => 'Livestock Sale saved successfully', 'data' => $livestockSale], 200);
         } catch (\Exception $e) {
-            return response()->json(['success' => false, 'message' => 'Error saving livestock purchase', 'error' => $e->getMessage()], 500);
+            return response()->json(['success' => false, 'message' => 'Error saving Sale purchase', 'error' => $e->getMessage()], 500);
         }
     }
 
 
     public function destroy($id)
-
     {
         $livestockSale = Sale::findOrFail($id);
 

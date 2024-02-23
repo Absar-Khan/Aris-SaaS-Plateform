@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => __('Livestock')])
 
 @section('admin_title')
-    {{ __('Livestock') }}
+    {{ __('Production') }}
 @endsection
 
 @section('content')
@@ -14,18 +14,20 @@
                 <div class="card shadow">
                     <div class="card-header border-0">
                         <div class="row align-items-center">
-                            <div class="col-5">
-                                <h3 class="mb-0">Assign product Lists</h3>
+                            <div class="col-6">
+                                <h3 class="mb-0">Assign Products Lists</h3>
                             </div>
-                            <div class="col-4 text-right">
-                                <a class="btn btn-primary btn-sm" href="{{ route('production.index') }}">Product Category
-                                    List</a>
+                            <div class="col-3 text-right ml-auto">
+                                <a class="btn btn-primary btn-sm" href="{{ route('production.index') }}"
+                                    style="margin-left: 25px;">
+                                    <i class="fas fa-list"></i> Product Category List
+                                </a>
                             </div>
                             <div class="col-3 text-right">
-                                <a class="btn btn-success btn-sm" href="{{ route('productionlist.assignlist') }}">Product
-                                    Sale List</a>
+                                <a class="btn btn-success btn-sm" href="{{ route('productionlist.assignlist') }}">
+                                    <i class="fas fa-shopping-bag"></i> Product Sale List
+                                </a>
                             </div>
-
                         </div>
                     </div>
 
@@ -50,34 +52,26 @@
                                         <td>
                                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.25em;">
                                                 <div style="display:grid; grid-template-columns: 1fr;">
-                                                    <a class="btn btn-block btn-primary btn-sm text-white"
-                                                        style="height: 30px;" data-bs-toggle="modal"
+                                                    <a class="btn btn-primary btn-sm text-white" style="height: 30px;"
+                                                        data-bs-toggle="modal"
                                                         data-bs-target="#AddStockModal_{{ $item->id }}">Add Stock</a>
-                                                    <a class="btn btn-block btn-info btn-sm"
-                                                        href="{{ route('productionlist.stockdetail', $item->id) }}">
-                                                        <i class="fa fa-eye"></i>
-                                                        ViewStock</a>
+                                                    <a class="btn btn-info btn-sm"
+                                                        href="{{ route('productionlist.stockdetail', $item->id) }}"><i
+                                                            class="fa fa-eye"></i> View Stock</a>
                                                 </div>
                                                 <div style="display:grid; grid-template-columns:1fr; ">
-                                                    {{-- <a class="btn btn-block btn-danger btn-sm text-white"
-                                                        style="height: 30px;" data-bs-toggle="modal"
-                                                        data-bs-target="#confirmDeleteModal_">Delete</a> --}}
-                                                    <a class="btn btn-block btn-success btn-sm text-white"
-                                                        style="height: 30px;" data-bs-toggle="modal"
+                                                    <a class="btn btn-success btn-sm text-white" style="height: 30px;"
+                                                        data-bs-toggle="modal"
                                                         data-bs-target="#AddWasteModal_{{ $item->id }}">Add Waste</a>
-                                                    <a class="btn btn-block btn-warning btn-sm"
-                                                        href="{{ route('productionlist.wastedetail', $item->id) }}">
-                                                        <i class="fa fa-eye"></i>
-                                                        ViewWaste</a>
-
+                                                    <a class="btn btn-warning btn-sm"
+                                                        href="{{ route('productionlist.wastedetail', $item->id) }}"><i
+                                                            class="fa fa-eye"></i> View Waste</a>
                                                 </div>
-
                                             </div>
                                         </td>
                                     </tr>
 
                                     {{-- Add Stock Model --}}
-
                                     <div class="modal fade" id="AddStockModal_{{ $item->id }}" tabindex="-1"
                                         role="dialog" aria-labelledby="AddUnitModalLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-lg" role="document">
@@ -179,8 +173,6 @@
                                                         </div>
                                                         <button type="submit" class="btn btn-primary">Add Stock</button>
                                                 </div>
-
-
                                                 </form>
                                             </div>
                                         </div>
@@ -288,8 +280,6 @@
                                                         </div>
                                                         <button type="submit" class="btn btn-primary">Add Waste</button>
                                                 </div>
-
-
                                                 </form>
                                             </div>
                                         </div>
@@ -307,16 +297,18 @@
                 <div class="card-header border-0">
                     <div class="row align-items-center">
                         <div class="col-4">
-                            <h3 class="mb-0">product List</h3>
-                        </div>
-
-                        <div class="col-4 text-right">
-                            <a class="btn btn-primary btn-sm" href="{{ route('productionlist.create') }}">Add new
-                                Product</a>
+                            <h3 class="mb-0">Product List</h3>
                         </div>
                         <div class="col-4 text-right">
-                            <a class="btn btn-success btn-sm" href="{{ route('productionlist.sale') }}">Product
-                                Sale</a>
+                            <a class="btn btn-primary btn-sm" href="{{ route('productionlist.create') }}"
+                                style="margin-left: 46px;">
+                                <i class="fas fa-plus-circle"></i> Add New Product
+                            </a>
+                        </div>
+                        <div class="col-4 text-right">
+                            <a class="btn btn-success btn-sm" href="{{ route('productionlist.sale') }}">
+                                <i class="fas fa-shopping-cart"></i> Product Sale
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -326,13 +318,12 @@
                         <thead class="thead-light table-header">
                             <tr>
                                 <th>Name</th>
-                                <th>Product category</th>
-                                <th>Product unit</th>
+                                <th>Product Category</th>
+                                <th>Product Unit</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
-
                             @foreach ($product as $items)
                                 <tr>
                                     <td>{{ $items->name }}</td>
@@ -340,16 +331,24 @@
                                     <td>{{ $items->unit->name }}</td>
                                     <td>
                                         <a class="btn btn-warning btn-sm"
-                                            href="{{ route('productionlist.edit', $items->id) }}">Edit</a>
+                                            href="{{ route('productionlist.edit', $items->id) }}">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </a>
                                         <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
-                                            data-bs-target="#confirmDeleteModal_{{ $items->id }}">Delete</a>
+                                            data-bs-target="#confirmDeleteModal_{{ $items->id }}">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </a>
                                         <a class="btn btn-primary btn-sm"
-                                            href="{{ route('productionlist.assignproduct', $items->id) }}">Assign
-                                            Product</a>
+                                            href="{{ route('productionlist.assignproduct', $items->id) }}">
+                                            <i class="fas fa-plus-circle"></i> Assign Product
+                                        </a>
                                         <a class="btn btn-success btn-sm"
-                                            href="{{ route('productionlist.detail', $items->id) }}">Details</a>
+                                            href="{{ route('productionlist.detail', $items->id) }}">
+                                            <i class="fas fa-info-circle"></i> Details
+                                        </a>
                                     </td>
                                 </tr>
+                                {{-- Confirm Delete Modal --}}
                                 <div class="modal fade" id="confirmDeleteModal_{{ $items->id }}" tabindex="-1"
                                     aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
                                     <div class="modal-dialog">
@@ -380,7 +379,6 @@
                                     </div>
                                 </div>
                             @endforeach
-
                         </tbody>
                     </table>
                 </div>

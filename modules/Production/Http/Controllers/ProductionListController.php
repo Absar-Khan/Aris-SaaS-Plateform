@@ -3,9 +3,7 @@
 namespace Modules\Production\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 use Modules\Client\Models\Client;
 use Modules\Production\Models\AssignProduct;
 use Modules\Production\Models\Product;
@@ -16,7 +14,6 @@ use Modules\Production\Models\ProductSalePurchase;
 use Modules\Setting\Models\Unit;
 use Modules\Shed\Models\Shed;
 use Modules\Shed\Models\ShedAssign;
-use PhpParser\Node\Expr\Assign;
 
 class ProductionListController extends Controller
 {
@@ -56,7 +53,7 @@ class ProductionListController extends Controller
         $product->selling_price = $request->selling_price;
         $product->description = $request->description;
         $product->save();
-        return redirect()->route('productionlist.alllist');
+        return redirect()->route('productionlist.alllist')->with('message', 'Data stored successfully!');
     }
 
 
@@ -85,14 +82,14 @@ class ProductionListController extends Controller
         $product->selling_price = $request->selling_price;
         $product->description = $request->description;
         $product->save();
-        return redirect()->route('productionlist.alllist');
+        return redirect()->route('productionlist.alllist')->with('message', 'Data updated successfully!');
     }
 
     public function destroy($id)
     {
         Product::find($id)
             ->delete();
-        return redirect()->back();
+        return redirect()->back()->with('message', 'Data deleted successfully!');
     }
     public function AssignProduct($id)
     {
@@ -122,7 +119,7 @@ class ProductionListController extends Controller
         $assign->shedassign_id = $request->shedassign_id;
         $assign->description = $request->description;
         $assign->save();
-        return redirect()->route('productionlist.alllist');
+        return redirect()->route('productionlist.alllist')->with('message', 'Data stored successfully!');
     }
     public function ProductSale()
     {
@@ -281,7 +278,6 @@ class ProductionListController extends Controller
 
     public function AddStock(Request $request)
     {
-        // dd($request->all());
         $request->validate([
             'production_quantity' => 'required|numeric',
             'date' => 'required|date',
@@ -317,12 +313,7 @@ class ProductionListController extends Controller
     public function DeleteStockDetail($id)
     {
         $stock = ProductionStock::find($id);
-        $stock->delete();
-        $notification = array(
-            'message' => 'Stock detail deleted successfuly..!',
-            'alert-type' => 'danger'
-        );
-        return back()->with($notification);
+        $stock->delete()->with('message', 'Data deleted successfully!');
     }
     public function UpdateStock(Request $request, $stock_id, $assign_id)
     {
@@ -332,11 +323,7 @@ class ProductionListController extends Controller
         $stock->date = $request->date;
         $stock->description = $request->description;
         $stock->save();
-        $notify = array(
-            'message' => 'Stock Record updated Successfuly ',
-            'alert-type' => 'success'
-        );
-        return redirect()->route('productionlist.stockdetail', ['id' => $assign_id])->with($notify);
+        return redirect()->route('productionlist.stockdetail', ['id' => $assign_id])->with('message', 'Data updated successfully!');
 
     }
 
@@ -354,12 +341,7 @@ class ProductionListController extends Controller
         $waste->wasted_date = $request->wasted_date;
         $waste->note = $request->note;
         $waste->save();
-        $notify = array
-        (
-            'message' => 'Wasted Quantity Added Successfully..!',
-            'alert-type' => 'success'
-        );
-        return back()->with($notify);
+        return back()->with('message', 'Data stored successfully!');
     }
     public function WasteDetail($id)
     {
@@ -383,23 +365,13 @@ class ProductionListController extends Controller
         $waste->wasted_date = $request->wasted_date;
         $waste->note = $request->note;
         $waste->save();
-        $notify = array
-        (
-            'message' => 'Wasted Quantity Updated Successfully..!',
-            'alert-type' => 'success'
-        );
-        return redirect()->route('productionlist.wastedetail', ['id' => $assign_id])->with($notify);
+        return redirect()->route('productionlist.wastedetail', ['id' => $assign_id])->with('message', 'Data stored successfully!');
     }
 
     public function DeleteWasteDetail($id)
     {
         $waste = ProductionWaste::find($id);
         $waste->delete();
-        $notify = array
-        (
-            'message' => 'Wasted Quantity Deleted Successfully..!',
-            'alert-type' => 'success'
-        );
-        return back()->with($notify);
+        return back()->with('message', 'Data deleted successfully!');
     }
 }

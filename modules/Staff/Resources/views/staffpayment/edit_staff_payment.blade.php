@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => __('Livestock')])
 
 @section('admin_title')
-{{ __('Livestock') }}
+{{ __('Update Staff Payment') }}
 @endsection
 
 @section('content')
@@ -16,76 +16,64 @@
                                 <div class="col-8">
                                     <h3 class="mb-0">Update Payment</h3>
                                 </div>
-
-                                
                             </div>
                         </div>
 
-                        <div class="col-12">
-                        </div>
-
                         <div class="card-body">
-                            <form action="{{route('staff.staffpayment.update',$pay->id)}}" method="POST"
-                                enctype="multipart/form-data">
+                            <form action="{{ route('staff.staffpayment.update',$pay->id) }}" method="POST">
                                 @csrf
                                 <div class="row">
-                                    <div id="form-group-date" class="form-group col-md-4">
-                                        <label class="form-control-label" for="date">Name</label>
-                                        <select name="staff_id">
-                                            <option value=""selected disabled>Select staff Name</option>
+                                    <div class="form-group col-md-4">
+                                        <label for="staff_id">Name</label>
+                                        <select name="staff_id" class="form-control">
+                                            <option value="" selected disabled>Select Staff Name</option>
                                             @foreach($staff as $stf)
                                             <option value="{{$stf->id}}" {{ $stf->id==$pay->staff_id ? 'selected' : '' }}>{{$stf->name}}</option>
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div id="form-group-amount" class="form-group col-md-4">
-                                        <label class="form-control-label" for="amount">Recieved Amount</label>
-                                        <input step=".01" type="number" min="0" name="recieve_amount" id="amount"
-                                            class="form-control form-control   " placeholder="receive amount" value="{{old('recieve_amount',$pay->recieve_amount)}}" required=""
-                                            fdprocessedid="5dojqk">
+                                    <div class="form-group col-md-4">
+                                        <label for="recieve_amount">Received Amount</label>
+                                        <input type="number" min="0" name="recieve_amount" class="form-control" placeholder="Receive amount" value="{{old('recieve_amount',$pay->recieve_amount)}}" required>
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="reference">Paid by</label>
-                                        <select name="paid_by">
+                                    <div class="form-group col-md-4">
+                                        <label for="paid_by">Paid by</label>
+                                        <select name="paid_by" class="form-control">
                                             <option value="cash">Cash</option>
                                             <option value="cheque">Cheque</option>
-                                            <option value="other">other</option>
+                                            <option value="other">Other</option>
                                         </select>
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="reference">Cheque</label>
-                                        <input step=".01" type="number" name="checque_no" id="reference"
-                                            class="form-control form-control   " placeholder="Cheque no" value="{{old('checque_no',$pay->checque_no)}}"
-                                            required="" fdprocessedid="ikjs6">
+                                    <div class="form-group col-md-4">
+                                        <label for="checque_no">Cheque</label>
+                                        <input type="number" name="checque_no" class="form-control" placeholder="Cheque no" value="{{old('checque_no',$pay->checque_no)}}">
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="reference">Reference</label>
-                                        <input step=".01" type="text" name="reference" id="reference"
-                                            class="form-control form-control   " placeholder="reference" value="{{old('reference',$pay->reference)}}"
-                                            required="" fdprocessedid="ikjs6">
+                                    <div class="form-group col-md-4">
+                                        <label for="reference">Reference</label>
+                                        <input type="text" name="reference" class="form-control" placeholder="Reference" value="{{old('reference',$pay->reference)}}" required>
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="reference">Date</label>
-                                        <input step=".01" type="date" name="date" id="reference"
-                                            class="form-control form-control   " placeholder="date" value="{{old('date',$pay->date)}}"
-                                            required="" fdprocessedid="ikjs6">
+                                    <div class="form-group col-md-4">
+                                        <label for="date">Date</label>
+                                        <input type="date" name="date" class="form-control" placeholder="Date" value="{{old('date',$pay->date)}}" required>
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="reference">Description</label>
-                                        <input step=".01" type="text" name="description" id="reference"
-                                            class="form-control form-control " placeholder="description" value="{{old('description',$pay->description)}}"
-                                            required="" fdprocessedid="ikjs6">
+                                    <div class="form-group col-md-4">
+                                        <label for="description">Description</label>
+                                        <input type="text" name="description" class="form-control" placeholder="Description" value="{{old('description',$pay->description)}}" required>
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="reference">Sale Type</label>
-                                        <select name="sale_type" id="">
+                                    <div class="form-group col-md-4">
+                                        <label for="sale_type">Sale Type</label>
+                                        <select name="sale_type" class="form-control">
                                             <option value="livestock sale">LiveStock Sale</option>
                                             <option value="product sale">Product Sale</option>
                                             <option value="payment">Payment</option>
                                         </select>
                                     </div>
+                                    <div class="form-group col-md-4">
+                                    </div>
                                 </div>
-                                <button type="submit" class="btn btn-primary" fdprocessedid="06va5">Update Payment</button>
+                                <div class="text-center">
+                                <button type="submit" class="btn btn-primary">Update</button>
+                            </div>
                             </form>
                         </div>
                     </div>

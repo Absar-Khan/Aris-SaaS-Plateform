@@ -27,14 +27,14 @@
                     </div>
 
                     <div class="card-body">
-                        <form action="{{route('productionlist.assign')}}" method="POST" enctype="multipart/form-data">
+                        <form action="{{ route('productionlist.assign') }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="row">
                                 <div id="form-group-amount" class="form-group col-md-4">
                                     <label class="form-control-label" for="reference">Product Name</label>
-                                    <select class="form-select input-width" name="product_id"
-                                        aria-label="Livestock id" style="width: 310px;">
-                                        <option value="{{$product->id}}">{{$product->name}}</option>
+                                    <select class="form-select input-width" name="product_id" aria-label="Livestock id"
+                                        style="width: 310px;">
+                                        <option value="{{ $product->id }}">{{ $product->name }}</option>
                                     </select>
                                 </div>
                                 <div id="form-group-date" class="form-group col-md-4">
@@ -82,30 +82,30 @@
 @endsection
 
 @push('js')
-<script>
-    $(document).ready(function() {
-    $('#shed').on('change', function() {
-        var shedId = $(this).val();
-        $.ajax({
-            url: '/reproduction/fetch-batch-titles',
-            method: 'POST',
-            data: {
-                shed_id: shedId,
-                '_token': '{{ csrf_token() }}',
-            },
-            success: function(response) {
-                var options = '<option value="" selected disabled>Select</option>';
-                $.each(response.batches, function(id, batchTitle) {
-                    options += '<option value="' + id + '">' + batchTitle + '</option>';
+    <script>
+        $(document).ready(function() {
+            $('#shed').on('change', function() {
+                var shedId = $(this).val();
+                $.ajax({
+                    url: '/reproduction/fetch-batch-titles',
+                    method: 'POST',
+                    data: {
+                        shed_id: shedId,
+                        '_token': '{{ csrf_token() }}',
+                    },
+                    success: function(response) {
+                        var options = '<option value="" selected disabled>Select</option>';
+                        $.each(response.batches, function(id, batchTitle) {
+                            options += '<option value="' + id + '">' + batchTitle +
+                                '</option>';
+                        });
+                        $('#batch').html(options);
+                    },
+                    error: function(error) {
+                        console.error('Error fetching batch titles:', error);
+                    }
                 });
-                $('#batch').html(options);
-            },
-            error: function(error) {
-                console.error('Error fetching batch titles:', error);
-            }
+            });
         });
-    });
-});
-
-</script>
+    </script>
 @endpush
