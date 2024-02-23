@@ -51,7 +51,7 @@ class ProductionListController extends Controller
     public function store(Request $request)
     {
         $product=new Product;
-        $product->productioncategory_id=$request->productioncategory_id;;
+        $product->productioncategory_id=$request->productioncategory_id;
         $product->unit_id=$request->unit_id;
         $product->name=$request->name;
         $product->selling_price=$request->selling_price;
@@ -79,7 +79,7 @@ class ProductionListController extends Controller
     public function update(Request $request, $id)
     {
         $product=Product::find($id);
-        $product->productioncategory_id=$request->productioncategory_id;;
+        $product->productioncategory_id=$request->productioncategory_id;
         $product->unit_id=$request->unit_id;
         $product->name=$request->name;
         $product->selling_price=$request->selling_price;
@@ -211,8 +211,8 @@ public function Invoice($id)
 }
 public function EditProductList($id)
 {
-    $product=Product::latest()->get();
-    $client=Client::latest()->get();
+    $product=Product::all();
+    $client=Client::all();
     $purchase=ProductSalePurchase::find($id);
     return view('production::assignproductlist.edit',compact('purchase','client','product'));
 }

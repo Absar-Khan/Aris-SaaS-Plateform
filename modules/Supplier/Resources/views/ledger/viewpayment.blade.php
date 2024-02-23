@@ -45,11 +45,11 @@
                                         <td>{{$item->description}}</td>
 
                                         <td class="text-white">
-                                            <a href="#"
+                                            <a href="{{route('supplier.edit.payment',$item->id)}}"
                                                 class="btn btn-success btn-sm">
                                                 <i class="fa fa-edit"></i>
                                                 Edit </a>
-                                            <a class="btn btn-danger btn-sm">
+                                            <a href="{{route('supplier.delete.payment',$item->id)}}" class="btn btn-danger btn-sm">
                                                 <i class="fa fa-trash"></i>
                                                 Delete</a>
 
