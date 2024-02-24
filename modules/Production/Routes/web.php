@@ -32,8 +32,8 @@ Route::group([
         Route::get('/create/product', 'ProductionListController@create')->name('create');
         Route::post('/add/product', 'ProductionListController@store')->name('store');
         Route::delete('/delete/product/{id}', 'ProductionListController@destroy')->name('destroy');
-        Route::get('/edit/product/{id}', 'ProductionListController@edit')->name('edit');
-        Route::post('/update/product/{id}', 'ProductionListController@update')->name('update');
+        Route::get('/edit/product/{id}', 'ProductionListController@edit')->name('product_edit');
+        Route::put('/update/product/{id}', 'ProductionListController@update')->name('product_update');
         Route::get('/aasign/product/{id}', 'ProductionListController@AssignProduct')->name('assignproduct');
         Route::get('/product/details/{id}', 'ProductionListController@ProductDetail')->name('detail');
         Route::post('/fetch-batch-titles', 'ProductionListController@fetchBatchTitles')->name('batch.titles');
@@ -51,17 +51,17 @@ Route::group([
         Route::get('/getDetails/{id}', 'ProductionListController@getDetails');
         Route::put('/update/{id}', 'ProductionListController@UpdateDetails')->name('update');
         Route::put('/final/update/{id}', 'ProductionListController@finalUpdate');
-        Route::get('/create/stock','ProductionlistController@CreateStock')->name('stock');
-        Route::post('/add/stock','ProductionlistController@AddStock')->name('addstock');
-        Route::post('/add/waste','ProductionlistController@AddWaste')->name('addwaste');
-        Route::get('/waste/detail/{id}','ProductionlistController@WasteDetail')->name('wastedetail');
-        Route::get('/edit/waste-detail/{waste_id}/{assign_id}','ProductionlistController@EditDetail')->name('editdetail');
-        Route::post('/update/detail/{waste_id}/{assign_id}','ProductionlistController@UpdateDetail')->name('updatedetail');
-        Route::delete('/delete/waste-detail/{id}','ProductionlistController@DeleteWasteDetail')->name('delete.waste.detail');
-        Route::get('/stock/detail/{id}','ProductionlistController@StockDetail')->name('stockdetail');
-        Route::get('/edit/stock-detail/{stock_id}/{assign_id}','ProductionlistController@EditStockDetail')->name('editstockdetail');
-        Route::post('/update/stock-detail/{stock_id}/{assign_id}','ProductionlistController@UpdateStock')->name('updatestock');
-        Route::delete('/delete/stock-detail/{id}','ProductionlistController@DeleteStockDetail')->name('deletedetail');
+        Route::get('/create/stock','ProductionListController@CreateStock')->name('stock');
+        Route::post('/add/stock','ProductionListController@AddStock')->name('addstock');
+        Route::post('/add/waste','ProductionListController@AddWaste')->name('addwaste');
+        Route::get('/waste/detail/{id}','ProductionListController@WasteDetail')->name('wastedetail');
+        Route::get('/edit/waste-detail/{waste_id}/{assign_id}','ProductionListController@EditDetail')->name('editdetail');
+        Route::post('/update/detail/{waste_id}/{assign_id}','ProductionListController@UpdateDetail')->name('updatedetail');
+        Route::delete('/delete/waste-detail/{id}','ProductionListController@DeleteWasteDetail')->name('delete.waste.detail');
+        Route::get('/stock/detail/{id}','ProductionListController@StockDetail')->name('stockdetail');
+        Route::get('/edit/stock-detail/{stock_id}/{assign_id}','ProductionListController@EditStockDetail')->name('editstockdetail');
+        Route::post('/update/stock-detail/{stock_id}/{assign_id}','ProductionListController@UpdateStock')->name('updatestock');
+        Route::delete('/delete/stock-detail/{id}','ProductionListController@DeleteStockDetail')->name('deletedetail');
 
     });
     //Reproduction Routs..!
@@ -81,8 +81,5 @@ Route::group([
           Route::post('/final-batch-titles', 'ReproductionController@finalBatchTitles')->name('batchtitles');
           Route::post('/final-livestock-variant', 'ReproductionController@finalLivestockVariant')->name('livestockvariant');
           Route::get('/final-next-batch-number/{shedId}', 'ReproductionController@finalNextBatchNumber');
-
-
     });
-
 });

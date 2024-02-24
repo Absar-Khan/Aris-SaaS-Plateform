@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => __('Livestock')])
 
 @section('admin_title')
-{{ __('Livestock') }}
+{{ __('Production Stock') }}
 @endsection
 
 @section('content')
@@ -14,7 +14,7 @@
                 <div class="card-header border-0">
                     <div class="row align-items-center">
                         <div class="col-8">
-                            <h3 class="mb-0">Update Product Stock Detail</h3>
+                            <h3 class="mb-0">Update Production Stock</h3>
                         </div>
                     </div>
                 </div>
@@ -65,7 +65,9 @@
                                         placeholder="Enter Description" required="">{{$stock->description}}</textarea>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary text-white">Update</button>
+                        <div class="row justify-content-center">
+                            <button type="submit" class="btn btn-primary text-white">Update</button>
+                        </div>
                     </form>
                 </div>
             </div>
