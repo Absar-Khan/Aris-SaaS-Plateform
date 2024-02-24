@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => __('Livestock')])
 
 @section('admin_title')
-    {{ __('Livestock') }}
+    {{ __('Food') }}
 @endsection
 
 @section('content')
@@ -14,11 +14,11 @@
                     <div class="card-header border-0">
                         <div class="row align-items-center">
                             <div class="col-8">
-                                <h3 class="mb-0">Assign Batch</h3>
+                                <h3 class="mb-0">Edit Assign Batch</h3>
                             </div>
 
                             <div class="col-4 text-right">
-                                <a href="{{ route('food.index') }}" class="btn btn-sm btn-primary">Back</a>
+                                <a href="{{ route('food.index') }}" class="btn btn-sm btn-info">Back</a>
                             </div>
                         </div>
                     </div>
@@ -27,29 +27,23 @@
                     </div>
 
                     <div class="card-body">
-                        <form action="{{route('food.updatebatch',$batch->id)}}" method="POST" enctype="multipart/form-data">
+                        <form action="{{ route('food.updatebatch',$batch->id) }}" method="POST">
                             @csrf
                             <div class="row">
-                                <div id="form-group-date" class="form-group col-md-12">
-                                    <label class="form-control-label" for="date">Everyday Demand*</label>
-                                    <input step=".01" type="number" name="demand" id="reference"
-                                        class="form-control form-control" placeholder="Enter Everyday Demand"
-                                        value="{{$batch->demand}}" required="">
-                                </div>
-                                <div id="form-group-date" class="form-group col-md-6">
-                                    <label class="form-control-label" for="shed">Sheds</label>
-                                    <select class="form-select input-width" name="shed_id" id="shed" aria-label="Shed"
-                                        style="width: 450px;">
+
+                                <div class="form-group col-md-6">
+                                    <label for="shed_id">Sheds <span class="text-danger">*</span></label>
+                                    <select name="shed_id" id="shed" class="form-control">
                                         <option value="" selected disabled>Select</option>
                                         @foreach ($shed as $item)
                                             <option value="{{ $item->id }}"{{$item->id == $batch->shedassign->shed_id ? 'selected' : ''}}>{{$item->title}}</option>
                                         @endforeach
                                     </select>
                                 </div>
-                                <div id="form-group-amount" class="form-group col-md-6">
-                                    <label class="form-control-label" for="reference">Batch Title</label>
-                                    <select class="form-select input-width" name="shedassign_id" id="batch"
-                                        aria-label="Livestock id" style="width: 450px;">
+
+                                <div class="form-group col-md-6">
+                                    <label for="shed_id">Batch Title <span class="text-danger">*</span></label>
+                                    <select name="shedassign_id" id="batch" class="form-control">
                                         <option value="" selected disabled>Select</option>
                                         @foreach ($assign as $item)
                                         <option value="{{ $item->id }}"{{$item->id == $batch->shedassign_id ? 'selected' : ''}}>{{$item->batch_title}}</option>
@@ -57,14 +51,25 @@
                                     </select>
                                 </div>
 
-                                <div id="form-group-reference" class="form-group col-md-12">
-                                    <label class="form-control-label" for="reference">Description</label>
-                                    <textarea name="description" id="reference" class="form-control" placeholder="Enter Description" required="">{{$batch->description}}</textarea>
+                                <div class="form-group col-md-12">
+                                    <label class="form-control-label" for="date">Everyday Demand <span
+                                            class="text-danger">*</span></label>
+                                    <input type="number" name="demand" id="reference" class="form-control"
+                                        placeholder="Enter Everyday Demand" value="{{$batch->demand}}" required>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label class="form-control-label" for="reference">Description <span
+                                            class="text-danger">*</span></label>
+                                    <textarea name="description" id="reference" class="form-control" placeholder="Enter Description" required
+                                        cols="5" rows="5">{{$batch->description}}</textarea>
                                 </div>
                             </div>
-                            <button type="submit" class="btn btn-primary text-white">Update Assign Batch</button>
+                            <div class="row justify-content-center">
+                                <button type="submit" class="btn btn-primary text-white">Update</button>
+                            </div>
                         </form>
                     </div>
+
                 </div>
             </div>
         </div>
