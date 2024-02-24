@@ -47,7 +47,6 @@ class ProductionListController extends Controller
     {
         $product = new Product;
         $product->productioncategory_id = $request->productioncategory_id;
-        ;
         $product->unit_id = $request->unit_id;
         $product->name = $request->name;
         $product->selling_price = $request->selling_price;
@@ -68,7 +67,7 @@ class ProductionListController extends Controller
         $category = ProductionCategory::all();
         $unit = Unit::all();
         $product = Product::find($id);
-        return view('production::productionlist.edit', compact('product', 'category', 'unit'));
+        return view('production::productionlist.edit', compact('category', 'unit', 'product'));
     }
 
 
@@ -76,7 +75,6 @@ class ProductionListController extends Controller
     {
         $product = Product::find($id);
         $product->productioncategory_id = $request->productioncategory_id;
-        ;
         $product->unit_id = $request->unit_id;
         $product->name = $request->name;
         $product->selling_price = $request->selling_price;
@@ -289,11 +287,7 @@ class ProductionListController extends Controller
         $stock->date = $request->date;
         $stock->description = $request->description;
         $stock->save();
-        $notification = array(
-            'message' => 'Stock Record Added Successfuly ',
-            'alert-type' => 'success'
-        );
-        return back()->with($notification);
+        return back()->with('message', 'Data stored successfully!');
     }
 
     public function StockDetail($id)
@@ -312,7 +306,8 @@ class ProductionListController extends Controller
     public function DeleteStockDetail($id)
     {
         $stock = ProductionStock::find($id);
-        $stock->delete()->with('message', 'Data deleted successfully!');
+        $stock->delete();
+        return redirect()->back()->with('message', 'Data deleted successfully!');
     }
     public function UpdateStock(Request $request, $stock_id, $assign_id)
     {

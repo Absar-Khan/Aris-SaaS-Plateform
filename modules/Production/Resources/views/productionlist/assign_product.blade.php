@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => __('Livestock')])
 
 @section('admin_title')
-    {{ __('Livestock') }}
+    {{ __('Assign Product') }}
 @endsection
 
 @section('content')
@@ -18,7 +18,7 @@
                             </div>
 
                             <div class="col-4 text-right">
-                                <a href="{{ route('productionlist.alllist') }}" class="btn btn-sm btn-primary">Back</a>
+                                <a href="{{ route('productionlist.alllist') }}" class="btn btn-sm btn-info">Back</a>
                             </div>
                         </div>
                     </div>
@@ -27,49 +27,49 @@
                     </div>
 
                     <div class="card-body">
-                        <form action="{{ route('productionlist.assign') }}" method="POST" enctype="multipart/form-data">
+                        <form action="{{ route('productionlist.assign') }}" method="POST">
                             @csrf
                             <div class="row">
-                                <div id="form-group-amount" class="form-group col-md-4">
-                                    <label class="form-control-label" for="reference">Product Name</label>
-                                    <select class="form-select input-width" name="product_id" aria-label="Livestock id"
-                                        style="width: 310px;">
+
+                                <div class="form-group col-md-6">
+                                    <label for="product_id">Product Name</label>
+                                    <select name="product_id" class="form-control">
+                                        <option value="" selected disabled>Select</option>
                                         <option value="{{ $product->id }}">{{ $product->name }}</option>
                                     </select>
                                 </div>
-                                <div id="form-group-date" class="form-group col-md-4">
+                                <div class="form-group col-md-6">
                                     <label class="form-control-label" for="date">Category</label>
-                                    <input step=".01" type="text" name="category_name" id="reference"
-                                        class="form-control form-control" placeholder="Enter Category Name"
-                                        value="{{ $product->productioncategory->name }}" required="" readonly>
+                                    <input type="text" name="category_name" id="reference" class="form-control" placeholder="Enter Category Name" value="{{ $product->productioncategory->name }}" required="" readonly>
                                 </div>
-                                <div id="form-group-date" class="form-group col-md-4">
-                                    <label class="form-control-label" for="shed">Sheds</label>
-                                    <select class="form-select input-width" name="shed_id" id="shed" aria-label="Shed"
-                                        style="width: 310px;">
+
+                                <div class="form-group col-md-6">
+                                    <label for="shed_id">Sheds</label>
+                                    <select name="shed_id"  id="shed" class="form-control">
                                         <option value="" selected disabled>Select</option>
                                         @foreach ($shed as $items)
-                                            <option value="{{ $items->id }}">{{ $items->sh_no . '.' . $items->title }}
-                                            </option>
+                                            <option value="{{ $items->id }}">{{ $items->sh_no . '.' . $items->title }}</option>
                                         @endforeach
                                     </select>
                                 </div>
-                                <div id="form-group-amount" class="form-group col-md-4">
-                                    <label class="form-control-label" for="reference">Batch Title</label>
-                                    <select class="form-select input-width" name="shedassign_id" id="batch"
-                                        aria-label="Livestock id" style="width: 310px;">
+
+                                <div class="form-group col-md-6">
+                                    <label for="shedassign_id">Batch Title</label>
+                                    <select name="shedassign_id" id="batch" class="form-control">
                                         <option value="" selected disabled>Select</option>
                                     </select>
                                 </div>
-
-                                <div id="form-group-reference" class="form-group col-md-4">
+                                <div class="form-group col-md-12">
                                     <label class="form-control-label" for="reference">Description</label>
-                                    <textarea name="description" id="reference" class="form-control" placeholder="Enter Description" required=""></textarea>
+                                    <textarea name="description" id="reference" class="form-control" placeholder="Enter Description" required="" cols="5" rows="5"></textarea>
                                 </div>
                             </div>
-                            <button type="submit" class="btn btn-primary text-white">Add Product</button>
+                            <div class="row justify-content-center">
+                                <button type="submit" class="btn btn-primary text-white">Add Product</button>
+                            </div>
                         </form>
                     </div>
+
                 </div>
             </div>
         </div>

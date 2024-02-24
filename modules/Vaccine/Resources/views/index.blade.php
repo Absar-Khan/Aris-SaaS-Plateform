@@ -442,6 +442,7 @@
                                                     <button class="btn btn-danger btn-sm"><i
                                                             class="fa fa-file"></i>Vaccine
                                                         Wasted Reports</button></a>
+                                            </td>
                                         </tr>
                                     @endforeach
                                 @endif

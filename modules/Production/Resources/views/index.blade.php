@@ -25,7 +25,6 @@
                                 <a href="{{ route('production.create') }}" class="btn btn-sm btn-primary">
                                     <i class="fas fa-plus-circle"></i>Add new
                                     Category</a>
-
                             </div>
                         </div>
                     </div>
@@ -59,7 +58,8 @@
                                     <div class="modal fade" id="confirmDeleteModal_{{ $categories->id }}" tabindex="-1"
                                         aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
                                         <div class="modal-dialog">
-                                            <form action="{{ route('production.destroy', $categories->id) }}" method="POST">
+                                            <form action="{{ route('production.destroy', $categories->id) }}"
+                                                method="POST">
                                                 @csrf
                                                 @method('DELETE')
                                                 <div class="modal-content">
