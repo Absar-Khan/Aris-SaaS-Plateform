@@ -34,7 +34,6 @@ class SupplierController extends Controller
     {
         $purchase = LivestockPurchase::find($id);
         $purchase->amount = SupplierPayment::where('purchase_id', $purchase->id)->sum('amount');
-        ;
         $purchase->due_amount = $purchase->total - $purchase->amount;
         return view('supplier::ledger.create_payment', compact('purchase'));
     }
@@ -73,15 +72,9 @@ class SupplierController extends Controller
 
     public function EditPayment($id)
     {
-        $data = SupplierPayment::find($id);
-        $data->supplier_id = $request->id;
-        $data->date = $request->date;
-        $data->amount = $request->sub_total;
-        $data->paid_by = $request->payment_type;
-        $data->ref_no = $request->ref_no;
-        $data->description = $request->description;
-        $data->save();
-        return redirect()->back()->with('success', 'Payment Added Successfully!');
+        $payment = SupplierPayment::find($id);
+        return view('supplier::ledger.edit_payment',compact('payment'));
+
     }
 
     public function UpdatePayment(Request $request,$id)
