@@ -15,6 +15,7 @@ class CreateReproductionsTable extends Migration
     {
         Schema::create('reproductions', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->foreignId('shedassign_id')->constrained('assign_sheds')->cascadeOnDelete();
             $table->foreignId('livestockvariant_id')->constrained('livestock_variants')->cascadeOnDelete();
             $table->string('birth_quantity');

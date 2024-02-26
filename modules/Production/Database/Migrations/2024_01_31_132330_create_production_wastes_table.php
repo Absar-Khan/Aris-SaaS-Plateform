@@ -15,6 +15,7 @@ class CreateProductionWastesTable extends Migration
     {
         Schema::create('production_wastes', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->foreignId('assignproduct_id')->constrained('assign_products')->cascadeOnDelete();
             $table->integer('product_id');
             $table->string('wasted_quantity');

@@ -15,6 +15,7 @@ class CreateLiveStockSettingsTable extends Migration
     {
         Schema::create('live_stock_settings', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->string('name');
             $table->string('currency');
             $table->string('title');

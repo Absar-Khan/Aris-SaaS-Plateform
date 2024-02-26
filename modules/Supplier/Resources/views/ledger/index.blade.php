@@ -119,15 +119,15 @@
                                                 @if ($item->total != $item->amount)
                                                     <a href="{{ route('supplier.payment', $item->id) }}"
                                                         class="btn btn-primary btn-sm">
-                                                        <i class="fa fa-plus"></i>
+                                                        <i class="fas fa-plus-circle"></i>
                                                         Add Payment</a>
                                                 @endif
                                                 <a href="{{ route('supplier.view.payment', $item->id) }}"
                                                     class="btn btn-success btn-sm">
-                                                    <i class="fa fa-eye"></i>
+                                                    <i class="fas fa-eye"></i>
                                                     View Payment</a>
                                                 <a class="btn btn-info btn-sm">
-                                                    <i class="fa fa-file"></i>
+                                                    <i class="fas fa-file"></i>
                                                     Invoice</a>
                                             </td>
                                         </tr>

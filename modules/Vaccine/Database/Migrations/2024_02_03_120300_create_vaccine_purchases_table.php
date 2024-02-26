@@ -15,6 +15,7 @@ class CreateVaccinePurchasesTable extends Migration
     {
         Schema::create('vaccine_purchases', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->unsignedBigInteger('vaccine_id');
             $table->unsignedBigInteger('supplier_id')->nullable();
             $table->date('purchased_date')->nullable();

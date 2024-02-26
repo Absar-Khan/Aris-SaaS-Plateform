@@ -15,6 +15,7 @@ class CreateFoodDistributesTable extends Migration
     {
         Schema::create('food_distributes', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->foreignId('assignbatch_id')->constrained('assign_batches')->cascadeOnDelete();
             $table->string('foodlist_id');
             $table->string('distribute_date');

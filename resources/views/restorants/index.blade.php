@@ -7,7 +7,7 @@
     <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
     </div>
 
-    <div class="container-fluid mt--7">      
+    <div class="container-fluid mt--7">
         <div class="row">
             <div class="col">
                 <div class="card shadow">
@@ -29,9 +29,6 @@
                                 </button>
                             </div>
                         </div>
-                        
-
-
 
                         <div class="tab-content orders-filters">
                             <br />
@@ -42,14 +39,11 @@
                                         @foreach ( $allRes as $key => $res)
                                                 <option value="{{$key}}" >{{$res}}</option>
                                         @endforeach
-                                      
+
                                     </select>
                                 </div>
                             </div>
-                        
                         </div>
-
-
                     </div>
 
                     <div class="col-12">
@@ -76,7 +70,7 @@
                                         @else
                                             <td><a href="{{ route('admin.restaurants.edit', $restorant) }}">{{ $restorant->name }}</a></td>
                                         @endif
-                                       
+
                                         <td><img class="rounded" src={{ $restorant->icon }} width="50px" height="50px"></img></td>
                                         <td>{{  $restorant->user?$restorant->user->name:__('Deleted') }}</td>
                                         <td>

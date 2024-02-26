@@ -15,7 +15,7 @@ class CreateProductionCategoriesTable extends Migration
     {
         Schema::create('production_categories', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('stock_id')->nullable();
+            $table->string('owner_id')->nullable();
             $table->string('name');
             $table->text('description');
             $table->timestamps();

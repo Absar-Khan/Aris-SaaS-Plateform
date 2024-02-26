@@ -15,7 +15,7 @@ class CreateLsExpenseCategoriesTable extends Migration
     {
         Schema::create('ls_expense_categories', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('stock_id')->nullable();
+            $table->string('owner_id')->nullable();
             $table->string('name');
             $table->string('description');
             $table->timestamps();

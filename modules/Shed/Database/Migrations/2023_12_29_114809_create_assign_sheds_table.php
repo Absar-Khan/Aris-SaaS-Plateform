@@ -15,6 +15,7 @@ class CreateAssignShedsTable extends Migration
     {
         Schema::create('assign_sheds', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->string('account_id')->nullable();
             $table->unsignedBigInteger('livestock_id');
             $table->unsignedBigInteger('livestock_variant_id');

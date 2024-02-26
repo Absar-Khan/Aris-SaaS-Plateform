@@ -15,6 +15,7 @@ class CreateAssignProductsTable extends Migration
     {
         Schema::create('assign_products', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->foreignId('product_id')->constrained('products')->cascadeOnDelete();
             $table->foreignId('shedassign_id')->constrained('assign_sheds')->cascadeOnDelete();
             $table->text('description');

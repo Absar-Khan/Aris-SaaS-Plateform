@@ -15,7 +15,7 @@ class CreateShedsTable extends Migration
     {
         Schema::create('sheds', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('stock_id')->nullable();
+            $table->string('owner_id')->nullable();
             $table->string('title');
             $table->string('sh_no');
             $table->string('type')->nullable();

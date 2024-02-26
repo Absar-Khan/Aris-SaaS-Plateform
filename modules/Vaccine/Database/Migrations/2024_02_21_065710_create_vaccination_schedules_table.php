@@ -15,6 +15,7 @@ class CreateVaccinationSchedulesTable extends Migration
     {
         Schema::create('vaccination_schedules', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->foreignId('vaccine_id')->constrained();
             $table->foreignId('variant_id')->constrained();
             $table->foreignId('shed_id')->constrained();

@@ -15,6 +15,7 @@ class CreateAssignBatchesTable extends Migration
     {
         Schema::create('assign_batches', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->foreignId('foodlist_id')->constrained('food_lists')->cascadeOnDelete();
             $table->foreignId('shedassign_id')->constrained('assign_sheds')->cascadeOnDelete();
             $table->string('demand');

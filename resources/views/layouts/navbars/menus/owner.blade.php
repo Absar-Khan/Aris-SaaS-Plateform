@@ -171,7 +171,7 @@
         </div>
     </li>
 
-    <li class="nav-item">
+    {{-- <li class="nav-item">
         <a class="nav-link collapsed" href="#navbar-payment" data-toggle="collapse" role="button"
             aria-expanded="false" aria-controls="navbar-maps">
             <i class="fas fa-credit-card text-green"></i>
@@ -196,7 +196,7 @@
                 </li>
             </ul>
         </div>
-    </li>
+    </li> --}}
 
     <li class="nav-item">
         <a class="nav-link collapsed" href="#navbar-expense" data-toggle="collapse" role="button"
