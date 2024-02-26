@@ -228,11 +228,11 @@
                         </thead>
                         <tbody>
 
-                                <tr>
-                                    <td>--</td>
-                                    <td>--</td>
-                                    <td>--</td>
-                                </tr>
+                            <tr>
+                                <td>--</td>
+                                <td>--</td>
+                                <td>--</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -325,35 +325,37 @@
 
         ///////yearly report
 
-        $(document).ready(function () {
-        $("#searchBtn").on("click", function () {
-            var selectedYear = $("#selct").val();
+        $(document).ready(function() {
+            $("#searchBtn").on("click", function() {
+                var selectedYear = $("#selct").val();
 
-            $.ajax({
-                url: "/report/get-yearly-report", // Your backend endpoint
-                type: "GET",
-                data: { year: selectedYear },
-                success: function (data) {
-                    updateTable(data);
-                },
-                error: function (error) {
-                    console.error("Error fetching data:", error);
-                }
+                $.ajax({
+                    url: "/report/get-yearly-report", // Your backend endpoint
+                    type: "GET",
+                    data: {
+                        year: selectedYear
+                    },
+                    success: function(data) {
+                        updateTable(data);
+                    },
+                    error: function(error) {
+                        console.error("Error fetching data:", error);
+                    }
+                });
             });
+
+            function updateTable(data) {
+                $("#reportBody").empty();
+                $.each(data, function(index, row) {
+                    $("#reportBody").append(
+                        "<tr>" +
+                        "<td>" + row.month + "</td>" +
+                        "<td>" + row.receivable + "</td>" +
+                        "<td>" + row.received + "</td>" +
+                        "</tr>"
+                    );
+                });
+            }
         });
-
-        function updateTable(data) {
-            $("#reportBody").empty();
-            $.each(data, function (index, row) {
-                $("#reportBody").append(
-                    "<tr>" +
-                    "<td>" + row.month + "</td>" +
-                    "<td>" + row.receivable + "</td>" +
-                    "<td>" + row.received + "</td>" +
-                    "</tr>"
-                );
-            });
-        }
-    });
     </script>
 @endsection

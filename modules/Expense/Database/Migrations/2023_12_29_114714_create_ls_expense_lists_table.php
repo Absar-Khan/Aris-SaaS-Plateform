@@ -15,8 +15,8 @@ class CreateLsExpenseListsTable extends Migration
     {
         Schema::create('ls_expense_lists', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->foreignId('lsexpensecategory_id')->constrained('ls_expense_categories')->cascadeOnDelete();
-            $table->string('stock_id')->nullable();
             $table->integer('expenseid');
             $table->string('name');
             $table->string('amount');

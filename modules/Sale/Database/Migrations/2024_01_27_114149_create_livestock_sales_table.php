@@ -15,6 +15,7 @@ class CreateLivestockSalesTable extends Migration
     {
         Schema::create('livestock_sales', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->unsignedBigInteger('assign_shed_id');
             $table->unsignedBigInteger('client_id')->nullable();
             $table->date('sale_date')->nullable();

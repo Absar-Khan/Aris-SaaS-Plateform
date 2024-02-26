@@ -15,6 +15,7 @@ class CreateExpensePaymentsTable extends Migration
     {
         Schema::create('expense_payments', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->foreignId('lsexpenselist_id')->constrained('ls_expense_lists')->cascadeOnDelete();
             $table->string('due_amount')->nullable();
             $table->string('paid_amount');

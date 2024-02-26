@@ -13,18 +13,17 @@ class LiveStockModel extends Model
 
     protected $table = 'livestocks';
 
-    protected $fillable = ['stock_id','type_id','name','description'];
+    protected $fillable = ['owner_id', 'type_id', 'name', 'description'];
+
 
     public function variants()
-
     {
-        return $this->hasMany(LivestockVariant::class, 'livestock_id','id');
+        return $this->hasMany(LivestockVariant::class, 'livestock_id', 'id');
     }
 
     public function purchased()
-
     {
-        return $this->hasMany(LivestockPurchase::class, 'livestock_id','id');
+        return $this->hasMany(LivestockPurchase::class, 'livestock_id', 'id');
     }
 
 }

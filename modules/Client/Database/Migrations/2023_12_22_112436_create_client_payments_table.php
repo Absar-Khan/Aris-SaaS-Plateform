@@ -15,6 +15,7 @@ class CreateClientPaymentsTable extends Migration
     {
         Schema::create('client_payments', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->foreignId('client_id')->constrained('clients')->cascadeOnDelete();
             $table->string('prss_id')->nullable();
             $table->string('isss_id')->nullable();

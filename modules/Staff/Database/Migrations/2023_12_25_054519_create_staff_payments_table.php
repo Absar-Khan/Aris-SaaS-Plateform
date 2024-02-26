@@ -15,6 +15,7 @@ class CreateStaffPaymentsTable extends Migration
     {
         Schema::create('staff_payments', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->foreignId('staff_id')->constrained('staff')->cascadeOnDelete();
             $table->string('prss_id')->nullable();
             $table->string('isss_id')->nullable();

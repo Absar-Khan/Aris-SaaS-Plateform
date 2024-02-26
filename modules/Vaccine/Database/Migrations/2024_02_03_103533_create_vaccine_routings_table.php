@@ -15,6 +15,7 @@ class CreateVaccineRoutingsTable extends Migration
     {
         Schema::create('vaccine_routings', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->string('name');
             $table->longText('description');
             $table->enum('status', [0,1])->default(1);

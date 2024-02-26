@@ -15,6 +15,7 @@ class CreateVaccineWastedTable extends Migration
     {
         Schema::create('vaccine_wasted', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->unsignedBigInteger('vaccine_id');
             $table->integer('quantity');
             $table->longText('description');

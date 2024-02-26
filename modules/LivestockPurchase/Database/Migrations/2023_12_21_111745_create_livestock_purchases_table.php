@@ -15,7 +15,7 @@ class CreateLivestockPurchasesTable extends Migration
     {
         Schema::create('livestock_purchases', function (Blueprint $table) {
             $table->id();
-            $table->string('stock_id')->nullable();
+            $table->string('owner_id')->nullable();
             $table->unsignedBigInteger('livestock_id');
             $table->unsignedBigInteger('livestock_variant_id');
             $table->unsignedBigInteger('supplier_id')->nullable();

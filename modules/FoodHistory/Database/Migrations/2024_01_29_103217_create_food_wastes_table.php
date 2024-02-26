@@ -15,6 +15,7 @@ class CreateFoodWastesTable extends Migration
     {
         Schema::create('food_wastes', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->foreignId('foodpurchase_id')->constrained('food_purchases')->cascadeOnDelete();
             $table->string('foodlist_id');
             $table->string('wasted_quantity');

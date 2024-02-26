@@ -15,15 +15,11 @@ class CreateLivestocksTable extends Migration
     {
         Schema::create('livestocks', function (Blueprint $table) {
             $table->bigIncrements('id');
-            // $table->unsignedBigInteger('stock_id');
-            // $table->unsignedBigInteger('type_id');
-            $table->string('stock_id')->nullable();
+            $table->string('owner_id')->nullable();
             $table->string('type_id')->nullable();
             $table->string('name');
             $table->longText('description');
             $table->timestamps();
-            // $table->foreign('stock_id')->references('id')->on('stocks');
-            // $table->foreign('type_id')->references('id')->on('types');
         });
     }
 
