@@ -27,18 +27,16 @@ Route::group([
         Route::delete('/delete/client/{id}', 'ClientController@destroy')->name('destroy');
         Route::get('/edit/client/{id}', 'ClientController@edit')->name('edit');
         Route::post('/update/client/{id}', 'ClientController@update')->name('update');
-        Route::post('/payment/client/', 'ClientController@storeclientpayment')->name('store.payment');
-        Route::get('/show/client/{id}', 'ClientController@show')->name('show');
-        Route::get('/show/payment/{id}', 'ClientController@viewpayment')->name('viewpayment');
+        Route::get('/create/payment/{id}', 'ClientController@CreatePayment')->name('createpayment');
+        Route::post('/add/payment', 'ClientController@AddClientPayment')->name('addpayment');
+        Route::get('/view/payment/{id}', 'ClientController@viewpayment')->name('viewpayment');
+        Route::get('/show/payment/{id}', 'ClientController@Showpayment')->name('showpayment');
+        Route::get('/edit/payment/{payment_id}/{sale_id}', 'ClientController@Editpayment')->name('editpayment');
+        Route::post('/update/payment/{id}', 'ClientController@UpdatePayment')->name('updatepayment');
+        Route::get('/delete/payment/{id}', 'ClientController@DeletePayment')->name('deletepayment');
+
         Route::put('/client/payment/{id}', 'ClientController@clientpaymentupdate')->name('payment.update');
         Route::Delete('/delete/payment/{id}', 'ClientController@clientpaymentdelete')->name('payment.delete');
-
-        //client Payment
-        Route::prefix('clientpayment')->name('client.clientpayment.')->group(function () {
-            Route::get('/create/payment', 'ClientPaymentController@create')->name('create');
-            Route::post('/add/payment', 'ClientPaymentController@store')->name('store');
-
-        });
 
     });
 });

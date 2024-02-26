@@ -70,10 +70,10 @@ class SupplierController extends Controller
         return view('supplier::ledger.viewpayment', compact('purchase', 'payment'));
     }
 
-    public function EditPayment($id)
+    public function EditPayment($payment_id,$purchase_id)
     {
-        $payment = SupplierPayment::find($id);
-        return view('supplier::ledger.edit_payment',compact('payment'));
+        $payment = SupplierPayment::find($payment_id);
+        return view('supplier::ledger.edit_payment',compact('payment','purchase_id'));
 
     }
 
@@ -91,7 +91,7 @@ class SupplierController extends Controller
                 'message'=>'Record Updated Successfully..!',
                 'alert-type'=>'success'
         );
-        return redirect()->route('supplier.view.payment',['id' => $payment->id])->with($notify);
+        return redirect()->route('supplier.view.payment',['id'=>$request->purchase_id])->with($notify);
     }
 
     public function DeletePayment($id)

@@ -45,7 +45,7 @@
                                         <td>{{$item->description}}</td>
 
                                         <td class="text-white">
-                                            <a href="{{route('supplier.edit.payment',$item->id)}}"
+                                            <a href="{{route('supplier.edit.payment',['payment_id' => $item->id, 'purchase_id' => $purchase->id])}}"
                                                 class="btn btn-success btn-sm">
                                                 <i class="fa fa-edit"></i>
                                                 Edit </a>

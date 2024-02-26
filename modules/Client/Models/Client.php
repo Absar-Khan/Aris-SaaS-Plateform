@@ -5,6 +5,7 @@ namespace Modules\Client\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Production\Models\ProductSalePurchase;
+use Modules\Sale\Models\Sale;
 
 class Client extends Model
 {
@@ -21,12 +22,17 @@ class Client extends Model
     public function clientpayment()
 
     {
-        return $this->hasOne(ClientPayment::class);
+        return $this->hasMany(ClientPayment::class);
     }
 
     public function productsalepurchase()
 
     {
         return $this->hasMany(ProductSalePurchase::class);
+    }
+
+    public function livestocksale()
+    {
+        return $this->hasMany(Sale::class);
     }
 }

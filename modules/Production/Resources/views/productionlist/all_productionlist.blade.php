@@ -37,7 +37,10 @@
                                     <th>Product Name</th>
                                     <th>Shed</th>
                                     <th>Batch</th>
+                                    <th>Total</th>
                                     <th>In Stock</th>
+                                    <th>Wasted</th>
+                                    <th>Status</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -47,7 +50,13 @@
                                         <td>{{ $item->product->name }}</td>
                                         <td>{{ $item->shedassign->shed->title }}</td>
                                         <td>{{ $item->shedassign->batch_title }}</td>
+                                        <td>{{$item->instock}}</td>
                                         <td>{{ $item->total }}</td>
+                                        <td>{{$item->totalwaste}}</td>
+                                        <td
+                                        style="{{ $item->instock == $item->totalwaste ? 'color: green;' : 'color: red;' }}">
+                                        {{ $item->instock == $item->totalwaste ? 'Done' : 'Pending' }}
+                                    </td>
 
                                         <td>
                                             <a class="btn btn-primary btn-sm text-white" style="height: 30px;"
@@ -56,9 +65,11 @@
                                             <a class="btn btn-info btn-sm"
                                                 href="{{ route('productionlist.stockdetail', $item->id) }}"><i
                                                     class="fa fa-eye"></i> View Stock</a>
+                                                @if($item->instock!=$item->totalwaste)
                                             <a class="btn btn-success btn-sm text-white" style="height: 30px;"
                                                 data-bs-toggle="modal" data-bs-target="#AddWasteModal_{{ $item->id }}">
                                                 <i class="fas fa-plus-circle"></i>Add Waste</a>
+                                                @endif
                                             <a class="btn btn-warning btn-sm"
                                                 href="{{ route('productionlist.wastedetail', $item->id) }}"><i
                                                     class="fa fa-eye"></i> View Waste</a>
@@ -248,8 +259,9 @@
                                                                     <label for="livestockName">Wasted Quantity:</label>
                                                                     <input type="number" min="0"
                                                                         class="form-control" name="wasted_quantity"
-                                                                        id="livestockName" placeholder="Enter Name"
+                                                                        id="wastedQuantity" placeholder="Enter Name"
                                                                         value="">
+                                                                        <small id="wastedQuantityHelp" class="form-text text-muted">Available stock: {{ $item->quantity }}</small>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -379,4 +391,64 @@
         </div>
     </div>
     </div>
+
+    {{-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const saleQuantityInput = document.getElementById('wastedQuantity');
+            const instockQuantity = parseInt(document.getElementById('livestockName').value) || 0;
+
+            saleQuantityInput.addEventListener('change', function () {
+                const enteredQuantity = parseInt(saleQuantityInput.value) || 0;
+
+                if (enteredQuantity > instockQuantity) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Warning...',
+                        text: 'Please enter a valid value.',
+                        confirmButtonColor: '#3085d6',
+                        confirmButtonText: 'OK',
+                        customClass: {
+                            container: 'my-swal',
+                        },
+                        didOpen: () => {
+                            document.querySelector('.my-swal .swal2-popup').style.zIndex = 9999;
+                        }
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            saleQuantityInput.value = instockQuantity;
+                        }
+                    });
+                }
+            });
+
+            window.addEventListener('load', function () {
+                const enteredQuantity = parseInt(saleQuantityInput.value) || 0;
+
+                if (enteredQuantity > instockQuantity) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Warning...',
+                        text: 'Please enter a valid value.',
+                        confirmButtonColor: '#3085d6',
+                        confirmButtonText: 'OK',
+                        customClass: {
+                            container: 'my-swal',
+                        },
+                        didOpen: () => {
+                            document.querySelector('.my-swal .swal2-popup').style.zIndex = 9999;
+                        }
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            saleQuantityInput.value = instockQuantity;
+                        }
+                    });
+                }
+            });
+        });
+    </script> --}}
+
+
+
 @endsection

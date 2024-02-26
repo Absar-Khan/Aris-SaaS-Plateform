@@ -43,59 +43,82 @@ class ClientController extends Controller
 
     }
 
-
-    public function show($id)
-    {
-        $client = Client::find($id);
-        $sale = Sale::where('client_id', $client->id);
-        return view('client::client.show_client', compact('client', 'sale'));
-    }
-
     public function edit($id)
     {
         $client = Client::find($id);
         return view('client::client.edit_client', compact('client'));
     }
 
-    public function storeclientpayment(Request $request)
+    public function CreatePayment($id)
     {
+        $sale=Sale::find($id);
+        $sale->amount=ClientPayment::where('sale_id',$sale->id)->sum('amount');
+        $sale->due_amount=$sale->total-$sale->amount;
+        return view('client::clientpayment.create_clientpayment',compact('sale'));
+    }
+    public function AddClientPayment(Request $request)
+    {
+
         $data = new ClientPayment();
-        $data->client_id = $request->id;
-        $data->recieve_amount = $request->amount;
-        $data->paid_by = $request->payment_type;
-        $data->reference = $request->ref_no;
-        $data->recieve_amount = $request->recieve_amount;
-        $data->checque_no = $request->cheque_no;
+        $data->client_id = $request->client_id;
+        $data->sale_id = $request->sale_id;
+        $data->amount = $request->amount;
+        $data->paid_by = $request->paid_by;
+        $data->ref_no = $request->ref_no;
         $data->date = $request->date;
         $data->description = $request->description;
         $data->save();
-        return redirect()->back()->with('success', 'Payment Added Successfully!');
+        $notify=array(
+                'message'=>'Payment Stored Successfully...!',
+                'alert-type'=>'success'
+        );
+        return redirect()->route('client.viewpayment',['id'=>$data->client_id])->with($notify);
     }
     public function viewpayment($id)
     {
-        $sup = Client::find($id);
-        $supplierinfo = ClientPayment::where('client_id', $id)->get();
-        return view('client::client.viewpayment', compact('sup', 'supplierinfo'));
+        $client = Client::find($id);
+        $sale=LivestockSale::where('client_id',$id)->get();
+        foreach($sale as $item)
+        {
+            $item->amount=ClientPayment::where('sale_id',$item->id)->sum('amount');
+            $item->count=ClientPayment::where('sale_id',$item->id)->count();
+            $item->due_amount=$item->total-$item->amount;
+        }
+        return view('client::client.viewpayment', compact('client','sale'));
     }
 
-    public function clientpaymentupdate(Request $request, $id)
+    public function Showpayment($id)
     {
-        $data = ClientPayment::find($id);
-        $data->client_id = $request->id;
-        $data->recieve_amount = $request->amount;
-        $data->paid_by = $request->payment_type;
-        $data->recieve_amount = $request->recieve_amount;
-        $data->reference = $request->ref_no;
-        $data->date = $request->date;
-        $data->checque_no = $request->cheque_no;
-        $data->description = $request->description;
-        $data->save();
-        return redirect()->back()->with('success', 'Payment Updated Successfully!');
+        $sale=Sale::find($id);
+        $payment=ClientPayment::where('sale_id',$id)->get();
+        return view('client::client.show_payment',compact('sale','payment'));
     }
-    public function clientpaymentdelete($id)
+
+    public function Editpayment($payment_id,$sale_id)
     {
-        ClientPayment::destroy($id);
-        return redirect()->back();
+        $payment=ClientPayment::find($payment_id);
+        return view('client::client.edit_payment',compact('payment', 'sale_id'));
+    }
+    public function UpdatePayment(Request $request, $id)
+    {
+        $payment=ClientPayment::find($id);
+        $payment->amount = $request->amount;
+        $payment->paid_by = $request->paid_by;
+        $payment->ref_no = $request->ref_no;
+        $payment->date = $request->date;
+        $payment->description = $request->description;
+        $payment->save();
+        return redirect()->route('client.showpayment',['id'=>$request->sale_id])->with('message','Data updated successfully!');
+    }
+    public function DeletePayment($id)
+    {
+        $payment=ClientPayment::find($id);
+        $payment->delete();
+        $notify=array(
+            'message'=>'Payment Deleted Successfully...!',
+            'alert-type'=>'success'
+    );
+    return back()->with($notify);
     }
 
     public function update(Request $request, $id)

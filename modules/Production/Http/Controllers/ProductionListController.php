@@ -45,6 +45,7 @@ class ProductionListController extends Controller
 
     public function store(Request $request)
     {
+
         $product = new Product;
         $product->productioncategory_id = $request->productioncategory_id;
         $product->unit_id = $request->unit_id;

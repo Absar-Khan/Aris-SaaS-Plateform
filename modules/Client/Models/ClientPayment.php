@@ -4,6 +4,8 @@ namespace Modules\Client\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\Sale\Models\LivestockSale;
+use Modules\Sale\Models\Sale;
 
 class ClientPayment extends Model
 {
@@ -23,5 +25,10 @@ class ClientPayment extends Model
     public function client()
     {
         return $this->belongsTo(Client::class);
+    }
+
+    public function livestocksale()
+    {
+        return $this->belongsTo(Sale::class);
     }
 }

@@ -25,67 +25,57 @@
                         </div>
 
                         <div class="card-body">
-                            <form action="{{route('client.clientpayment.store')}}" method="POST"
+                            <form action="{{route('client.addpayment')}}" method="POST"
                                 enctype="multipart/form-data">
                                 @csrf
+                                <input type="hidden" name="client_id" value="{{$sale->client->id}}">
+                                <input type="hidden" name="sale_id" value="{{$sale->id}}">
                                 <div class="row">
-                                    <div id="form-group-date" class="form-group col-md-4">
-                                        <label class="form-control-label" for="date">Name</label>
-                                        <select name="client_id">
-                                            <option value=""selected disabled>Select Client Name</option>
-                                            @foreach($client as $cl)
-                                            <option value="{{$cl->id}}">{{$cl->name}}</option>
-                                            @endforeach
-                                        </select>
+                                    <div id="form-group-amount" class="form-group col-md-6">
+                                        <label class="form-control-label" for="amount">Client Name*</label>
+                                        <input step=".01" type="text" name="recieve_amount" id="amount"
+                                            class="form-control form-control" value="{{$sale->client->name}}" required=""
+                                           readonly >
                                     </div>
-                                    <div id="form-group-amount" class="form-group col-md-4">
-                                        <label class="form-control-label" for="amount">Recieved Amount</label>
+                                    <div id="form-group-amount" class="form-group col-md-6">
+                                        <label class="form-control-label" for="amount">Due Amount*</label>
                                         <input step=".01" type="number" min="0" name="recieve_amount" id="amount"
-                                            class="form-control form-control   " placeholder="receive amount" value="" required=""
-                                            fdprocessedid="5dojqk">
+                                            class="form-control form-control   " placeholder="receive amount" value="{{$sale->due_amount}}" required=""
+                                            readonly>
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
+                                    <div id="form-group-amount" class="form-group col-md-6">
+                                        <label class="form-control-label" for="amount">Amount*</label>
+                                        <input step=".01" type="number" min="0" name="amount" id="amount"
+                                            class="form-control form-control   " placeholder="receive amount" value="" required=""
+                                            >
+                                    </div>
+                                    <div id="form-group-reference" class="form-group col-md-6">
                                         <label class="form-control-label" for="reference">Paid by</label>
-                                        <select name="paid_by">
+                                        <select name="paid_by" style="width: 470px;">
                                             <option value="cash">Cash</option>
                                             <option value="cheque">Cheque</option>
                                             <option value="other">other</option>
                                         </select>
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="reference">Cheque</label>
-                                        <input step=".01" type="number" name="checque_no" id="reference"
-                                            class="form-control form-control   " placeholder="Cheque no" value=""
-                                            required="" fdprocessedid="ikjs6">
-                                    </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="reference">Reference</label>
-                                        <input step=".01" type="text" name="reference" id="reference"
+                                    <div id="form-group-reference" class="form-group col-md-6">
+                                        <label class="form-control-label" for="reference">Reference No*</label>
+                                        <input step=".01" type="number" min="0" name="ref_no" id="reference"
                                             class="form-control form-control   " placeholder="reference" value=""
-                                            required="" fdprocessedid="ikjs6">
+                                            required="">
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
+                                    <div id="form-group-reference" class="form-group col-md-6">
                                         <label class="form-control-label" for="reference">Date</label>
                                         <input step=".01" type="date" name="date" id="reference"
-                                            class="form-control form-control   " placeholder="date" value=""
-                                            required="" fdprocessedid="ikjs6">
+                                            class="form-control form-control" placeholder="date" value=""
+                                            required="" >
                                     </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
+                                    <div id="form-group-reference" class="form-group col-md-12">
                                         <label class="form-control-label" for="reference">Description</label>
-                                        <input step=".01" type="text" name="description" id="reference"
-                                            class="form-control form-control " placeholder="description" value=""
-                                            required="" fdprocessedid="ikjs6">
-                                    </div>
-                                    <div id="form-group-reference" class="form-group col-md-4">
-                                        <label class="form-control-label" for="reference">Sale Type</label>
-                                        <select name="sale_type" id="">
-                                            <option value="livestock sale">LiveStock Sale</option>
-                                            <option value="product sale">Product Sale</option>
-                                            <option value="payment">Payment</option>
-                                        </select>
+                                        <textarea step=".01" name="description" id="reference" class="form-control form-control" placeholder="description" required=""></textarea>
+
                                     </div>
                                 </div>
-                                <button type="submit" class="btn btn-primary" fdprocessedid="06va5">Add Payment</button>
+                                <button type="submit" class="btn btn-primary">Add Payment</button>
                             </form>
                         </div>
                     </div>

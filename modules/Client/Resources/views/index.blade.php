@@ -56,7 +56,7 @@
                                             <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
                                                 data-bs-target="#confirmDeleteModal_{{ $cl->id }}">
                                                 <i class="fas fa-trash"></i>Delete</a>
-                                            <a href="#" class="btn btn-info btn-sm">
+                                            <a href="{{route('client.viewpayment',$cl->id)}}" class="btn btn-info btn-sm">
                                                 <i class="fas fa-briefcase"></i> Ledger</a>
                                         </td>
                                         <div class="modal fade" id="confirmDeleteModal_{{ $cl->id }}" tabindex="-1"

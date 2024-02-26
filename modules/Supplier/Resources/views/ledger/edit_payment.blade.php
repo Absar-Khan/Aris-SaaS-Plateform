@@ -26,6 +26,7 @@
                             <form action="{{route('supplier.update.payment',$payment->id)}}" method="POST"
                                 enctype="multipart/form-data">
                                 @csrf
+                                <input type="hidden" name="purchase_id" value="{{ $purchase_id }}">
                                 <div class="row">
                                     <div id="form-group-amount" class="form-group col-md-12">
                                         <label class="form-control-label" for="amount">Supplier Name*</label>

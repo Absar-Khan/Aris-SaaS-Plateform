@@ -16,16 +16,12 @@ class CreateClientPaymentsTable extends Migration
         Schema::create('client_payments', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->foreignId('client_id')->constrained('clients')->cascadeOnDelete();
-            $table->string('prss_id')->nullable();
-            $table->string('isss_id')->nullable();
-            $table->string('recieve_amount');
+            $table->foreignId('sale_id')->constrained('livestock_sales')->cascadeOnDelete();
+            $table->string('amount');
             $table->string('Paid_by');
-            $table->string('checque_no');
-            $table->string('reference');
+            $table->string('ref_no');
             $table->string('date');
             $table->string('description');
-            $table->string('status')->default(1);
-            $table->string('sale_type');
             $table->timestamps();
         });
     }

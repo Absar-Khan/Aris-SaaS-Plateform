@@ -57,7 +57,7 @@
 
                                 <div class="form-group col-md-6">
                                     <label class="form-control-label" for="date">Approx Selling Price Per Quantity*</label>
-                                    <input type="number" name="selling_price" id="reference" class="form-control" placeholder="Enter selling price" value="" required="">
+                                    <input type="number" name="selling_price" min="0" id="reference" class="form-control" placeholder="Enter selling price" value="" required="">
                                 </div>
                                 <div class="form-group col-md-12">
                                     <label class="form-control-label" for="reference">Description</label>

@@ -29,7 +29,7 @@ use Illuminate\Support\Facades\Route;
                 Route::post('/update/supplier/{id}','SupplierController@update')->name('update');
                 Route::get('/create/payment/{id}','SupplierController@CreatePayment')->name('payment');
                 Route::post('/add/payment','SupplierController@AddPayment')->name('addpayment');
-                Route::get('/edit/payment/{id}','SupplierController@EditPayment')->name('edit.payment');
+                Route::get('/edit/payment/{payment_id}/{purchase_id}','SupplierController@EditPayment')->name('edit.payment');
                 Route::post('/update/payment/{id}','SupplierController@UpdatePayment')->name('update.payment');
                 Route::get('/delete/payment/{id}','SupplierController@DeletePayment')->name('delete.payment');
             });
