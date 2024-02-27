@@ -48,7 +48,7 @@
                                                 class="btn btn-warning btn-sm">
                                                 <i class="fas fa-edit"></i>
                                                 Edit </a>
-                                            <a href="#" class="btn btn-danger btn-sm">
+                                            <a href="{{route('client.deletepayment',$item->id)}}" class="btn btn-danger btn-sm">
                                                 <i class="fas fa-trash"></i>
                                                 Delete</a>
 
