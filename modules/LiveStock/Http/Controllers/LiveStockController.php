@@ -3,7 +3,6 @@
 namespace Modules\LiveStock\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\LiveStock\Models\LiveStockModel;
 
@@ -32,6 +31,7 @@ class LiveStockController extends Controller
         ]);
 
         $liveStock = new LiveStockModel([
+            'owner_id' => session('current_restaurant_id'),
             'name' => $validatedData['name'],
             'description' => $validatedData['description'],
         ]);

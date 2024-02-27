@@ -15,6 +15,7 @@ class CreateDeathsTable extends Migration
     {
         Schema::create('deaths', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->unsignedBigInteger('assign_shed_id');
             $table->string('quantity');
             $table->string('date');

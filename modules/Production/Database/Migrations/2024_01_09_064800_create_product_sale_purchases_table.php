@@ -15,6 +15,7 @@ class CreateProductSalePurchasesTable extends Migration
     {
         Schema::create('product_sale_purchases', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('owner_id')->nullable();
             $table->foreignId('product_id')->constrained('products')->cascadeOnDelete();
             $table->foreignId('client_id')->nullable();
             $table->string('purchase_date')->nullable();

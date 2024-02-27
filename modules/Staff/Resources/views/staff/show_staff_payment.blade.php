@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => __('Livestock')])
 
 @section('admin_title')
-    {{ __('Staff Payment Lists') }}
+    {{ __('Staff') }}
 @endsection
 
 @section('content')

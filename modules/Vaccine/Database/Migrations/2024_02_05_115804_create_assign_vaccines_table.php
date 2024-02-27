@@ -15,6 +15,7 @@ class CreateAssignVaccinesTable extends Migration
     {
         Schema::create('assign_vaccines', function (Blueprint $table) {
             $table->id();
+            $table->string('owner_id')->nullable();
             $table->unsignedBigInteger('variant_id');
             $table->unsignedBigInteger('vaccine_id');
             $table->json('vaccine_routing_id');

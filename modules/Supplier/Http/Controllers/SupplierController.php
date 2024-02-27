@@ -57,11 +57,7 @@ class SupplierController extends Controller
         $payment->date = $request->date;
         $payment->description = $request->description;
         $payment->save();
-        $notify = array(
-            'message' => 'Payment Added Successfully...!',
-            'alert-type' => 'success'
-        );
-        return back()->with($notify);
+        return back()->with('message','Data stored successfully!');
     }
     public function viewpayment($id)
     {
@@ -72,37 +68,42 @@ class SupplierController extends Controller
 
     public function EditPayment($payment_id,$purchase_id)
     {
+<<<<<<< HEAD
         $payment = SupplierPayment::find($payment_id);
         return view('supplier::ledger.edit_payment',compact('payment','purchase_id'));
+=======
+        $payment = SupplierPayment::find($id);
+        return view('supplier::ledger.edit_payment', compact('payment'));
+>>>>>>> 0251fba73a03fe5fa698e699eca870dfc0284207
 
     }
 
-    public function UpdatePayment(Request $request,$id)
+    public function UpdatePayment(Request $request, $id)
     {
 
-        $payment=SupplierPayment::find($id);
+        $payment = SupplierPayment::find($id);
         $payment->amount = $request->amount;
         $payment->paid_by = $request->paid_by;
         $payment->ref_no = $request->ref_no;
         $payment->date = $request->date;
         $payment->description = $request->description;
         $payment->save();
+<<<<<<< HEAD
         $notify=array(
                 'message'=>'Record Updated Successfully..!',
                 'alert-type'=>'success'
         );
         return redirect()->route('supplier.view.payment',['id'=>$request->purchase_id])->with($notify);
+=======
+        return redirect()->route('supplier.view.payment', ['id' => $payment->id])->with('message','Data updated successfully!');
+>>>>>>> 0251fba73a03fe5fa698e699eca870dfc0284207
     }
 
     public function DeletePayment($id)
     {
-       $payment=SupplierPayment::find($id);
-       $payment->delete();
-       $notify=array(
-        'message'=>'Record Deleted Successfully..!',
-        'alert-type'=>'success'
-        );
-        return back()->with($notify);
+        $payment = SupplierPayment::find($id);
+        $payment->delete();
+        return back()->with('message','Data deleted successfully!');
     }
 
     public function create()
