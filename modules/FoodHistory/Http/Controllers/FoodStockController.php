@@ -4,7 +4,6 @@ namespace Modules\FoodHistory\Http\Controllers;
 
 use App\Models\Supplier;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\FoodHistory\Models\AssignBatch;
 use Modules\FoodHistory\Models\FoodDistribute;
@@ -16,67 +15,66 @@ class FoodStockController extends Controller
 {
     public function index()
     {
-        $food=FoodPurchase::all();
+        $food = FoodPurchase::all();
         foreach ($food as $item) {
-            $item->totalDistributed = FoodDistribute::where('foodlist_id',$item->foodlist_id)->sum('distribute_quantity');
-            $item->totalwasted=FoodWaste::where('foodlist_id',$item->foodlist_id)->sum('wasted_quantity');
-            $item->inStock = $item->total - $item->totalDistributed- $item->totalwasted;
+            $item->totalDistributed = FoodDistribute::where('foodlist_id', $item->foodlist_id)->sum('distribute_quantity');
+            $item->totalwasted = FoodWaste::where('foodlist_id', $item->foodlist_id)->sum('wasted_quantity');
+            $item->inStock = $item->total - $item->totalDistributed - $item->totalwasted;
         }
-        return view('food-history::foodstocklist.index',compact('food'));
+        return view('food-history::foodstocklist.index', compact('food'));
     }
     public function create()
     {
-        $food=FoodList::all();
-        $supplier=Supplier::all();
-        return view('food-history::foodstocklist.create',compact('food','supplier'));
+        $food = FoodList::all();
+        $supplier = Supplier::all();
+        return view('food-history::foodstocklist.create', compact('food', 'supplier'));
     }
 
     public function edit($id)
     {
-        $supplier=Supplier::all();
-        $foodlist=FoodList::all();
-        $food=FoodPurchase::find($id);
-        return view('food-history::foodstocklist.edit',compact('food','supplier','foodlist'));
+        $supplier = Supplier::all();
+        $foodlist = FoodList::all();
+        $food = FoodPurchase::find($id);
+        return view('food-history::foodstocklist.edit', compact('food', 'supplier', 'foodlist'));
     }
-
 
     public function destroy($id)
     {
-        $food=FoodPurchase::find($id);
+        $food = FoodPurchase::find($id);
         $food->delete();
-        $notity=array(
-                'message'=>'Record Deleted Successfully..!',
-                'alert-type'=>'danger'
+        $notity = array(
+            'message' => 'Record Deleted Successfully..!',
+            'alert-type' => 'danger'
         );
         return back()->with($notity);
     }
 
     public function DistributeFood($id)
     {
-        $purchase=Foodpurchase::find($id);
+        $purchase = Foodpurchase::find($id);
         $dataBatches = AssignBatch::where('foodlist_id', $purchase->foodlist_id)->get();
-        return view('food-history::foodstocklist.distribute',compact('purchase','dataBatches'));
+        return view('food-history::foodstocklist.distribute', compact('purchase', 'dataBatches'));
     }
     public function AddDistributeFood(Request $request)
     {
 
         $assignbatch_id = $request->assignbatch_id;
-        $foodlist_id=$request->foodlist_id;
+        $foodlist_id = $request->foodlist_id;
         $distributeValues = $request->distribute;
         $noteValues = $request->note;
-        $date=$request->distribute_date;
+        $date = $request->distribute_date;
 
         if (!empty($assignbatch_id) && !empty($distributeValues) && !empty($noteValues) && count($distributeValues) === count($noteValues)) {
 
             foreach ($distributeValues as $index => $distributeValue) {
                 $distribute = new FoodDistribute;
+                $distribute->owner_id = session('current_restaurant_id');
                 $distribute->assignbatch_id = $assignbatch_id;
-                $distribute->foodlist_id=$foodlist_id;
+                $distribute->foodlist_id = $foodlist_id;
                 $distribute->distribute_quantity = $distributeValue;
-                $distribute->distribute_date=$date;
+                $distribute->distribute_date = $date;
                 $distribute->note = $noteValues[$index];
                 $distribute->save();
-
             }
 
             $notify = [
@@ -85,9 +83,7 @@ class FoodStockController extends Controller
             ];
 
             return redirect()->route('stock.index')->with($notify);
-        }
-        else
-        {
+        } else {
 
             $notify = [
                 'message' => 'Invalid data provided...',
@@ -100,108 +96,107 @@ class FoodStockController extends Controller
 
     public function FoodDistributeReport($id)
     {
-         $purchase=FoodPurchase::find($id);
-         $distribute=FoodDistribute::where('foodlist_id',$purchase->foodlist_id)->get();
-         return view('food-history::foodstocklist.distribute_report',compact('purchase','distribute'));
+        $purchase = FoodPurchase::find($id);
+        $distribute = FoodDistribute::where('foodlist_id', $purchase->foodlist_id)->get();
+        return view('food-history::foodstocklist.distribute_report', compact('purchase', 'distribute'));
     }
 
     public function EditDistributeReport($id)
     {
 
-        $FindId=FoodDistribute::findOrFail($id);
-        $distribute=FoodDistribute::where('foodlist_id',$FindId->foodlist_id)->get();
-        return view('food-history::foodstocklist.edit_distribute_report',compact('distribute'));
+        $FindId = FoodDistribute::findOrFail($id);
+        $distribute = FoodDistribute::where('foodlist_id', $FindId->foodlist_id)->get();
+        return view('food-history::foodstocklist.edit_distribute_report', compact('distribute'));
     }
 
 
     public function CreateFoodwasted($id)
     {
-        $purchase=FoodPurchase::find($id);
-        $totalDistributed = FoodDistribute::where('foodlist_id',$purchase->foodlist_id)->sum('distribute_quantity');
-        $totalwasted=FoodWaste::where('foodlist_id',$purchase->foodlist_id)->sum('wasted_quantity');
-        $inStock = $purchase->total - $totalDistributed-$totalwasted;
-        $purchase->quantity=$inStock;
-        return view('food-history::foodstocklist.creata_wasted_food',compact('purchase'));
+        $purchase = FoodPurchase::find($id);
+        $totalDistributed = FoodDistribute::where('foodlist_id', $purchase->foodlist_id)->sum('distribute_quantity');
+        $totalwasted = FoodWaste::where('foodlist_id', $purchase->foodlist_id)->sum('wasted_quantity');
+        $inStock = $purchase->total - $totalDistributed - $totalwasted;
+        $purchase->quantity = $inStock;
+        return view('food-history::foodstocklist.creata_wasted_food', compact('purchase'));
     }
 
     public function FoodwastedReport($id)
     {
-        $purchase=FoodPurchase::find($id);
-        $foodwaste=Foodwaste::where('foodlist_id',$purchase->foodlist_id)->get();
-        return view('food-history::foodstocklist.wasted_report',compact('purchase','foodwaste'));
+        $purchase = FoodPurchase::find($id);
+        $foodwaste = Foodwaste::where('foodlist_id', $purchase->foodlist_id)->get();
+        return view('food-history::foodstocklist.wasted_report', compact('purchase', 'foodwaste'));
     }
 
-    public function EditFoodwastedReport($foodwaste_id,$purchase_id)
+    public function EditFoodwastedReport($foodwaste_id, $purchase_id)
     {
-        $waste=FoodWaste::find($foodwaste_id);
-       return view('food-history::foodstocklist.edit_wasted_report',compact('waste','purchase_id'));
+        $waste = FoodWaste::find($foodwaste_id);
+        return view('food-history::foodstocklist.edit_wasted_report', compact('waste', 'purchase_id'));
     }
 
-    public function UpdateFoodwastedReport(Request $request,$foodwaste_id,$purchase_id)
+    public function UpdateFoodwastedReport(Request $request, $foodwaste_id, $purchase_id)
     {
         $request->validate([
-            'wasted_quantity'=>'required|integer',
-            'note'=>'required|string'
-   ]);
+            'wasted_quantity' => 'required|integer',
+            'note' => 'required|string'
+        ]);
 
-        $waste=FoodWaste::find($foodwaste_id);
-        $waste->foodpurchase_id=$request->foodpurchase_id;
-        $waste->foodlist_id=$request->foodlist_id;
-        $waste->wasted_quantity=$request->wasted_quantity;
-        $waste->note=$request->note;
+        $waste = FoodWaste::find($foodwaste_id);
+        $waste->foodpurchase_id = $request->foodpurchase_id;
+        $waste->foodlist_id = $request->foodlist_id;
+        $waste->wasted_quantity = $request->wasted_quantity;
+        $waste->note = $request->note;
         $waste->save();
-        $notify=array(
-               'message'=>'Food wasted Report Updated Successfully..!',
-               'alert-type'=>'success'
+        $notify = array(
+            'message' => 'Food wasted Report Updated Successfully..!',
+            'alert-type' => 'success'
         );
-        return redirect()->route('stock.wastedreport',['id'=>$purchase_id])->with($notify);
+        return redirect()->route('stock.wastedreport', ['id' => $purchase_id])->with($notify);
 
     }
 
     public function DeleteFoodwastedReport($id)
     {
-        $waste=FoodWaste::find($id);
+        $waste = FoodWaste::find($id);
         $waste->delete();
-        $notify=array(
-            'message'=>'Food wasted Report Deleted Successfully..!',
-            'alert-type'=>'success'
-     );
-     return back()->with($notify);
+        $notify = array(
+            'message' => 'Food wasted Report Deleted Successfully..!',
+            'alert-type' => 'success'
+        );
+        return back()->with($notify);
     }
     public function AddFoodwasted(Request $request)
     {
-        // dd($request->all());
         $request->validate([
-                 'wasted_quantity'=>'required|integer',
-                 'note'=>'required|string'
+            'wasted_quantity' => 'required|integer',
+            'note' => 'required|string'
         ]);
 
-        $wasted=new FoodWaste;
-        $wasted->foodpurchase_id=$request->foodpurchase_id;
-        $wasted->foodlist_id=$request->foodlist_id;
-        $wasted->wasted_quantity=$request->wasted_quantity;
-        $wasted->note=$request->note;
+        $wasted = new FoodWaste;
+        $wasted->owner_id = session('current_restaurant_id');
+        $wasted->foodpurchase_id = $request->foodpurchase_id;
+        $wasted->foodlist_id = $request->foodlist_id;
+        $wasted->wasted_quantity = $request->wasted_quantity;
+        $wasted->note = $request->note;
         $wasted->save();
-        $notify=array(
-               'message'=>'Food wasted quantity Added Successfully..!',
-               'alert-type'=>'success'
+        $notify = array(
+            'message' => 'Food wasted quantity Added Successfully..!',
+            'alert-type' => 'success'
         );
         return redirect()->route('stock.index')->with($notify);
     }
     public function PurchaseList()
     {
-        $food=FoodPurchase::all();
-        return view('food-history::foodstocklist.food_purchase_list',compact('food'));
+        $food = FoodPurchase::all();
+        return view('food-history::foodstocklist.food_purchase_list', compact('food'));
     }
 
     public function Invoice($id)
     {
-         $food=FoodPurchase::find($id);
-         return view('food-history::foodstocklist.invoice',compact('food'));
+        $food = FoodPurchase::find($id);
+        return view('food-history::foodstocklist.invoice', compact('food'));
     }
     public function FoodPurchase(Request $request)
-    {
-        {
+    { {
             try {
                 $validatedData = $request->validate([
                     'foodlist_id' => 'required|numeric',
@@ -210,8 +205,8 @@ class FoodStockController extends Controller
                     'discount' => 'required|numeric',
                     'total' => 'required|numeric',
                 ]);
-
-                $foodPurchase =FoodPurchase::create($validatedData);
+                $validatedData['owner_id'] = session('current_restaurant_id');
+                $foodPurchase = FoodPurchase::create($validatedData);
                 $foodPurchase->load('foodlist');
                 return response()->json(['success' => true, 'message' => 'Food purchase saved successfully', 'data' => $foodPurchase], 200);
             } catch (\Exception $e) {
@@ -250,66 +245,66 @@ class FoodStockController extends Controller
     }
 
     public function getDetails($id)
-{
-    try {
-        $purchase = FoodPurchase::with('foodlist')->findOrFail($id);
-        $data = [
-            'id' => $purchase->id,
-            'name' => $purchase->foodlist->name ?? '',
-            'unit_price' => $purchase->unit_price ?? '',
-            'quantity' => $purchase->quantity ?? '',
-            'discount' => $purchase->discount ?? '',
-            'total' => $purchase->total ?? '',
-        ];
+    {
+        try {
+            $purchase = FoodPurchase::with('foodlist')->findOrFail($id);
+            $data = [
+                'id' => $purchase->id,
+                'name' => $purchase->foodlist->name ?? '',
+                'unit_price' => $purchase->unit_price ?? '',
+                'quantity' => $purchase->quantity ?? '',
+                'discount' => $purchase->discount ?? '',
+                'total' => $purchase->total ?? '',
+            ];
 
-        return response()->json(['success' => true, 'data' => $data]);
-    } catch (\Exception $e) {
-        return response()->json(['success' => false, 'message' => $e->getMessage()]);
-    }
-}
-
-public function UpdateDetails(Request $request,$id)
-{
-    try {
-        $validatedData = $request->validate([
-            'foodlist_id' => 'required|numeric',
-            'unit_price' => 'required|numeric',
-            'quantity' => 'required|numeric',
-            'discount' => 'required|numeric',
-            'total' => 'required|numeric',
-        ]);
-
-        $Purchase = FoodPurchase::updateOrCreate(
-            ['id' => $id],
-            $validatedData
-        );
-
-        $Purchase->load('foodlist');
-
-        return response()->json(['success' => true, 'message' => 'Food purchase saved successfully', 'data' => $Purchase], 200);
-    } catch (\Exception $e) {
-        return response()->json(['success' => false, 'message' => 'Error saving Food purchase', 'error' => $e->getMessage()], 500);
-    }
-
-}
-
-public function finalUpdate(Request $request,$id)
-{
-    try {
-        $purchaseRecord = FoodPurchase::find($id);
-
-        if (!$purchaseRecord) {
-            return response()->json(['success' => false, 'message' => 'No records found to update']);
+            return response()->json(['success' => true, 'data' => $data]);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()]);
         }
-        $purchaseRecord->update([
-            'supplier_id' => $request->supplier_id,
-            'purchase_date' => $request->purchase_date,
-            'note' => $request->note,
-        ]);
-
-        return response()->json(['success' => true, 'message' => 'Record Updated Successfully']);
-    } catch (\Exception $e) {
-        return response()->json(['success' => false, 'message' => 'Error updating record: ' . $e->getMessage()]);
     }
-}
+
+    public function UpdateDetails(Request $request, $id)
+    {
+        try {
+            $validatedData = $request->validate([
+                'foodlist_id' => 'required|numeric',
+                'unit_price' => 'required|numeric',
+                'quantity' => 'required|numeric',
+                'discount' => 'required|numeric',
+                'total' => 'required|numeric',
+            ]);
+
+            $Purchase = FoodPurchase::updateOrCreate(
+                ['id' => $id],
+                $validatedData
+            );
+
+            $Purchase->load('foodlist');
+
+            return response()->json(['success' => true, 'message' => 'Food purchase saved successfully', 'data' => $Purchase], 200);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Error saving Food purchase', 'error' => $e->getMessage()], 500);
+        }
+
+    }
+
+    public function finalUpdate(Request $request, $id)
+    {
+        try {
+            $purchaseRecord = FoodPurchase::find($id);
+
+            if (!$purchaseRecord) {
+                return response()->json(['success' => false, 'message' => 'No records found to update']);
+            }
+            $purchaseRecord->update([
+                'supplier_id' => $request->supplier_id,
+                'purchase_date' => $request->purchase_date,
+                'note' => $request->note,
+            ]);
+
+            return response()->json(['success' => true, 'message' => 'Record Updated Successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Error updating record: ' . $e->getMessage()]);
+        }
+    }
 }

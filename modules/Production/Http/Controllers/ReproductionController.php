@@ -44,6 +44,8 @@ class ReproductionController extends Controller
             $batchNo = $titleParts[1];
         }
         $reproduction = new Reproduction;
+        $reproduction->owner_id = session('current_restaurant_id');
+        ;
         $reproduction->shedassign_id = $request->batch_id;
         $reproduction->livestockvariant_id = $request->variant_id;
         $reproduction->birth_quantity = $request->birth_quantity;

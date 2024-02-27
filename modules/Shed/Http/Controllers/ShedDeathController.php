@@ -34,6 +34,7 @@ class ShedDeathController extends Controller
         $deathReason = $request->death_reason;
 
         Death::create([
+            'owner_id' => session('current_restaurant_id'),
             'assign_shed_id' => $id,
             'quantity' => $deathQuantity,
             'date' => $deathDate,

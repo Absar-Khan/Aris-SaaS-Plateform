@@ -3,11 +3,9 @@
 namespace Modules\Client\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Client\Models\Client;
 use Modules\Client\Models\ClientPayment;
-use Modules\Sale\Models\LivestockSale;
 use Modules\Sale\Models\Sale;
 
 class ClientController extends Controller
@@ -27,6 +25,7 @@ class ClientController extends Controller
     public function store(Request $request)
     {
         $cl = new Client;
+        $cl->owner_id = session('current_restaurant_id');
         $cl->name = $request->name;
         $cl->email = $request->email;
         $cl->phone = $request->phone;
@@ -40,7 +39,6 @@ class ClientController extends Controller
             $cl->save();
         }
         return redirect()->route('client.index')->with('message', 'Data stored successfully!');
-
     }
 
     public function edit($id)
@@ -60,6 +58,7 @@ class ClientController extends Controller
     {
 
         $data = new ClientPayment();
+        $data->owner_id = session('current_restaurant_id');
         $data->client_id = $request->client_id;
         $data->sale_id = $request->sale_id;
         $data->amount = $request->amount;
@@ -77,7 +76,7 @@ class ClientController extends Controller
     public function viewpayment($id)
     {
         $client = Client::find($id);
-        $sale=LivestockSale::where('client_id',$id)->get();
+        $sale=Sale::where('client_id',$id)->get();
         foreach($sale as $item)
         {
             $item->amount=ClientPayment::where('sale_id',$item->id)->sum('amount');

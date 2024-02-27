@@ -24,6 +24,7 @@ class ExpenseController extends Controller
     public function store(Request $request)
     {
         $ls = new LsExpenseCategory;
+        $ls->owner_id = session('current_restaurant_id');
         $ls->name = $request->name;
         $ls->description = $request->description;
         $ls->save();
@@ -70,6 +71,7 @@ class ExpenseController extends Controller
     public function addexpenselist(Request $request)
     {
         $livestock = new LsExpenseList;
+        $livestock->owner_id = session('current_restaurant_id');
         $livestock->lsexpensecategory_id = $request->lsexpensecategory_id;
         $livestock->expenseid = $request->expenseid;
         $livestock->name = $request->name;
@@ -122,6 +124,7 @@ class ExpenseController extends Controller
     public function AddPayment(Request $request, $id)
     {
         $payment = new ExpensePayment;
+        $payment->owner_id = session('current_restaurant_id');
         $payment->lsexpenselist_id = $id;
         $payment->due_amount = $request->due_amount;
         $payment->paid_amount = $request->paid_amount;

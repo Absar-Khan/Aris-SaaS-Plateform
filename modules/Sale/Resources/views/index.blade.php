@@ -105,6 +105,7 @@
 
                             <div class="col-6 text-right">
                                 <a href="{{ route('sale.create') }}" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-plus-circle"></i>
                                     Add new Sale
                                 </a>
                             </div>
@@ -138,11 +139,17 @@
 
                                             <td>
                                                 <button class="btn btn-info btn-sm btn-addvariant"
-                                                    data-id="{{ $sale->id }}">Invoice</button>
+                                                    data-id="{{ $sale->id }}">
+                                                    <i class="fas fa-file"></i>
+                                                    Invoice</button>
                                                 <a href="{{ route('sale.edit', $sale->id) }}"
-                                                    class="btn btn-warning btn-sm">Edit</a>
+                                                    class="btn btn-warning btn-sm">
+                                                    <i class="fas fa-edit"></i>
+                                                    Edit</a>
                                                 <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
-                                                    data-bs-target="#confirmDeleteModal_{{ $sale->id }}">Delete</a>
+                                                    data-bs-target="#confirmDeleteModal_{{ $sale->id }}">
+                                                    <i class="fas fa-trash"></i>
+                                                    Delete</a>
                                             </td>
 
                                             <div class="modal fade" id="confirmDeleteModal_{{ $sale->id }}"

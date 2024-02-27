@@ -3,15 +3,12 @@
 namespace Modules\FoodHistory\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Modules\Shed\Models\Shed;
 use Modules\Setting\Models\Unit;
 use Illuminate\Routing\Controller;
 use Modules\Shed\Models\ShedAssign;
 use Modules\FoodHistory\Models\FoodList;
 use Modules\FoodHistory\Models\AssignBatch;
-use Modules\Food\Models\FoodList as ModelsFoodList;
-use Modules\FoodHistory\Models\AssignBatch as ModelsAssignBatch;
 use Modules\FoodHistory\Models\FoodDistribute;
 use Modules\FoodHistory\Models\FoodPurchase;
 use Modules\FoodHistory\Models\FoodWaste;
@@ -42,6 +39,7 @@ class FoodHistoryController extends Controller
             'name' => 'required|string'
         ]);
         $food = new FoodList;
+        $food->owner_id = session('current_restaurant_id');
         $food->unit_id = $request->unit_id;
         $food->name = $request->name;
         $food->description = $request->description;
@@ -117,6 +115,7 @@ class FoodHistoryController extends Controller
             'description' => 'required|string'
         ]);
         $batch = new AssignBatch;
+        $batch->owner_id = session('current_restaurant_id');
         $batch->foodlist_id = $request->foodlist_id;
         $batch->shedassign_id = $request->shedassign_id;
         $batch->demand = $request->demand;
@@ -130,11 +129,10 @@ class FoodHistoryController extends Controller
     }
 
     public function FoodDetail($id)
-
     {
         $food = FoodList::find($id);
         $batch = AssignBatch::where('foodlist_id', $id)->get();
-        $foodpurchase =FoodPurchase::where('foodlist_id', $id)->get();
+        $foodpurchase = FoodPurchase::where('foodlist_id', $id)->get();
 
         foreach ($foodpurchase as $item) {
             $item->distributed = FoodDistribute::where('foodlist_id', $id)->sum('distribute_quantity');

@@ -4,17 +4,25 @@ namespace Modules\Supplier\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Modules\Food\Models\FoodSalePurchase;
-use Modules\Food\Models\FoodSupplier;
 use Modules\FoodHistory\Models\FoodPurchase;
 use Modules\LivestockPurchase\Models\LivestockPurchase;
+use Illuminate\Database\Eloquent\Builder;
 
 class Supplier extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name','email','phone','address','description','image'];
+    protected $table = 'suppliers';
+    protected $fillable = ['owner_id','name','email','phone','address','description','image'];
 
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::addGlobalScope('owner_id', function (Builder $builder) {
+            $builder->where('owner_id', session('current_restaurant_id'));
+        });
+    }
     public function supplierpayment(){
         return $this->hasOne(SupplierPayment::class);
     }

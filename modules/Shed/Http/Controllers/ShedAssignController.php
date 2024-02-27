@@ -74,6 +74,7 @@ class ShedAssignController extends Controller
 
         // Create a new ShedAssign instance
         $shedAssign = new ShedAssign([
+            'owner_id' => session('current_restaurant_id'),
             'livestock_id' => $livestockId,
             'livestock_variant_id' => $livestockVariantId,
             'shed_id' => $shedId,

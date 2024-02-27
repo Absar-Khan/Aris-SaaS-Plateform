@@ -4,21 +4,26 @@ namespace Modules\Production\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Builder;
 
 class ProductionCategory extends Model
 {
     use HasFactory;
 
-    protected $fillable = [];
+    protected $table = 'production_categories';
+    protected $fillable = [
+        'owner_id',
+        'name',
+        'description'
+    ];
 
-    /**
-     * Create a new factory instance for the model.
-     *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory
-     */
-    protected static function newFactory()
+    protected static function boot()
     {
-        return ProductionCategory::new();
+        parent::boot();
+
+        static::addGlobalScope('owner_id', function (Builder $builder) {
+            $builder->where('owner_id', session('current_restaurant_id'));
+        });
     }
     public function product()
     {

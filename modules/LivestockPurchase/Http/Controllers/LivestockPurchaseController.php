@@ -12,7 +12,6 @@ class LivestockPurchaseController extends Controller
 {
 
     public function index()
-
     {
         $livestock_purchases = LivestockPurchase::latest()->get();
         return view('livestock-purchase::index', compact('livestock_purchases'));
@@ -20,7 +19,6 @@ class LivestockPurchaseController extends Controller
 
 
     public function create()
-
     {
         $livestocks = LiveStockModel::latest()->get();
         $suppliers = Supplier::latest()->get();
@@ -29,7 +27,6 @@ class LivestockPurchaseController extends Controller
 
 
     public function store(Request $request)
-
     {
         try {
             $validatedData = $request->validate([
@@ -41,7 +38,16 @@ class LivestockPurchaseController extends Controller
                 'total' => 'required|numeric',
             ]);
 
-            $livestockPurchase = LivestockPurchase::create($validatedData);
+            $livestockPurchase = LivestockPurchase::create([
+                'owner_id' => session('current_restaurant_id'),
+                'livestock_id' => $validatedData['livestock_id'],
+                'livestock_variant_id' => $validatedData['livestock_variant_id'],
+                'unit_price' => $validatedData['unit_price'],
+                'quantity' => $validatedData['quantity'],
+                'discount' => $validatedData['discount'],
+                'total' => $validatedData['total'],
+            ]);
+
             $livestockPurchase->load(['livestock', 'variant']);
 
             return response()->json(['success' => true, 'message' => 'Livestock purchase saved successfully', 'data' => $livestockPurchase], 200);
@@ -50,9 +56,7 @@ class LivestockPurchaseController extends Controller
         }
     }
 
-
     public function getLivestockVariants($livestockId)
-
     {
         $livestock = LiveStockModel::find($livestockId);
 
@@ -66,7 +70,6 @@ class LivestockPurchaseController extends Controller
     }
 
     public function getPreviousBillNumber()
-
     {
         $latestRecord = LivestockPurchase::whereNotNull('bill_no')->latest()->first();
 
@@ -84,7 +87,6 @@ class LivestockPurchaseController extends Controller
 
 
     public function finalStore(Request $request)
-
     {
         // $request->validate([
         //     'purchase_date' => 'required|date',
@@ -109,7 +111,6 @@ class LivestockPurchaseController extends Controller
     }
 
     public function deleteLivestock($id)
-
     {
         try {
             $livestock = LivestockPurchase::findOrFail($id);
@@ -124,14 +125,12 @@ class LivestockPurchaseController extends Controller
 
 
     public function show($id)
-
     {
         return view('livestock-purchase::show');
     }
 
 
     public function edit($id)
-
     {
         $livestocks = LiveStockModel::latest()->get();
         $suppliers = Supplier::latest()->get();
@@ -141,7 +140,6 @@ class LivestockPurchaseController extends Controller
 
 
     public function update(Request $request, $id)
-
     {
         try {
             $validatedData = $request->validate([
@@ -169,14 +167,12 @@ class LivestockPurchaseController extends Controller
 
 
     public function destroy($id)
-
     {
         LivestockPurchase::find($id)->delete();
         return back()->with('message', 'Data Deleted Successfully!');
     }
 
     public function getDetails($id)
-
     {
         try {
             $livestockPurchase = LivestockPurchase::with(['livestock', 'variant'])->findOrFail($id);
@@ -200,7 +196,6 @@ class LivestockPurchaseController extends Controller
     }
 
     public function finalUpdate(Request $request, $id)
-
     {
         try {
             $purchaseRecord = LivestockPurchase::find($id);

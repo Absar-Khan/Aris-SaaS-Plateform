@@ -22,7 +22,7 @@
                             </div>
 
                             <div class="col-4 text-right">
-                                <a href="{{ route('expense.create') }}" class="btn btn-sm btn-primary">Add new Category</a>
+                                <a href="{{ route('expense.create') }}" class="btn btn-sm btn-primary"><i class="fas fa-plus-circle"></i> Add new Category</a>
 
                             </div>
                         </div>
@@ -47,9 +47,11 @@
                                         <td>{{ $exp->description }}</td>
                                         <td>
                                             <a href="{{ route('expense.edit', $exp->id) }}"
-                                                class="btn btn-primary btn-sm">Edit</a>
+                                                class="btn btn-warning btn-sm">
+                                                <i class="fas fa-edit"></i> Edit</a>
                                             <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
-                                                data-bs-target="#confirmDeleteModal_{{ $exp->id }}">Delete</a>
+                                                data-bs-target="#confirmDeleteModal_{{ $exp->id }}">
+                                                <i class="fas fa-trash"></i> Delete</a>
                                         </td>
                                     </tr>
                                     <div class="modal fade" id="confirmDeleteModal_{{ $exp->id }}" tabindex="-1"

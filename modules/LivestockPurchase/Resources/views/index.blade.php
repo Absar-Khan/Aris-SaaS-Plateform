@@ -105,10 +105,10 @@
 
                             <div class="col-6 text-right">
                                 <a href="{{ route('livestock-purchase.create') }}" class="btn btn-sm btn-primary">
-                                    Add new Livestock
+                                    <i class="fas fa-plus-circle"></i> Add new Livestock
                                 </a>
                                 <a href="{{ route('shed.assign.index') }}" class="btn btn-sm btn-info">
-                                    Assign to Shed
+                                    <i class="fas fa-arrow-circle-right"></i> Assign to Shed
                                 </a>
                             </div>
                         </div>
@@ -142,11 +142,14 @@
 
                                             <td>
                                                 <button class="btn btn-info btn-sm btn-addvariant"
-                                                    data-id="{{ $purchase->id }}">Invoice</button>
+                                                    data-id="{{ $purchase->id }}">
+                                                    <i class="fas fa-file"></i>Invoice</button>
                                                 <a href="{{ route('livestock-purchase.edit', $purchase->id) }}"
-                                                    class="btn btn-warning btn-sm">Edit</a>
+                                                    class="btn btn-warning btn-sm">
+                                                    <i class="fas fa-edit"></i>Edit</a>
                                                 <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
-                                                    data-bs-target="#confirmDeleteModal_{{ $purchase->id }}">Delete</a>
+                                                    data-bs-target="#confirmDeleteModal_{{ $purchase->id }}">
+                                                    <i class="fas fa-trash"></i>Delete</a>
                                             </td>
 
                                             <div class="modal fade" id="confirmDeleteModal_{{ $purchase->id }}"

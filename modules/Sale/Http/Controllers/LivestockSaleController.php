@@ -62,6 +62,7 @@ class LivestockSaleController extends Controller
             ]);
 
             $livestockSale = Sale::create([
+                'owner_id' => session('current_restaurant_id'),
                 'assign_shed_id' => $validatedData['batch_id'],
                 'unit_price' => $validatedData['unit_price'],
                 'quantity' => $validatedData['sale_quantity'],

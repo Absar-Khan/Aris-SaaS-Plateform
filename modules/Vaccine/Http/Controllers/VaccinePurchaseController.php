@@ -41,6 +41,7 @@ class VaccinePurchaseController extends Controller
             ]);
 
             $vaccine = Vaccine::findOrFail($validatedData['vaccine_id']);
+            $validatedData['owner_id'] = session('current_restaurant_id');
             $vaccinePurchase = VaccinePurchase::create($validatedData);
             $vaccinePurchase->load('vaccine');
 

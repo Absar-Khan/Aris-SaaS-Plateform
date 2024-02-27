@@ -49,6 +49,7 @@ class SupplierController extends Controller
         ]);
 
         $payment = new SupplierPayment;
+        $payment->owner_id = session('current_restaurant_id');
         $payment->supplier_id = $request->supplier_id;
         $payment->purchase_id = $request->purchase_id;
         $payment->amount = $request->amount;
@@ -57,7 +58,7 @@ class SupplierController extends Controller
         $payment->date = $request->date;
         $payment->description = $request->description;
         $payment->save();
-        return back()->with('message','Data stored successfully!');
+        return back()->with('message', 'Data stored successfully!');
     }
     public function viewpayment($id)
     {
@@ -66,16 +67,10 @@ class SupplierController extends Controller
         return view('supplier::ledger.viewpayment', compact('purchase', 'payment'));
     }
 
-    public function EditPayment($payment_id,$purchase_id)
+    public function EditPayment($payment_id, $purchase_id)
     {
-<<<<<<< HEAD
         $payment = SupplierPayment::find($payment_id);
-        return view('supplier::ledger.edit_payment',compact('payment','purchase_id'));
-=======
-        $payment = SupplierPayment::find($id);
-        return view('supplier::ledger.edit_payment', compact('payment'));
->>>>>>> 0251fba73a03fe5fa698e699eca870dfc0284207
-
+        return view('supplier::ledger.edit_payment', compact('payment', 'purchase_id'));
     }
 
     public function UpdatePayment(Request $request, $id)
@@ -88,22 +83,14 @@ class SupplierController extends Controller
         $payment->date = $request->date;
         $payment->description = $request->description;
         $payment->save();
-<<<<<<< HEAD
-        $notify=array(
-                'message'=>'Record Updated Successfully..!',
-                'alert-type'=>'success'
-        );
-        return redirect()->route('supplier.view.payment',['id'=>$request->purchase_id])->with($notify);
-=======
-        return redirect()->route('supplier.view.payment', ['id' => $payment->id])->with('message','Data updated successfully!');
->>>>>>> 0251fba73a03fe5fa698e699eca870dfc0284207
+        return redirect()->route('supplier.view.payment', ['id' => $payment->id])->with('message', 'Data updated successfully!');
     }
 
     public function DeletePayment($id)
     {
         $payment = SupplierPayment::find($id);
         $payment->delete();
-        return back()->with('message','Data deleted successfully!');
+        return back()->with('message', 'Data deleted successfully!');
     }
 
     public function create()
@@ -115,6 +102,7 @@ class SupplierController extends Controller
     public function store(Request $request)
     {
         $sup = new Supplier;
+        $sup->owner_id = session('current_restaurant_id');
         $sup->name = $request->name;
         $sup->email = $request->email;
         $sup->phone = $request->phone;

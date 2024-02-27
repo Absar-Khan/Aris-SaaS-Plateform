@@ -39,7 +39,7 @@
                                     <label for="productioncategory_id">Product Category</label>
                                     <select name="productioncategory_id" class="form-control">
                                         <option value="" selected disabled>Select</option>
-                                        @foreach($category as $item)
+                                        @foreach($categories as $item)
                                         <option value="{{ $item->id }}">{{ $item->name }}</option>
                                         @endforeach
                                     </select>
@@ -49,8 +49,8 @@
                                     <label for="unit_id">Product Unit</label>
                                     <select name="unit_id" class="form-control">
                                         <option value="" selected disabled>Select</option>
-                                        @foreach($unit as $units)
-                                        <option value="{{ $units->id }}">{{ $units->name }}</option>
+                                        @foreach($units as $unit)
+                                        <option value="{{ $unit->id }}">{{ $unit->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>

@@ -110,7 +110,7 @@
 
                             <div class="col-6 text-right">
                                 <a href="#" class="btn btn-sm btn-primary" data-toggle="modal"
-                                    data-target="#ShedModal">
+                                    data-target="#ShedModal"><i class="fas fa-plus-circle"></i>
                                     Add new Shed
                                 </a>
                             </div>

@@ -32,6 +32,7 @@ class VaccineController extends Controller
             ]);
 
             Vaccine::create([
+                'owner_id' => session('current_restaurant_id'),
                 'unit_id' => $validatedData['unit_id'],
                 'name' => $validatedData['name'],
                 'description' => $validatedData['description'],
@@ -89,7 +90,7 @@ class VaccineController extends Controller
             $units = Unit::latest()->get();
             $livestocks = LiveStockModel::latest()->get();
             $routings = VaccineRouting::latest()->get();
-            return view('vaccine::details', compact('assignVaccines', 'vaccine','units','livestocks','routings'));
+            return view('vaccine::details', compact('assignVaccines', 'vaccine', 'units', 'livestocks', 'routings'));
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return abort(404);
         }

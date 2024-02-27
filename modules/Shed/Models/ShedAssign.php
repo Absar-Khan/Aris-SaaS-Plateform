@@ -11,6 +11,7 @@ use Modules\Production\Models\AssignProduct;
 use Modules\Production\Models\ProductionStock;
 use Modules\Production\Models\Reproduction;
 use Modules\Vaccine\Models\AssignVaccine;
+use Illuminate\Database\Eloquent\Builder;
 
 class ShedAssign extends Model
 {
@@ -19,7 +20,7 @@ class ShedAssign extends Model
     protected $table = 'assign_sheds';
 
     protected $fillable = [
-        'stock_id',
+        'owner_id',
         'livestock_id',
         'livestock_variant_id',
         'shed_id',
@@ -33,6 +34,15 @@ class ShedAssign extends Model
         'description',
         'status',
     ];
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::addGlobalScope('owner_id', function (Builder $builder) {
+            $builder->where('owner_id', session('current_restaurant_id'));
+        });
+    }
 
     public function shed()
 

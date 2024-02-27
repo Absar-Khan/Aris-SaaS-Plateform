@@ -40,6 +40,7 @@ class LivestockVariantController extends Controller
         }
 
         $liveStock_variant = new LivestockVariant([
+            'owner_id' => session('current_restaurant_id'),
             'livestock_id' => $validatedData['id'],
             'title' => $validatedData['title'],
             'description' => $validatedData['description'],
