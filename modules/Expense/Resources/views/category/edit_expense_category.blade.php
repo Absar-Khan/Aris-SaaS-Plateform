@@ -18,7 +18,7 @@
                         </div>
 
                         <div class="col-4 text-right">
-                            <a href="{{route('expense.index')}}" class="btn btn-sm btn-primary">Back</a>
+                            <a href="{{route('expense.index')}}" class="btn btn-sm btn-info">Back</a>
                         </div>
                     </div>
                 </div>
@@ -27,7 +27,7 @@
 
                     <div class="col-3"></div>
                     <div class="card-body col-6">
-                        <form action="{{route('expense.update',$ls->id)}}" method="POST" enctype="multipart/form-data">
+                        <form action="{{route('expense.update',$ls->id)}}" method="POST">
                             @csrf
                             <div class="row">
                                 <div id="form-group-reference" class="form-group col-12">
@@ -40,7 +40,9 @@
                                     <textarea name="description" id="reference" class="form-control form-control"
                                         placeholder="Enter Description" required="" col="10" rows="10">{{$ls->description}}</textarea>
                                 </div>
-                                <button type="submit" class="btn btn-primary text-white">Update</button>
+                                <div class="col-12 text-center"> <!-- Added text-center class here -->
+                                    <button type="submit" class="btn btn-primary text-white">Update</button>
+                                </div>
                             </div>
 
                         </form>

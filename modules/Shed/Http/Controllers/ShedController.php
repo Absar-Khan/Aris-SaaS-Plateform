@@ -15,22 +15,6 @@ class ShedController extends Controller
 
     public function index()
     {
-        // $sheds = Shed::all();
-
-        // // Retrieve shed_assigns data using a query
-        // $shed_assigns = DB::table('sheds')
-        //     ->leftJoin('assign_sheds', 'sheds.id', '=', 'assign_sheds.shed_id')
-        //     ->select('sheds.id as shed_id', 'sheds.sh_no', 'sheds.title') // Select sheds.id to match with keys
-        //     ->selectRaw('COUNT(assign_sheds.shed_id) as shed_count')
-        //     ->selectRaw('SUM(assign_sheds.assigned_quantity) as total_assigned_quantity')
-        //     ->selectRaw('SUM(assign_sheds.sale_quantity) as total_sale_quantity')
-        //     ->selectRaw('SUM(assign_sheds.death_quantity) as total_death_quantity')
-        //     ->selectRaw('SUM(assign_sheds.instock_quantity) as total_instock_quantity')
-        //     ->groupBy('sheds.id', 'sheds.sh_no', 'sheds.title') // Group by sheds.id, sh_no, and title
-        //     ->get()
-        //     ->keyBy('shed_id') // Key by shed_id
-        //     ->toArray();
-
         $shed_assigns = ShedAssign::select('shed_id')
             ->selectRaw('COUNT(shed_id) as shed_count')
             ->selectRaw('SUM(assigned_quantity) as total_assigned_quantity')
@@ -55,6 +39,7 @@ class ShedController extends Controller
             ]);
 
             $shed = new Shed([
+                'owner_id' => session('current_restaurant_id'),
                 'title' => $validatedData['title'],
                 'sh_no' => $validatedData['shed_no'],
                 'description' => $validatedData['description'],

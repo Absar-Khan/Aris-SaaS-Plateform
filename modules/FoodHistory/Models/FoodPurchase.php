@@ -5,21 +5,32 @@ namespace Modules\FoodHistory\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Supplier\Models\Supplier;
+use Illuminate\Database\Eloquent\Builder;
 
 class FoodPurchase extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['foodlist_id','unit_price','quantity','discount','total'];
+    protected $table = 'food_purchases';
+    protected $fillable = [
+        'owner_id',
+        'foodlist_id',
+        'supplier_id',
+        'purchase_date',
+        'note',
+        'unit_price',
+        'quantity',
+        'discount',
+        'total',
+    ];
 
-    /**
-     * Create a new factory instance for the model.
-     *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory
-     */
-    protected static function newFactory()
+    protected static function boot()
     {
-        return FoodPurchase::new();
+        parent::boot();
+
+        static::addGlobalScope('owner_id', function (Builder $builder) {
+            $builder->where('owner_id', session('current_restaurant_id'));
+        });
     }
 
     public function foodlist()

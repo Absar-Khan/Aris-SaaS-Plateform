@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\LivestockVariant\Models\LivestockVariant;
 use Modules\Shed\Models\Shed;
+use Illuminate\Database\Eloquent\Builder;
 
 class VaccinationSchedule extends Model
 {
@@ -23,6 +24,14 @@ class VaccinationSchedule extends Model
         'last_vaccinated',
         'next_vaccination',
     ];
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::addGlobalScope('owner_id', function (Builder $builder) {
+            $builder->where('owner_id', session('current_restaurant_id'));
+        });
+    }
 
     public function vaccine() {
         return $this->belongsTo(Vaccine::class);

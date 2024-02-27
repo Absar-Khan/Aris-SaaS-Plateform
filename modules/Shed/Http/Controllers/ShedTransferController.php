@@ -46,7 +46,6 @@ class ShedTransferController extends Controller
             ]);
 
             $shedAssign = ShedAssign::findOrFail($id);
-
             $shedAssign->shed_id = $request->shed;
             $shedAssign->batch_title = $request->new_batch_title;
             $shedAssign->assigned_date = $request->transfer_date;

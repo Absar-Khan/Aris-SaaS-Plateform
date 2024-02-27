@@ -8,6 +8,7 @@ use Modules\LiveStock\Models\LiveStockModel;
 use Modules\LivestockPurchase\Models\LivestockPurchase;
 use Modules\Production\Models\Reproduction;
 use Modules\Shed\Models\ShedAssign;
+use Illuminate\Database\Eloquent\Builder;
 
 class LivestockVariant extends Model
 {
@@ -15,7 +16,16 @@ class LivestockVariant extends Model
 
     protected $table = 'livestock_variants';
 
-    protected $fillable = ['livestock_id','title','description'];
+    protected $fillable = ['owner_id','livestock_id','title','description'];
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::addGlobalScope('owner_id', function (Builder $builder) {
+            $builder->where('owner_id', session('current_restaurant_id'));
+        });
+    }
 
     public function livestock()
 

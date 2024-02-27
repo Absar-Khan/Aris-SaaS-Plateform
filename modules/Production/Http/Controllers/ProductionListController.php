@@ -37,16 +37,16 @@ class ProductionListController extends Controller
 
     public function create()
     {
-        $category = ProductionCategory::all();
-        $unit = Unit::all();
-        return view('production::productionlist.add_product', compact('category', 'unit'));
-    }
+        $categories = ProductionCategory::latest()->get();
+        $units = Unit::latest()->get();
 
+        return view('production::productionlist.add_product', compact('categories', 'units'));
+    }
 
     public function store(Request $request)
     {
-
         $product = new Product;
+        $product->owner_id = session('current_restaurant_id');
         $product->productioncategory_id = $request->productioncategory_id;
         $product->unit_id = $request->unit_id;
         $product->name = $request->name;
@@ -56,12 +56,10 @@ class ProductionListController extends Controller
         return redirect()->route('productionlist.alllist')->with('message', 'Data stored successfully!');
     }
 
-
     public function show($id)
     {
         return view('production::show');
     }
-
 
     public function edit($id)
     {
@@ -70,7 +68,6 @@ class ProductionListController extends Controller
         $product = Product::find($id);
         return view('production::productionlist.edit', compact('category', 'unit', 'product'));
     }
-
 
     public function update(Request $request, $id)
     {
@@ -114,6 +111,7 @@ class ProductionListController extends Controller
     public function AddAssignProduct(Request $request)
     {
         $assign = new AssignProduct;
+        $assign->owner_id = session('current_restaurant_id');
         $assign->Product_id = $request->product_id;
         $assign->shedassign_id = $request->shedassign_id;
         $assign->description = $request->description;
@@ -128,22 +126,22 @@ class ProductionListController extends Controller
         return view('production::productionlist.create_product_sale', compact('product', 'client'));
     }
     public function PurchaseProductSale(Request $request)
-    { {
-            try {
-                $validatedData = $request->validate([
-                    'product_id' => 'required|numeric',
-                    'unit_price' => 'required|numeric',
-                    'quantity' => 'required|numeric',
-                    'discount' => 'required|numeric',
-                    'total' => 'required|numeric',
-                ]);
+    {
+        try {
+            $validatedData = $request->validate([
+                'product_id' => 'required|numeric',
+                'unit_price' => 'required|numeric',
+                'quantity' => 'required|numeric',
+                'discount' => 'required|numeric',
+                'total' => 'required|numeric',
+            ]);
 
-                $ProductSalePurchase = ProductSalePurchase::create($validatedData);
-                $ProductSalePurchase->load('product');
-                return response()->json(['success' => true, 'message' => 'Product purchase saved successfully', 'data' => $ProductSalePurchase], 200);
-            } catch (\Exception $e) {
-                return response()->json(['success' => false, 'message' => 'Error saving Product Sale purchase', 'error' => $e->getMessage()], 500);
-            }
+            $validatedData['owner_id'] = session('current_restaurant_id');
+            $ProductSalePurchase = ProductSalePurchase::create($validatedData);
+            $ProductSalePurchase->load('product');
+            return response()->json(['success' => true, 'message' => 'Product purchase saved successfully', 'data' => $ProductSalePurchase], 200);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Error saving Product Sale purchase', 'error' => $e->getMessage()], 500);
         }
 
     }
@@ -282,6 +280,7 @@ class ProductionListController extends Controller
             'description' => 'required|string'
         ]);
         $stock = new ProductionStock;
+        $stock->owner_id = session('current_restaurant_id');
         $stock->assignproduct_id = $request->assignproduct_id;
         $stock->product_id = $request->product_id;
         $stock->production_quantity = $request->production_quantity;
@@ -319,7 +318,6 @@ class ProductionListController extends Controller
         $stock->description = $request->description;
         $stock->save();
         return redirect()->route('productionlist.stockdetail', ['id' => $assign_id])->with('message', 'Data updated successfully!');
-
     }
 
     public function AddWaste(Request $request)
@@ -330,6 +328,7 @@ class ProductionListController extends Controller
             'note' => 'required|string'
         ]);
         $waste = new ProductionWaste;
+        $waste->owner_id = session('current_restaurant_id');
         $waste->assignproduct_id = $request->assignproduct_id;
         $waste->product_id = $request->product_id;
         $waste->wasted_quantity = $request->wasted_quantity;

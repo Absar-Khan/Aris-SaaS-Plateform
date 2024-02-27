@@ -27,13 +27,14 @@ class VaccineRoutingController extends Controller
             ]);
 
             VaccineRouting::create([
+                'owner_id' => session('current_restaurant_id'),
                 'name' => $validatedData['name'],
                 'description' => $validatedData['description'],
             ]);
 
             return back()->with(['message' => 'Vaccine Routing created successfully'], 201);
         } catch (\Exception $e) {
-            return back(['error' => 'Failed to create vaccine Routing.'], 500);
+            return back()->with(['error' => 'Failed to create vaccine Routing.'], 500);
         }
     }
 
@@ -71,7 +72,7 @@ class VaccineRoutingController extends Controller
 
             return back()->with(['message' => 'Vaccine Routing record deleted successfully'], 201);
         } catch (\Exception $e) {
-            return back(['error' => 'Failed to delete Vaccine Routing record.'], 500);
+            return back()->with(['error' => 'Failed to delete Vaccine Routing record.'], 500);
         }
     }
 }

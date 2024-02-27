@@ -4,21 +4,27 @@ namespace Modules\Expense\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Builder;
 
 class LsExpenseCategory extends Model
 {
     use HasFactory;
 
-    protected $fillable = [];
+    protected $table = 'ls_expense_categories';
 
-    /**
-     * Create a new factory instance for the model.
-     *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory
-     */
-    protected static function newFactory()
+    protected $fillable = [
+        'owner_id',
+        'name',
+        'description',
+    ];
+
+    protected static function boot()
     {
-        return LsExpenseCategory::new();
+        parent::boot();
+
+        static::addGlobalScope('owner_id', function (Builder $builder) {
+            $builder->where('owner_id', session('current_restaurant_id'));
+        });
     }
     public function lsexpenselist()
     {

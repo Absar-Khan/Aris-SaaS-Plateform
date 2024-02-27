@@ -4,23 +4,33 @@ namespace Modules\Client\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Modules\Sale\Models\LivestockSale;
 use Modules\Sale\Models\Sale;
+use Illuminate\Database\Eloquent\Builder;
 
 class ClientPayment extends Model
 {
     use HasFactory;
 
-    protected $fillable = [];
+    protected $table = 'client_payments';
 
-    /**
-     * Create a new factory instance for the model.
-     *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory
-     */
-    protected static function newFactory()
+    protected $fillable = [
+        'owner_id',
+        'client_id',
+        'sale_id',
+        'amount',
+        'Paid_by',
+        'ref_no',
+        'date',
+        'description',
+    ];
+
+    protected static function boot()
     {
-        return ClientPayment::new();
+        parent::boot();
+
+        static::addGlobalScope('owner_id', function (Builder $builder) {
+            $builder->where('owner_id', session('current_restaurant_id'));
+        });
     }
     public function client()
     {

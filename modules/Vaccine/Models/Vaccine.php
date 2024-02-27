@@ -4,8 +4,8 @@ namespace Modules\Vaccine\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Modules\LivestockVariant\Models\LivestockVariant;
 use Modules\Setting\Models\Unit;
+use Illuminate\Database\Eloquent\Builder;
 
 class Vaccine extends Model
 {
@@ -14,6 +14,7 @@ class Vaccine extends Model
     protected $table = 'vaccines';
 
     protected $fillable = [
+        'owner_id',
         'unit_id',
         'name',
         'assigned_quantity',
@@ -23,6 +24,15 @@ class Vaccine extends Model
         'description',
         'status'
     ];
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::addGlobalScope('owner_id', function (Builder $builder) {
+            $builder->where('owner_id', session('current_restaurant_id'));
+        });
+    }
 
     public function unit()
 

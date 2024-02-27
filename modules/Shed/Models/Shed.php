@@ -4,7 +4,7 @@ namespace Modules\Shed\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Modules\Food\Models\FoodList;
+use Illuminate\Database\Eloquent\Builder;
 
 class Shed extends Model
 {
@@ -13,7 +13,7 @@ class Shed extends Model
     protected $table = 'sheds';
 
     protected $fillable = [
-        'stock_id',
+        'owner_id',
         'sh_no',
         'title',
         'type',
@@ -21,6 +21,16 @@ class Shed extends Model
         'description',
         'status'
     ];
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::addGlobalScope('owner_id', function (Builder $builder) {
+            $builder->where('owner_id', session('current_restaurant_id'));
+        });
+    }
+
 
     public function assignSheds()
     {

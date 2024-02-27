@@ -139,11 +139,14 @@
 
                                             <td>
                                                 <button class="btn btn-primary btn-sm btn-addvariant"
-                                                    data-id="{{ $livestock->id }}">Add Variant</button>
+                                                    data-id="{{ $livestock->id }}">
+                                                    <i class="fas fa-plus-circle"></i>Add Variant</button>
                                                 <button class="btn btn-warning btn-sm btn-edit"
-                                                    data-id="{{ $livestock->id }}">Edit</button>
+                                                    data-id="{{ $livestock->id }}">
+                                                    <i class="fas fa-edit"></i>Edit</button>
                                                 <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
-                                                    data-bs-target="#confirmDeleteModal_{{ $livestock->id }}">Delete</a>
+                                                    data-bs-target="#confirmDeleteModal_{{ $livestock->id }}">
+                                                    <i class="fas fa-trash"></i>Delete</a>
                                             </td>
 
                                             <div class="modal fade" id="confirmDeleteModal_{{ $livestock->id }}"

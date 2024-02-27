@@ -4,20 +4,22 @@ namespace Modules\Setting\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Builder;
 
 class LiveStockSetting extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name','currency','title','unit','address','date','phone','login','email','image'];
+    protected $table = 'live_stock_settings';
+    protected $fillable = ['owner_id', 'name', 'currency', 'title', 'unit', 'address', 'date', 'phone', 'login', 'email', 'image'];
 
-    /**
-     * Create a new factory instance for the model.
-     *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory
-     */
-    protected static function newFactory()
+    protected static function boot()
     {
-        // return \Modules\Setting\Database\Factories\LiveStockSetting::new();
+        parent::boot();
+
+        static::addGlobalScope('owner_id', function (Builder $builder) {
+            $builder->where('owner_id', session('current_restaurant_id'));
+        });
     }
+
 }

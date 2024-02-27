@@ -5,21 +5,25 @@ namespace Modules\FoodHistory\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Setting\Models\Unit;
+use Illuminate\Database\Eloquent\Builder;
 
 class FoodList extends Model
 {
     use HasFactory;
-
-    protected $fillable = ['unit_id','name','description'];
-
-    /**
-     * Create a new factory instance for the model.
-     *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory
-     */
-    protected static function newFactory()
+    protected $table = 'food_lists';
+    protected $fillable = [
+        'owner_id',
+        'unit_id',
+        'name',
+        'description',
+    ];
+    protected static function boot()
     {
-        return FoodList::new();
+        parent::boot();
+
+        static::addGlobalScope('owner_id', function (Builder $builder) {
+            $builder->where('owner_id', session('current_restaurant_id'));
+        });
     }
     public function unit()
     {

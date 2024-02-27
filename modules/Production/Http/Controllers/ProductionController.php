@@ -15,7 +15,6 @@ class ProductionController extends Controller
         return view('production::index',compact('category'));
     }
 
-
     public function create()
     {
         return view('production::productioncategory.create_category');
@@ -24,6 +23,7 @@ class ProductionController extends Controller
     public function store(Request $request)
     {
         $category=new ProductionCategory;
+        $category->owner_id = session('current_restaurant_id');
         $category->name=$request->name;
         $category->description=$request->description;
         $category->save();
@@ -35,13 +35,11 @@ class ProductionController extends Controller
         return view('production::show');
     }
 
-
     public function edit($id)
     {
         $category=ProductionCategory::find($id);
         return view('production::productioncategory.edit_category',compact('category'));
     }
-
 
     public function update(Request $request, $id)
     {
@@ -52,7 +50,6 @@ class ProductionController extends Controller
         $category->save();
         return redirect()->route('production.index')->with('message', 'Data updated successfully!');
     }
-
 
     public function destroy($id)
     {

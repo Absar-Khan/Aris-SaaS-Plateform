@@ -28,6 +28,7 @@ class StaffController extends Controller
     public function store(Request $request)
     {
         $stf = new Staff;
+        $stf->owner_id = session('current_restaurant_id');
         $stf->name = $request->name;
         $stf->email = $request->email;
         $stf->phone = $request->phone;

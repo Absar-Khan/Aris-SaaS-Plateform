@@ -5,6 +5,7 @@ namespace Modules\Vaccine\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\LivestockVariant\Models\LivestockVariant;
+use Illuminate\Database\Eloquent\Builder;
 
 class AssignVaccine extends Model
 {
@@ -25,6 +26,15 @@ class AssignVaccine extends Model
         'vaccination_days' => 'json',
         'description' => 'json',
     ];
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::addGlobalScope('owner_id', function (Builder $builder) {
+            $builder->where('owner_id', session('current_restaurant_id'));
+        });
+    }
 
     public function variant()
 

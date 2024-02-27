@@ -84,10 +84,10 @@
                                     <label class="form-control-label" for="reference">Expense Date</label>
                                     <input type="date" name="date" id="reference" class="form-control" required>
                                 </div>
-                                <div class="form-group col-md-4">
+                                <div class="form-group col-md-8">
                                     <label class="form-control-label" for="reference">Description</label>
                                     <textarea name="description" id="reference" class="form-control form-control" placeholder="Enter Description"
-                                        required="" col="5" rows="5"></textarea>
+                                        required=""></textarea>
                                 </div>
                                 <div class="col-md-12 text-center">
                                     <button type="submit" class="btn btn-primary text-white">Submit</button>
