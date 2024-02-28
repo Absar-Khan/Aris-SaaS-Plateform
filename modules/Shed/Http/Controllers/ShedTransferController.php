@@ -13,7 +13,6 @@ class ShedTransferController extends Controller
     use ValidatesRequests;
 
     public function index()
-
     {
         $shed_assigns = ShedAssign::select('shed_id')
             ->selectRaw('COUNT(shed_id) as shed_count')
@@ -27,15 +26,7 @@ class ShedTransferController extends Controller
     }
 
 
-    public function create()
-
-    {
-        return view('shed::create');
-    }
-
-
     public function store(Request $request, $id)
-
     {
         try {
             $this->validate($request, [
@@ -53,15 +44,24 @@ class ShedTransferController extends Controller
 
             $shedAssign->save();
 
-            return back()->with('message', 'ShedAssign updated successfully');
+            $notify = [
+                'message' => 'ShedAssign updated successfully',
+                'alert-type' => 'success',
+            ];
+
+            return back()->with($notify);
         } catch (\Exception $e) {
-            return back()->with('error', 'Failed to transfer to another shed. ' . $e->getMessage());
+            $notify = [
+                'message' => 'Error updating ShedAssign: ' . $e->getMessage(),
+                'alert-type' => 'error',
+            ];
+
+            return back()->with($notify);
         }
     }
 
 
     public function show($id)
-
     {
         $shed_assign = ShedAssign::select('shed_id')
             ->selectRaw('COUNT(shed_id) as shed_count')
@@ -77,26 +77,5 @@ class ShedTransferController extends Controller
         $transfers = ShedAssign::where('shed_id', $id)->latest()->get();
         $sheds = Shed::latest()->get();
         return view('shed::transfer.show', compact('transfers', 'shed_assign', 'sheds'));
-    }
-
-
-    public function edit($id)
-
-    {
-        return view('shed::edit');
-    }
-
-
-    public function update(Request $request, $id)
-
-    {
-        //
-    }
-
-
-    public function destroy($id)
-
-    {
-        //
     }
 }

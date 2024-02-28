@@ -12,7 +12,6 @@ class ShedDeathController extends Controller
 {
 
     public function index()
-
     {
         $shed_assigns = ShedAssign::select('shed_id')
             ->selectRaw('COUNT(shed_id) as shed_count')
@@ -27,31 +26,49 @@ class ShedDeathController extends Controller
     }
 
     public function store(Request $request, $id)
-
     {
-        $deathQuantity = $request->death_quantity;
-        $deathDate = $request->death_date;
-        $deathReason = $request->death_reason;
-
-        Death::create([
-            'owner_id' => session('current_restaurant_id'),
-            'assign_shed_id' => $id,
-            'quantity' => $deathQuantity,
-            'date' => $deathDate,
-            'reason' => $deathReason,
+        $request->validate([
+            'death_quantity' => 'required|numeric',
+            'death_date' => 'required|date',
+            'death_reason' => 'required|string',
         ]);
 
-        $shedAssign = ShedAssign::findOrFail($id);
-        $shedAssign->death_quantity += $deathQuantity;
-        $shedAssign->instock_quantity -= $deathQuantity;
-        $shedAssign->save();
+        try {
+            $deathQuantity = $request->death_quantity;
+            $deathDate = $request->death_date;
+            $deathReason = $request->death_reason;
 
-        return back()->with('message', 'Death Saved Successfully!');
+            Death::create([
+                'owner_id' => session('current_restaurant_id'),
+                'assign_shed_id' => $id,
+                'quantity' => $deathQuantity,
+                'date' => $deathDate,
+                'reason' => $deathReason,
+            ]);
+
+            $shedAssign = ShedAssign::findOrFail($id);
+            $shedAssign->death_quantity += $deathQuantity;
+            $shedAssign->instock_quantity -= $deathQuantity;
+            $shedAssign->save();
+
+            $notify = [
+                'message' => 'Death Saved Successfully!',
+                'alert-type' => 'success',
+            ];
+
+            return back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error saving death: ' . $e->getMessage(),
+                'alert-type' => 'error',
+            ];
+
+            return back()->with($notify);
+        }
     }
 
 
     public function show($id)
-
     {
         $shed_assign = ShedAssign::select('shed_id')
             ->selectRaw('COUNT(shed_id) as shed_count')
@@ -70,8 +87,13 @@ class ShedDeathController extends Controller
 
 
     public function update(Request $request, $id)
-
     {
+        $request->validate([
+            'death_quantity' => 'required|numeric',
+            'death_date' => 'required|date',
+            'death_reason' => 'required|string',
+        ]);
+
         try {
             $updateDeath = Death::findOrFail($id);
             $ShedAssignId = $updateDeath->assign_shed_id;
@@ -99,15 +121,24 @@ class ShedDeathController extends Controller
                 Log::info('Death quantity remains unchanged for Death ID: ' . $id);
             }
 
-            return back()->with('message', 'Death Updated Successfully!');
+            $notify = [
+                'message' => 'Death Updated Successfully!',
+                'alert-type' => 'success',
+            ];
+
+            return back()->with($notify);
         } catch (\Exception $e) {
-            return back()->with('error', 'Error: ' . $e->getMessage());
+            $notify = [
+                'message' => 'Error updating death: ' . $e->getMessage(),
+                'alert-type' => 'error',
+            ];
+
+            return back()->with($notify);
         }
     }
 
 
     public function destroy($id)
-
     {
         try {
             $destroyDeath = Death::findOrFail($id);
@@ -118,9 +149,19 @@ class ShedDeathController extends Controller
             $SubstractDeathQuantity = $ShedAssign->death_quantity - $deathQuantity;
             $AddAvailableQuantity = $ShedAssign->instock_quantity + $deathQuantity;
             $ShedAssign->update(['death_quantity' => $SubstractDeathQuantity, 'instock_quantity' => $AddAvailableQuantity]);
-            return back()->with('message', 'Death Deleted Successfully!');
+            $notify = [
+                'message' => 'Death Deleted Successfully!',
+                'alert-type' => 'success',
+            ];
+
+            return back()->with($notify);
         } catch (\Exception $e) {
-            return back()->with('error', 'Error: ' . $e->getMessage());
+            $notify = [
+                'message' => 'Error deleting death: ' . $e->getMessage(),
+                'alert-type' => 'error',
+            ];
+
+            return back()->with($notify);
         }
     }
 }

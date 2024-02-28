@@ -81,18 +81,18 @@ class LivestockPurchaseController extends Controller
             $nextBillNumber = 1;
         }
 
-
         return response()->json(['nextBillNumber' => $nextBillNumber, 'previousBillNumber' => $latestRecord ? $latestRecord->bill_no : null]);
     }
 
 
     public function finalStore(Request $request)
     {
-        // $request->validate([
-        //     'purchase_date' => 'required|date',
-        //     'bill_no' => 'required|numeric',
-        //     'note' => 'required|string',
-        // ]);
+        $request->validate([
+            'supplier_id' => 'required|numeric',
+            'purchased_date' => 'required|date',
+            'bill_no' => 'required|string',
+            'note' => 'nullable|string',
+        ]);
 
         try {
             $lastRecord = LivestockPurchase::latest()->first();
@@ -121,12 +121,6 @@ class LivestockPurchaseController extends Controller
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => 'Failed to delete Livestock purchase record']);
         }
-    }
-
-
-    public function show($id)
-    {
-        return view('livestock-purchase::show');
     }
 
 
@@ -168,8 +162,29 @@ class LivestockPurchaseController extends Controller
 
     public function destroy($id)
     {
-        LivestockPurchase::find($id)->delete();
-        return back()->with('message', 'Data Deleted Successfully!');
+        try {
+            $livestockPurchase = LivestockPurchase::find($id);
+
+            if (!$livestockPurchase) {
+                return back()->with('message', 'Livestock Purchase not found')->with('alert-type', 'error');
+            }
+
+            $livestockPurchase->delete();
+
+            $notify = [
+                'message' => 'Data deleted successfully!',
+                'alert-type' => 'success',
+            ];
+
+            return back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error deleting Livestock Purchase: ' . $e->getMessage(),
+                'alert-type' => 'error',
+            ];
+
+            return back()->with($notify);
+        }
     }
 
     public function getDetails($id)
@@ -197,20 +212,19 @@ class LivestockPurchaseController extends Controller
 
     public function finalUpdate(Request $request, $id)
     {
+
+        $request->validate([
+            'supplier_id' => 'required|numeric',
+            'purchased_date' => 'required|date',
+            'note' => 'nullable|string',
+        ]);
+
         try {
             $purchaseRecord = LivestockPurchase::find($id);
 
             if (!$purchaseRecord) {
                 return response()->json(['success' => false, 'message' => 'No records found to update']);
             }
-
-            // $rules = [
-            //     'supplier_id' => 'required|integer',
-            //     'purchased_date' => 'required|date',
-            //     'note' => 'nullable|string',
-            // ];
-
-            // $request->validate($rules);
 
             $purchaseRecord->update([
                 'supplier_id' => $request->supplier_id,

@@ -10,77 +10,110 @@ class LiveStockController extends Controller
 {
 
     public function index()
-
     {
         $livestocks = LiveStockModel::latest()->get();
         return view('live-stock::index', compact('livestocks'));
     }
 
-    public function create()
-
-    {
-        return view('live-stock::create');
-    }
-
     public function store(Request $request)
-
     {
-        $validatedData = $request->validate([
-            'name' => 'required|string',
-            'description' => 'required|string',
-        ]);
+        try {
+            $validatedData = $request->validate([
+                'name' => 'required|string',
+                'description' => 'required|string',
+            ]);
 
-        $liveStock = new LiveStockModel([
-            'owner_id' => session('current_restaurant_id'),
-            'name' => $validatedData['name'],
-            'description' => $validatedData['description'],
-        ]);
+            $liveStock = new LiveStockModel([
+                'owner_id' => session('current_restaurant_id'),
+                'name' => $validatedData['name'],
+                'description' => $validatedData['description'],
+            ]);
 
-        $liveStock->save();
+            $liveStock->save();
 
-        return back()->with('message', 'Data stored successfully!');
-    }
+            $notify = [
+                'message' => 'Data stored successfully!',
+                'alert-type' => 'success'
+            ];
 
-    public function show($id)
+            return back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Something went wrong!',
+                'alert-type' => 'error'
+            ];
 
-    {
-        return view('live-stock::show');
+            return back()->with($notify);
+        }
     }
 
     public function edit($id)
-
     {
         $livestock = LiveStockModel::find($id);
         return response()->json($livestock);
     }
 
     public function update(Request $request)
-
     {
-        $request->validate([
-            'name' => 'required|string',
-            'description' => 'required|string',
-        ]);
+        try {
+            $request->validate([
+                'name' => 'required|string',
+                'description' => 'required|string',
+            ]);
 
-        $livestock = LiveStockModel::find($request->input('id'));
+            $livestock = LiveStockModel::find($request->input('id'));
 
-        if (!$livestock) {
-            return response()->json(['error' => 'Livestock not found'], 404);
+            if (!$livestock) {
+                return response()->json(['message' => 'Livestock not found'], 404);
+            }
+
+            $livestock->update([
+                'name' => $request->input('name'),
+                'description' => $request->input('description'),
+            ]);
+
+            $notify = [
+                'message' => 'Livestock updated successfully',
+                'alert-type' => 'success',
+                'livestock' => $livestock,
+            ];
+
+            return back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Something went wrong!',
+                'alert-type' => 'error',
+            ];
+
+            return back()->with($notify);
         }
-
-        $livestock->update([
-            'name' => $request->input('name'),
-            'description' => $request->input('description'),
-        ]);
-
-        return back()->with(['message' => 'Livestock updated successfully', 'livestock' => $livestock]);
     }
 
-    public function destroy($id)
 
+    public function destroy($id)
     {
-        LiveStockModel::find($id)
-            ->delete();
-        return back()->with('message', 'Data deleted successfully!');
+        try {
+            $livestock = LiveStockModel::find($id);
+
+            if (!$livestock) {
+                return back()->with('message', 'Livestock not found!')->with('alert-type', 'error');
+            }
+
+            $livestock->delete();
+
+            $notify = [
+                'message' => 'Data deleted successfully!',
+                'alert-type' => 'success',
+            ];
+
+            return back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error deleting data: ' . $e->getMessage(),
+                'alert-type' => 'error',
+            ];
+
+            return back()->with($notify);
+        }
     }
 }

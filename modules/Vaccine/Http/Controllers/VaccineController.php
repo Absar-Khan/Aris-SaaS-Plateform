@@ -3,12 +3,13 @@
 namespace Modules\Vaccine\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Routing\Controller;
-use Modules\LiveStock\Models\LiveStockModel;
 use Modules\Setting\Models\Unit;
-use Modules\Vaccine\Models\AssignVaccine;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Log;
 use Modules\Vaccine\Models\Vaccine;
+use Modules\Vaccine\Models\AssignVaccine;
 use Modules\Vaccine\Models\VaccineRouting;
+use Modules\LiveStock\Models\LiveStockModel;
 
 class VaccineController extends Controller
 {
@@ -38,9 +39,18 @@ class VaccineController extends Controller
                 'description' => $validatedData['description'],
             ]);
 
-            return back()->with(['message' => 'Vaccine created successfully'], 201);
+            $notify = [
+                'message' => 'Vaccine created successfully',
+                'alert-type' => 'success',
+            ];
+            return back()->with($notify, 201);
         } catch (\Exception $e) {
-            return back()->with(['error' => 'Failed to create vaccine.'], 500);
+            Log::error('Error: ' . $e->getMessage());
+            $notify = [
+                'message' => 'Failed to create vaccine.',
+                'alert-type' => 'error',
+            ];
+            return back()->with($notify, 500);
         }
     }
 
@@ -62,9 +72,18 @@ class VaccineController extends Controller
                 'description' => $validatedData['description'],
             ]);
 
-            return back()->with(['message' => 'Vaccine updated successfully'], 200);
+            $notify = [
+                'message' => 'Vaccine Assign updated successfully',
+                'alert-type' => 'success',
+            ];
+            return back()->with($notify, 201);
         } catch (\Exception $e) {
-            return back()->with(['error' => 'Failed to update vaccine.'], 500);
+            Log::error('Error: ' . $e->getMessage());
+            $notify = [
+                'message' => 'Failed to create update vaccine.',
+                'alert-type' => 'error',
+            ];
+            return back()->with($notify, 500);
         }
     }
 
@@ -76,9 +95,18 @@ class VaccineController extends Controller
 
             $vaccineDelete->delete();
 
-            return back()->with(['message' => 'Vaccine record deleted successfully'], 201);
+            $notify = [
+                'message' => 'Vaccine deleted successfully',
+                'alert-type' => 'success',
+            ];
+            return back()->with($notify, 201);
         } catch (\Exception $e) {
-            return back()->with(['error' => 'Failed to delete Vaccine record.'], 500);
+            Log::error('Error: ' . $e->getMessage());
+            $notify = [
+                'message' => 'Failed to delete vaccine.',
+                'alert-type' => 'error',
+            ];
+            return back()->with($notify, 500);
         }
     }
 

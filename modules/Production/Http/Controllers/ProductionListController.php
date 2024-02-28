@@ -45,15 +45,36 @@ class ProductionListController extends Controller
 
     public function store(Request $request)
     {
-        $product = new Product;
-        $product->owner_id = session('current_restaurant_id');
-        $product->productioncategory_id = $request->productioncategory_id;
-        $product->unit_id = $request->unit_id;
-        $product->name = $request->name;
-        $product->selling_price = $request->selling_price;
-        $product->description = $request->description;
-        $product->save();
-        return redirect()->route('productionlist.alllist')->with('message', 'Data stored successfully!');
+        try {
+            $request->validate([
+                'productioncategory_id' => 'required|exists:production_categories,id',
+                'unit_id' => 'required|exists:units,id',
+                'name' => 'required|string',
+                'selling_price' => 'required|numeric',
+                'description' => 'nullable|string',
+            ]);
+
+            $product = new Product;
+            $product->owner_id = session('current_restaurant_id');
+            $product->productioncategory_id = $request->productioncategory_id;
+            $product->unit_id = $request->unit_id;
+            $product->name = $request->name;
+            $product->selling_price = $request->selling_price;
+            $product->description = $request->description;
+            $product->save();
+
+            $notify = [
+                'message' => 'Product added successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->route('productionlist.alllist')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error adding product: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->route('productionlist.alllist')->with($notify);
+        }
     }
 
     public function show($id)
@@ -71,22 +92,76 @@ class ProductionListController extends Controller
 
     public function update(Request $request, $id)
     {
-        $product = Product::find($id);
-        $product->productioncategory_id = $request->productioncategory_id;
-        $product->unit_id = $request->unit_id;
-        $product->name = $request->name;
-        $product->selling_price = $request->selling_price;
-        $product->description = $request->description;
-        $product->save();
-        return redirect()->route('productionlist.alllist')->with('message', 'Data updated successfully!');
+        try {
+            $request->validate([
+                'productioncategory_id' => 'required|exists:production_categories,id',
+                'unit_id' => 'required|exists:units,id',
+                'name' => 'required|string',
+                'selling_price' => 'required|numeric',
+                'description' => 'nullable|string',
+            ]);
+
+            $product = Product::find($id);
+            if (!$product) {
+                // Handle case where the product is not found
+                $notify = [
+                    'message' => 'Product not found!',
+                    'alert-type' => 'error'
+                ];
+                return redirect()->route('productionlist.alllist')->with($notify);
+            }
+
+            $product->productioncategory_id = $request->productioncategory_id;
+            $product->unit_id = $request->unit_id;
+            $product->name = $request->name;
+            $product->selling_price = $request->selling_price;
+            $product->description = $request->description;
+            $product->save();
+
+            $notify = [
+                'message' => 'Product updated successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->route('productionlist.alllist')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error updating product: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->route('productionlist.alllist')->with($notify);
+        }
     }
 
     public function destroy($id)
     {
-        Product::find($id)
-            ->delete();
-        return redirect()->back()->with('message', 'Data deleted successfully!');
+        try {
+            $product = Product::find($id);
+
+            if (!$product) {
+                // Handle case where the product is not found
+                $notify = [
+                    'message' => 'Product not found!',
+                    'alert-type' => 'error'
+                ];
+                return redirect()->back()->with($notify);
+            }
+
+            $product->delete();
+
+            $notify = [
+                'message' => 'Product deleted successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error deleting product: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->back()->with($notify);
+        }
     }
+
     public function AssignProduct($id)
     {
         $assign = ShedAssign::all();
@@ -110,14 +185,28 @@ class ProductionListController extends Controller
     }
     public function AddAssignProduct(Request $request)
     {
-        $assign = new AssignProduct;
-        $assign->owner_id = session('current_restaurant_id');
-        $assign->Product_id = $request->product_id;
-        $assign->shedassign_id = $request->shedassign_id;
-        $assign->description = $request->description;
-        $assign->save();
-        return redirect()->route('productionlist.alllist')->with('message', 'Data stored successfully!');
+        try {
+            $assign = new AssignProduct;
+            $assign->owner_id = session('current_restaurant_id');
+            $assign->Product_id = $request->product_id;
+            $assign->shedassign_id = $request->shedassign_id;
+            $assign->description = $request->description;
+            $assign->save();
+
+            $notify = [
+                'message' => 'Product assigned successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->route('productionlist.alllist')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error assigning product: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->route('productionlist.alllist')->with($notify);
+        }
     }
+
     public function ProductSale()
     {
 
@@ -274,20 +363,34 @@ class ProductionListController extends Controller
 
     public function AddStock(Request $request)
     {
-        $request->validate([
-            'production_quantity' => 'required|numeric',
-            'date' => 'required|date',
-            'description' => 'required|string'
-        ]);
-        $stock = new ProductionStock;
-        $stock->owner_id = session('current_restaurant_id');
-        $stock->assignproduct_id = $request->assignproduct_id;
-        $stock->product_id = $request->product_id;
-        $stock->production_quantity = $request->production_quantity;
-        $stock->date = $request->date;
-        $stock->description = $request->description;
-        $stock->save();
-        return back()->with('message', 'Data stored successfully!');
+        try {
+            $request->validate([
+                'production_quantity' => 'required|numeric',
+                'date' => 'required|date',
+                'description' => 'required|string'
+            ]);
+
+            $stock = new ProductionStock;
+            $stock->owner_id = session('current_restaurant_id');
+            $stock->assignproduct_id = $request->assignproduct_id;
+            $stock->product_id = $request->product_id;
+            $stock->production_quantity = $request->production_quantity;
+            $stock->date = $request->date;
+            $stock->description = $request->description;
+            $stock->save();
+
+            $notify = [
+                'message' => 'Stock production added successfully!',
+                'alert-type' => 'success'
+            ];
+            return back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error adding stock production: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return back()->with($notify);
+        }
     }
 
     public function StockDetail($id)
@@ -305,38 +408,97 @@ class ProductionListController extends Controller
     }
     public function DeleteStockDetail($id)
     {
-        $stock = ProductionStock::find($id);
-        $stock->delete();
-        return redirect()->back()->with('message', 'Data deleted successfully!');
+        try {
+            $stock = ProductionStock::find($id);
+
+            if (!$stock) {
+                $notify = [
+                    'message' => 'Stock production not found!',
+                    'alert-type' => 'error'
+                ];
+                return redirect()->back()->with($notify);
+            }
+
+            $stock->delete();
+
+            $notify = [
+                'message' => 'Stock production deleted successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error deleting stock production: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->back()->with($notify);
+        }
     }
+
     public function UpdateStock(Request $request, $stock_id, $assign_id)
     {
+        try {
+            $stock = ProductionStock::find($stock_id);
 
-        $stock = ProductionStock::find($stock_id);
-        $stock->production_quantity = $request->production_quantity;
-        $stock->date = $request->date;
-        $stock->description = $request->description;
-        $stock->save();
-        return redirect()->route('productionlist.stockdetail', ['id' => $assign_id])->with('message', 'Data updated successfully!');
+            if (!$stock) {
+                $notify = [
+                    'message' => 'Stock production not found!',
+                    'alert-type' => 'error'
+                ];
+                return redirect()->back()->with($notify);
+            }
+
+            $stock->production_quantity = $request->production_quantity;
+            $stock->date = $request->date;
+            $stock->description = $request->description;
+            $stock->save();
+
+            $notify = [
+                'message' => 'Stock production updated successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->route('productionlist.stockdetail', ['id' => $assign_id])->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error updating stock production: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->back()->with($notify);
+        }
     }
 
     public function AddWaste(Request $request)
     {
-        $request->validate([
-            'wasted_quantity' => 'required|integer',
-            'wasted_date' => 'required',
-            'note' => 'required|string'
-        ]);
-        $waste = new ProductionWaste;
-        $waste->owner_id = session('current_restaurant_id');
-        $waste->assignproduct_id = $request->assignproduct_id;
-        $waste->product_id = $request->product_id;
-        $waste->wasted_quantity = $request->wasted_quantity;
-        $waste->wasted_date = $request->wasted_date;
-        $waste->note = $request->note;
-        $waste->save();
-        return back()->with('message', 'Data stored successfully!');
+        try {
+            $request->validate([
+                'wasted_quantity' => 'required|integer',
+                'wasted_date' => 'required|date',
+                'note' => 'required|string'
+            ]);
+
+            $waste = new ProductionWaste;
+            $waste->owner_id = session('current_restaurant_id');
+            $waste->assignproduct_id = $request->assignproduct_id;
+            $waste->product_id = $request->product_id;
+            $waste->wasted_quantity = $request->wasted_quantity;
+            $waste->wasted_date = $request->wasted_date;
+            $waste->note = $request->note;
+            $waste->save();
+
+            $notify = [
+                'message' => 'Production waste added successfully!',
+                'alert-type' => 'success'
+            ];
+            return back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error adding production waste: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return back()->with($notify);
+        }
     }
+
     public function WasteDetail($id)
     {
         $assign = AssignProduct::find($id);
@@ -354,18 +516,54 @@ class ProductionListController extends Controller
     }
     public function UpdateDetail(Request $request, $waste_id, $assign_id)
     {
-        $waste = productionWaste::find($waste_id);
-        $waste->wasted_quantity = $request->wasted_quantity;
-        $waste->wasted_date = $request->wasted_date;
-        $waste->note = $request->note;
-        $waste->save();
-        return redirect()->route('productionlist.wastedetail', ['id' => $assign_id])->with('message', 'Data stored successfully!');
+        try {
+            $waste = ProductionWaste::find($waste_id);
+            $waste->wasted_quantity = $request->wasted_quantity;
+            $waste->wasted_date = $request->wasted_date;
+            $waste->note = $request->note;
+            $waste->save();
+
+            $notify = [
+                'message' => 'Production waste updated successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->route('productionlist.wastedetail', ['id' => $assign_id])->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error updating production waste: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return back()->with($notify);
+        }
     }
+
 
     public function DeleteWasteDetail($id)
     {
-        $waste = ProductionWaste::find($id);
-        $waste->delete();
-        return back()->with('message', 'Data deleted successfully!');
+        try {
+            $waste = ProductionWaste::find($id);
+            if (!$waste) {
+                $notify = [
+                    'message' => 'Production waste not found!',
+                    'alert-type' => 'error'
+                ];
+                return back()->with($notify);
+            }
+
+            $waste->delete();
+
+            $notify = [
+                'message' => 'Production waste deleted successfully!',
+                'alert-type' => 'success'
+            ];
+            return back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error deleting production waste: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return back()->with($notify);
+        }
     }
+
 }

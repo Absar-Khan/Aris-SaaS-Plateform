@@ -35,9 +35,18 @@ class VaccineWastedController extends Controller
                 $vaccine->update();
             }
 
-            return back()->with(['message' => 'Vaccine Wasted created/updated successfully'], 201);
+            $notify = [
+                'message' => 'Vaccine Wasted created successfully',
+                'alert-type' => 'success',
+            ];
+            return back()->with($notify, 201);
         } catch (\Exception $e) {
-            return back()->with(['message' => 'Failed to create/update vaccine Wasted.'], 500);
+            Log::error('Error: ' . $e->getMessage());
+            $notify = [
+                'message' => 'Failed to create vaccine Wasted.',
+                'alert-type' => 'error',
+            ];
+            return back()->with($notify, 500);
         }
     }
 
@@ -68,9 +77,18 @@ class VaccineWastedController extends Controller
                 $vaccine->increment('instock_quantity', $Quantity);
             }
 
-            return back()->with(['message' => 'Vaccine Wasted record deleted successfully']);
+            $notify = [
+                'message' => 'Vaccine Wasted deleted successfully',
+                'alert-type' => 'success',
+            ];
+            return back()->with($notify, 201);
         } catch (\Exception $e) {
-            return back()->with(['error' => 'Failed to delete Vaccine Wasted record.'])->withInput();
+            Log::error('Error: ' . $e->getMessage());
+            $notify = [
+                'message' => 'Failed to delete vaccine Wasted.',
+                'alert-type' => 'error',
+            ];
+            return back()->with($notify, 500);
         }
     }
 
@@ -104,9 +122,18 @@ class VaccineWastedController extends Controller
                 Log::info('Wasted quantity remains unchanged for Death ID: ' . $id);
             }
 
-            return back()->with('message', 'Wasted Quantity Updated Successfully!');
+            $notify = [
+                'message' => 'Vaccine Wasted updated successfully',
+                'alert-type' => 'success',
+            ];
+            return back()->with($notify, 201);
         } catch (\Exception $e) {
-            return back()->with('error', 'Error: ' . $e->getMessage());
+            Log::error('Error: ' . $e->getMessage());
+            $notify = [
+                'message' => 'Failed to update vaccine Wasted.',
+                'alert-type' => 'error',
+            ];
+            return back()->with($notify, 500);
         }
     }
 }

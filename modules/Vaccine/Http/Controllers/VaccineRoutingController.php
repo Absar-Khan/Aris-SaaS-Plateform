@@ -4,6 +4,7 @@ namespace Modules\Vaccine\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Log;
 use Modules\Vaccine\Models\VaccineRouting;
 
 class VaccineRoutingController extends Controller
@@ -32,9 +33,18 @@ class VaccineRoutingController extends Controller
                 'description' => $validatedData['description'],
             ]);
 
-            return back()->with(['message' => 'Vaccine Routing created successfully'], 201);
+            $notify = [
+                'message' => 'Vaccine Routing created successfully',
+                'alert-type' => 'success',
+            ];
+            return back()->with($notify, 201);
         } catch (\Exception $e) {
-            return back()->with(['error' => 'Failed to create vaccine Routing.'], 500);
+            Log::error('Error: ' . $e->getMessage());
+            $notify = [
+                'message' => 'Failed to create vaccine Routing.',
+                'alert-type' => 'error',
+            ];
+            return back()->with($notify, 500);
         }
     }
 
@@ -55,9 +65,18 @@ class VaccineRoutingController extends Controller
                 'description' => $validatedData['description'],
             ]);
 
-            return back()->with(['message' => 'Vaccine Routing updated successfully'], 200);
+            $notify = [
+                'message' => 'Vaccine Routing updated successfully',
+                'alert-type' => 'success',
+            ];
+            return back()->with($notify, 201);
         } catch (\Exception $e) {
-            return back()->with(['error' => 'Failed to update vaccine Routing.'], 500);
+            Log::error('Error: ' . $e->getMessage());
+            $notify = [
+                'message' => 'Failed to update vaccine Routing.',
+                'alert-type' => 'error',
+            ];
+            return back()->with($notify, 500);
         }
     }
 
@@ -70,9 +89,18 @@ class VaccineRoutingController extends Controller
 
             $vaccineRoutingDelete->delete();
 
-            return back()->with(['message' => 'Vaccine Routing record deleted successfully'], 201);
+            $notify = [
+                'message' => 'Vaccine Routing deleted successfully',
+                'alert-type' => 'success',
+            ];
+            return back()->with($notify, 201);
         } catch (\Exception $e) {
-            return back()->with(['error' => 'Failed to delete Vaccine Routing record.'], 500);
+            Log::error('Error: ' . $e->getMessage());
+            $notify = [
+                'message' => 'Failed to delete vaccine Routing.',
+                'alert-type' => 'error',
+            ];
+            return back()->with($notify, 500);
         }
     }
 }

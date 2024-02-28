@@ -16,18 +16,17 @@
         <form id="updateProductPurchaseForm">
 
             <div class="row d-flex justify-content-end">
-                <div>
+                <div class="col-md-4">
                     <label for="livestock_id">Products <span class="text-danger">*</span></label>
-                    <select class="form-select input-width" id="livestock_id" name="product_id"
-                        aria-label="Livestock id" style="width: 343px;">
+                    <select class="form-select input-width" id="livestock_id" name="product_id" aria-label="Livestock id"
+                        style="width: 343px;">
                         <option selected disabled>Select</option>
-
-                            @foreach ($product as $item)
-                                <option value="{{ $item->id }}{{$item->id == $purchase->product_id ? 'selected' : ''}}">{{$item->name}}</option>
-                            @endforeach
-
+                        @foreach ($product as $item)
+                            <option value="{{ $item->id }}" {{ $item->id == $purchase->product_id ? 'selected' : '' }}>
+                                {{ $item->name }}
+                            </option>
+                        @endforeach
                     </select>
-                </div>
                 </div>
                 <div class="col-md-4">
                     <div class="form-group">
@@ -95,9 +94,11 @@
                             <label for="input3">Client<span class="text-danger">*</span></label>
                             <select class="form-select w-100" name="client_id" aria-label="select">
                                 <option selected disabled>Select</option>
-                                    @foreach ($client as $item)
-                                        <option value="{{ $item->id }}{{$item->id == $purchase->client_id ? 'selected' : ''}}">{{ $item->name }}</option>
-                                    @endforeach
+                                @foreach ($client as $item)
+                                    <option
+                                        value="{{ $item->id }}{{ $item->id == $purchase->client_id ? 'selected' : '' }}">
+                                        {{ $item->name }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="form-group">
@@ -108,8 +109,8 @@
                         <div class="row col-12">
                             <div class="form-group col-6">
                                 <label for="subTotal">Sub Total</label>
-                                <input type="number" class="form-control" name="subtotal"
-                                    value="{{ $purchase->total }}" readonly>
+                                <input type="number" class="form-control" name="subtotal" value="{{ $purchase->total }}"
+                                    readonly>
                             </div>
                         </div>
                         <div class="form-group">
@@ -128,8 +129,7 @@
             </div>
         </div>
         @if ($purchase)
-            <input type="hidden" value="{{ $purchase->id }}" name="purchaseId"
-                id="purchaseId">
+            <input type="hidden" value="{{ $purchase->id }}" name="purchaseId" id="purchaseId">
         @endif
 
         @include('layouts.footers.auth')

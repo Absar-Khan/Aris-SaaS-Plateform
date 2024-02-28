@@ -40,7 +40,7 @@
                                 </div>
                                 <div class="form-group col-md-6">
                                     <label class="form-control-label" for="date">Category</label>
-                                    <input type="text" name="category_name" id="reference" class="form-control" placeholder="Enter Category Name" value="{{ $product->productioncategory->name }}" required="" readonly>
+                                    <input type="text" name="category_name" id="reference" class="form-control" placeholder="Enter Category Name" value="{{ $product->productioncategory->name ?? '' }}" required="" readonly>
                                 </div>
 
                                 <div class="form-group col-md-6">

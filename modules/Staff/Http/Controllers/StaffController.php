@@ -4,7 +4,6 @@ namespace Modules\Staff\Http\Controllers;
 
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Staff\Models\Staff;
 use Modules\Staff\Models\StaffPayment;
@@ -27,22 +26,47 @@ class StaffController extends Controller
 
     public function store(Request $request)
     {
-        $stf = new Staff;
-        $stf->owner_id = session('current_restaurant_id');
-        $stf->name = $request->name;
-        $stf->email = $request->email;
-        $stf->phone = $request->phone;
-        $stf->address = $request->address;
-        $stf->receivable_amount = $request->receivable_amount;
-        $stf->description = $request->description;
-        if ($request->hasFile('image')) {
-            $image = $request->file('image');
-            $imagename = time() . '.' . $image->getClientOriginalExtension();
-            $image->move('StaffPhotos', $imagename);
-            $stf->image = $imagename;
-            $stf->save();
+        $request->validate([
+            'name' => 'required|string',
+            'email' => 'required|email|unique:staff,email',
+            'phone' => 'required|string|unique:staff,phone',
+            'receivable_amount' => 'nullable|numeric',
+            'description' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        try {
+            $staff = new Staff;
+            $staff->owner_id = session('current_restaurant_id');
+            $staff->name = $request->name;
+            $staff->email = $request->email;
+            $staff->phone = $request->phone;
+            $staff->address = $request->address;
+            $staff->receivable_amount = $request->receivable_amount;
+            $staff->description = $request->description;
+
+            if ($request->hasFile('image')) {
+                $image = $request->file('image');
+                $imageName = time() . '.' . $image->getClientOriginalExtension();
+                $image->move('StaffPhotos', $imageName);
+                $staff->image = $imageName;
+            }
+
+            $staff->save();
+
+            $notify = [
+                'message' => 'Data stored successfully!',
+                'alert-type' => 'success'
+            ];
+
+            return redirect()->route('staff.index')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error storing staff data: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->back()->withInput()->with($notify);
         }
-        return redirect()->route('staff.index')->with('message', 'Data stored successfully!');
     }
 
 
@@ -61,28 +85,75 @@ class StaffController extends Controller
 
     public function update(Request $request, $id)
     {
-        $staff = Staff::find($id);
-        $staff->name = $request->name;
-        $staff->email = $request->email;
-        $staff->phone = $request->phone;
-        $staff->address = $request->address;
-        $staff->description = $request->description;
-        if ($request->hasFile('image')) {
-            $image = $request->file('image');
-            $imagename = time() . '.' . $image->getClientOriginalExtension();
-            $image->move('StaffPhotos', $imagename);
-            $staff->image = $imagename;
+        $request->validate([
+            'name' => 'required|string',
+            'email' => 'required|email|unique:staff,email,' . $id,
+            'phone' => 'required|string|unique:staff,phone,' . $id,
+            'description' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        try {
+            $staff = Staff::find($id);
+
+            if (!$staff) {
+                throw new \Exception('Staff member not found.');
+            }
+
+            $staff->name = $request->name;
+            $staff->email = $request->email;
+            $staff->phone = $request->phone;
+            $staff->address = $request->address;
+            $staff->description = $request->description;
+
+            if ($request->hasFile('image')) {
+                $image = $request->file('image');
+                $imageName = time() . '.' . $image->getClientOriginalExtension();
+                $image->move('StaffPhotos', $imageName);
+                $staff->image = $imageName;
+            }
+
             $staff->save();
+
+            $notify = [
+                'message' => 'Data updated successfully!',
+                'alert-type' => 'success'
+            ];
+
+            return redirect()->route('staff.index')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error updating staff data: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->back()->withInput()->with($notify);
         }
-        return redirect()->route('staff.index')->with('message', 'Data updated successfully!');
     }
 
     public function destroy($id)
     {
         $staff = Staff::find($id);
+
+        if (!$staff) {
+            $notify = [
+                'message' => 'Staff member not found!',
+                'alert-type' => 'error'
+            ];
+
+            return back()->with($notify);
+        }
+
         $staff->delete();
-        return back()->with('message', 'Data deleted successfully!');
+
+        $notify = [
+            'message' => 'Data deleted successfully!',
+            'alert-type' => 'success'
+        ];
+
+        return back()->with($notify);
     }
+
+
     public function report()
     {
 

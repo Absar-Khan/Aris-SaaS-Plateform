@@ -3,7 +3,6 @@
 namespace Modules\LivestockVariant\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\LiveStock\Models\LiveStockModel;
 use Modules\LivestockVariant\Models\LivestockVariant;
@@ -12,81 +11,126 @@ class LivestockVariantController extends Controller
 {
 
     public function index($id)
-
     {
-        $livestock_variants = LivestockVariant::where('livestock_id',$id)->get();
+        $livestock_variants = LivestockVariant::where('livestock_id', $id)->get();
         return view('livestock-variant::index', compact('livestock_variants'));
     }
     public function create($id)
-
     {
         $variant = LiveStockModel::find($id);
         return response()->json($variant);
     }
 
     public function store(Request $request)
-
     {
-        $validatedData = $request->validate([
-            'id' => 'required|exists:livestocks,id',
-            'title' => 'required|string',
-            'description' => 'required|string',
-        ]);
+        try {
+            $validatedData = $request->validate([
+                'id' => 'required|exists:livestocks,id',
+                'title' => 'required|string',
+                'description' => 'required|string',
+            ]);
 
-        $livestock = LiveStockModel::find($validatedData['id']);
+            $livestock = LiveStockModel::find($validatedData['id']);
 
-        if (!$livestock) {
-            return response()->json(['error' => 'Livestock not found'], 404);
+            if (!$livestock) {
+                return back()->with('message', 'Livestock not found')->with('alert-type', 'error');
+            }
+
+            $liveStock_variant = new LivestockVariant([
+                'owner_id' => session('current_restaurant_id'),
+                'livestock_id' => $validatedData['id'],
+                'title' => $validatedData['title'],
+                'description' => $validatedData['description'],
+            ]);
+
+            $liveStock_variant->save();
+
+            $notify = [
+                'message' => 'LivestockVariant added successfully!',
+                'alert-type' => 'success',
+            ];
+
+            return back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error adding LivestockVariant: ' . $e->getMessage(),
+                'alert-type' => 'error',
+            ];
+
+            return back()->with($notify);
         }
-
-        $liveStock_variant = new LivestockVariant([
-            'owner_id' => session('current_restaurant_id'),
-            'livestock_id' => $validatedData['id'],
-            'title' => $validatedData['title'],
-            'description' => $validatedData['description'],
-        ]);
-
-        $liveStock_variant->save();
-
-        return back()->with('message', 'Data stored successfully!');
     }
 
 
-    public function edit($id)
 
+    public function edit($id)
     {
         $livestock = LivestockVariant::find($id);
         return response()->json($livestock);
     }
 
     public function update(Request $request)
-
     {
-        $request->validate([
-            'title' => 'required|string',
-            'description' => 'required|string',
-        ]);
+        try {
+            $request->validate([
+                'title' => 'required|string',
+                'description' => 'required|string',
+            ]);
 
-        $livestock_variant = LivestockVariant::find($request->input('id'));
+            $livestock_variant = LivestockVariant::find($request->input('id'));
 
-        if (!$livestock_variant) {
-            return response()->json(['error' => 'Livestock Variant not found'], 404);
+            if (!$livestock_variant) {
+                return back()->with('message', 'Livestock Variant not found')->with('alert-type', 'error');
+            }
+
+            $livestock_variant->update([
+                'title' => $request->input('title'),
+                'description' => $request->input('description'),
+            ]);
+
+            $notify = [
+                'message' => 'LivestockVariant updated successfully',
+                'alert-type' => 'success',
+                'livestock_variant' => $livestock_variant,
+            ];
+
+            return back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error updating LivestockVariant: ' . $e->getMessage(),
+                'alert-type' => 'error',
+            ];
+
+            return back()->with($notify);
         }
-
-        $livestock_variant->update([
-            'title' => $request->input('title'),
-            'description' => $request->input('description'),
-        ]);
-
-        return back()->with(['message' => 'Livestock updated successfully', 'livestock' => $livestock_variant]);
     }
 
-    public function destroy($id)
 
+    public function destroy($id)
     {
-        LivestockVariant::find($id)
-            ->delete();
-        return back()->with('message', 'Data deleted successfully!');
+        try {
+            $livestock_variant = LivestockVariant::find($id);
+
+            if (!$livestock_variant) {
+                return back()->with('message', 'Livestock Variant not found')->with('alert-type', 'error');
+            }
+
+            $livestock_variant->delete();
+
+            $notify = [
+                'message' => 'Data deleted successfully!',
+                'alert-type' => 'success',
+            ];
+
+            return back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error deleting Livestock Variant: ' . $e->getMessage(),
+                'alert-type' => 'error',
+            ];
+
+            return back()->with($notify);
+        }
     }
 
 }

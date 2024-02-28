@@ -35,20 +35,32 @@ class FoodHistoryController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'name' => 'required|string'
-        ]);
-        $food = new FoodList;
-        $food->owner_id = session('current_restaurant_id');
-        $food->unit_id = $request->unit_id;
-        $food->name = $request->name;
-        $food->description = $request->description;
-        $food->save();
-        $notify = array(
-            'message' => 'Food Added Successfully.!',
-            'alert-type' => 'success'
-        );
-        return back()->with($notify);
+        try {
+            $validatedData = $request->validate([
+                'unit_id' => 'required|exists:units,id',
+                'name' => 'required|string',
+                'description' => 'nullable|string',
+            ]);
+
+            $food = new FoodList;
+            $food->owner_id = session('current_restaurant_id');
+            $food->unit_id = $validatedData['unit_id'];
+            $food->name = $validatedData['name'];
+            $food->description = $validatedData['description'];
+            $food->save();
+
+            $notify = [
+                'message' => 'Food Added Successfully!',
+                'alert-type' => 'success'
+            ];
+            return back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error adding food: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return back()->with($notify);
+        }
     }
 
 
@@ -68,18 +80,37 @@ class FoodHistoryController extends Controller
 
     public function update(Request $request, $id)
     {
+        try {
+            $validatedData = $request->validate([
+                'unit_id' => 'required|exists:units,id',
+                'name' => 'required|string',
+                'description' => 'nullable|string',
+            ]);
 
-        $food = FoodList::find($id);
-        $food->unit_id = $request->unit_id;
-        $food->name = $request->name;
-        $food->description = $request->description;
-        $food->save();
-        $notify = array(
-            'message' => 'Food Updated Successfully.!',
-            'alert-type' => 'success'
-        );
-        return redirect()->route('food.index')->with($notify);
+            $food = FoodList::find($id);
+            if (!$food) {
+                return redirect()->route('food.index')->with(['error' => 'Food not found']);
+            }
+
+            $food->unit_id = $validatedData['unit_id'];
+            $food->name = $validatedData['name'];
+            $food->description = $validatedData['description'];
+            $food->save();
+
+            $notify = [
+                'message' => 'Food Updated Successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->route('food.index')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error updating food: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->route('food.index')->with($notify);
+        }
     }
+
 
     public function destroy($id)
     {
@@ -109,24 +140,36 @@ class FoodHistoryController extends Controller
     }
     public function AddBatch(Request $request)
     {
+        try {
+            $validatedData = $request->validate([
+                'foodlist_id' => 'required|exists:food_lists,id',
+                'shedassign_id' => 'required|exists:assign_sheds,id',
+                'demand' => 'required|integer',
+                'description' => 'required|string'
+            ]);
 
-        $request->validate([
-            'demand' => 'required|integer',
-            'description' => 'required|string'
-        ]);
-        $batch = new AssignBatch;
-        $batch->owner_id = session('current_restaurant_id');
-        $batch->foodlist_id = $request->foodlist_id;
-        $batch->shedassign_id = $request->shedassign_id;
-        $batch->demand = $request->demand;
-        $batch->description = $request->description;
-        $batch->save();
-        $notify = array(
-            'message' => 'Batch Assign Successfully..!',
-            'alert-type' => 'success'
-        );
-        return redirect()->route('food.index')->with($notify);
+            $batch = new AssignBatch;
+            $batch->owner_id = session('current_restaurant_id');
+            $batch->foodlist_id = $validatedData['foodlist_id'];
+            $batch->shedassign_id = $validatedData['shedassign_id'];
+            $batch->demand = $validatedData['demand'];
+            $batch->description = $validatedData['description'];
+            $batch->save();
+
+            $notify = [
+                'message' => 'Batch Assigned Successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->route('food.index')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error assigning batch: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->route('food.index')->with($notify);
+        }
     }
+
 
     public function FoodDetail($id)
     {
@@ -160,26 +203,58 @@ class FoodHistoryController extends Controller
 
     public function UpdateBatch(Request $request, $id)
     {
-        $batch = AssignBatch::find($id);
-        $batch->shedassign_id = $request->shedassign_id;
-        $batch->demand = $request->demand;
-        $batch->description = $request->description;
-        $batch->save();
-        $notify = array(
-            'message' => 'Batch Assign Updated Successfully..!',
-            'alert-type' => 'success'
-        );
-        return redirect()->route('food.detail', ['id' => $batch->foodlist_id])->with($notify);
+        try {
+            $request->validate([
+                'shedassign_id' => 'required|exists:assign_sheds,id',
+                'demand' => 'required|integer',
+                'description' => 'required|string'
+            ]);
+
+            $batch = AssignBatch::find($id);
+            if (!$batch) {
+                $notify = [
+                    'message' => 'Batch not found',
+                    'alert-type' => 'error'
+                ];
+                return redirect()->route('food.index')->with($notify);
+            }
+
+            $batch->shedassign_id = $request->shedassign_id;
+            $batch->demand = $request->demand;
+            $batch->description = $request->description;
+            $batch->save();
+
+            $notify = [
+                'message' => 'Batch Updated Successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->route('food.detail', ['id' => $batch->foodlist_id])->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error updating batch: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->route('food.index')->with($notify);
+        }
     }
 
     public function DeleteBatch($id)
     {
         $batch = AssignBatch::find($id);
-        $batch->delete();
-        $notify = array(
-            'message' => 'Batch Assign Deleted Successfully..!',
-            'alert-type' => 'danger'
-        );
+
+        if ($batch) {
+            $batch->delete();
+            $notify = [
+                'message' => 'Batch Assign Deleted Successfully!',
+                'alert-type' => 'danger'
+            ];
+        } else {
+            $notify = [
+                'message' => 'Batch not found',
+                'alert-type' => 'error'
+            ];
+        }
+
         return back()->with($notify);
     }
 }

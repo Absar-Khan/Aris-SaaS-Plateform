@@ -40,26 +40,41 @@ class SupplierController extends Controller
 
     public function AddPayment(Request $request)
     {
+        try {
+            $request->validate([
+                'amount' => 'required|integer',
+                'paid_by' => 'required',
+                'ref_no' => 'required|integer',
+                'description' => 'required|string'
+            ]);
 
-        $request->validate([
-            'amount' => 'required|integer',
-            'paid_by' => 'required',
-            'ref_no' => 'required|integer',
-            'description' => 'required|string'
-        ]);
+            $payment = new SupplierPayment;
+            $payment->owner_id = session('current_restaurant_id');
+            $payment->supplier_id = $request->supplier_id;
+            $payment->purchase_id = $request->purchase_id;
+            $payment->amount = $request->amount;
+            $payment->paid_by = $request->paid_by;
+            $payment->ref_no = $request->ref_no;
+            $payment->date = $request->date;
+            $payment->description = $request->description;
+            $payment->save();
 
-        $payment = new SupplierPayment;
-        $payment->owner_id = session('current_restaurant_id');
-        $payment->supplier_id = $request->supplier_id;
-        $payment->purchase_id = $request->purchase_id;
-        $payment->amount = $request->amount;
-        $payment->paid_by = $request->paid_by;
-        $payment->ref_no = $request->ref_no;
-        $payment->date = $request->date;
-        $payment->description = $request->description;
-        $payment->save();
-        return back()->with('message', 'Data stored successfully!');
+            $notify = [
+                'message' => 'Payment added successfully!',
+                'alert-type' => 'success'
+            ];
+
+            return back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error adding payment: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+
+            return back()->with($notify);
+        }
     }
+
     public function viewpayment($id)
     {
         $purchase = LivestockPurchase::find($id);
@@ -75,22 +90,71 @@ class SupplierController extends Controller
 
     public function UpdatePayment(Request $request, $id)
     {
+        try {
+            $payment = SupplierPayment::find($id);
 
-        $payment = SupplierPayment::find($id);
-        $payment->amount = $request->amount;
-        $payment->paid_by = $request->paid_by;
-        $payment->ref_no = $request->ref_no;
-        $payment->date = $request->date;
-        $payment->description = $request->description;
-        $payment->save();
-        return redirect()->route('supplier.view.payment', ['id' => $payment->id])->with('message', 'Data updated successfully!');
+            if (!$payment) {
+                // Handle case where payment record is not found
+                $notify = [
+                    'message' => 'Payment not found!',
+                    'alert-type' => 'error'
+                ];
+                return redirect()->route('supplier.view.payment', ['id' => $payment->id])->with($notify);
+            }
+
+            $payment->amount = $request->amount;
+            $payment->paid_by = $request->paid_by;
+            $payment->ref_no = $request->ref_no;
+            $payment->date = $request->date;
+            $payment->description = $request->description;
+            $payment->save();
+
+            $notify = [
+                'message' => 'Payment updated successfully!',
+                'alert-type' => 'success'
+            ];
+
+            return redirect()->route('supplier.view.payment', ['id' => $payment->id])->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error updating payment: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+
+            return back()->with($notify);
+        }
     }
 
     public function DeletePayment($id)
     {
-        $payment = SupplierPayment::find($id);
-        $payment->delete();
-        return back()->with('message', 'Data deleted successfully!');
+        try {
+            $payment = SupplierPayment::find($id);
+
+            if (!$payment) {
+                // Handle case where payment record is not found
+                $notify = [
+                    'message' => 'Payment not found!',
+                    'alert-type' => 'error'
+                ];
+                return redirect()->route('supplier.view.payment')->with($notify);
+            }
+
+            $payment->delete();
+
+            $notify = [
+                'message' => 'Payment deleted successfully!',
+                'alert-type' => 'success'
+            ];
+
+            return back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error deleting payment: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+
+            return back()->with($notify);
+        }
     }
 
     public function create()
@@ -101,23 +165,48 @@ class SupplierController extends Controller
 
     public function store(Request $request)
     {
-        $sup = new Supplier;
-        $sup->owner_id = session('current_restaurant_id');
-        $sup->name = $request->name;
-        $sup->email = $request->email;
-        $sup->phone = $request->phone;
-        $sup->address = $request->address;
-        $sup->description = $request->description;
-        if ($request->hasFile('image')) {
-            $image = $request->file('image');
-            $imagename = time() . '.' . $image->getClientOriginalExtension();
-            $image->move('Photos', $imagename);
-            $sup->image = $imagename;
-            $sup->save();
-        }
-        return redirect()->route('supplier.index')->with('message', 'Data stored successfully!');
-    }
+        try {
+            $request->validate([
+                'name' => 'required|string',
+                'email' => 'nullable|email',
+                'phone' => 'nullable|string',
+                'address' => 'nullable|string',
+                'description' => 'nullable|string',
+                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            ]);
 
+            $sup = new Supplier;
+            $sup->owner_id = session('current_restaurant_id');
+            $sup->name = $request->name;
+            $sup->email = $request->email;
+            $sup->phone = $request->phone;
+            $sup->address = $request->address;
+            $sup->description = $request->description;
+
+            if ($request->hasFile('image')) {
+                $image = $request->file('image');
+                $imagename = time() . '.' . $image->getClientOriginalExtension();
+                $image->move('Photos', $imagename);
+                $sup->image = $imagename;
+            }
+
+            $sup->save();
+
+            $notify = [
+                'message' => 'Supplier added successfully!',
+                'alert-type' => 'success'
+            ];
+
+            return redirect()->route('supplier.index')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error adding supplier: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+
+            return redirect()->route('supplier.index')->with($notify);
+        }
+    }
 
     public function show($id)
     {
@@ -132,26 +221,80 @@ class SupplierController extends Controller
 
     public function update(Request $request, $id)
     {
-        $sup = Supplier::find($id);
-        $sup->name = $request->name;
-        $sup->email = $request->email;
-        $sup->phone = $request->phone;
-        $sup->address = $request->address;
-        $sup->description = $request->description;
-        if ($request->hasFile('image')) {
-            $image = $request->file('image');
-            $imagename = time() . '.' . $image->getClientOriginalExtension();
-            $image->move('Photos', $imagename);
-            $sup->image = $imagename;
+        try {
+            $request->validate([
+                'name' => 'required|string',
+                'email' => 'nullable|email',
+                'phone' => 'nullable|string',
+                'address' => 'nullable|string',
+                'description' => 'nullable|string',
+                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            ]);
+
+            $sup = Supplier::find($id);
+            $sup->name = $request->name;
+            $sup->email = $request->email;
+            $sup->phone = $request->phone;
+            $sup->address = $request->address;
+            $sup->description = $request->description;
+
+            if ($request->hasFile('image')) {
+                // Delete existing image
+                if ($sup->image) {
+                    unlink(public_path('Photos/' . $sup->image));
+                }
+
+                // Upload new image
+                $image = $request->file('image');
+                $imagename = time() . '.' . $image->getClientOriginalExtension();
+                $image->move('Photos', $imagename);
+                $sup->image = $imagename;
+            }
+
             $sup->save();
+
+            $notify = [
+                'message' => 'Supplier updated successfully!',
+                'alert-type' => 'success'
+            ];
+
+            return redirect()->route('supplier.index')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error updating supplier: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+
+            return redirect()->route('supplier.index')->with($notify);
         }
-        return redirect()->route('supplier.index')->with('message', 'Data updated successfully!');
     }
 
     public function destroy($id)
     {
-        $sup = Supplier::find($id);
-        $sup->delete();
-        return redirect()->back()->with('message', 'Data deleted successfully!');
+        try {
+            $sup = Supplier::find($id);
+
+            // Delete associated image if exists
+            if ($sup->image) {
+                unlink(public_path('Photos/' . $sup->image));
+            }
+
+            $sup->delete();
+
+            $notify = [
+                'message' => 'Supplier deleted successfully!',
+                'alert-type' => 'success'
+            ];
+
+            return redirect()->back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error deleting supplier: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+
+            return redirect()->back()->with($notify);
+        }
     }
+
 }

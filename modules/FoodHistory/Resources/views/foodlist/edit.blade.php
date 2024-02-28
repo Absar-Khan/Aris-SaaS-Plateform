@@ -27,28 +27,34 @@
                     </div>
 
                     <div class="card-body">
-                        <form action="{{route('food.update',$food->id)}}" method="POST">
+                        <form action="{{ route('food.update', $food->id) }}" method="POST">
                             @csrf
                             <div class="row">
                                 <div class="form-group col-md-6">
-                                    <label class="form-control-label" for="date">Food Name <span class="text-danger">*</span></label>
+                                    <label class="form-control-label" for="date">Food Name <span
+                                            class="text-danger">*</span></label>
                                     <input step=".01" type="text" name="name" id="reference"
-                                    class="form-control form-control" placeholder="Enter Food Name" required value="{{$food->name}}"
-                                    required>
+                                        class="form-control form-control" placeholder="Enter Food Name" required
+                                        value="{{ $food->name }}" required>
                                 </div>
 
                                 <div class="form-group col-md-6">
-                                    <label for="unit_id">Food Purchase and Distribute Unit <span class="text-danger">*</span></label>
+                                    <label for="unit_id">Food Purchase and Distribute Unit <span
+                                            class="text-danger">*</span></label>
                                     <select name="unit_id" class="form-control" required>
                                         <option value="" selected disabled>Select</option>
-                                        @foreach($unit as $item)
-                                    <option value="{{$item->id}}"{{$item->id == $food->unit_id ? 'selected' : ''}}>{{$item->name}}</option>
-                                    @endforeach
+                                        @foreach ($unit as $item)
+                                            <option
+                                                value="{{ $item->id }}"{{ $item->id == $food->unit_id ? 'selected' : '' }}>
+                                                {{ $item->name }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                                 <div class="form-group col-md-12">
-                                    <label class="form-control-label" for="reference">Description <span class="text-danger">*</span></label>
-                                    <textarea name="description" id="reference" class="form-control" placeholder="Enter Description" required cols="5" rows="5">{{$food->description}}</textarea>
+                                    <label class="form-control-label" for="reference">Description <span
+                                            class="text-danger">*</span></label>
+                                    <textarea name="description" id="reference" class="form-control" placeholder="Enter Description" required cols="5"
+                                        rows="5">{{ $food->description }}</textarea>
                                 </div>
                             </div>
                             <div class="row justify-content-center">
