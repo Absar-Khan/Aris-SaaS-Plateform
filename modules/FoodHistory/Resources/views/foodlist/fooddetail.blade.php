@@ -107,9 +107,9 @@
                                 @if (isset($batch))
                                     @foreach ($batch as $item)
                                         <tr>
-                                            <td>{{ $item->foodlist->name }}</td>
-                                            <td>{{ $item->shedassign->shed->title }}</td>
-                                            <td>{{ $item->shedassign->batch_title }}</td>
+                                            <td>{{ $item->foodlist->name ?? '' }}</td>
+                                            <td>{{ $item->shedassign->shed->title ?? '' }}</td>
+                                            <td>{{ $item->shedassign->batch_title ?? '' }}</td>
                                             <td>{{ $item->demand }}</td>
                                             <td>{{ $item->description }}</td>
                                             <td>

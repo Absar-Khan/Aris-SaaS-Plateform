@@ -9,6 +9,7 @@ use Modules\LivestockVariant\Models\LivestockVariant;
 use Modules\Production\Models\Reproduction;
 use Modules\Shed\Models\Shed;
 use Modules\Shed\Models\ShedAssign;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class ReproductionController extends Controller
 {
@@ -29,46 +30,57 @@ class ReproductionController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        try {
+            $request->validate([
+                'birth_quantity' => 'required|numeric',
+                'selling_price' => 'required|numeric',
+            ]);
 
-            'birth_quantity' => 'required|numeric',
-            'selling_price' => 'required|numeric',
+            $batchTitle = $request->input('new_batch_title');
+            $batchNo = '';
 
-        ]);
+            $titleParts = explode('-', $batchTitle);
+            if (count($titleParts) === 2 && is_numeric($titleParts[1])) {
+                $batchNo = $titleParts[1];
+            }
 
-        $batchTitle = $request->input('new_batch_title');
-        $batchNo = '';
+            $reproduction = new Reproduction;
+            $reproduction->owner_id = session('current_restaurant_id');
+            $reproduction->shedassign_id = $request->batch_id;
+            $reproduction->livestockvariant_id = $request->variant_id;
+            $reproduction->birth_quantity = $request->birth_quantity;
+            $reproduction->birth_date = $request->birth_date;
+            $reproduction->new_shed_id = $request->new_shed_id;
+            $reproduction->new_batch_no = $batchNo;
+            $reproduction->new_batch_title = $batchTitle;
+            $reproduction->selling_price = $request->selling_price;
+            $reproduction->assign_date = $request->assign_date;
+            $reproduction->description = $request->description;
+            $reproduction->save();
 
-        $titleParts = explode('-', $batchTitle);
-        if (count($titleParts) === 2 && is_numeric($titleParts[1])) {
-            $batchNo = $titleParts[1];
+            $assign = new ShedAssign;
+            $assign->livestock_id = $request->livestock_id;
+            $assign->livestock_variant_id = $request->variant_id;
+            $assign->shed_id = $request->new_shed_id;
+            $assign->batch_no = $batchNo;
+            $assign->batch_title = $batchTitle;
+            $assign->assigned_quantity = $request->birth_quantity;
+            $assign->assigned_date = $request->assign_date;
+            $assign->description = $request->description;
+            $assign->save();
+
+            $notify = [
+                'message' => 'Reproduction data stored successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->route('reproduction.index')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error storing reproduction data: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->route('reproduction.index')->with($notify);
         }
-        $reproduction = new Reproduction;
-        $reproduction->owner_id = session('current_restaurant_id');
-        ;
-        $reproduction->shedassign_id = $request->batch_id;
-        $reproduction->livestockvariant_id = $request->variant_id;
-        $reproduction->birth_quantity = $request->birth_quantity;
-        $reproduction->birth_date = $request->birth_date;
-        $reproduction->new_shed_id = $request->new_shed_id;
-        $reproduction->new_batch_no = $batchNo;
-        $reproduction->new_batch_title = $batchTitle;
-        $reproduction->selling_price = $request->selling_price;
-        $reproduction->assign_date = $request->assign_date;
-        $reproduction->description = $request->description;
-        $reproduction->save();
-
-        $assign = new ShedAssign;
-        $assign->livestock_id = $request->livestock_id;
-        $assign->livestock_variant_id = $request->variant_id;
-        $assign->shed_id = $request->new_shed_id;
-        $assign->batch_no = $batchNo;
-        $assign->batch_title = $batchTitle;
-        $assign->assigned_quantity = $request->birth_quantity;
-        $assign->assigned_date = $request->assign_date;
-        $assign->description = $request->description;
-        $assign->save();
-        return redirect()->route('reproduction.index')->with('message', 'Data stored successfully!');
     }
 
     public function show($id)
@@ -86,53 +98,87 @@ class ReproductionController extends Controller
 
     public function update(Request $request, $id)
     {
-        $request->validate([
+        try {
+            $request->validate([
+                'birth_quantity' => 'required|numeric',
+                'selling_price' => 'required|numeric',
+            ]);
 
-            'birth_quantity' => 'required|numeric',
-            'selling_price' => 'required|numeric',
+            $batchTitle = $request->input('new_batch_title');
+            $batchNo = '';
 
-        ]);
+            $titleParts = explode('-', $batchTitle);
+            if (count($titleParts) === 2 && is_numeric($titleParts[1])) {
+                $batchNo = $titleParts[1];
+            }
 
-        $batchTitle = $request->input('new_batch_title');
-        $batchNo = '';
+            $repo = Reproduction::find($id);
+            $repo->shedassign_id = $request->batch_id;
+            $repo->livestockvariant_id = $request->variant_id;
+            $repo->birth_quantity = $request->birth_quantity;
+            $repo->birth_date = $request->birth_date;
+            $repo->new_shed_id = $request->new_shed_id;
+            $repo->new_batch_no = $batchNo;
+            $repo->new_batch_title = $batchTitle;
+            $repo->selling_price = $request->selling_price;
+            $repo->assign_date = $request->assign_date;
+            $repo->description = $request->description;
+            $repo->save();
 
-        $titleParts = explode('-', $batchTitle);
-        if (count($titleParts) === 2 && is_numeric($titleParts[1])) {
-            $batchNo = $titleParts[1];
+            $assignShedId = $repo->shedassign_id;
+            $assign = ShedAssign::find($assignShedId);
+            $assign->livestock_id = $request->livestock_id;
+            $assign->livestock_variant_id = $request->variant_id;
+            $assign->shed_id = $request->new_shed_id;
+            $assign->batch_no = $batchNo;
+            $assign->batch_title = $batchTitle;
+            $assign->assigned_quantity = $request->birth_quantity;
+            $assign->assigned_date = $request->assign_date;
+            $assign->description = $request->description;
+            $assign->save();
+
+            $notify = [
+                'message' => 'Reproduction data updated successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->route('reproduction.index')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error updating reproduction data: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->route('reproduction.index')->with($notify);
         }
-        $repo = Reproduction::find($id);
-        $repo->shedassign_id = $request->batch_id;
-        $repo->livestockvariant_id = $request->variant_id;
-        $repo->birth_quantity = $request->birth_quantity;
-        $repo->birth_date = $request->birth_date;
-        $repo->new_shed_id = $request->new_shed_id;
-        $repo->new_batch_no = $batchNo;
-        $repo->new_batch_title = $batchTitle;
-        $repo->selling_price = $request->selling_price;
-        $repo->assign_date = $request->assign_date;
-        $repo->description = $request->description;
-
-        $assignShedId = $repo->shedassign_id;
-        $assign = ShedAssign::find($assignShedId);
-        $assign->livestock_id = $request->livestock_id;
-        $assign->livestock_variant_id = $request->variant_id;
-        $assign->shed_id = $request->new_shed_id;
-        $assign->batch_no = $batchNo;
-        $assign->batch_title = $batchTitle;
-        $assign->assigned_quantity = $request->birth_quantity;
-        $assign->assigned_date = $request->assign_date;
-        $assign->description = $request->description;
-        $assign->save();
-        return redirect()->route('reproduction.index')->with('message', 'Data updated successfully!');
     }
 
     public function destroy($id)
     {
-        $reproduction = Reproduction::find($id);
-        $shedAssignId = $reproduction->shedassign_id;
-        ShedAssign::find($shedAssignId)->delete();
-        $reproduction->delete();
-        return redirect()->route('reproduction.index')->with('message', 'Data deleted successfully!');
+        try {
+            $reproduction = Reproduction::findOrFail($id);
+            $shedAssignId = $reproduction->shedassign_id;
+
+            // Using Eloquent's destroy method for mass deletion
+            ShedAssign::destroy($shedAssignId);
+            $reproduction->delete();
+
+            $notify = [
+                'message' => 'Reproduction data deleted successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->route('reproduction.index')->with($notify);
+        } catch (ModelNotFoundException $e) {
+            $notify = [
+                'message' => 'Error deleting reproduction data: Record not found',
+                'alert-type' => 'error'
+            ];
+            return redirect()->route('reproduction.index')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error deleting reproduction data: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->route('reproduction.index')->with($notify);
+        }
     }
 
 

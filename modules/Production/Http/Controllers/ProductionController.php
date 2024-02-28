@@ -11,8 +11,8 @@ class ProductionController extends Controller
 
     public function index()
     {
-        $category=ProductionCategory::all();
-        return view('production::index',compact('category'));
+        $category = ProductionCategory::all();
+        return view('production::index', compact('category'));
     }
 
     public function create()
@@ -22,12 +22,30 @@ class ProductionController extends Controller
 
     public function store(Request $request)
     {
-        $category=new ProductionCategory;
-        $category->owner_id = session('current_restaurant_id');
-        $category->name=$request->name;
-        $category->description=$request->description;
-        $category->save();
-        return redirect()->route('production.index')->with('message', 'Data stored successfully!');
+        try {
+            $request->validate([
+                'name' => 'required|string',
+                'description' => 'required|string',
+            ]);
+
+            $category = new ProductionCategory;
+            $category->owner_id = session('current_restaurant_id');
+            $category->name = $request->name;
+            $category->description = $request->description;
+            $category->save();
+
+            $notify = [
+                'message' => 'Production category added successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->route('production.index')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error adding production category: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->route('production.index')->with($notify);
+        }
     }
 
     public function show($id)
@@ -37,24 +55,65 @@ class ProductionController extends Controller
 
     public function edit($id)
     {
-        $category=ProductionCategory::find($id);
-        return view('production::productioncategory.edit_category',compact('category'));
+        $category = ProductionCategory::find($id);
+        return view('production::productioncategory.edit_category', compact('category'));
     }
 
     public function update(Request $request, $id)
     {
+        try {
+            $request->validate([
+                'name' => 'required|string',
+                'description' => 'required|string',
+            ]);
 
-        $category=ProductionCategory::find($id);
-        $category->name=$request->name;
-        $category->description=$request->description;
-        $category->save();
-        return redirect()->route('production.index')->with('message', 'Data updated successfully!');
+            $category = ProductionCategory::find($id);
+
+            if (!$category) {
+                return redirect()->route('production.index')->with('error', 'Production category not found.');
+            }
+
+            $category->name = $request->name;
+            $category->description = $request->description;
+            $category->save();
+
+            $notify = [
+                'message' => 'Production category updated successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->route('production.index')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error updating production category: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->route('production.index')->with($notify);
+        }
     }
 
     public function destroy($id)
     {
-        $category=ProductionCategory::find($id);
-        $category->delete();
-        return redirect()->back()->with('message', 'Data deleted successfully!');
+        try {
+            $category = ProductionCategory::find($id);
+
+            if (!$category) {
+                return redirect()->route('production.index')->with('error', 'Production category not found.');
+            }
+
+            $category->delete();
+
+            $notify = [
+                'message' => 'Production category deleted successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->route('production.index')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error deleting production category: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->route('production.index')->with($notify);
+        }
     }
+
 }

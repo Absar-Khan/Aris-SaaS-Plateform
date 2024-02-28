@@ -371,7 +371,6 @@
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             const shedsSelects = document.querySelectorAll('.shed-select');
-
             shedsSelects.forEach(shedsSelect => {
                 shedsSelect.addEventListener("change", function() {
                     const transferId = shedsSelect.getAttribute('data-transfer');

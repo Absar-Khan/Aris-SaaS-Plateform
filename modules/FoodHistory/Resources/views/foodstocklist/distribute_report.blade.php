@@ -24,7 +24,7 @@
                         </div>
 
                         <div class="col-4 text-right">
-                            <a class="btn btn-primary btn-sm" href="{{route('food.index')}}">
+                            <a class="btn btn-info btn-sm" href="{{route('food.index')}}">
                                 Back</a>
                         </div>
 
@@ -63,12 +63,12 @@
                                     <td>{{ $item->note }}</td>
                                     <td>
                                         <a class="btn btn-warning btn-sm" href="{{route('stock.editreport',$item->id)}}">
-                                            <i class="fa fa-edit"></i>
+                                            <i class="fas fa-edit"></i>
                                              Edit
                                         </a>
                                         <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
                                             data-bs-target="#confirmDeleteModal_">
-                                            <i class="fa fa-trash"></i>
+                                            <i class="fas fa-trash"></i>
                                              Delete
                                         </a>
                                     </td>

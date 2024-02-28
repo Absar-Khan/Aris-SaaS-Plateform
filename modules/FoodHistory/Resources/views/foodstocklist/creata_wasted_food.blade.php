@@ -18,7 +18,7 @@
                             </div>
 
                             <div class="col-4 text-right">
-                                <a href="{{ route('stock.index') }}" class="btn btn-sm btn-primary">Back</a>
+                                <a href="{{ route('stock.index') }}" class="btn btn-sm btn-info">Back</a>
                             </div>
                         </div>
                     </div>
@@ -56,7 +56,9 @@
                                 </div>
                             </div>
 
-                            <button type="submit" class="btn btn-primary text-white">Submit</button>
+                            <div class="d-flex justify-content-center mt-3">
+                                <button type="submit" class="btn btn-primary text-white">Submit</button>
+                            </div>
                         </form>
                     </div>
                 </div>

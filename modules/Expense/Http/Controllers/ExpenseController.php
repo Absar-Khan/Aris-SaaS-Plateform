@@ -23,12 +23,36 @@ class ExpenseController extends Controller
 
     public function store(Request $request)
     {
-        $ls = new LsExpenseCategory;
-        $ls->owner_id = session('current_restaurant_id');
-        $ls->name = $request->name;
-        $ls->description = $request->description;
-        $ls->save();
-        return redirect()->route('expense.index')->with('message', 'Data stored successfully!');
+        try {
+            $request->validate([
+                'name' => 'required|string',
+                'description' => 'nullable|string',
+            ]);
+
+            $ls = new LsExpenseCategory;
+            $ls->owner_id = session('current_restaurant_id');
+            $ls->name = $request->name;
+            $ls->description = $request->description;
+            $ls->save();
+
+            $notify = [
+                'message' => 'Data stored successfully!',
+                'alert-type' => 'success'
+            ];
+
+            return redirect()->route('expense.index')->with($notify);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            // Validation failed
+            return redirect()->back()->withErrors($e->validator)->withInput();
+        } catch (\Exception $e) {
+            // Other exceptions
+            $notify = [
+                'message' => 'Error storing data: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+
+            return redirect()->back()->withInput()->with($notify);
+        }
     }
 
     public function show($id)
@@ -44,22 +68,71 @@ class ExpenseController extends Controller
 
     public function update(Request $request, $id)
     {
-        $ls = LsExpenseCategory::find($id);
-        $ls->name = $request->name;
-        $ls->description = $request->description;
-        $ls->save();
-        return redirect()->route('expense.index')->with('message', 'Data updated successfully!');
+        try {
+            $request->validate([
+                'name' => 'required|string',
+                'description' => 'nullable|string',
+            ]);
+
+            $ls = LsExpenseCategory::find($id);
+
+            if (!$ls) {
+                throw new \Exception('Expense category not found.');
+            }
+
+            $ls->name = $request->name;
+            $ls->description = $request->description;
+            $ls->save();
+
+            $notify = [
+                'message' => 'Data updated successfully!',
+                'alert-type' => 'success'
+            ];
+
+            return redirect()->route('expense.index')->with($notify);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            // Validation failed
+            return redirect()->back()->withErrors($e->validator)->withInput();
+        } catch (\Exception $e) {
+            // Other exceptions
+            $notify = [
+                'message' => 'Error updating data: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+
+            return redirect()->back()->withInput()->with($notify);
+        }
     }
 
     public function destroy($id)
     {
-        $ls = LsExpenseCategory::find($id);
-        $ls->delete();
-        return redirect()->back()->with('message', 'Data deleted successfully!');
+        try {
+            $ls = LsExpenseCategory::find($id);
+
+            if (!$ls) {
+                throw new \Exception('Expense category not found.');
+            }
+
+            $ls->delete();
+
+            $notify = [
+                'message' => 'Data deleted successfully!',
+                'alert-type' => 'success'
+            ];
+
+            return redirect()->back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error deleting data: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+
+            return redirect()->back()->with($notify);
+        }
     }
+
     public function list()
     {
-
         $livestock = LsExpenseList::all();
         return view('expense::expenselist.all_expenselist', compact('livestock'));
     }
@@ -70,20 +143,46 @@ class ExpenseController extends Controller
     }
     public function addexpenselist(Request $request)
     {
-        $livestock = new LsExpenseList;
-        $livestock->owner_id = session('current_restaurant_id');
-        $livestock->lsexpensecategory_id = $request->lsexpensecategory_id;
-        $livestock->expenseid = $request->expenseid;
-        $livestock->name = $request->name;
-        $livestock->amount = $request->amount;
-        $livestock->paid_amount = $request->paid_amount;
-        $livestock->paid_by = $request->paid_by;
-        $livestock->date = $request->date;
-        $livestock->description = $request->description;
-        $livestock->save();
-        return redirect()->route('expense.allexpenselist')->with('message', 'Data stored successfully!');
+        try {
+            $request->validate([
+                'lsexpensecategory_id' => 'required|exists:ls_expense_categories,id',
+                'expenseid' => 'required|string',
+                'name' => 'required|string',
+                'amount' => 'required|numeric',
+                'paid_amount' => 'required|numeric',
+                'paid_by' => 'required|string',
+                'date' => 'required|date',
+                'description' => 'nullable|string',
+            ]);
 
+            $livestock = new LsExpenseList;
+            $livestock->owner_id = session('current_restaurant_id');
+            $livestock->lsexpensecategory_id = $request->lsexpensecategory_id;
+            $livestock->expenseid = $request->expenseid;
+            $livestock->name = $request->name;
+            $livestock->amount = $request->amount;
+            $livestock->paid_amount = $request->paid_amount;
+            $livestock->paid_by = $request->paid_by;
+            $livestock->date = $request->date;
+            $livestock->description = $request->description;
+            $livestock->save();
+
+            $notify = [
+                'message' => 'Data stored successfully!',
+                'alert-type' => 'success'
+            ];
+
+            return redirect()->route('expense.allexpenselist')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error storing data: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+
+            return redirect()->back()->withInput()->with($notify);
+        }
     }
+
     public function editexpenselist($id)
     {
         $category = LsExpenseCategory::all();
@@ -92,24 +191,72 @@ class ExpenseController extends Controller
     }
     public function updateexpenselist(Request $request, $id)
     {
-        $livestock = LsExpenseList::find($id);
-        $livestock->lsexpensecategory_id = $request->lsexpensecategory_id;
-        $livestock->expenseid = $request->expenseid;
-        $livestock->name = $request->name;
-        $livestock->amount = $request->amount;
-        $livestock->paid_amount = $request->paid_amount;
-        $livestock->paid_by = $request->paid_by;
-        $livestock->date = $request->date;
-        $livestock->description = $request->description;
-        $livestock->save();
-        return redirect()->route('expense.allexpenselist')->with('message', 'Data updated successfully!');
+        try {
+            $request->validate([
+                'lsexpensecategory_id' => 'required|exists:ls_expense_categories,id',
+                'expenseid' => 'required|string',
+                'name' => 'required|string',
+                'amount' => 'required|numeric',
+                'paid_amount' => 'required|numeric',
+                'paid_by' => 'required|string',
+                'date' => 'required|date',
+                'description' => 'nullable|string',
+            ]);
+
+            $livestock = LsExpenseList::find($id);
+            $livestock->lsexpensecategory_id = $request->lsexpensecategory_id;
+            $livestock->expenseid = $request->expenseid;
+            $livestock->name = $request->name;
+            $livestock->amount = $request->amount;
+            $livestock->paid_amount = $request->paid_amount;
+            $livestock->paid_by = $request->paid_by;
+            $livestock->date = $request->date;
+            $livestock->description = $request->description;
+            $livestock->save();
+
+            $notify = [
+                'message' => 'Data updated successfully!',
+                'alert-type' => 'success'
+            ];
+
+            return redirect()->route('expense.allexpenselist')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error updating data: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+
+            return redirect()->back()->withInput()->with($notify);
+        }
     }
+
     public function deleteexpenselist($id)
     {
-        $expenselist = LsExpenseList::find($id);
-        $expenselist->delete();
-        return redirect()->back()->with('message', 'Data deleted successfully!');
+        try {
+            $expenselist = LsExpenseList::find($id);
+
+            if (!$expenselist) {
+                throw new \Exception('Expense List not found.');
+            }
+
+            $expenselist->delete();
+
+            $notify = [
+                'message' => 'Data deleted successfully!',
+                'alert-type' => 'success'
+            ];
+
+            return redirect()->back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error deleting data: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+
+            return redirect()->back()->with($notify);
+        }
     }
+
     public function ExpensePayment($id)
     {
         $payment = ExpensePayment::all();
@@ -123,22 +270,54 @@ class ExpenseController extends Controller
     }
     public function AddPayment(Request $request, $id)
     {
-        $payment = new ExpensePayment;
-        $payment->owner_id = session('current_restaurant_id');
-        $payment->lsexpenselist_id = $id;
-        $payment->due_amount = $request->due_amount;
-        $payment->paid_amount = $request->paid_amount;
-        $payment->paid_by = $request->paid_by;
-        $payment->cheque_no = $request->cheque_no;
-        $payment->date = $request->date;
-        $payment->description = $request->description;
-        $payment->save();
-        return redirect()->route('expense.expensepayment', $id)->with('message', 'Data stored successfully!');
+        try {
+            $payment = new ExpensePayment;
+            $payment->owner_id = session('current_restaurant_id');
+            $payment->lsexpenselist_id = $id;
+            $payment->due_amount = $request->due_amount;
+            $payment->paid_amount = $request->paid_amount;
+            $payment->paid_by = $request->paid_by;
+            $payment->cheque_no = $request->cheque_no;
+            $payment->date = $request->date;
+            $payment->description = $request->description;
+            $payment->save();
+
+            $notify = [
+                'message' => 'Data stored successfully!',
+                'alert-type' => 'success'
+            ];
+
+            return redirect()->route('expense.expensepayment', $id)->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error storing data: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+
+            return redirect()->route('expense.expensepayment', $id)->with($notify);
+        }
     }
+
     public function DeletePayment($id)
     {
-        $payment = ExpensePayment::find($id);
-        $payment->delete();
-        return redirect()->back()->with('message', 'Data deleted successfully!');
+        try {
+            $payment = ExpensePayment::find($id);
+            $payment->delete();
+
+            $notify = [
+                'message' => 'Data deleted successfully!',
+                'alert-type' => 'success'
+            ];
+
+            return redirect()->back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error deleting data: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+
+            return redirect()->back()->with($notify);
+        }
     }
+
 }

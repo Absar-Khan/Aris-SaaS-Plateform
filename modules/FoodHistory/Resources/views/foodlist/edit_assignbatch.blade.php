@@ -27,7 +27,7 @@
                     </div>
 
                     <div class="card-body">
-                        <form action="{{ route('food.updatebatch',$batch->id) }}" method="POST">
+                        <form action="{{ route('food.updatebatch', $batch->id) }}" method="POST">
                             @csrf
                             <div class="row">
 
@@ -36,8 +36,12 @@
                                     <select name="shed_id" id="shed" class="form-control">
                                         <option value="" selected disabled>Select</option>
                                         @foreach ($shed as $item)
-                                            <option value="{{ $item->id }}"{{$item->id == $batch->shedassign->shed_id ? 'selected' : ''}}>{{$item->title}}</option>
+                                            <option value="{{ $item->id }}"
+                                                {{ optional($batch->shedassign)->shed_id == $item->id ? 'selected' : '' }}>
+                                                {{ $item->title }}
+                                            </option>
                                         @endforeach
+
                                     </select>
                                 </div>
 
@@ -46,8 +50,10 @@
                                     <select name="shedassign_id" id="batch" class="form-control">
                                         <option value="" selected disabled>Select</option>
                                         @foreach ($assign as $item)
-                                        <option value="{{ $item->id }}"{{$item->id == $batch->shedassign_id ? 'selected' : ''}}>{{$item->batch_title}}</option>
-                                    @endforeach
+                                            <option
+                                                value="{{ $item->id }}"{{ $item->id == $batch->shedassign_id ? 'selected' : '' }}>
+                                                {{ $item->batch_title }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
 
@@ -55,13 +61,13 @@
                                     <label class="form-control-label" for="date">Everyday Demand <span
                                             class="text-danger">*</span></label>
                                     <input type="number" name="demand" id="reference" class="form-control"
-                                        placeholder="Enter Everyday Demand" value="{{$batch->demand}}" required>
+                                        placeholder="Enter Everyday Demand" value="{{ $batch->demand }}" required>
                                 </div>
                                 <div class="form-group col-md-12">
                                     <label class="form-control-label" for="reference">Description <span
                                             class="text-danger">*</span></label>
-                                    <textarea name="description" id="reference" class="form-control" placeholder="Enter Description" required
-                                        cols="5" rows="5">{{$batch->description}}</textarea>
+                                    <textarea name="description" id="reference" class="form-control" placeholder="Enter Description" required cols="5"
+                                        rows="5">{{ $batch->description }}</textarea>
                                 </div>
                             </div>
                             <div class="row justify-content-center">
@@ -82,30 +88,30 @@
 @endsection
 
 @push('js')
-<script>
-    $(document).ready(function() {
-    $('#shed').on('change', function() {
-        var shedId = $(this).val();
-        $.ajax({
-            url: '/food-history/final-fetch-batch-titles',
-            method: 'POST',
-            data: {
-                shed_id: shedId,
-                '_token': '{{ csrf_token() }}',
-            },
-            success: function(response) {
-                var options = '<option value="" selected disabled>Select</option>';
-                $.each(response.batches, function(id, batchTitle) {
-                    options += '<option value="' + id + '">' + batchTitle + '</option>';
+    <script>
+        $(document).ready(function() {
+            $('#shed').on('change', function() {
+                var shedId = $(this).val();
+                $.ajax({
+                    url: '/food-history/final-fetch-batch-titles',
+                    method: 'POST',
+                    data: {
+                        shed_id: shedId,
+                        '_token': '{{ csrf_token() }}',
+                    },
+                    success: function(response) {
+                        var options = '<option value="" selected disabled>Select</option>';
+                        $.each(response.batches, function(id, batchTitle) {
+                            options += '<option value="' + id + '">' + batchTitle +
+                                '</option>';
+                        });
+                        $('#batch').html(options);
+                    },
+                    error: function(error) {
+                        console.error('Error fetching batch titles:', error);
+                    }
                 });
-                $('#batch').html(options);
-            },
-            error: function(error) {
-                console.error('Error fetching batch titles:', error);
-            }
+            });
         });
-    });
-});
-
-</script>
+    </script>
 @endpush

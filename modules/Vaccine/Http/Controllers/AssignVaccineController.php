@@ -61,10 +61,18 @@ class AssignVaccineController extends Controller
                 'description' => json_encode($description),
             ]);
 
-            return back()->with(['message' => 'Vaccine Assign created successfully'], 201);
+            $notify = [
+                'message' => 'Vaccine Assign created successfully',
+                'alert-type' => 'success',
+            ];
+            return back()->with($notify, 201);
         } catch (\Exception $e) {
             Log::error('Error: ' . $e->getMessage());
-            return back()->with(['error' => 'Failed to create vaccine Assign.'], 500);
+            $notify = [
+                'message' => 'Failed to create vaccine Assign.',
+                'alert-type' => 'error',
+            ];
+            return back()->with($notify, 500);
         }
     }
 
@@ -107,10 +115,18 @@ class AssignVaccineController extends Controller
 
             $assignVaccine->update();
 
-            return back()->with(['message' => 'Vaccine Assign created successfully'], 201);
+            $notify = [
+                'message' => 'Vaccine Assign updated successfully',
+                'alert-type' => 'success',
+            ];
+            return back()->with($notify, 201);
         } catch (\Exception $e) {
             Log::error('Error: ' . $e->getMessage());
-            return back()->with(['error' => 'Failed to create vaccine Assign.'], 500);
+            $notify = [
+                'message' => 'Failed to update vaccine Assign.',
+                'alert-type' => 'error',
+            ];
+            return back()->with($notify, 500);
         }
     }
 
@@ -122,9 +138,18 @@ class AssignVaccineController extends Controller
 
             $vaccineAssignDelete->delete();
 
-            return back()->with(['message' => 'Vaccine Assign record deleted successfully'], 201);
+            $notify = [
+                'message' => 'Vaccine Assign deleted successfully',
+                'alert-type' => 'success',
+            ];
+            return back()->with($notify, 201);
         } catch (\Exception $e) {
-            return back()->with(['error' => 'Failed to delete Vaccine Assign record.'], 500);
+            Log::error('Error: ' . $e->getMessage());
+            $notify = [
+                'message' => 'Failed to delete vaccine Assign.',
+                'alert-type' => 'error',
+            ];
+            return back()->with($notify, 500);
         }
     }
 }

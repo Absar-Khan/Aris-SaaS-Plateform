@@ -141,7 +141,12 @@
                                             <li class="fas fa-eye"></li>
                                             View
                                         </a>
-                                        <a href="{{ route('productionlist.invoice', $item->id) }}"
+                                        {{-- <a href="{{ route('productionlist.invoice', $item->id) }}"
+                                            class="btn btn-primary btn-sm">
+                                            <li class="fas fa-file"></li>
+                                            invoice
+                                        </a> --}}
+                                        <a href="#"
                                             class="btn btn-primary btn-sm">
                                             <li class="fas fa-file"></li>
                                             invoice

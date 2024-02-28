@@ -31,7 +31,7 @@ use Illuminate\Support\Facades\Route;
                 Route::post('/add/payment','SupplierController@AddPayment')->name('addpayment');
                 Route::get('/edit/payment/{payment_id}/{purchase_id}','SupplierController@EditPayment')->name('edit.payment');
                 Route::post('/update/payment/{id}','SupplierController@UpdatePayment')->name('update.payment');
-                Route::get('/delete/payment/{id}','SupplierController@DeletePayment')->name('delete.payment');
+                Route::delete('/delete/payment/{id}','SupplierController@DeletePayment')->name('delete.payment');
             });
               //Ledger
               Route::prefix('ledger')->name('supplier.')->group(function(){

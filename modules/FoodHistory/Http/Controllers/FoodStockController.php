@@ -10,6 +10,7 @@ use Modules\FoodHistory\Models\FoodDistribute;
 use Modules\FoodHistory\Models\FoodList;
 use Modules\FoodHistory\Models\FoodPurchase;
 use Modules\FoodHistory\Models\FoodWaste;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class FoodStockController extends Controller
 {
@@ -40,13 +41,31 @@ class FoodStockController extends Controller
 
     public function destroy($id)
     {
-        $food = FoodPurchase::find($id);
-        $food->delete();
-        $notity = array(
-            'message' => 'Record Deleted Successfully..!',
-            'alert-type' => 'danger'
-        );
-        return back()->with($notity);
+        try {
+            $food = FoodPurchase::findOrFail($id);
+            $food->delete();
+
+            $notify = [
+                'message' => 'Record Deleted Successfully!',
+                'alert-type' => 'danger'
+            ];
+
+            return back()->with($notify);
+        } catch (ModelNotFoundException $e) {
+            $notify = [
+                'message' => 'Record not found',
+                'alert-type' => 'error'
+            ];
+
+            return back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error deleting record: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+
+            return back()->with($notify);
+        }
     }
 
     public function DistributeFood($id)
@@ -57,14 +76,20 @@ class FoodStockController extends Controller
     }
     public function AddDistributeFood(Request $request)
     {
+        try {
+            $request->validate([
+                'assignbatch_id' => 'required|exists:assign_batches,id',
+                'foodlist_id' => 'required|exists:food_lists,id',
+                'distribute.*' => 'required|numeric|min:0',
+                'note.*' => 'required|string',
+                'distribute_date' => 'required|date',
+            ]);
 
-        $assignbatch_id = $request->assignbatch_id;
-        $foodlist_id = $request->foodlist_id;
-        $distributeValues = $request->distribute;
-        $noteValues = $request->note;
-        $date = $request->distribute_date;
-
-        if (!empty($assignbatch_id) && !empty($distributeValues) && !empty($noteValues) && count($distributeValues) === count($noteValues)) {
+            $assignbatch_id = $request->assignbatch_id;
+            $foodlist_id = $request->foodlist_id;
+            $distributeValues = $request->distribute;
+            $noteValues = $request->note;
+            $date = $request->distribute_date;
 
             foreach ($distributeValues as $index => $distributeValue) {
                 $distribute = new FoodDistribute;
@@ -78,15 +103,14 @@ class FoodStockController extends Controller
             }
 
             $notify = [
-                'message' => 'Food Distributed Successfully...!',
+                'message' => 'Food Distributed Successfully!',
                 'alert-type' => 'success'
             ];
 
             return redirect()->route('stock.index')->with($notify);
-        } else {
-
+        } catch (\Exception $e) {
             $notify = [
-                'message' => 'Invalid data provided...',
+                'message' => 'Error distributing food: ' . $e->getMessage(),
                 'alert-type' => 'error'
             ];
 
@@ -135,55 +159,99 @@ class FoodStockController extends Controller
 
     public function UpdateFoodwastedReport(Request $request, $foodwaste_id, $purchase_id)
     {
-        $request->validate([
-            'wasted_quantity' => 'required|integer',
-            'note' => 'required|string'
-        ]);
+        try {
+            $request->validate([
+                'wasted_quantity' => 'required|integer',
+                'note' => 'required|string'
+            ]);
 
-        $waste = FoodWaste::find($foodwaste_id);
-        $waste->foodpurchase_id = $request->foodpurchase_id;
-        $waste->foodlist_id = $request->foodlist_id;
-        $waste->wasted_quantity = $request->wasted_quantity;
-        $waste->note = $request->note;
-        $waste->save();
-        $notify = array(
-            'message' => 'Food wasted Report Updated Successfully..!',
-            'alert-type' => 'success'
-        );
-        return redirect()->route('stock.wastedreport', ['id' => $purchase_id])->with($notify);
+            $waste = FoodWaste::find($foodwaste_id);
+            if (!$waste) {
+                $notify = [
+                    'message' => 'Food Waste Report not found',
+                    'alert-type' => 'error'
+                ];
+                return redirect()->back()->with($notify);
+            }
 
+            $waste->foodpurchase_id = $request->foodpurchase_id;
+            $waste->foodlist_id = $request->foodlist_id;
+            $waste->wasted_quantity = $request->wasted_quantity;
+            $waste->note = $request->note;
+            $waste->save();
+
+            $notify = [
+                'message' => 'Food Wasted Report Updated Successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->route('stock.wastedreport', ['id' => $purchase_id])->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error updating food wasted report: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->back()->with($notify);
+        }
     }
 
     public function DeleteFoodwastedReport($id)
     {
-        $waste = FoodWaste::find($id);
-        $waste->delete();
-        $notify = array(
-            'message' => 'Food wasted Report Deleted Successfully..!',
-            'alert-type' => 'success'
-        );
-        return back()->with($notify);
+        try {
+            $waste = FoodWaste::find($id);
+            if (!$waste) {
+                $notify = [
+                    'message' => 'Food Waste Report not found',
+                    'alert-type' => 'error'
+                ];
+                return redirect()->back()->with($notify);
+            }
+
+            $waste->delete();
+
+            $notify = [
+                'message' => 'Food Wasted Report Deleted Successfully!',
+                'alert-type' => 'success'
+            ];
+            return back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error deleting food wasted report: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->back()->with($notify);
+        }
     }
+
     public function AddFoodwasted(Request $request)
     {
-        $request->validate([
-            'wasted_quantity' => 'required|integer',
-            'note' => 'required|string'
-        ]);
+        try {
+            $request->validate([
+                'wasted_quantity' => 'required|integer',
+                'note' => 'required|string'
+            ]);
 
-        $wasted = new FoodWaste;
-        $wasted->owner_id = session('current_restaurant_id');
-        $wasted->foodpurchase_id = $request->foodpurchase_id;
-        $wasted->foodlist_id = $request->foodlist_id;
-        $wasted->wasted_quantity = $request->wasted_quantity;
-        $wasted->note = $request->note;
-        $wasted->save();
-        $notify = array(
-            'message' => 'Food wasted quantity Added Successfully..!',
-            'alert-type' => 'success'
-        );
-        return redirect()->route('stock.index')->with($notify);
+            $wasted = new FoodWaste;
+            $wasted->owner_id = session('current_restaurant_id');
+            $wasted->foodpurchase_id = $request->foodpurchase_id;
+            $wasted->foodlist_id = $request->foodlist_id;
+            $wasted->wasted_quantity = $request->wasted_quantity;
+            $wasted->note = $request->note;
+            $wasted->save();
+
+            $notify = [
+                'message' => 'Food Wasted Quantity Added Successfully!',
+                'alert-type' => 'success'
+            ];
+            return redirect()->route('stock.index')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error adding food wasted quantity: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->route('stock.index')->with($notify);
+        }
     }
+
     public function PurchaseList()
     {
         $food = FoodPurchase::all();

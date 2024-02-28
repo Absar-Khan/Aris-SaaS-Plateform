@@ -42,56 +42,60 @@
                             </thead>
                             <tbody>
                                 @if ($sp)
-                                @foreach ($sp as $sup)
-                                    <tr>
-                                        <td>{{ $sup->name }}</td>
-                                        <td>{{ $sup->email }}</td>
-                                        <td>{{ $sup->phone }}</td>
-                                        <td>{{ $sup->address }}</td>
-                                        <td>{{ $sup->description }}</td>
-                                        <td><img height="100px" width="100px" src="/Photos/{{ $sup->image }}"></td>
+                                    @foreach ($sp as $sup)
+                                        <tr>
+                                            <td>{{ $sup->name }}</td>
+                                            <td>{{ $sup->email }}</td>
+                                            <td>{{ $sup->phone }}</td>
+                                            <td>{{ $sup->address }}</td>
+                                            <td>{{ $sup->description }}</td>
+                                            <td><img height="100px" width="100px" src="/Photos/{{ $sup->image }}"></td>
 
-                                        <td>
-                                            <a href="{{ route('supplier.edit', $sup->id) }}" class="btn btn-warning btn-sm">
-                                                <i class="fas fa-edit"></i>Edit</a>
-                                            <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
-                                                data-bs-target="#confirmDeleteModal_{{ $sup->id }}">
-                                                <i class="fas fa-trash"></i>Delete</a>
-                                            <a href="{{ route('supplier.ledger.index', $sup->id) }}" class="btn btn-info btn-sm">
-                                                <i class="fas fa-briefcase"></i> Ledger</a>
-                                        </td>
+                                            <td>
+                                                <a href="{{ route('supplier.edit', $sup->id) }}"
+                                                    class="btn btn-warning btn-sm">
+                                                    <i class="fas fa-edit"></i>Edit</a>
+                                                <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
+                                                    data-bs-target="#confirmDeleteModal_{{ $sup->id }}">
+                                                    <i class="fas fa-trash"></i>Delete</a>
+                                                <a href="{{ route('supplier.ledger.index', $sup->id) }}"
+                                                    class="btn btn-info btn-sm">
+                                                    <i class="fas fa-briefcase"></i> Ledger</a>
+                                            </td>
 
-                                        <div class="modal fade" id="confirmDeleteModal_{{ $sup->id }}" tabindex="-1"
-                                            aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
-                                            <div class="modal-dialog">
-                                                <form action="{{ route('supplier.destroy', $sup->id) }}" method="POST">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h5 class="modal-title" id="confirmDeleteModalLabel">
-                                                                Confirm Delete
-                                                            </h5>
-                                                            <button type="button" class="close" data-bs-dismiss="modal"
-                                                                aria-label="Close">
-                                                                <span aria-hidden="true">&times;</span>
-                                                            </button>
+                                            <div class="modal fade" id="confirmDeleteModal_{{ $sup->id }}"
+                                                tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <form action="{{ route('supplier.destroy', $sup->id) }}"
+                                                        method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="confirmDeleteModalLabel">
+                                                                    Confirm Delete
+                                                                </h5>
+                                                                <button type="button" class="close"
+                                                                    data-bs-dismiss="modal" aria-label="Close">
+                                                                    <span aria-hidden="true">&times;</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                Are you sure you want to delete this
+                                                                data?
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <button type="button" class="btn btn-secondary"
+                                                                    data-bs-dismiss="modal">Cancel</button>
+                                                                <button type="submit"
+                                                                    class="btn btn-danger">Delete</button>
+                                                            </div>
                                                         </div>
-                                                        <div class="modal-body">
-                                                            Are you sure you want to delete this
-                                                            data?
-                                                        </div>
-                                                        <div class="modal-footer">
-                                                            <button type="button" class="btn btn-secondary"
-                                                                data-bs-dismiss="modal">Cancel</button>
-                                                            <button type="submit" class="btn btn-danger">Delete</button>
-                                                        </div>
-                                                    </div>
-                                                </form>
+                                                    </form>
+                                                </div>
                                             </div>
-                                        </div>
-                                    </tr>
-                                @endforeach
+                                        </tr>
+                                    @endforeach
                                 @endif
                             </tbody>
                         </table>

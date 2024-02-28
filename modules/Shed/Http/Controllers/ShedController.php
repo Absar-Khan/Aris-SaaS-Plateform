@@ -5,7 +5,6 @@ namespace Modules\Shed\Http\Controllers;
 use Illuminate\Http\Request;
 use Modules\Shed\Models\Shed;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 use Modules\Shed\Models\ShedAssign;
 use Illuminate\Database\QueryException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -29,7 +28,6 @@ class ShedController extends Controller
 
 
     public function store(Request $request)
-
     {
         try {
             $validatedData = $request->validate([
@@ -47,23 +45,30 @@ class ShedController extends Controller
 
             $shed->save();
 
-            return back()->with('message', 'Data stored successfully!');
+            $notify = [
+                'message' => 'Data stored successfully!',
+                'alert-type' => 'success',
+            ];
+
+            return back()->with($notify);
         } catch (\Exception $e) {
-            // Handle exceptions
-            return back()->with('error', 'Error storing data. Please try again.');
+            $notify = [
+                'message' => 'Error storing data: ' . $e->getMessage(),
+                'alert-type' => 'error',
+            ];
+
+            return back()->withInput()->with($notify);
         }
     }
 
 
     public function show($id)
-
     {
         return view('shed::show');
     }
 
 
     public function update(Request $request, $id)
-
     {
         try {
             $validatedData = $request->validate([
@@ -80,25 +85,50 @@ class ShedController extends Controller
 
             $shed->save();
 
-            return back()->with('message', 'Data updated successfully!');
+            $notify = [
+                'message' => 'Data updated successfully!',
+                'alert-type' => 'success',
+            ];
+
+            return back()->with($notify);
         } catch (\Exception $e) {
-            return back()->with('error', 'Error updating data. Please try again.');
+            $notify = [
+                'message' => 'Error updating data: ' . $e->getMessage(),
+                'alert-type' => 'error',
+            ];
+
+            return back()->withInput()->with($notify);
         }
     }
 
 
     public function destroy($id)
-
     {
         try {
             $shed = Shed::findOrFail($id);
             $shed->delete();
 
-            return back()->with('message', 'Data deleted successfully!');
+            $notify = [
+                'message' => 'Data deleted successfully!',
+                'alert-type' => 'success',
+            ];
+
+            return back()->with($notify);
         } catch (ModelNotFoundException $e) {
-            return back()->with('error', 'Data not found!');
+            $notify = [
+                'message' => 'Data not found!',
+                'alert-type' => 'error',
+            ];
+
+            return back()->with($notify);
         } catch (QueryException $e) {
-            return back()->with('error', 'Error deleting data. Please try again.');
+            $notify = [
+                'message' => 'Error deleting data. Please try again.',
+                'alert-type' => 'error',
+            ];
+
+            return back()->with($notify);
         }
     }
+
 }
