@@ -16,25 +16,25 @@
                     <p><strong>Shed: </strong></p>
                 </div>
                 <div class="col-md-6">
-                    <p>{{$repo->shedassign->shed->sh_no.':'.$repo->shedassign->shed->title}}</p>
+                    <p>{{optional($repo->shedassign->shed)->sh_no.':'.optional($repo->shedassign->shed)->title}}</p>
                 </div>
                 <div class="col-md-6">
                     <p><strong>Batch: </strong></p>
                 </div>
                 <div class="col-md-6">
-                    <p>{{$repo->shedassign->batch_title}}</p>
+                    <p>{{optional($repo->shedassign)->batch_title}}</p>
                 </div>
                 <div class="col-md-6">
                     <p><strong>LiveStock: </strong></p>
                 </div>
                 <div class="col-md-6">
-                    <p>{{$repo->livestockvariant->livestock->name}}</p>
+                    <p>{{optional($repo->livestockvariant->livestock)->name}}</p>
                 </div>
                 <div class="col-md-6">
                     <p><strong>LiveStock Variant: </strong></p>
                 </div>
                 <div class="col-md-6">
-                    <p>{{$repo->livestockvariant->title}}</p>
+                    <p>{{optional($repo->livestockvariant)->title}}</p>
                 </div>
                 <div class="col-md-6">
                     <p><strong>Reproduction Quantity: </strong></p>

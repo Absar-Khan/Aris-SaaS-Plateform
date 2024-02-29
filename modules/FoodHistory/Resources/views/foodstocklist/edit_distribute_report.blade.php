@@ -28,15 +28,15 @@
                 <div class="row">
                     <div class="col-md-2 mb-3">
                         <label for="input1" class="form-label">Shed*</label>
-                        <input type="text" class="form-control" value="{{$item->assignbatch->shedassign->shed->title}}" readonly>
+                        <input type="text" class="form-control" value="{{optional($item->assignbatch->shedassign->shed)->title}}" readonly>
                     </div>
                     <div class="col-md-2 mb-3">
                         <label for="input2" class="form-label">Batch*</label>
-                        <input type="text" class="form-control" value="{{$item->assignbatch->shedassign->batch_title}}" readonly>
+                        <input type="text" class="form-control" value="{{optional($item->assignbatch->shedassign)->batch_title}}" readonly>
                     </div>
                     <div class="col-md-2 mb-3">
                         <label for="input3" class="form-label">Demand*</label>
-                        <input type="text" class="form-control" value="{{$item->assignbatch->demand}}" readonly>
+                        <input type="text" class="form-control" value="{{optional($item->assignbatch)->demand}}" readonly>
                     </div>
                     <div class="col-md-3 mb-3">
                         <label for="input3" class="form-label">Distribute*</label>

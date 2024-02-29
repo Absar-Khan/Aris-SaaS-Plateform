@@ -26,7 +26,7 @@
                                     </tr>
                                     <tr>
                                         <th scope="row">Category:</th>
-                                        <td>{{ $livestock->LsExpenseCategory->name }}</td>
+                                        <td>{{ optional($livestock->LsExpenseCategory)->name }}</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">Expense Date:</th>

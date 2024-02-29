@@ -30,13 +30,15 @@
                             </tr>
                         </thead>
                         <tbody>
+                            @if($todayreport)
                             @foreach ($todayreport as $item)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $item->staff->name }}</td>
+                                    <td>{{ optional($item->staff)->name }}</td>
                                     <td>{{ $item->recieve_amount }}</td>
                                 </tr>
                             @endforeach
+                            @endif
                             <!-- Add more rows as needed -->
                         </tbody>
                     </table>
@@ -60,10 +62,11 @@
                             </tr>
                         </thead>
                         <tbody>
+                            @if($payment)
                             @foreach ($payment as $item)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $item->staff->name }}</td>
+                                    <td>{{ optional($item->staff)->name }}</td>
                                     <td>{{ $item->recieve_amount }}</td>
                                     <td>{{ $item->date }}</td>
                                     <td>
@@ -74,7 +77,7 @@
                                     </td>
                                 </tr>
                             @endforeach
-
+                                @endif
                             <!-- Add more rows as needed -->
                         </tbody>
                     </table>
@@ -130,13 +133,15 @@
                             </tr>
                         </thead>
                         <tbody>
+                            @if($payment)
                             @foreach ($payment as $item)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $item->staff->name }}</td>
+                                    <td>{{ optional($item->staff)->name }}</td>
                                     <td>{{ $item->recieve_amount }}</td>
                                 </tr>
                             @endforeach
+                            @endif
                             <!-- Add more rows as needed -->
                         </tbody>
                     </table>
@@ -175,13 +180,15 @@
                             </tr>
                         </thead>
                         <tbody>
+                            @if($payment)
                             @foreach ($payment as $item)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $item->staff->name }}</td>
+                                    <td>{{ optional($item->staff)->name }}</td>
                                     <td>{{ $item->recieve_amount }}</td>
                                 </tr>
                             @endforeach
+                            @endif
                             <!-- Add more rows as needed -->
                         </tbody>
                     </table>

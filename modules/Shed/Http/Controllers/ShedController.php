@@ -5,27 +5,18 @@ namespace Modules\Shed\Http\Controllers;
 use Illuminate\Http\Request;
 use Modules\Shed\Models\Shed;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Shed\Models\ShedAssign;
 use Illuminate\Database\QueryException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class ShedController extends Controller
 {
-
     public function index()
     {
-        $shed_assigns = ShedAssign::select('shed_id')
-            ->selectRaw('COUNT(shed_id) as shed_count')
-            ->selectRaw('SUM(assigned_quantity) as total_assigned_quantity')
-            ->selectRaw('SUM(sale_quantity) as total_sale_quantity')
-            ->selectRaw('SUM(death_quantity) as total_death_quantity')
-            ->selectRaw('SUM(instock_quantity) as total_instock_quantity')
-            ->groupBy('shed_id')
-            ->get();
-
-        return view('shed::index', compact('shed_assigns'));
+        $sheds = Shed::with('assignSheds')->latest()->get();
+        return view('shed::index', compact('sheds'));
     }
-
 
     public function store(Request $request)
     {
@@ -60,7 +51,6 @@ class ShedController extends Controller
             return back()->withInput()->with($notify);
         }
     }
-
 
     public function show($id)
     {

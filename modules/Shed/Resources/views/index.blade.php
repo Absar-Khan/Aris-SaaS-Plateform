@@ -137,28 +137,29 @@
                             </thead>
 
                             <tbody>
-                                @if (isset($shed_assigns))
-                                    @foreach ($shed_assigns as $index => $shed_assign)
+                                @if (isset($sheds))
+                                    @foreach ($sheds as $index => $shed_assign)
                                         <tr>
                                             <td>{{ $index + 1 }}</td>
-                                            <td>{{ $shed_assign->shed->sh_no }}</td>
-                                            <td>{{ $shed_assign->shed->title }}</td>
-                                            <td>{{ $shed_assign->total_assigned_quantity }}</td>
-                                            <td>{{ $shed_assign->total_sale_quantity }}</td>
-                                            <td>{{ $shed_assign->total_death_quantity }}</td>
-                                            <td>{{ $shed_assign->total_instock_quantity }}</td>
-                                            <td class="table_text_middle ">
-                                                <span class="button bg-success-light">{{ $shed_assign->shed_count }}</span>
+                                            <td>{{ $shed_assign->sh_no ?? 'N/A' }}</td>
+                                            <td>{{ $shed_assign->title ?? 'N/A' }}</td>
+                                            <td>{{ optional($shed_assign->assignSheds)->sum('assigned_quantity') ?? 0 }}</td>
+                                            <td>{{ optional($shed_assign->assignSheds)->sum('sale_quantity') ?? 0 }}</td>
+                                            <td>{{ optional($shed_assign->assignSheds)->sum('death_quantity') ?? 0 }}</td>
+                                            <td>{{ optional($shed_assign->assignSheds)->sum('instock_quantity') ?? 0 }}</td>
+                                            <td class="table_text_middle">
+                                                <span
+                                                    class="button bg-success-light">{{ optional($shed_assign->assignSheds)->count() ?? 0 }}</span>
                                             </td>
 
                                             <td>
                                                 <button class="btn btn-info btn-sm btn-addvariant"
                                                     data-id="{{ $shed_assign->id }}">View Details</button>
                                                 <a href="#" class="btn btn-warning btn-sm" data-toggle="modal"
-                                                    data-target="#EditShedModal_{{ $shed_assign->shed->id }}">Edit</a>
+                                                    data-target="#EditShedModal_{{ $shed_assign->id }}">Edit</a>
 
                                                 <!-- Edit Shed Modal -->
-                                                <div class="modal fade" id="EditShedModal_{{ $shed_assign->shed->id }}"
+                                                <div class="modal fade" id="EditShedModal_{{ $shed_assign->id }}"
                                                     tabindex="-1" role="dialog" aria-labelledby="EditShedModalLabel"
                                                     aria-hidden="true">
                                                     <div class="modal-dialog" role="document">
@@ -167,14 +168,13 @@
                                                                 <h5 class="modal-title" id="EditShedModalLabel">Update
                                                                     Shed
                                                                 </h5>
-                                                                <button type="button" class="close"
-                                                                    data-dismiss="modal" aria-label="Close">
+                                                                <button type="button" class="close" data-dismiss="modal"
+                                                                    aria-label="Close">
                                                                     <span aria-hidden="true">&times;</span>
                                                                 </button>
                                                             </div>
                                                             <div class="modal-body">
-                                                                <form
-                                                                    action="{{ route('shed.update', $shed_assign->shed->id) }}"
+                                                                <form action="{{ route('shed.update', $shed_assign->id) }}"
                                                                     method="post">
                                                                     @csrf
                                                                     <div class="form-group">
@@ -182,19 +182,19 @@
                                                                         <input type="text" class="form-control"
                                                                             name="title" id="shedTitle"
                                                                             placeholder="Enter Title"
-                                                                            value="{{ $shed_assign->shed->title }}">
+                                                                            value="{{ $shed_assign->title }}">
                                                                     </div>
                                                                     <div class="form-group">
                                                                         <label for="livestockName">Shed No:</label>
                                                                         <input type="text" class="form-control"
                                                                             name="shed_no" id="shedNo"
                                                                             placeholder="Enter No"
-                                                                            value="{{ $shed_assign->shed->sh_no }}">
+                                                                            value="{{ $shed_assign->sh_no }}">
                                                                     </div>
                                                                     <div class="form-group">
                                                                         <label
                                                                             for="livestockDescription">Description:</label>
-                                                                        <textarea class="form-control" id="shedDescription" name="description" placeholder="Enter Description">{{ $shed_assign->shed->description }}</textarea>
+                                                                        <textarea class="form-control" id="shedDescription" name="description" placeholder="Enter Description">{{ $shed_assign->description }}</textarea>
                                                                     </div>
                                                                     <button type="submit" class="btn btn-primary">Update
                                                                         Shed</button>
@@ -204,19 +204,19 @@
                                                     </div>
                                                 </div>
 
-                                                @if (!empty($shed->total_assigned_quantity))
+                                                @if (!empty($shed_assign->assignSheds) && $shed_assign->assignSheds->sum('total_assigned_quantity') > 0)
                                                     <button class="btn btn-light btn-sm" disabled>Delete</button>
                                                 @else
                                                     <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
-                                                        data-bs-target="#confirmDeleteModal_{{ $shed_assign->shed->id }}">Delete</a>
+                                                        data-bs-target="#confirmDeleteModal_{{ $shed_assign->id }}">Delete</a>
                                                 @endif
 
                                                 <!-- Confirm Delete Modal -->
-                                                <div class="modal fade"
-                                                    id="confirmDeleteModal_{{ $shed_assign->shed->id }}" tabindex="-1"
-                                                    aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+                                                <div class="modal fade" id="confirmDeleteModal_{{ $shed_assign->id }}"
+                                                    tabindex="-1" aria-labelledby="confirmDeleteModalLabel"
+                                                    aria-hidden="true">
                                                     <div class="modal-dialog">
-                                                        <form action="{{ route('shed.destroy', $shed_assign->shed->id) }}"
+                                                        <form action="{{ route('shed.destroy', $shed_assign->id) }}"
                                                             method="POST">
                                                             @csrf
                                                             @method('DELETE')
@@ -248,7 +248,6 @@
                                     @endforeach
                                 @endif
                             </tbody>
-
 
                         </table>
                     </div>

@@ -56,9 +56,9 @@
                                             {{ $item->distribute_date }}
                                         </td>
                                     @endif
-                                    <td>{{ $item->assignbatch->shedassign->shed->title }}</td>
-                                    <td>{{ $item->assignbatch->shedassign->batch_title }}</td>
-                                    <td>{{ $item->assignbatch->demand}}</td>
+                                    <td>{{ optional($item->assignbatch->shedassign->shed)->title }}</td>
+                                    <td>{{ optional($item->assignbatch->shedassign)->batch_title }}</td>
+                                    <td>{{ optional($item->assignbatch)->demand}}</td>
                                     <td>{{ $item->distribute_quantity }}</td>
                                     <td>{{ $item->note }}</td>
                                     <td>

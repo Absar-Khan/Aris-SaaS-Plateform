@@ -132,10 +132,10 @@
                                     @foreach ($livestocks as $index => $livestock)
                                         <tr>
                                             <td>{{ $index + 1 }}</td>
-                                            <td>{{ $livestock->name }}</td>
-                                            <td>{{ count($livestock->purchased) }}</td>
-                                            <td>{{ count($livestock->variants) }}</td>
-                                            <td>{{ $livestock->description }}</td>
+                                            <td>{{ optional($livestock)->name }}</td>
+                                            <td>{{ optional($livestock->purchased)->count() }}</td>
+                                            <td>{{ optional($livestock->variants)->count() }}</td>
+                                            <td>{{ optional($livestock)->description }}</td>
 
                                             <td>
                                                 <button class="btn btn-primary btn-sm btn-addvariant"
@@ -306,48 +306,48 @@
 @endsection
 
 @push('js')
-<script>
-    $(document).ready(function() {
-        $('.btn-edit').click(function() {
-            var livestockId = $(this).data('id');
+    <script>
+        $(document).ready(function() {
+            $('.btn-edit').click(function() {
+                var livestockId = $(this).data('id');
 
-            $.ajax({
-                url: '/live-stock/edit/' + livestockId,
-                type: 'GET',
-                dataType: 'json',
-                success: function(data) {
-                    $('#livestockEditId').val(data.id);
-                    $('#livestockEditName').val(data.name);
-                    $('#livestockEditDescription').val(data.description);
+                $.ajax({
+                    url: '/live-stock/edit/' + livestockId,
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(data) {
+                        $('#livestockEditId').val(data.id);
+                        $('#livestockEditName').val(data.name);
+                        $('#livestockEditDescription').val(data.description);
 
-                    $('#livestockEditModal').modal('show');
-                },
-                error: function(error) {
-                    console.log('Error fetching Livestock data: ' + JSON.stringify(error));
-                }
+                        $('#livestockEditModal').modal('show');
+                    },
+                    error: function(error) {
+                        console.log('Error fetching Livestock data: ' + JSON.stringify(error));
+                    }
+                });
             });
         });
-    });
 
-    $(document).ready(function() {
-        $('.btn-addvariant').click(function() {
-            var livestockId = $(this).data('id');
-            $.ajax({
-                url: '/livestock-variant/create/' + livestockId,
-                type: 'GET',
-                dataType: 'json', // Change the dataType to 'json'
-                success: function(data) {
-                    $('#livestockVariantId').val(data.id);
-                    $('#livestockVariantName').val(data.name);
+        $(document).ready(function() {
+            $('.btn-addvariant').click(function() {
+                var livestockId = $(this).data('id');
+                $.ajax({
+                    url: '/livestock-variant/create/' + livestockId,
+                    type: 'GET',
+                    dataType: 'json', // Change the dataType to 'json'
+                    success: function(data) {
+                        $('#livestockVariantId').val(data.id);
+                        $('#livestockVariantName').val(data.name);
 
-                    // Open the modal
-                    $('#variantModal').modal('show');
-                },
-                error: function(error) {
-                    console.log('Error fetching data: ' + JSON.stringify(error));
-                }
+                        // Open the modal
+                        $('#variantModal').modal('show');
+                    },
+                    error: function(error) {
+                        console.log('Error fetching data: ' + JSON.stringify(error));
+                    }
+                });
             });
         });
-    });
-</script>
+    </script>
 @endpush

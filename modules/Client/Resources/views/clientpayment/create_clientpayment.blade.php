@@ -28,7 +28,7 @@
                             <form action="{{route('client.addpayment')}}" method="POST"
                                 enctype="multipart/form-data">
                                 @csrf
-                                <input type="hidden" name="client_id" value="{{$sale->client->id}}">
+                                <input type="hidden" name="client_id" value="{{optional($sale->client)->id}}">
                                 <input type="hidden" name="sale_id" value="{{$sale->id}}">
                                 <div class="row">
                                     <div id="form-group-amount" class="form-group col-md-6">

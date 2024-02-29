@@ -27,13 +27,13 @@
                     <div class="card-body">
                         <form action="{{ route('supplier.addpayment') }}" method="POST">
                             @csrf
-                            <input type="hidden" name="supplier_id" value="{{ $purchase->suppliers->id }}">
+                            <input type="hidden" name="supplier_id" value="{{ optional($purchase->suppliers)->id }}">
                             <input type="hidden" name="purchase_id" value="{{ $purchase->id }}">
                             <div class="row">
                                 <div class="form-group col-md-6">
                                     <label class="form-control-label" for="supplier_name">Supplier Name*</label>
                                     <input type="text" name="receive_amount" id="supplier_name" class="form-control"
-                                        value="{{ $purchase->suppliers->name }}" readonly required>
+                                        value="{{ optional($purchase->suppliers)->name }}" readonly required>
                                 </div>
 
                                 <div class="form-group col-md-6">

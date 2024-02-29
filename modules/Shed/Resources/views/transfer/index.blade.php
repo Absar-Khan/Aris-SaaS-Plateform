@@ -124,7 +124,7 @@
                                     @foreach ($shed_assigns as $index => $shed_assign)
                                         <tr>
                                             <td>{{ $index + 1 }}</td>
-                                            <td>{!! '<strong>' . $shed_assign->shed->sh_no . ':</strong>' . $shed_assign->shed->title !!}</td>
+                                            <td>{!! '<strong>' . optional($shed_assign->shed)->sh_no . ':</strong>' . optional($shed_assign->shed)->title !!}</td>
                                             <td>{{ $shed_assign->total_assigned_quantity }}</td>
                                             <td>{{ $shed_assign->total_sale_quantity }}</td>
                                             <td>{{ $shed_assign->total_death_quantity }}</td>
@@ -135,13 +135,13 @@
 
                                             <td>
                                                 <a
-                                                    href="{{ route('shed.transfer.show', ['sh_id' => $shed_assign->shed_id]) }}">
+                                                    href="{{ route('shed.transfer.show', ['sh_id' => optional($shed_assign->shed)->id]) }}">
                                                     <button class="btn btn-info btn-sm">Transfer Details</button>
                                                 </a>
+                                            </td>
                                         </tr>
                                     @endforeach
                                 @endif
-                            </tbody>
                         </table>
                     </div>
                 </div>

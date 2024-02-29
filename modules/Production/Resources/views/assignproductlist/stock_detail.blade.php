@@ -39,8 +39,8 @@
                                     @foreach ($stock as $item)
                                         <tr>
                                             <td>{{ $item->date }}</td>
-                                            <td>{{ $item->assignproduct->shedassign->shed->title }}</td>
-                                            <td>{{ $item->assignproduct->shedassign->batch_title }}</td>
+                                            <td>{{ optional($item->assignproduct->shedassign->shed)->title }}</td>
+                                            <td>{{ optional($item->assignproduct->shedassign)->batch_title }}</td>
                                             <td>{{ $item->production_quantity }}</td>
                                             <td>{{ $item->description }}</td>
                                             <td>

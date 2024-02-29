@@ -35,7 +35,7 @@
     			<div class="col-xs-6">
     				<address>
     				<strong>Supplier Name:</strong><br>
-    					{{$food->supplier->name}}<br>
+    					{{optional($food->supplier)->name}}<br>
     				</address>
     			</div>
     		</div>
@@ -73,7 +73,7 @@
     							<tr>
     								<td>{{$food->foodlist->name}}</td>
     								<td class="text-center">{{$food->unit_price}}</td>
-    								<td class="text-center">{{$food->quantity.'.'.$food->foodlist->unit->name}}</td>
+    								<td class="text-center">{{$food->quantity.'.'.optional($food->foodlist->unit)->name}}</td>
     								<td class="text-center">{{$food->discount}}</td>
     								<td class="text-right">{{$food->total}}</td>
     							</tr>

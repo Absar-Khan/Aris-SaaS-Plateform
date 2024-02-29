@@ -85,12 +85,12 @@
                                                                 {{ $livestock->name }}
                                                             </td>
                                                         @endif
-                                                        <td>{{ $variant->title }}</td>
+                                                        <td>{{ optional($variant)->title }}</td>
 
                                                         {{-- Total Quantity --}}
                                                         <td>
                                                             @php
-                                                                $totalQuantity = $variant->purchased->sum('quantity');
+                                                                $totalQuantity = optional($variant->purchased)->sum('quantity');
                                                             @endphp
 
                                                             @if ($totalQuantity > 0)
@@ -103,7 +103,7 @@
                                                         {{-- Total Assigned Quantity --}}
                                                         <td>
                                                             @php
-                                                                $totalAssignedQuantity = $variant->assigned->sum('quantity');
+                                                                $totalAssignedQuantity = optional($variant->assigned)->sum('quantity');
                                                             @endphp
 
                                                             @if ($totalAssignedQuantity > 0)
@@ -567,7 +567,7 @@
                     '<td>' + shed_assign.shed.title + '</td>' +
                     '<td>' + shed_assign.batch_no + '</td>' +
                     '<td>' +
-                    '<button class="btn btn-sm btn-info">Edit</button> ' +
+                    '<button class="btn btn-sm btn-warning">Edit</button> ' +
                     '<button class="btn btn-sm btn-danger">Delete</button>' +
                     '</td>' +
                     '</tr>';

@@ -114,12 +114,12 @@
                             </thead>
                             <tbody>
                                 @if (isset($livestock_variants))
-                                    @foreach ($livestock_variants as $variant)
+                                    @foreach ($livestock_variants as $index => $variant)
                                         <tr>
-                                            <td>{{ $variant->id }}</td>
-                                            <td>{{ $variant->title }}</td>
-                                            <td>2</td>
-                                            <td>{{ $variant->description }}</td>
+                                            <td>{{ $index + 1 }}</td>
+                                            <td>{{ optional($variant)->title }}</td>
+                                            <td>{{ optional($variant->purchased)->count() }}</td>
+                                            <td>{{ optional($variant)->description }}</td>
 
                                             <td>
                                                 <button class="btn btn-warning btn-sm btn-edit"

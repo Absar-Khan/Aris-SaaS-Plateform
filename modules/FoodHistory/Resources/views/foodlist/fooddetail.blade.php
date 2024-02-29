@@ -108,8 +108,8 @@
                                     @foreach ($batch as $item)
                                         <tr>
                                             <td>{{ $item->foodlist->name ?? '' }}</td>
-                                            <td>{{ $item->shedassign->shed->title ?? '' }}</td>
-                                            <td>{{ $item->shedassign->batch_title ?? '' }}</td>
+                                            <td>{{ optional($item->shedassign->shed)->title ?? '' }}</td>
+                                            <td>{{ optional($item->shedassign)->batch_title ?? '' }}</td>
                                             <td>{{ $item->demand }}</td>
                                             <td>{{ $item->description }}</td>
                                             <td>
