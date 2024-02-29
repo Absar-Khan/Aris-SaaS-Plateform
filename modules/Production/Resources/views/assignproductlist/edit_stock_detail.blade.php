@@ -29,23 +29,23 @@
                             <div id="form-group-date" class="form-group col-md-6">
                                 <label class="form-control-label" for="date">Product Name*</label>
                                 <input step=".01" type="text"
-                                    class="form-control form-control" placeholder="Enter Id" value="{{$stock->assignproduct->product->name  }}" readonly>
+                                    class="form-control form-control" placeholder="Enter Id" value="{{optional($stock->assignproduct->product)->name  }}" readonly>
                             </div>
                             <div id="form-group-amount" class="form-group col-md-6">
                                 <label class="form-control-label" for="amount">Category Name*</label>
                                 <input step=".01" type="text"  id="amount" class="form-control form-control"
-                                    placeholder="Enter Expense Name" value="{{$stock->assignproduct->product->productioncategory->name}}" readonly>
+                                    placeholder="Enter Expense Name" value="{{optional($stock->assignproduct->product->productioncategory)->name}}" readonly>
                             </div>
                             <div id="form-group-amount" class="form-group col-md-6">
                                 <label class="form-control-label" for="amount">Shed*</label>
                                 <input step=".01" type="text"  id="amount" class="form-control form-control"
-                                    placeholder="Enter Expense Name" value="{{$stock->assignproduct->shedassign->shed->title}}" readonly>
+                                    placeholder="Enter Expense Name" value="{{optional($stock->assignproduct->shedassign->shed)->title}}" readonly>
                             </div>
 
                             <div id="form-group-date" class="form-group col-md-6">
                                 <label class="form-control-label" for="date">Batch*</label>
                                 <input step=".01" type="text" id="reference"
-                                    class="form-control form-control" placeholder="Enter Expense Amount" value="{{$stock->assignproduct->shedassign->batch_title}}"
+                                    class="form-control form-control" placeholder="Enter Expense Amount" value="{{optional($stock->assignproduct->shedassign)->batch_title}}"
                                     readonly>
                             </div>
                             <div id="form-group-amount" class="form-group col-md-6">

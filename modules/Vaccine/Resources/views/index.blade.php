@@ -100,7 +100,7 @@
                                             <td>{{ $index + 1 }}</td>
                                             <td>{{ $vaccine->id }}</td>
                                             <td>{{ $vaccine->name }}</td>
-                                            <td>{{ $vaccine->unit->name }}</td>
+                                            <td>{{ optional($vaccine->unit)->name }}</td>
                                             <td>{{ $vaccine->assigned_quantity . ' ' . $vaccine->unit->name ?? '' }}</td>
                                             <td>{{ $vaccine->used_quantity . ' ' . $vaccine->unit->name ?? '' }}</td>
                                             <td>{{ $vaccine->wasted_quantity . ' ' . $vaccine->unit->name ?? '' }}</td>
@@ -109,7 +109,7 @@
                                             <td>
                                                 <a href="#" class="btn btn-warning btn-sm" data-toggle="modal"
                                                     data-target="#EditShedModal_{{ $vaccine->id }}"><i
-                                                        class="fa fa-edit"></i>Edit</a>
+                                                        class="fas fa-edit"></i>Edit</a>
 
                                                 <!-- Edit Vaccine Modal -->
                                                 <div class="modal fade" id="EditShedModal_{{ $vaccine->id }}"
@@ -166,7 +166,7 @@
 
                                                 <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"
                                                     data-bs-target="#confirmDeleteModal_{{ $vaccine->id }}"><i
-                                                        class="fa fa-trash"></i>Delete</a>
+                                                        class="fas fa-trash"></i>Delete</a>
 
                                                 <!-- Confirm Delete Modal -->
                                                 <div class="modal fade" id="confirmDeleteModal_{{ $vaccine->id }}"
@@ -204,7 +204,7 @@
 
                                                 <a href="#" class="btn btn-success btn-sm" data-toggle="modal"
                                                     data-target="#assignVaccineModal_{{ $vaccine->id }}"><i
-                                                        class="fa fa-plus-circle"></i>Vaccine Assign</a>
+                                                        class="fas fa-plus-circle"></i>Vaccine Assign</a>
 
                                                 <!-- Assign vaccine Modal -->
                                                 <div class="modal fade" id="assignVaccineModal_{{ $vaccine->id }}"
@@ -373,12 +373,12 @@
                                                 </div>
 
                                                 <a href="{{ route('vaccine.details', $vaccine->id) }}"><button
-                                                        class="btn btn-info btn-sm"><i class="fa fa-eye"></i>Vaccine
+                                                        class="btn btn-info btn-sm"><i class="fas fa-eye"></i>Vaccine
                                                         Details</button></a>
 
                                                 <a href="#" class="btn btn-light btn-sm" data-toggle="modal"
                                                     data-target="#addWastedVaccineModal_{{ $vaccine->id }}"><i
-                                                        class="fa fa-trash"></i>Wasted Vaccine</a>
+                                                        class="fas fa-trash"></i>Wasted Vaccine</a>
                                                 <!-- Add Wasted Modal -->
                                                 <div class="modal fade" id="addWastedVaccineModal_{{ $vaccine->id }}"
                                                     tabindex="-1" role="dialog"
@@ -409,7 +409,7 @@
                                                                                             <b>{{ $vaccine->name }}</b>
                                                                                         </td>
                                                                                         <td width="50%">Stock Quantity:
-                                                                                            <b>{{ $vaccine->instock_quantity . ' (' . $vaccine->unit->name . ')' }}</b>
+                                                                                            <b>{{ $vaccine->instock_quantity . ' (' . optional($vaccine->unit)->name . ')' }}</b>
                                                                                         </td>
                                                                                     </tr>
                                                                                 </tbody>
@@ -440,7 +440,7 @@
 
                                                 <a href="{{ route('vaccine.wasted.details', $vaccine->id) }}">
                                                     <button class="btn btn-danger btn-sm"><i
-                                                            class="fa fa-file"></i>Vaccine
+                                                            class="fas fa-file"></i>Vaccine
                                                         Wasted Reports</button></a>
                                             </td>
                                         </tr>

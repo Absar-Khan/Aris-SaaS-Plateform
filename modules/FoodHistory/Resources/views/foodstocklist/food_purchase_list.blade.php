@@ -45,7 +45,7 @@
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
                                             <td>{{ $item->purchase_date }}</td>
-                                            <td>{{ $item->supplier->name }}</td>
+                                            <td>{{ optional($item->supplier)->name }}</td>
                                             <td>
                                                 {{-- <a class="btn btn-info btn-sm"
                                                     href="{{ route('stock.invoice', $item->id) }}">

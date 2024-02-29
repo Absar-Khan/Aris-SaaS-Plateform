@@ -45,10 +45,10 @@
                                     @foreach ($reproduction as $item)
                                         <tr>
                                             <td>{{ $item->birth_date }}</td>
-                                            <td>{{ $item->livestockvariant->livestock->name }}</td>
-                                            <td>{{ $item->livestockvariant->title }}</td>
-                                            <td>{{ $item->shedassign->shed->title }}</td>
-                                            <td>{{ $item->shedassign->batch_title }}</td>
+                                            <td>{{ optional($item->livestockvariant->livestock)->name }}</td>
+                                            <td>{{ optional($item->livestockvariant)->title }}</td>
+                                            <td>{{ optional($item->shedassign->shed)->title }}</td>
+                                            <td>{{ optional($item->shedassign)->batch_title }}</td>
                                             <td>{{ $item->birth_quantity }}</td>
                                             <td>
                                                 <a class="btn btn-success btn-sm"

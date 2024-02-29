@@ -45,7 +45,7 @@
                                     @foreach ($list as $item)
                                         <tr>
                                             <td>{{ $item->name }}</td>
-                                            <td>{{ $item->unit->name }}</td>
+                                            <td>{{ optional($item->unit)->name }}</td>
                                             <td>{{ $item->assignBatchesCount }}</td>
                                             <td>
 

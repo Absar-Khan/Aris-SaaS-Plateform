@@ -57,7 +57,7 @@
                                         <tr>
                                             <td>{{ $index + 1 }}</td>
                                             <td>{{ $purchase->purchased_date }}</td>
-                                            <td>{{ $purchase->supplier->name ?? 'N/A' }}</td>
+                                            <td>{{ optional($purchase->supplier)->name ?? 'N/A' }}</td>
                                             <td>GHS{{ $purchase->total }}</td>
                                             <td>
                                                 <a href="{{ route('vaccine.purchase.edit', $purchase->id) }}"
@@ -70,7 +70,8 @@
                                                     tabindex="-1" aria-labelledby="confirmDeleteModalLabel"
                                                     aria-hidden="true">
                                                     <div class="modal-dialog">
-                                                        <form action="{{ route('vaccine.purchase.destroy', $purchase->id) }}"
+                                                        <form
+                                                            action="{{ route('vaccine.purchase.destroy', $purchase->id) }}"
                                                             method="POST">
                                                             @csrf
                                                             @method('DELETE')

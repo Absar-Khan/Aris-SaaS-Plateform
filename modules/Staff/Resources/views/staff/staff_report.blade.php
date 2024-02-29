@@ -41,42 +41,17 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($todayDate as $today)
-                                    <tr>
-                                        <td>{{ $today->staff->name }}</td>
-                                        <td>{{ $today->recieve_amount }}</td>
-                                        <td>{{ $today->date }}</td>
-                                    </tr>
-                                @endforeach
+                                @if ($todayDate)
+                                    @foreach ($todayDate as $today)
+                                        <tr>
+                                            <td>{{ optional($today->staff)->name }}</td>
+                                            <td>{{ $today->recieve_amount }}</td>
+                                            <td>{{ $today->date }}</td>
+                                        </tr>
+                                    @endforeach
+                                @endif
                             </tbody>
                         </table>
-                    </div>
-                    <div class="card-footer py-4">
-                        <nav class="d-flex justify-content-end" aria-label="...">
-                            <nav>
-                                <ul class="pagination">
-
-                                    <li class="page-item disabled" aria-disabled="true" aria-label="pagination.previous">
-                                        <span class="page-link" aria-hidden="true">‹</span>
-                                    </li>
-
-
-
-
-
-                                    <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
-                                    <li class="page-item"><a class="page-link"
-                                            href="http://agris.test/expenses/expenses?page=2">2</a></li>
-
-
-                                    <li class="page-item">
-                                        <a class="page-link" href="http://agris.test/expenses/expenses?page=2"
-                                            rel="next" aria-label="pagination.next">›</a>
-                                    </li>
-                                </ul>
-                            </nav>
-
-                        </nav>
                     </div>
                 </div>
             </div>
@@ -101,43 +76,21 @@
                                 </tr>
                             </thead>
                             <tbody>
-
-                                @foreach ($payment as $pay)
-                                    <tr>
-                                        <td>{{ $pay->staff->name }}</td>
-                                        <td>{{ $pay->recieve_amount }}</td>
-                                        <td>{{ $pay->date }}</td>
-                                        <td>
-                                            <a href="{{ route('staff.show', $pay->id) }}"
-                                                class="btn btn-primary btn-sm">Payment</a>
-                                        </td>
-                                    </tr>
-                                @endforeach
-
+                                @if ($payment)
+                                    @foreach ($payment as $pay)
+                                        <tr>
+                                            <td>{{ optional($pay->staff)->name }}</td>
+                                            <td>{{ $pay->recieve_amount }}</td>
+                                            <td>{{ $pay->date }}</td>
+                                            <td>
+                                                <a href="{{ route('staff.show', $pay->id) }}"
+                                                    class="btn btn-primary btn-sm">Payment</a>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                @endif
                             </tbody>
                         </table>
-                    </div>
-                    <div class="card-footer py-4">
-                        <nav class="d-flex justify-content-end" aria-label="...">
-                            <nav>
-                                <ul class="pagination">
-
-                                    <li class="page-item disabled" aria-disabled="true" aria-label="pagination.previous">
-                                        <span class="page-link" aria-hidden="true">‹</span>
-                                    </li>
-                                    <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
-                                    <li class="page-item"><a class="page-link"
-                                            href="http://agris.test/expenses/expenses?page=2">2</a></li>
-
-
-                                    <li class="page-item">
-                                        <a class="page-link" href="http://agris.test/expenses/expenses?page=2"
-                                            rel="next" aria-label="pagination.next">›</a>
-                                    </li>
-                                </ul>
-                            </nav>
-
-                        </nav>
                     </div>
                 </div>
             </div>
@@ -216,38 +169,17 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($payment as $pay)
-                                    <tr>
-                                        <td>{{ $pay->staff->name }}</td>
-                                        <td>{{ $pay->recieve_amount }}</td>
-                                        <td>{{ $pay->date }}</td>
-                                    </tr>
-                                @endforeach
+                                @if ($payment)
+                                    @foreach ($payment as $pay)
+                                        <tr>
+                                            <td>{{ optional($pay->staff)->name }}</td>
+                                            <td>{{ $pay->recieve_amount }}</td>
+                                            <td>{{ $pay->date }}</td>
+                                        </tr>
+                                    @endforeach
+                                @endif
                             </tbody>
                         </table>
-                    </div>
-                    <div class="card-footer py-4">
-                        <nav class="d-flex justify-content-end" aria-label="...">
-                            <nav>
-                                <ul class="pagination">
-
-                                    <li class="page-item disabled" aria-disabled="true" aria-label="pagination.previous">
-                                        <span class="page-link" aria-hidden="true">‹</span>
-                                    </li>
-                                    <li class="page-item active" aria-current="page"><span class="page-link">1</span>
-                                    </li>
-                                    <li class="page-item"><a class="page-link"
-                                            href="http://agris.test/expenses/expenses?page=2">2</a></li>
-
-
-                                    <li class="page-item">
-                                        <a class="page-link" href="http://agris.test/expenses/expenses?page=2"
-                                            rel="next" aria-label="pagination.next">›</a>
-                                    </li>
-                                </ul>
-                            </nav>
-
-                        </nav>
                     </div>
                 </div>
             </div>
@@ -287,39 +219,16 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($payment as $pay)
-                                    <tr>
-                                        <td>{{ $pay->staff->name }}</td>
-                                        <td>{{ $pay->recieve_amount }}</td>
-                                        <td>{{ $pay->date }}</td>
-                                    </tr>
-                                @endforeach
+                                @if ($payment)
+                                    @foreach ($payment as $pay)
+                                        <tr>
+                                            <td>{{ optional($pay->staff)->name }}</td>
+                                            <td>{{ $pay->recieve_amount }}</td>
+                                            <td>{{ $pay->date }}</td>
+                                        </tr>
+                                    @endforeach
                             </tbody>
                         </table>
-                    </div>
-                    <div class="card-footer py-4">
-                        <nav class="d-flex justify-content-end" aria-label="...">
-                            <nav>
-                                <ul class="pagination">
-
-                                    <li class="page-item disabled" aria-disabled="true" aria-label="pagination.previous">
-                                        <span class="page-link" aria-hidden="true">‹</span>
-                                    </li>
-
-                                    <li class="page-item active" aria-current="page"><span class="page-link">1</span>
-                                    </li>
-                                    <li class="page-item"><a class="page-link"
-                                            href="http://agris.test/expenses/expenses?page=2">2</a></li>
-
-
-                                    <li class="page-item">
-                                        <a class="page-link" href="http://agris.test/expenses/expenses?page=2"
-                                            rel="next" aria-label="pagination.next">›</a>
-                                    </li>
-                                </ul>
-                            </nav>
-
-                        </nav>
                     </div>
                 </div>
             </div>
@@ -387,39 +296,8 @@
                                         <td>{{ $totals['received'] }}</td>
                                     </tr>
                                 @endforeach
-
-
-
                             </tbody>
                         </table>
-                    </div>
-                    <div class="card-footer py-4">
-                        <nav class="d-flex justify-content-end" aria-label="...">
-                            <nav>
-                                <ul class="pagination">
-
-                                    <li class="page-item disabled" aria-disabled="true" aria-label="pagination.previous">
-                                        <span class="page-link" aria-hidden="true">‹</span>
-                                    </li>
-
-
-
-
-
-                                    <li class="page-item active" aria-current="page"><span class="page-link">1</span>
-                                    </li>
-                                    <li class="page-item"><a class="page-link"
-                                            href="http://agris.test/expenses/expenses?page=2">2</a></li>
-
-
-                                    <li class="page-item">
-                                        <a class="page-link" href="http://agris.test/expenses/expenses?page=2"
-                                            rel="next" aria-label="pagination.next">›</a>
-                                    </li>
-                                </ul>
-                            </nav>
-
-                        </nav>
                     </div>
                 </div>
             </div>
@@ -427,85 +305,83 @@
         </div>
     </div>
 
-    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    @push('js')
+        <script>
+            $(document).ready(function() {
+                $('#searchButton').on('click', function() {
+                    var year = $('#selectYear').val();
+                    var month = $('#selectMonth').val();
 
-    <script>
-        $(document).ready(function() {
-            $('#searchButton').on('click', function() {
-                var year = $('#selectYear').val();
-                var month = $('#selectMonth').val();
-
-                $.ajax({
-                    url: '{{ route('staff.search') }}',
-                    type: 'POST',
-                    data: {
-                        '_token': '{{ csrf_token() }}',
-                        'year': year,
-                        'month': month
-                    },
-                    success: function(response) {
-                        $('#searchResults tbody').empty();
-                        if (response.length > 0) {
-                            $.each(response, function(index, staff) {
+                    $.ajax({
+                        url: '{{ route('staff.search') }}',
+                        type: 'POST',
+                        data: {
+                            '_token': '{{ csrf_token() }}',
+                            'year': year,
+                            'month': month
+                        },
+                        success: function(response) {
+                            $('#searchResults tbody').empty();
+                            if (response.length > 0) {
+                                $.each(response, function(index, staff) {
+                                    $('#searchResults tbody').append(
+                                        '<tr>' +
+                                        '<td>' + staff.staff.name + '</td>' +
+                                        '<td>' + staff.recieve_amount + '</td>' +
+                                        '<td>' + staff.date + '</td>' +
+                                        '</tr>'
+                                    );
+                                });
+                            } else {
                                 $('#searchResults tbody').append(
-                                    '<tr>' +
-                                    '<td>' + staff.staff.name + '</td>' +
-                                    '<td>' + staff.recieve_amount + '</td>' +
-                                    '<td>' + staff.date + '</td>' +
-                                    '</tr>'
+                                    '<tr><td colspan="3" class="text-center">No results found</td></tr>'
                                 );
-                            });
-                        } else {
-                            $('#searchResults tbody').append(
-                                '<tr><td colspan="3" class="text-center">No results found</td></tr>'
-                            );
+                            }
+                        },
+                        error: function(xhr) {
+                            console.log(xhr.responseText);
                         }
-                    },
-                    error: function(xhr) {
-                        console.log(xhr.responseText);
-                    }
+                    });
                 });
             });
-        });
-    </script>
-    <script>
-        ////////date to date report
-        $(document).ready(function() {
-            $('#searchbtn').on('click', function() {
-                var startdate = $('#startdate').val();
-                var enddate = $('#enddate').val();
+            ////////date to date report
+            $(document).ready(function() {
+                $('#searchbtn').on('click', function() {
+                    var startdate = $('#startdate').val();
+                    var enddate = $('#enddate').val();
 
-                $.ajax({
-                    url: "{{ '/staff/search/datetodate' }}",
-                    type: 'GET',
-                    data: {
-                        '_token': '{{ csrf_token() }}',
-                        'startdate': startdate,
-                        'enddate': enddate
-                    },
-                    success: function(response) {
-                        $('#datatable tbody').empty();
-                        if (response.length > 0) {
-                            $.each(response, function(index, payment) {
+                    $.ajax({
+                        url: "{{ '/staff/search/datetodate' }}",
+                        type: 'GET',
+                        data: {
+                            '_token': '{{ csrf_token() }}',
+                            'startdate': startdate,
+                            'enddate': enddate
+                        },
+                        success: function(response) {
+                            $('#datatable tbody').empty();
+                            if (response.length > 0) {
+                                $.each(response, function(index, payment) {
+                                    $('#datatable tbody').append(
+                                        '<tr>' +
+                                        '<td>' + payment.staff.name + '</td>' +
+                                        '<td>' + payment.recieve_amount + '</td>' +
+                                        '<td>' + payment.date + '</td>' +
+                                        '</tr>'
+                                    );
+                                });
+                            } else {
                                 $('#datatable tbody').append(
-                                    '<tr>' +
-                                    '<td>' + payment.staff.name + '</td>' +
-                                    '<td>' + payment.recieve_amount + '</td>' +
-                                    '<td>' + payment.date + '</td>' +
-                                    '</tr>'
+                                    '<tr><td colspan="3" class="text-center">No results found</td></tr>'
                                 );
-                            });
-                        } else {
-                            $('#datatable tbody').append(
-                                '<tr><td colspan="3" class="text-center">No results found</td></tr>'
-                            );
+                            }
+                        },
+                        error: function(xhr) {
+                            console.log(xhr.responseText);
                         }
-                    },
-                    error: function(xhr) {
-                        console.log(xhr.responseText);
-                    }
+                    });
                 });
             });
-        });
-    </script>
+        </script>
+    @endpush
 @endsection

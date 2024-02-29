@@ -45,7 +45,7 @@
                                 @if ($livestock)
                                     @foreach ($livestock as $list)
                                         <tr>
-                                            <td>{{ $list->LsExpenseCategory->name }}</td>
+                                            <td>{{ optional($list->LsExpenseCategory)->name }}</td>
                                             <td>{{ $list->expenseid }}</td>
                                             <td>{{ $list->name }}</td>
                                             <td>{{ $list->amount }}</td>

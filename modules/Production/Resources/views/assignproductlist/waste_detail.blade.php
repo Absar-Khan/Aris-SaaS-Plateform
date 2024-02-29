@@ -39,8 +39,8 @@
                                     @foreach ($waste as $item)
                                         <tr>
                                             <td>{{ $item->wasted_date }}</td>
-                                            <td>{{ $item->assignproduct->shedassign->shed->title }}</td>
-                                            <td>{{ $item->assignproduct->shedassign->batch_title }}</td>
+                                            <td>{{ optional($item->assignproduct->shedassign->shed)->title }}</td>
+                                            <td>{{ optional($item->assignproduct->shedassign)->batch_title }}</td>
                                             <td>{{ $item->wasted_quantity }}</td>
                                             <td>{{ $item->note }}</td>
                                             <td>

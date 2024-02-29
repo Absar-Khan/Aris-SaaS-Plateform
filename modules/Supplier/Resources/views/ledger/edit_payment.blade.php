@@ -31,13 +31,13 @@
                                     <div id="form-group-amount" class="form-group col-md-12">
                                         <label class="form-control-label" for="amount">Supplier Name*</label>
                                         <input step=".01" type="text" name="recieve_amount" id="amount"
-                                            class="form-control form-control" value="{{$payment->supplier->name}}" required=""
+                                            class="form-control form-control" value="{{optional($payment->supplier)->name}}" required=""
                                            readonly >
                                     </div>
                                     <div id="form-group-amount" class="form-group col-md-6">
                                         <label class="form-control-label" for="amount">Amount*</label>
                                         <input step=".01" type="number" min="0" name="amount" id="amount"
-                                            class="form-control form-control   " placeholder="receive amount" value="{{$payment->amount}}" required=""
+                                            class="form-control form-control" placeholder="receive amount" value="{{$payment->amount}}" required=""
                                             >
                                     </div>
                                     <div id="form-group-reference" class="form-group col-md-6">

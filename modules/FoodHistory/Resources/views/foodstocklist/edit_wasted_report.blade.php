@@ -29,14 +29,14 @@
                     <div class="card-body">
                         <form action="{{route('stock.updatereport',['foodwaste_id'=>$waste->id,'purchase_id'=>$purchase_id])}}" method="POST" enctype="multipart/form-data">
                             <input type="hidden" name="foodpurchase_id" value={{$waste->foodpurchase->id}}>
-                            <input type="hidden" name="foodlist_id" value="{{$waste->foodpurchase->foodlist->id}}">
+                            <input type="hidden" name="foodlist_id" value="{{optional($waste->foodpurchase->foodlist)->id}}">
                             @csrf
                             <div class="row">
                                 <div id="form-group-date" class="form-group col-md-12">
                                     <label class="form-control-label" for="date">Food Name*</label>
                                     <input step=".01" type="text" name="unit_name" id="reference"
                                         class="form-control form-control" placeholder="Enter Unit Name"
-                                        value="{{$waste->foodpurchase->foodlist->name}}" required="" readonly>
+                                        value="{{optional($waste->foodpurchase->foodlist)->name}}" required="" readonly>
                                 </div>
                                 <div id="form-group-date" class="form-group col-md-12">
                                     <label class="form-control-label" for="date">Wasted Quantity*</label>

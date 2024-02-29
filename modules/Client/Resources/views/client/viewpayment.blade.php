@@ -21,21 +21,22 @@
                             <table class="table">
                                 <tbody>
                                     <tr>
-                                        <td rowspan="4"><img height="100px" width="100px" src="/Images/{{ $client->image }}"></td>
+                                        <td rowspan="4"><img height="100px" width="100px"
+                                                src="/Images/{{ $client->image }}"></td>
                                         <th scope="row">Client Name:</th>
-                                        <td>{{$client->name}}</td>
+                                        <td>{{ $client->name }}</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">E-mail:</th>
-                                        <td>{{$client->email}}</td>
+                                        <td>{{ $client->email }}</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">Phone:</th>
-                                        <td>{{$client->phone}}</td>
+                                        <td>{{ $client->phone }}</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">Address:</th>
-                                        <td>{{$client->address}}</td>
+                                        <td>{{ $client->address }}</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -102,34 +103,33 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                    @foreach($sale as $item)
-                                        <tr>
-                                            <td>{{$item->sale_date}}</td>
-                                            <td>{{$item->total}}</td>
-                                            <td>{{$item->amount}}</td>
-                                            <td>{{$item->due_amount}}</td>
-                                            <td
-                                                style="{{ $item->total == $item->amount ? 'color: green;' : 'color: red;' }}">
-                                                {{ $item->total == $item->amount ? 'Paid' : 'Pending' }}
-                                            </td>
-                                            <td>{{ $item->count}}</td>
-                                            <td class="text-white">
-                                                   @if($item->total != $item->amount)
-                                                    <a href="{{route('client.createpayment',$item->id)}}"
-                                                        class="btn btn-primary btn-sm">
-                                                        <i class="fa fa-plus"></i>
-                                                        Add Payment</a>
-                                                     @endif
-                                                <a href="{{route('client.showpayment',$item->id)}}"
-                                                    class="btn btn-success btn-sm">
-                                                    <i class="fa fa-eye"></i>
-                                                    View Payment</a>
-                                                <a class="btn btn-info btn-sm">
-                                                    <i class="fa fa-file"></i>
-                                                    Invoice</a>
-                                            </td>
-                                        </tr>
-@endforeach
+                                @foreach ($sale as $item)
+                                    <tr>
+                                        <td>{{ $item->sale_date }}</td>
+                                        <td>{{ $item->total }}</td>
+                                        <td>{{ $item->amount }}</td>
+                                        <td>{{ $item->due_amount }}</td>
+                                        <td style="{{ $item->total == $item->amount ? 'color: green;' : 'color: red;' }}">
+                                            {{ $item->total == $item->amount ? 'Paid' : 'Pending' }}
+                                        </td>
+                                        <td>{{ $item->count }}</td>
+                                        <td class="text-white">
+                                            @if ($item->total != $item->amount)
+                                                <a href="{{ route('client.createpayment', $item->id) }}"
+                                                    class="btn btn-primary btn-sm">
+                                                    <i class="fa fa-plus"></i>
+                                                    Add Payment</a>
+                                            @endif
+                                            <a href="{{ route('client.showpayment', $item->id) }}"
+                                                class="btn btn-success btn-sm">
+                                                <i class="fa fa-eye"></i>
+                                                View Payment</a>
+                                            <a class="btn btn-info btn-sm">
+                                                <i class="fa fa-file"></i>
+                                                Invoice</a>
+                                        </td>
+                                    </tr>
+                                @endforeach
                             </tbody>
                         </table>
                     </div>
@@ -142,4 +142,3 @@
         </footer>
     </div>
 @endsection
-
