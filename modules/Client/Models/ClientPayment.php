@@ -39,6 +39,6 @@ class ClientPayment extends Model
 
     public function livestocksale()
     {
-        return $this->belongsTo(Sale::class);
+        return $this->belongsTo(Sale::class, 'sale_id','id');
     }
 }
