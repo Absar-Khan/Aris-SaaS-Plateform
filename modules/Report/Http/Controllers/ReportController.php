@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Client\Models\ClientPayment;
 use Modules\Staff\Models\StaffPayment;
 
 class ReportController extends Controller
@@ -65,8 +66,10 @@ class ReportController extends Controller
 
     public function ClientReport()
     {
-        return view('report::clientreport.index');
+         $client=ClientPayment::with('livestocksale','client')->get();
+        return view('report::clientreport.index',compact('client'));
     }
+
 
 
 }

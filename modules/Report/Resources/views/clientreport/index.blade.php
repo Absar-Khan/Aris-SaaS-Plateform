@@ -67,12 +67,12 @@
                             </tr>
                         </thead>
                         <tbody>
-
+                         @foreach($client as $item)
                             <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
+                                <td>{{$loop->iteration}}</td>
+                                <td>{{optional($item->client)->name}}</td>
+                                <td>{{optional($item->livestocksale)->total}}</td>
+                                <td>{{$item->amount}}</td>
                                 <td>
                                     <a href="#" class="btn btn-primary btn-sm">
                                         <i class="fa fa-eye"></i>
@@ -80,7 +80,7 @@
                                     </a>
                                 </td>
                             </tr>
-
+                            @endforeach
 
                             <!-- Add more rows as needed -->
                         </tbody>

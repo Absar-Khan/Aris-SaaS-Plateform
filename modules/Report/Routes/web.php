@@ -20,11 +20,16 @@ Route::group([
 
     Route::prefix('report')->name('report.')->group(function () {
 
+        // Staff Report
         Route::get('staff-report', 'ReportController@index')->name('index');
         Route::post('/search-report','ReportController@search')->name('search');
         Route::get('/search-datetodate','ReportController@DateToDate')->name('datetodate');
         Route::get('/get-yearly-report', 'ReportController@getYearlyReport');
+
+        // Client Report
         Route::get('client-report', 'ReportController@ClientReport')->name('client');
+
+
     });
 
 
