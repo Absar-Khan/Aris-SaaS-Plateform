@@ -29,12 +29,9 @@
                                     </button>
                                 </div>
                             @endif
-
-                           
-
                             <div class="pl-lg-4">
                                 @include('partials.fields',['fields'=>$appFields])
-                                
+
                                 <div class="form-group{{ $errors->has('name') ? ' has-danger' : '' }}">
                                     <label class="form-control-label" for="input-name">{{ __('Name') }}</label>
                                     <input type="text" name="name" id="input-name" class="form-control form-control-alternative{{ $errors->has('name') ? ' is-invalid' : '' }}" placeholder="{{ __('Name') }}" value="{{ old('name', auth()->user()->name) }}" required autofocus>
@@ -66,7 +63,7 @@
                                     @endif
                                 </div>
 
-                                
+
 
                                 <div class="text-center">
                                     <button type="submit" class="btn btn-success mt-4">{{ __('Save') }}</button>
@@ -122,7 +119,7 @@
                         </form>
                         @if(auth()->user()->hasRole('owner')||auth()->user()->hasRole('client'))
                         <hr class="my-4" />
-                        <div class="pl-lg-4">
+                        {{-- <div class="pl-lg-4">
                             <div class="text-center">
                                 <form method="post" action="{{ route('user.destroy', auth()->user()) }}">
                                     @csrf
@@ -132,13 +129,13 @@
                                     </button>
                                 </form>
                             </div>
-                        </div>
+                        </div> --}}
                         @endif
                     </div>
                 </div>
             </div>
         </div>
-       
+
 
         @include('layouts.footers.auth')
     </div>

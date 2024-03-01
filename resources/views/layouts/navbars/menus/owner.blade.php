@@ -171,7 +171,7 @@
         </div>
     </li>
 
-    {{-- <li class="nav-item">
+    <li class="nav-item">
         <a class="nav-link collapsed" href="#navbar-payment" data-toggle="collapse" role="button"
             aria-expanded="false" aria-controls="navbar-maps">
             <i class="fas fa-credit-card text-green"></i>
@@ -196,7 +196,7 @@
                 </li>
             </ul>
         </div>
-    </li> --}}
+    </li>
 
     <li class="nav-item">
         <a class="nav-link collapsed" href="#navbar-expense" data-toggle="collapse" role="button"
@@ -277,25 +277,25 @@
                     {{-- <a class="nav-link" href="{{route('setting.create')}}">
                         <i class="fa fa-arrow-right"></i> Setting
                     </a> --}}
-                    <a class="nav-link" href="#">
-                        <i class="fa fa-arrow-right"></i> Setting
-                    </a>
+                    <!--<a class="nav-link" href="#">-->
+                    <!--    <i class="fa fa-arrow-right"></i> Setting-->
+                    <!--</a>-->
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('setting.unit.create') }}">
                         <i class="fa fa-arrow-right"></i> Unit Setup
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('setting.language.create') }}">
-                        <i class="fa fa-arrow-right"></i> Language
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('setting.backup.create') }}">
-                        <i class="fa fa-arrow-right"></i> Backups
-                    </a>
-                </li>
+                <!--<li class="nav-item">-->
+                <!--    <a class="nav-link" href="{{ route('setting.language.create') }}">-->
+                <!--        <i class="fa fa-arrow-right"></i> Language-->
+                <!--    </a>-->
+                <!--</li>-->
+                <!--<li class="nav-item">-->
+                <!--    <a class="nav-link" href="{{ route('setting.backup.create') }}">-->
+                <!--        <i class="fa fa-arrow-right"></i> Backups-->
+                <!--    </a>-->
+                <!--</li>-->
             </ul>
         </div>
     </li>

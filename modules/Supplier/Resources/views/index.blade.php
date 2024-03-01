@@ -19,7 +19,7 @@
 
                             <div class="col-4 text-right">
                                 <a href="{{ route('supplier.create') }}" class="btn btn-sm btn-primary">
-                                    <i class="fas fa-plus-circle"></i>Add New Supplier</a>
+                                    <i class="fas fa-plus-circle"></i> Add New Supplier</a>
                             </div>
                         </div>
                     </div>
@@ -41,7 +41,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @if ($sp)
+                                @if (isset($sp))
                                     @foreach ($sp as $sup)
                                         <tr>
                                             <td>{{ $sup->name }}</td>
@@ -49,7 +49,7 @@
                                             <td>{{ $sup->phone }}</td>
                                             <td>{{ $sup->address }}</td>
                                             <td>{{ $sup->description }}</td>
-                                            <td><img height="100px" width="100px" src="/Photos/{{ $sup->image }}"></td>
+                                            <td><img height="70px" width="70px" src="/Photos/{{ $sup->image }}"></td>
 
                                             <td>
                                                 <a href="{{ route('supplier.edit', $sup->id) }}"

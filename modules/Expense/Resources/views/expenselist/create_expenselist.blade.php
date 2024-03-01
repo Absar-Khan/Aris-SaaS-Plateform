@@ -58,7 +58,7 @@
                                 </div>
                                 <div class="form-group col-md-4">
                                     <label class="form-control-label" for="reference">Expense Amount</label>
-                                    <input type="text" name="amount" id="reference" class="form-control"
+                                    <input type="number" name="amount" id="reference" class="form-control"
                                         placeholder="Enter Expense Amount" required>
                                 </div>
                                 <div class="form-group col-md-4">

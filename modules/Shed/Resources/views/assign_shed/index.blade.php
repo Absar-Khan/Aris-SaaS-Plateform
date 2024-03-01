@@ -90,7 +90,9 @@
                                                         {{-- Total Quantity --}}
                                                         <td>
                                                             @php
-                                                                $totalQuantity = optional($variant->purchased)->sum('quantity');
+                                                                $totalQuantity = optional($variant->purchased)->sum(
+                                                                    'quantity',
+                                                                );
                                                             @endphp
 
                                                             @if ($totalQuantity > 0)
@@ -103,7 +105,9 @@
                                                         {{-- Total Assigned Quantity --}}
                                                         <td>
                                                             @php
-                                                                $totalAssignedQuantity = optional($variant->assigned)->sum('quantity');
+                                                                $totalAssignedQuantity = optional(
+                                                                    $variant->assigned,
+                                                                )->sum('quantity');
                                                             @endphp
 
                                                             @if ($totalAssignedQuantity > 0)
@@ -116,7 +120,8 @@
                                                         {{-- Available Quantity --}}
                                                         <td>
                                                             @php
-                                                                $availableQuantity = $totalQuantity - $totalAssignedQuantity;
+                                                                $availableQuantity =
+                                                                    $totalQuantity - $totalAssignedQuantity;
                                                             @endphp
 
                                                             @if ($availableQuantity > 0)
@@ -362,8 +367,8 @@
                                                                     </div>
                                                                 </div>
                                                             @else
-                                                                <button class="btn btn-success btn-sm"
-                                                                    disabled>Done</button>
+                                                                <button class="btn btn-success btn-sm" disabled><i
+                                                                        class="fas fa-check"></i> Done</button>
                                                             @endif
                                                         </td>
                                                     </tr>
@@ -567,8 +572,7 @@
                     '<td>' + shed_assign.shed.title + '</td>' +
                     '<td>' + shed_assign.batch_no + '</td>' +
                     '<td>' +
-                    '<button class="btn btn-sm btn-warning">Edit</button> ' +
-                    '<button class="btn btn-sm btn-danger">Delete</button>' +
+                    '<button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i> Delete</button>' +
                     '</td>' +
                     '</tr>';
 

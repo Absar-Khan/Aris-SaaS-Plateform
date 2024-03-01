@@ -19,7 +19,7 @@
 
                             <div class="col-4 text-right">
                                 <a href="{{ route('staff.create') }}" class="btn btn-sm btn-primary">
-                                    <i class="fas fa-plus-circle"></i>Add New Staff</a>
+                                    <i class="fas fa-plus-circle"></i> Add New Staff</a>
 
                             </div>
                         </div>
@@ -52,7 +52,7 @@
                                             <td>{{ $staff->address }}</td>
                                             <td>{{ $staff->receivable_amount }}</td>
                                             <td>{{ $staff->description }}</td>
-                                            <td><img height="50px" width="50px" src="/StaffPhotos/{{ $staff->image }}">
+                                            <td><img height="70px" width="70px" src="/StaffPhotos/{{ $staff->image }}">
                                             </td>
 
                                             <td>
