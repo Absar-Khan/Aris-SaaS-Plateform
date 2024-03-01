@@ -32,7 +32,7 @@
                                     </tr>
                                     <tr>
                                         <th scope="row">Phone:</th>
-                                        <td>{{ $client->phone }}</td>
+                                        <td>{{ $client->phone  }}</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">Address:</th>

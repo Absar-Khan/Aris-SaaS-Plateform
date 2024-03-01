@@ -37,14 +37,14 @@
                             </tr>
                         </thead>
                         <tbody>
-
+                         @foreach($todayreport as $item)
                             <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
+                                <td>{{$loop->iteration}}</td>
+                                <td>{{$item->client->name}}</td>
+                                <td>{{$item->livestocksale->total}}</td>
+                                <td>{{$item->amount}}</td>
                             </tr>
-
-                            <!-- Add more rows as needed -->
+                        @endforeach
                         </tbody>
                     </table>
                 </div>
@@ -74,7 +74,7 @@
                                 <td>{{optional($item->livestocksale)->total}}</td>
                                 <td>{{$item->amount}}</td>
                                 <td>
-                                    <a href="#" class="btn btn-primary btn-sm">
+                                    <a href="{{route('client.viewpayment',$item->client->id)}}" class="btn btn-primary btn-sm">
                                         <i class="fa fa-eye"></i>
                                         Ledger
                                     </a>
@@ -89,4 +89,236 @@
             </div>
         </div>
     </div>
+
+    {{-- ....... --}}
+
+    <div class="container mt-6">
+        <div class="row">
+            <div class="col-md-6">
+                <!-- Table 1 -->
+                <div style="background-color:#81b77e">
+                    <h2 class="text-center text-white">Month Wise Reports</h2>
+                </div>
+                <form id="SearchForm" class="row mt-3" style="padding-left:30px;">
+                    <div class="d-flex justify-content-between mb-3">
+                        <div class="w-25">
+                            <label for="monthDropdown" class="form-label">Select Month:</label>
+                            <select class="form-select" id="selectMonth" style="width: 150px;">
+                                @for ($month = 1; $month <= 12; $month++)
+                                    <option value="{{ $month }}">{{ date('F', mktime(0, 0, 0, $month, 1)) }}
+                                    </option>
+                                @endfor
+                            </select>
+                        </div>
+
+                        <div class="w-25">
+                            <label for="yearDropdown" class="form-label">Select Year:</label>
+                            <select class="form-select" id="selectYear" style="width:150px;">
+                                @php
+                                    $currentYear = date('Y');
+                                @endphp
+                                @for ($year = $currentYear; $year >= $currentYear - 10; $year--)
+                                    <option value="{{ $year }}">{{ $year }}</option>
+                                @endfor
+                            </select>
+                        </div>
+
+                        <div class="w-25 mt-4">
+                            <button type="button" class="btn btn-primary" id="SearchButton">Search</button>
+                        </div>
+                    </div>
+                </form>
+                <div class=" table-scrollable">
+                    <table class="table text-black" id="searchResults">
+                        <thead class="text-black sticky-top table-header">
+                            <tr>
+                                <th scope="col">SL.No</th>
+                                <th class="col">Name</th>
+                                <th scope="col">Total Receivable Amount</th>
+                                <th scope="col">Total Received Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if($client)
+                            @foreach($client as $item)
+                            <tr>
+                                <td>{{$loop->iteration}}</td>
+                                <td>{{optional($item->client)->name}}</td>
+                                <td>{{optional($item->livestocksale)->total}}</td>
+                                <td>{{$item->amount}}</td>
+                            @endforeach
+                            @endif
+                            <!-- Add more rows as needed -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <!-- Table 2 -->
+                <div style="background-color:#81b77e;">
+                    <h2 class="text-center text-white">Date to date Reports</h2>
+                </div>
+                <form id="filterForm" class="row mt-3" style="padding-left:30px;">
+                    <div class="d-flex justify-content-between mb-3">
+                        <div class="w-25">
+                            <label for="monthDropdown" class="form-label">Start Date:</label>
+                            <input type="date" name="startdate" id="startdate" class="form-control">
+                        </div>
+
+                        <div class="w-25">
+                            <label for="yearDropdown" class="form-label">End Date:</label>
+                            <input type="date" name="enddate" id="enddate" class="form-control">
+                        </div>
+
+                        <div class="w-25 mt-4">
+                            <button type="button" class="btn btn-primary" id="searchbtn">Search</button>
+                        </div>
+                    </div>
+                </form>
+                <div class="table-scrollable">
+                    <table class="table text-black" id="datatable">
+                        <thead class="text sticky-top table-header">
+                            <tr>
+                                <th scope="col">SL.No</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Total paid Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if($client)
+                            @foreach ($client as $item)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ optional($item->client)->name }}</td>
+                                    <td>{{ $item->amount }}</td>
+                                </tr>
+                            @endforeach
+                            @endif
+                            <!-- Add more rows as needed -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            $('#SearchButton').on('click', function() {
+                var year = $('#selectYear').val();
+                var month = $('#selectMonth').val();
+
+                $.ajax({
+                    url: '{{ route('report.searchreport') }}',
+                    type: 'POST',
+                    data: {
+                        '_token': '{{ csrf_token() }}',
+                        'year': year,
+                        'month': month
+                    },
+                    success: function(response) {
+                        $('#searchResults tbody').empty();
+                        if (response.length > 0) {
+                            $.each(response, function(index, client) {
+                                $('#searchResults tbody').append(
+                                    '<tr>' +
+                                    '<td>' + client.client.name + '</td>' +
+                                    '<td>' + client.livestocksale.total + '</td>' +
+                                    '<td>' + client.amount + '</td>' +
+                                    '</tr>'
+                                );
+                            });
+                        } else {
+                            $('#searchResults tbody').append(
+                                '<tr><td colspan="3" class="text-center">No results found</td></tr>'
+                            );
+                        }
+                    },
+                    error: function(xhr) {
+                        console.log(xhr.responseText);
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script>
+        ////////date to date report
+        $(document).ready(function() {
+            $('#searchbtn').on('click', function() {
+                var startdate = $('#startdate').val();
+                var enddate = $('#enddate').val();
+
+                $.ajax({
+                    url: "{{ '/report/search-datetodate' }}",
+                    type: 'GET',
+                    data: {
+                        '_token': '{{ csrf_token() }}',
+                        'startdate': startdate,
+                        'enddate': enddate
+                    },
+                    success: function(response) {
+                        $('#datatable tbody').empty();
+                        if (response.length > 0) {
+                            $.each(response, function(index, payment) {
+                                $('#datatable tbody').append(
+                                    '<tr>' +
+                                    '<td>' + payment.staff.name + '</td>' +
+                                    '<td>' + payment.recieve_amount + '</td>' +
+                                    '<td>' + payment.date + '</td>' +
+                                    '</tr>'
+                                );
+                            });
+                        } else {
+                            $('#datatable tbody').append(
+                                '<tr><td colspan="3" class="text-center">No results found</td></tr>'
+                            );
+                        }
+                    },
+                    error: function(xhr) {
+                        console.log(xhr.responseText);
+                    }
+                });
+            });
+        });
+
+
+
+        ///////yearly report
+
+        $(document).ready(function() {
+            $("#searchBtn").on("click", function() {
+                var selectedYear = $("#selct").val();
+
+                $.ajax({
+                    url: "/report/get-yearly-report", // Your backend endpoint
+                    type: "GET",
+                    data: {
+                        year: selectedYear
+                    },
+                    success: function(data) {
+                        updateTable(data);
+                    },
+                    error: function(error) {
+                        console.error("Error fetching data:", error);
+                    }
+                });
+            });
+
+            function updateTable(data) {
+                $("#reportBody").empty();
+                $.each(data, function(index, row) {
+                    $("#reportBody").append(
+                        "<tr>" +
+                        "<td>" + row.month + "</td>" +
+                        "<td>" + row.receivable + "</td>" +
+                        "<td>" + row.received + "</td>" +
+                        "</tr>"
+                    );
+                });
+            }
+        });
+    </script>
 @endsection

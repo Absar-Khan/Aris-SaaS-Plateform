@@ -28,8 +28,7 @@ Route::group([
 
         // Client Report
         Route::get('client-report', 'ReportController@ClientReport')->name('client');
-
-
+        Route::post('/search-client-report','ReportController@SearchClient')->name('searchreport');
     });
 
 

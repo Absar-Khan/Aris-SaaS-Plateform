@@ -4,7 +4,6 @@ namespace Modules\Report\Http\Controllers;
 
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Client\Models\ClientPayment;
 use Modules\Staff\Models\StaffPayment;
@@ -67,9 +66,20 @@ class ReportController extends Controller
     public function ClientReport()
     {
          $client=ClientPayment::with('livestocksale','client')->get();
-        return view('report::clientreport.index',compact('client'));
+         $todayreport = ClientPayment::whereDate('created_at', Carbon::now())->get();
+         return view('report::clientreport.index',compact('client','todayreport'));
     }
 
+    public function SearchClient(Request $request)
+    {
+
+        $year = $request->input('year');
+        $month = $request->input('month');
+        $client = ClientPayment::with('client','livestocksale')->whereYear('created_at', '=', $year)
+        ->whereMonth('created_at', '=', $month)
+        ->get();
+        return response()->json($client);
+    }
 
 
 }
