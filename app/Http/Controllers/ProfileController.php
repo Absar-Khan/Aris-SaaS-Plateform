@@ -42,7 +42,7 @@ class ProfileController extends Controller
         $rawFields=$this->vendorFields(auth()->user()->getAllConfigs(),auth()->user()->roles->toArray()[0]['name']."_fields");
         //dd($request->all());
         $this->setMultipleConfig(auth()->user(),$request,$rawFields);
-        
+
 
         return back()->withStatus(__('Profile successfully updated.'));
     }

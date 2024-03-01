@@ -49,7 +49,7 @@
                                         <td>{{ $cl->phone }}</td>
                                         <td>{{ $cl->address }}</td>
                                         <td>{{ $cl->description }}</td>
-                                        <td><img height="50px;" width="50px;" src="/Images/{{ $cl->image }}"></td>
+                                        <td><img height="70px;" width="70px;" src="/Images/{{ $cl->image }}"></td>
                                         <td>
                                             <a href="{{ route('client.edit', $cl->id) }}" class="btn btn-warning btn-sm">
                                                 <i class="fas fa-edit"></i>Edit</a>
