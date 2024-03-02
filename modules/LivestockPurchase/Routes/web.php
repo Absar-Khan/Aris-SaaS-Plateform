@@ -30,5 +30,6 @@ Route::group([
         Route::delete('/delete/{id}', 'LivestockPurchaseController@deleteLivestock')->name('livestock-purchase.delete');
         Route::get('/getDetails/{id}', 'LivestockPurchaseController@getDetails');
         Route::put('/final/update/{id}', 'LivestockPurchaseController@finalUpdate');
+        Route::get('/invoice/{id}', 'LivestockPurchaseController@invoice')->name('livestock-purchase.invoice');
     });
 });

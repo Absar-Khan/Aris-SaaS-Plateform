@@ -7,6 +7,7 @@ use Illuminate\Routing\Controller;
 use Modules\Setting\Models\LiveStockSetting;
 use Modules\Setting\Models\Unit;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class SettingController extends Controller
 {
@@ -17,8 +18,12 @@ class SettingController extends Controller
 
     public function create()
     {
-        $find = LiveStockSetting::find(1);
-        return view('setting::Setting.create', compact('find'));
+        $setting = LiveStockSetting::firstOrFail();
+        return view('setting::Setting.create');
+        // try {
+        // } catch (ModelNotFoundException $e) {
+        //     abort(404);
+        // }
     }
 
     public function store(Request $request, $id)

@@ -61,12 +61,11 @@ class LivestockVariantController extends Controller
         }
     }
 
-
-
     public function edit($id)
     {
-        $livestock = LivestockVariant::find($id);
-        return response()->json($livestock);
+        $variant = LivestockVariant::find($id);
+        $variant->load('livestock');
+        return response()->json($variant);
     }
 
     public function update(Request $request)
@@ -89,7 +88,7 @@ class LivestockVariantController extends Controller
             ]);
 
             $notify = [
-                'message' => 'LivestockVariant updated successfully',
+                'message' => 'Livestock Variant updated successfully',
                 'alert-type' => 'success',
                 'livestock_variant' => $livestock_variant,
             ];
@@ -97,7 +96,7 @@ class LivestockVariantController extends Controller
             return back()->with($notify);
         } catch (\Exception $e) {
             $notify = [
-                'message' => 'Error updating LivestockVariant: ' . $e->getMessage(),
+                'message' => 'Error updating Livestock Variant: ' . $e->getMessage(),
                 'alert-type' => 'error',
             ];
 
@@ -118,14 +117,14 @@ class LivestockVariantController extends Controller
             $livestock_variant->delete();
 
             $notify = [
-                'message' => 'Data deleted successfully!',
+                'message' => 'Variant deleted successfully!',
                 'alert-type' => 'success',
             ];
 
             return back()->with($notify);
         } catch (\Exception $e) {
             $notify = [
-                'message' => 'Error deleting Livestock Variant: ' . $e->getMessage(),
+                'message' => 'Error deleting Variant: ' . $e->getMessage(),
                 'alert-type' => 'error',
             ];
 

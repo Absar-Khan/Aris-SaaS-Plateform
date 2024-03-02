@@ -237,4 +237,11 @@ class LivestockPurchaseController extends Controller
             return response()->json(['success' => false, 'message' => 'Error updating record: ' . $e->getMessage()]);
         }
     }
+
+    public function invoice($id)
+
+    {
+        $purchaseInvoice = LivestockPurchase::find($id);
+        return view('livestock-purchase::invoice', compact('purchaseInvoice'));
+    }
 }

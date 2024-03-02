@@ -1,0 +1,11 @@
+body {
+    margin: 0;
+}
+
+.sidebar {
+    display: none; /* Hide the sidebar */
+}
+
+.navbar {
+    display: none; /* Hide the navbar */
+}

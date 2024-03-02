@@ -23,6 +23,10 @@ class SupplierPayment extends Model
         'description',
     ];
 
+    protected $casts = [
+        'date'=> 'date',
+    ];
+
     protected static function boot()
     {
         parent::boot();
