@@ -171,7 +171,7 @@
         </div>
     </li>
 
-    <li class="nav-item">
+    {{-- <li class="nav-item">
         <a class="nav-link collapsed" href="#navbar-payment" data-toggle="collapse" role="button"
             aria-expanded="false" aria-controls="navbar-maps">
             <i class="fas fa-credit-card text-green"></i>
@@ -196,7 +196,7 @@
                 </li>
             </ul>
         </div>
-    </li>
+    </li> --}}
 
     <li class="nav-item">
         <a class="nav-link collapsed" href="#navbar-expense" data-toggle="collapse" role="button"
@@ -274,12 +274,9 @@
         <div class="collapse" id="navbar-setting">
             <ul class="nav nav-sm flex-column">
                 <li class="nav-item">
-                    {{-- <a class="nav-link" href="{{route('setting.create')}}">
+                    <a class="nav-link" href="{{route('setting.create')}}">
                         <i class="fa fa-arrow-right"></i> Setting
-                    </a> --}}
-                    <!--<a class="nav-link" href="#">-->
-                    <!--    <i class="fa fa-arrow-right"></i> Setting-->
-                    <!--</a>-->
+                    </a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('setting.unit.create') }}">

@@ -21,7 +21,7 @@ Route::group([
         Route::get('create/{livestock}', 'LivestockVariantController@create')->name('livestock-variant.create');
         Route::put('save', 'LivestockVariantController@store')->name('livestock-variant.save');
         Route::get('index/{livestock}', 'LivestockVariantController@index')->name('livestock-variant.index');
-        Route::get('/destroy/{id}', 'LivestockVariantController@destroy')->name('livestock-variant.destroy');
+        Route::delete('/destroy/{id}', 'LivestockVariantController@destroy')->name('livestock-variant.destroy');
         Route::get('/edit/{livestock}', 'LivestockVariantController@edit')->name('livestock-variant.edit');
         Route::put('update', 'LivestockVariantController@update')->name('livestock-variant.update');
     });

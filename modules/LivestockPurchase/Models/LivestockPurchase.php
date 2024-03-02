@@ -30,6 +30,10 @@ class LivestockPurchase extends Model
         'total',
     ];
 
+    protected $casts = [
+        'purchased_date'=> 'date',
+    ];
+
     protected static function boot()
     {
         parent::boot();
