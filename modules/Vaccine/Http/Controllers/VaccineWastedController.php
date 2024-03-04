@@ -24,6 +24,7 @@ class VaccineWastedController extends Controller
             $vaccine = Vaccine::findOrFail($id);
 
             $vaccineWasted = VaccineWasted::create([
+                'owner_id' => session('current_restaurant_id'),
                 'vaccine_id' => $id,
                 'quantity' => $quantity,
                 'description' => $validatedData['description'],

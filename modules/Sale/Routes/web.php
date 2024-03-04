@@ -28,6 +28,6 @@ Route::group([
         Route::get('/edit/{sale}', 'LivestockSaleController@edit')->name('edit');
         Route::put('/update/{id}', 'LivestockSaleController@update')->name('update');
         Route::get('/getDetails/{id}', 'LivestockSaleController@getDetails');
-        Route::put('/update/{id}', 'LivestockSaleController@update')->name('update');
+        Route::get('/invoice/{id}', 'LivestockSaleController@invoice')->name('invoice');
     });
 });

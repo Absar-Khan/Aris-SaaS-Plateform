@@ -5,11 +5,12 @@ namespace Modules\FoodHistory\Http\Controllers;
 use App\Models\Supplier;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\FoodHistory\Models\AssignBatch;
-use Modules\FoodHistory\Models\FoodDistribute;
 use Modules\FoodHistory\Models\FoodList;
-use Modules\FoodHistory\Models\FoodPurchase;
 use Modules\FoodHistory\Models\FoodWaste;
+use Modules\FoodHistory\Models\AssignBatch;
+use Modules\FoodHistory\Models\FoodPurchase;
+use Modules\Setting\Models\LiveStockSetting;
+use Modules\FoodHistory\Models\FoodDistribute;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class FoodStockController extends Controller
@@ -260,8 +261,9 @@ class FoodStockController extends Controller
 
     public function Invoice($id)
     {
-        $food = FoodPurchase::find($id);
-        return view('food-history::foodstocklist.invoice', compact('food'));
+        $foodPurchaseInvoice = FoodPurchase::find($id);
+        $setting = LiveStockSetting::first();
+        return view('food-history::foodstocklist.invoice', compact('foodPurchaseInvoice','setting'));
     }
     public function FoodPurchase(Request $request)
     { {

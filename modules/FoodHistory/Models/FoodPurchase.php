@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Supplier\Models\Supplier;
 use Illuminate\Database\Eloquent\Builder;
+use Modules\Supplier\Models\SupplierPayment;
 
 class FoodPurchase extends Model
 {
@@ -22,6 +23,10 @@ class FoodPurchase extends Model
         'quantity',
         'discount',
         'total',
+    ];
+
+    protected $casts = [
+        'purchase_date' => 'date',
     ];
 
     protected static function boot()
@@ -48,5 +53,10 @@ class FoodPurchase extends Model
     public function foodwaste()
     {
         return $this->hasMany(FoodWaste::class);
+    }
+
+    public function supplierpayment()
+    {
+        return $this->hasMany(SupplierPayment::class);
     }
 }

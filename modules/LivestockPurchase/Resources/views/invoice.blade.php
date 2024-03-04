@@ -22,13 +22,13 @@
                     <div class="row">
                         <div class="col company-details">
                             <h2 class="name">
-                                <a target="_blank" href="https://lobianijs.com">
-                                    Arboshiki
+                                <a href="#">
+                                    {{ $setting->name ?? ''}}
                                 </a>
                             </h2>
-                            <div>455 Foggy Heights, AZ 85004, US</div>
-                            <div>(123) 456-789</div>
-                            <div>company@example.com</div>
+                            <div>{{ $setting->title ?? ''}}</div>
+                            <div>{{ $setting->address ?? ''}}</div>
+                            <div>{{ $setting->phone ?? ''}}</div>
                         </div>
 
                     </div>
@@ -37,9 +37,10 @@
                     <div class="row contacts">
                         <div class="col invoice-to" style="margin-left: 17px;">
                             <div class="text-gray-light">INVOICE To:</div>
-                            <h2 class="to">John Doe</h2>
-                            <div class="address">796 Silver Harbour, TX 79273, US</div>
-                            <div class="email"><a href="mailto:john@example.com">john@example.com</a></div>
+                            <h2 class="to">{{ $setting->name ?? ''}}</h2>
+                            <div class="address">{{ $setting->address ?? ''}}</div>
+                            <div class="phone">{{ $setting->phone ?? ''}} </div>
+                            <div class="email"><a href="{{ $setting->email ?? ''}}">{{ $setting->email ?? ''}}</a></div>
                         </div>
                         <div class="col invoice-to">
                             <div class="text-gray-light">PAYMENT To:</div>
@@ -54,7 +55,12 @@
                         <div class="col invoice-to invoice">
                             <h1 class="invoice-id">#INVOICE</h1>
                             <div class="date">Date of Invoice: {{ $purchaseInvoice->purchased_date->format('d/m/Y') }}</div>
-                            <div class="date">Due Date: {{ optional(optional($purchaseInvoice->suppliers)->supplierpayment)->date ?->format('d/m/Y') ?? '' }}</div>
+                            @if ($purchaseInvoice->total == optional($purchaseInvoice->suppliers->supplierpayment)->sum('amount'))
+                            <div class="type">Invoice Type: Food Purchase</div>
+                                <span><strong>Payment Status :</strong></span><span class="badge btn-danger"> Paid</span>
+                            @else
+                                <span><strong>Payment Status :</strong></span><span class="badge btn-danger"> Pending</span>
+                            @endif
                         </div>
                     </div>
                     <table border="0" cellspacing="0" cellpadding="0">

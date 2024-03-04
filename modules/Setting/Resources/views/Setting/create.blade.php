@@ -28,14 +28,14 @@
                         <div class="alert alert-success">{{ session('success') }}</div>
                     @endif
                     <div class="card-body">
-                        <form action="{{ route('setting.store', $setting->id) }}" method="POST"
+                        <form action="{{ route('setting.store', $setting->id ?? 1) }}" method="POST"
                             enctype="multipart/form-data">
                             @csrf
                             <div class="row">
                                 <div id="form-group-date" class="form-group col-md-4">
                                     <label class="form-control-label" for="name">System Name</label>
                                     <input step=".01" type="text" name="name" id="name"
-                                        class="form-control form-control" placeholder="System name"
+                                        class="form-control form-control" placeholder="System Name"
                                         value="{{ optional($setting)->name }}" required="">
                                 </div>
                                 <div id="form-group-amount" class="form-group col-md-4">
@@ -84,7 +84,7 @@
                                 <div id="form-group-reference" class="form-group col-md-4">
                                     <label class="form-control-label" for="reference">E-mail</label>
                                     <input step=".01" type="email" name="email" id="reference"
-                                        class="form-control form-control" placeholder="description"
+                                        class="form-control form-control" placeholder="Description"
                                         value="{{ optional($setting)->email }}" required>
                                 </div>
 
@@ -95,7 +95,7 @@
                                 </div>
                             </div>
                             <div class="d-flex justify-content-center">
-                                <button type="submit" class="btn btn-primary" fdprocessedid="06va5">Save
+                                <button type="submit" class="btn btn-primary">Save
                                     Changes</button>
                             </div>
                         </form>

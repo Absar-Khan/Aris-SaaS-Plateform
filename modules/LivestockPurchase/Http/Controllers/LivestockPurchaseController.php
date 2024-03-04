@@ -4,9 +4,10 @@ namespace Modules\LivestockPurchase\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\LiveStock\Models\LiveStockModel;
-use Modules\LivestockPurchase\Models\LivestockPurchase;
 use Modules\Supplier\Models\Supplier;
+use Modules\LiveStock\Models\LiveStockModel;
+use Modules\Setting\Models\LiveStockSetting;
+use Modules\LivestockPurchase\Models\LivestockPurchase;
 
 class LivestockPurchaseController extends Controller
 {
@@ -242,6 +243,7 @@ class LivestockPurchaseController extends Controller
 
     {
         $purchaseInvoice = LivestockPurchase::find($id);
-        return view('livestock-purchase::invoice', compact('purchaseInvoice'));
+        $setting = LiveStockSetting::first();
+        return view('livestock-purchase::invoice', compact('purchaseInvoice','setting'));
     }
 }

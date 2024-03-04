@@ -54,6 +54,7 @@ class AssignVaccineController extends Controller
             }
 
             AssignVaccine::create([
+                'owner_id' => session('current_restaurant_id'),
                 'vaccine_id' => $vaccine_id,
                 'variant_id' => $livestock_variant_id,
                 'vaccine_routing_id' => json_encode($vaccine_routing_id),

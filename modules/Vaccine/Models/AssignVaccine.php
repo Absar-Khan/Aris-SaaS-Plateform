@@ -14,6 +14,7 @@ class AssignVaccine extends Model
     protected $table = 'assign_vaccines';
 
     protected $fillable = [
+        'owner_id',
         'variant_id',
         'vaccine_id',
         'vaccine_routing_id',

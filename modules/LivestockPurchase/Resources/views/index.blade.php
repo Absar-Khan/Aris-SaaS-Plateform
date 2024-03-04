@@ -52,7 +52,7 @@
                                             <td>{{ \Carbon\Carbon::parse($purchase->purchased_date)->format('Y, M d') }}
                                             </td>
                                             <td>{{ optional($purchase->suppliers)->name }}</td>
-                                            <td>{{ $purchase->total }}</td>
+                                            <td>{{ $purchase->quantity }}</td>
 
                                             <td>
                                                 <a href="{{ route('livestock-purchase.invoice', $purchase->id) }}"><button class="btn btn-info btn-sm">

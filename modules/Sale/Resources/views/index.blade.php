@@ -138,10 +138,9 @@
                                             <td>S/{{ $sale->total }}</td>
 
                                             <td>
-                                                <button class="btn btn-info btn-sm btn-addvariant"
-                                                    data-id="{{ $sale->id }}">
+                                                <a href="{{ route('sale.invoice', $sale->id) }}"><button class="btn btn-info btn-sm">
                                                     <i class="fas fa-file"></i>
-                                                    Invoice</button>
+                                                    Invoice</button></a>
                                                 <a href="{{ route('sale.edit', $sale->id) }}"
                                                     class="btn btn-warning btn-sm">
                                                     <i class="fas fa-edit"></i>

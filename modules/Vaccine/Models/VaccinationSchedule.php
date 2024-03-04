@@ -15,6 +15,7 @@ class VaccinationSchedule extends Model
     protected $table = 'vaccination_schedules';
 
     protected $fillable = [
+        'owner_id',
         'vaccine_id',
         'variant_id',
         'shed_id',
