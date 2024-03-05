@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => __('Livestock')])
 
 @section('admin_title')
-    {{ __('Livestock') }}
+    {{ __('Food') }}
 @endsection
 
 <style>
@@ -28,7 +28,8 @@
             </div>
             @if ($dataBatches)
                 @foreach ($dataBatches as $item)
-                    <input type="hidden" name="assignbatch_id" value="{{ $item->id }}">
+                    <input type="hidden" name="assignbatch_id" value="{{ $item->assignbatch_id }}">
+                    <input type="hidden" name="batch_id[]" value="{{ $item->id }}">
                     <input type="hidden" name="foodlist_id" value="{{ optional($item->foodlist)->id }}">
                     <div class="row">
                         <div class="col-md-2 mb-3">
@@ -43,12 +44,12 @@
                         </div>
                         <div class="col-md-2 mb-3">
                             <label for="input3" class="form-label">Demand*</label>
-                            <input type="text" class="form-control" value="{{ $item->demand }}" readonly>
+                            <input type="text" class="form-control" value="{{ $item->instock_quantity }}" readonly>
                         </div>
                         <div class="col-md-3 mb-3">
                             <label for="input3" class="form-label">Distribute*</label>
                             <input type="number" class="form-control" name="distribute[]"
-                                data-available-quantity={{ $item->demand }} placeholder="Enter Distribute">
+                                data-available-quantity={{ $item->instock_quantity }} placeholder="Enter Distribute">
                         </div>
                         <div class="col-md-3 mb-3">
                             <label for="input3" class="form-label">Note*</label>

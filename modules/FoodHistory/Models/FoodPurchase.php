@@ -48,11 +48,11 @@ class FoodPurchase extends Model
     }
     public function distributes()
     {
-        return $this->hasMany(FoodDistribute::class, 'assignbatch_id', 'id');
+        return $this->hasMany(FoodDistribute::class, 'foodlist_id', 'foodlist_id');
     }
-    public function foodwaste()
+    public function foodwastes()
     {
-        return $this->hasMany(FoodWaste::class);
+        return $this->hasMany(FoodWaste::class, 'foodlist_id', 'foodlist_id');
     }
 
     public function supplierpayment()

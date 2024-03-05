@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\FoodHistory\Models\FoodPurchase;
 use Modules\LivestockPurchase\Models\LivestockPurchase;
 use Illuminate\Database\Eloquent\Builder;
+use Modules\Vaccine\Models\VaccinePurchase;
 
 class Supplier extends Model
 {
@@ -35,5 +36,10 @@ class Supplier extends Model
     public function livestockpurchase()
     {
         return $this->hasMany(LivestockPurchase::class);
+    }
+
+    public function vaccinepurchase()
+    {
+        return $this->hasMany(VaccinePurchase::class);
     }
 }

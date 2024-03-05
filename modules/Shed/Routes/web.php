@@ -22,6 +22,7 @@ Route::group([
         Route::post('/store', 'ShedController@store')->name('store');
         Route::delete('/destroy/{id}', 'ShedController@destroy')->name('destroy');
         Route::post('/update/{id}', 'ShedController@update')->name('update');
+        Route::get('/details/{id}', 'ShedController@details')->name('details');
 
         // Assign shed
         Route::prefix('assign')->name('assign.')->group(function() {

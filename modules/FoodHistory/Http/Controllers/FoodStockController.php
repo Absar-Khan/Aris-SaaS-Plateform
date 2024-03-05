@@ -5,6 +5,7 @@ namespace Modules\FoodHistory\Http\Controllers;
 use App\Models\Supplier;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\FoodHistory\Models\FoodList;
 use Modules\FoodHistory\Models\FoodWaste;
 use Modules\FoodHistory\Models\AssignBatch;
@@ -17,14 +18,15 @@ class FoodStockController extends Controller
 {
     public function index()
     {
-        $food = FoodPurchase::all();
-        foreach ($food as $item) {
-            $item->totalDistributed = FoodDistribute::where('foodlist_id', $item->foodlist_id)->sum('distribute_quantity');
-            $item->totalwasted = FoodWaste::where('foodlist_id', $item->foodlist_id)->sum('wasted_quantity');
-            $item->inStock = $item->total - $item->totalDistributed - $item->totalwasted;
-        }
+        $food = FoodPurchase::select('foodlist_id')
+            ->selectRaw('COUNT(foodlist_id) as food_count')
+            ->selectRaw('SUM(quantity) as total_assigned_quantity')
+            ->groupBy('foodlist_id')
+            ->with(['distributes', 'foodwastes'])
+            ->get();
         return view('food-history::foodstocklist.index', compact('food'));
     }
+
     public function create()
     {
         $food = FoodList::all();
@@ -71,59 +73,74 @@ class FoodStockController extends Controller
 
     public function DistributeFood($id)
     {
-        $purchase = Foodpurchase::find($id);
-        $dataBatches = AssignBatch::where('foodlist_id', $purchase->foodlist_id)->get();
-        return view('food-history::foodstocklist.distribute', compact('purchase', 'dataBatches'));
+        $dataBatches = AssignBatch::where('foodlist_id', $id)->get();
+        return view('food-history::foodstocklist.distribute', compact('dataBatches'));
     }
     public function AddDistributeFood(Request $request)
     {
-        try {
-            $request->validate([
-                'assignbatch_id' => 'required|exists:assign_batches,id',
-                'foodlist_id' => 'required|exists:food_lists,id',
-                'distribute.*' => 'required|numeric|min:0',
-                'note.*' => 'required|string',
-                'distribute_date' => 'required|date',
-            ]);
+        dd($request->all());
+        // try {
+        //     $request->validate([
+        //         'assignbatch_id' => 'required|array',
+        //         'foodlist_id' => 'required|array',
+        //         'distribute.*' => 'required|numeric|min:0',
+        //         'note.*' => 'required|string',
+        //         'distribute_date' => 'required|date',
+        //     ]);
 
-            $assignbatch_id = $request->assignbatch_id;
-            $foodlist_id = $request->foodlist_id;
-            $distributeValues = $request->distribute;
-            $noteValues = $request->note;
-            $date = $request->distribute_date;
+        //     $assignbatch_ids = $request->assignbatch_id;
+        //     $foodlist_ids = $request->foodlist_id;
+        //     $distributeValues = $request->distribute;
+        //     $noteValues = $request->note;
+        //     $date = $request->distribute_date;
 
-            foreach ($distributeValues as $index => $distributeValue) {
-                $distribute = new FoodDistribute;
-                $distribute->owner_id = session('current_restaurant_id');
-                $distribute->assignbatch_id = $assignbatch_id;
-                $distribute->foodlist_id = $foodlist_id;
-                $distribute->distribute_quantity = $distributeValue;
-                $distribute->distribute_date = $date;
-                $distribute->note = $noteValues[$index];
-                $distribute->save();
-            }
+        //     foreach ($assignbatch_ids as $index => $assignbatch_id) {
+        //         $assignbatch = AssignBatch::find($assignbatch_id);
 
-            $notify = [
-                'message' => 'Food Distributed Successfully!',
-                'alert-type' => 'success'
-            ];
+        //         // Validate that the remaining quantity is not negative
+        //         if ($distributeValues[$index] > $assignbatch->demand) {
+        //             throw new \Exception('Distribute quantity cannot be greater than demand.');
+        //         }
 
-            return redirect()->route('stock.index')->with($notify);
-        } catch (\Exception $e) {
-            $notify = [
-                'message' => 'Error distributing food: ' . $e->getMessage(),
-                'alert-type' => 'error'
-            ];
+        //         $demandQuantity = $assignbatch->demand;
+        //         $remainingQuantity = $demandQuantity - $distributeValues[$index];
 
-            return redirect()->route('stock.index')->with($notify);
-        }
+        //         // Update instock_quantity before saving FoodDistribute
+        //         $assignbatch->instock_quantity = $remainingQuantity;
+        //         $assignbatch->save();
+
+        //         $distribute = new FoodDistribute;
+        //         $distribute->owner_id = session('current_restaurant_id');
+        //         $distribute->assignbatch_id = $assignbatch_id;
+        //         $distribute->foodlist_id = $foodlist_ids[$index];
+        //         $distribute->distribute_quantity = $distributeValues[$index];
+        //         $distribute->distribute_date = $date;
+        //         $distribute->note = $noteValues[$index];
+        //         $distribute->save();
+        //     }
+
+        //     $notify = [
+        //         'message' => 'Food Distributed Successfully!',
+        //         'alert-type' => 'success'
+        //     ];
+
+        //     return redirect()->route('stock.index')->with($notify);
+        // } catch (\Exception $e) {
+        //     $notify = [
+        //         'message' => 'Error distributing food: ' . $e->getMessage(),
+        //         'alert-type' => 'error'
+        //     ];
+
+        //     return redirect()->route('stock.index')->with($notify);
+        // }
     }
+
+
 
     public function FoodDistributeReport($id)
     {
-        $purchase = FoodPurchase::find($id);
-        $distribute = FoodDistribute::where('foodlist_id', $purchase->foodlist_id)->get();
-        return view('food-history::foodstocklist.distribute_report', compact('purchase', 'distribute'));
+        $distribute = FoodDistribute::where('foodlist_id', $id)->get();
+        return view('food-history::foodstocklist.distribute_report', compact('distribute'));
     }
 
     public function EditDistributeReport($id)
@@ -135,21 +152,34 @@ class FoodStockController extends Controller
     }
 
 
-    public function CreateFoodwasted($id)
+    public function createFoodwasted($foodlist_id)
     {
-        $purchase = FoodPurchase::find($id);
-        $totalDistributed = FoodDistribute::where('foodlist_id', $purchase->foodlist_id)->sum('distribute_quantity');
-        $totalwasted = FoodWaste::where('foodlist_id', $purchase->foodlist_id)->sum('wasted_quantity');
-        $inStock = $purchase->total - $totalDistributed - $totalwasted;
-        $purchase->quantity = $inStock;
-        return view('food-history::foodstocklist.creata_wasted_food', compact('purchase'));
+        $foodPurchase = FoodPurchase::where('foodlist_id', $foodlist_id)->get();
+
+        $totalQuantityPurchased = FoodPurchase::where('foodlist_id', $foodlist_id)
+            ->sum('quantity');
+
+        $distributedQuantity = DB::table('food_distributes')
+            ->where('foodlist_id', $foodlist_id)
+            ->sum('distribute_quantity');
+
+        // Calculate wasted quantity
+        $wastedQuantity = DB::table('food_wastes')
+            ->where('foodlist_id', $foodlist_id)
+            ->sum('wasted_quantity');
+
+        // Calculate available quantity
+        $availableQuantity = $totalQuantityPurchased - $distributedQuantity - $wastedQuantity;
+
+        return view('food-history::foodstocklist.create_wasted_food', compact('totalQuantityPurchased', 'distributedQuantity', 'wastedQuantity', 'availableQuantity', 'foodPurchase'));
     }
 
-    public function FoodwastedReport($id)
+
+
+    public function FoodwastedReport($foodlist_id)
     {
-        $purchase = FoodPurchase::find($id);
-        $foodwaste = Foodwaste::where('foodlist_id', $purchase->foodlist_id)->get();
-        return view('food-history::foodstocklist.wasted_report', compact('purchase', 'foodwaste'));
+        $foodwaste = Foodwaste::where('foodlist_id', $foodlist_id)->get();
+        return view('food-history::foodstocklist.wasted_report', compact('foodwaste'));
     }
 
     public function EditFoodwastedReport($foodwaste_id, $purchase_id)
@@ -263,7 +293,7 @@ class FoodStockController extends Controller
     {
         $foodPurchaseInvoice = FoodPurchase::find($id);
         $setting = LiveStockSetting::first();
-        return view('food-history::foodstocklist.invoice', compact('foodPurchaseInvoice','setting'));
+        return view('food-history::foodstocklist.invoice', compact('foodPurchaseInvoice', 'setting'));
     }
     public function FoodPurchase(Request $request)
     { {

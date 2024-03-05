@@ -46,26 +46,27 @@
                                     @foreach ($food as $item)
                                         <tr>
                                             <td>{{ optional($item->foodlist)->name }}</td>
-                                            <td>{{ $item->total . '.' . optional($item->foodlist->unit)->name }}</td>
-                                            <td>{{ $item->totalDistributed }}</td>
-                                            <td>{{ $item->totalwasted }}</td>
-                                            <td>{{ $item->inStock . '.' . optional($item->foodlist->unit)->name }}</td>
+                                            <td>{{ $item->total_assigned_quantity ?? 0 }}</td>
+                                            <td>{{ $item->distributes->sum('distribute_quantity') ?? 0 }}</td>
+                                            <td>{{ $item->foodwastes->sum('wasted_quantity') ?? 0 }}</td>
+                                            <td>{{ $item->total_assigned_quantity - $item->distributes->sum('distribute_quantity') - $item->foodwastes->sum('wasted_quantity') }}
+                                            </td>
                                             <td>
 
                                                 <a class="btn btn-primary btn-sm"
-                                                    href="{{ route('stock.distribute', $item->id) }}">
+                                                    href="{{ route('stock.distribute', $item->foodlist_id) }}">
                                                     <i class="fas fa-plus-circle"></i>
                                                     Add Distribute Food</a>
                                                 <a class="btn btn-warning btn-sm"
-                                                    href="{{ route('stock.distributereport', $item->id) }}">
+                                                    href="{{ route('stock.distributereport', $item->foodlist_id) }}">
                                                     <i class="fas fa-eye"></i>
                                                     Distribute Reports</a>
                                                 <a class="btn btn-info btn-sm"
-                                                    href="{{ route('stock.foodwasted', $item->id) }}">
+                                                    href="{{ route('stock.foodwasted', $item->foodlist_id) }}">
                                                     <i class="fas fa-plus-circle"></i>
                                                     Add Wasted Food</a>
                                                 <a class="btn btn-success btn-sm"
-                                                    href="{{ route('stock.wastedreport', $item->id) }}">
+                                                    href="{{ route('stock.wastedreport', $item->foodlist_id) }}">
                                                     <i class="fas fa-eye"></i>
                                                     Wasted Reports</a>
                                             </td>

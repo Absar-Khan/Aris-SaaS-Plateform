@@ -34,6 +34,6 @@ class FoodWaste extends Model
     }
     public function foodpurchase()
     {
-        return $this->belongsTo(FoodPurchase::class);
+        return $this->belongsTo(FoodPurchase::class, 'foodpurchase_id','id');
     }
 }

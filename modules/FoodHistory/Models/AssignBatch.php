@@ -16,6 +16,7 @@ class AssignBatch extends Model
         'foodlist_id',
         'shedassign_id',
         'demand',
+        'instock_quantity',
         'description',
     ];
 
@@ -38,7 +39,7 @@ class AssignBatch extends Model
 
     public function fooddistribute()
     {
-        return $this->hasMany(FoodDistribute::class);
+        return $this->hasMany(FoodDistribute::class, 'assignbatch_id','assignbatch_id');
     }
 
     public function foodwaste()

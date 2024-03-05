@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => __('Livestock')])
 
 @section('admin_title')
-    {{ __('Livestock') }}
+    {{ __('Food') }}
 @endsection
 
 @section('content')
@@ -27,31 +27,33 @@
                     </div>
 
                     <div class="card-body">
-                        <form action="{{route('stock.addfoodwasted')}}" method="POST" enctype="multipart/form-data">
+                        <form action="{{ route('stock.addfoodwasted') }}" method="POST" enctype="multipart/form-data">
                             @csrf
-                            <input type="hidden" name="foodpurchase_id" value={{$purchase->id}}>
-                            <input type="hidden" name="foodlist_id" value="{{$purchase->foodlist->id}}">
+                            <input type="hidden" name="foodpurchase_id" value="{{ $foodPurchase->first()->id }}">
+                            <input type="hidden" name="foodlist_id" value="{{ $foodPurchase->first()->foodlist->id }}">
+
                             <div class="row">
-                                <div id="form-group-date" class="form-group col-md-6">
+                                <div class="form-group col-md-6">
                                     <label class="form-control-label" for="date">Food Name*</label>
-                                    <input step=".01" type="text" name="unit_name" id="reference"
-                                        class="form-control form-control" placeholder="Enter Unit Name"
-                                        value="{{$purchase->foodlist->name}}" required="" readonly>
+                                    <input type="text" name="unit_name" class="form-control" placeholder="Enter Unit Name"
+                                        value="{{ optional($foodPurchase->first()->foodlist)->name }}" required="" readonly>
                                 </div>
-                                <div id="form-group-date" class="form-group col-md-6">
+                                <div class="form-group col-md-6">
                                     <label class="form-control-label" for="date">InStock Quantity*</label>
-                                    <input step=".01" type="text" name="unit_name" id="reference"
-                                        class="form-control form-control" placeholder="Enter Unit Name"
-                                        value="{{$purchase->quantity}}" required="" readonly>
+                                    <input type="text" name="unit_name" class="form-control" placeholder="Enter Unit Name"
+                                        value="{{ $availableQuantity }}" required="" readonly>
                                 </div>
-                                <div id="form-group-date" class="form-group col-md-12">
+
+                                <!-- Other form inputs... -->
+
+                                <div class="form-group col-md-12">
                                     <label class="form-control-label" for="date">Wasted Quantity*</label>
-                                    <input step=".01" type="number" name="wasted_quantity" id="reference"
-                                        class="form-control form-control" data-available-quantity={{ $purchase->quantity }} placeholder="Enter Everyday Demand" required>
+                                    <input type="number" name="wasted_quantity" class="form-control"
+                                        data-available-quantity="{{ $availableQuantity }}" placeholder="Enter Wasted Quantity" required>
                                 </div>
-                                <div id="form-group-reference" class="form-group col-md-12">
+                                <div class="form-group col-md-12">
                                     <label class="form-control-label" for="reference">Note*</label>
-                                    <textarea name="note" id="reference" class="form-control" placeholder="Enter Description" required=""></textarea>
+                                    <textarea name="note" class="form-control" placeholder="Enter Description" required=""></textarea>
                                 </div>
                             </div>
 
@@ -59,6 +61,7 @@
                                 <button type="submit" class="btn btn-primary text-white">Submit</button>
                             </div>
                         </form>
+
                     </div>
                 </div>
             </div>

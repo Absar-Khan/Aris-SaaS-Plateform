@@ -37,7 +37,6 @@ use Illuminate\Support\Facades\Route;
               Route::prefix('ledger')->name('supplier.')->group(function(){
                 Route::get('/{id}','SupplierController@ledgerview')->name('ledger.index');
                 Route::get('/view/payment/{id}','SupplierController@viewpayment')->name('view.payment');
-            });
-
+                Route::get('/invoice/{id}/{type}','SupplierController@getInvoiceData')->name('invoice');            });
            });
     });

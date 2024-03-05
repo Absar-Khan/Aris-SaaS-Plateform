@@ -59,7 +59,7 @@
                                                     Delete</a>
                                                 <a class="btn btn-info btn-sm"
                                                     href="{{ route('food.createbatch', $item->id) }}">
-                                                    <i class="fas fa-file"></i>
+                                                    <i class="fas fa-plus-circle"></i>
                                                     Assign batch</a>
                                                 <a class="btn btn-success btn-sm"
                                                     href="{{ route('food.detail', $item->id) }}">

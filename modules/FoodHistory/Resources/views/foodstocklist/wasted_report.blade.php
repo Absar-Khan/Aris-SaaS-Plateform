@@ -41,13 +41,13 @@
                                 @if ($foodwaste)
                                     @foreach ($foodwaste as $item)
                                         <tr>
-                                            <td>{{ $item->created_at }}</td>
+                                            <td>{{ $item->created_at->format('Y-m-d') }}</td>
                                             <td>{{ $item->wasted_quantity }}</td>
                                             <td>{{ $item->note }}</td>
                                             <td>
 
                                                 <a class="btn btn-warning btn-sm"
-                                                    href="{{ route('stock.editwastereport', ['foodwaste_id' => $item->id, 'purchase_id' => $purchase->id]) }}">
+                                                    href="{{ route('stock.editwastereport', ['foodwaste_id' => $item->id, 'purchase_id' => $item->foodpurchase->id]) }}">
                                                     <i class="fas fa-edit"></i>
                                                     Edit</a>
                                                 <a class="btn btn-danger btn-sm text-white" data-bs-toggle="modal"

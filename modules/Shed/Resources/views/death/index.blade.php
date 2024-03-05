@@ -132,7 +132,6 @@
                                             <td class="table_text_middle ">
                                                 <span class="button bg-success-light">{{ $shed_assign->shed_count }}</span>
                                             </td>
-
                                             <td>
                                                 <a
                                                     href="{{ route('shed.death.show', ['sh_id' => optional($shed_assign->shed)->id]) }}">

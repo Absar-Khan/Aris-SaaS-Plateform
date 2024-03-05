@@ -51,7 +51,7 @@ Route::group([
         Route::get('/distribute/report/{id}','FoodStockController@FoodDistributeReport')->name('distributereport');
         Route::get('/edit/report/{id}','FoodStockController@EditDistributeReport')->name('editreport');
         Route::post('/add/distribute','FoodStockController@AddDistributeFood')->name('adddistribute');
-        Route::get('/food/wasted/{id}','FoodStockController@CreateFoodwasted')->name('foodwasted');
+        Route::get('/food/wasted/{id}','FoodStockController@createFoodwasted')->name('foodwasted');
         Route::post('/add/food/wasted','FoodStockController@AddFoodwasted')->name('addfoodwasted');
         Route::get('/wasted/report/{id}','FoodStockController@FoodwastedReport')->name('wastedreport');
         Route::get('edit/wasted-report/{foodwaste_id}/{purchase_id}','FoodStockController@EditFoodwastedReport')->name('editwastereport');
