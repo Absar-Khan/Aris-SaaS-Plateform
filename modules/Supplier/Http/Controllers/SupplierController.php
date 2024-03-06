@@ -5,8 +5,11 @@ namespace Modules\Supplier\Http\Controllers;
 use App\Models\Supplier;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\LivestockPurchase\Models\LivestockPurchase;
+use Modules\Vaccine\Models\VaccinePurchase;
+use Modules\FoodHistory\Models\FoodPurchase;
+use Modules\Setting\Models\LiveStockSetting;
 use Modules\Supplier\Models\SupplierPayment;
+use Modules\LivestockPurchase\Models\LivestockPurchase;
 
 class SupplierController extends Controller
 {
@@ -17,18 +20,68 @@ class SupplierController extends Controller
         return view('supplier::index', compact('sp'));
     }
 
+    // public function ledgerview($id)
+    // {
+    //     $sup = Supplier::find($id);
+    //     $purchase = LivestockPurchase::where('supplier_id', $id)->get();
+
+    //     foreach ($purchase as $item) {
+    //         $item->amount = SupplierPayment::where('purchase_id', $item->id)->sum('amount');
+    //         $item->count = SupplierPayment::where('purchase_id', $item->id)->count();
+    //         $item->due_amount = $item->total - $item->amount;
+    //     }
+    //     return view('supplier::ledger.index', compact('sup', 'purchase'));
+    // }
+
     public function ledgerview($id)
     {
         $sup = Supplier::find($id);
-        $purchase = LivestockPurchase::where('supplier_id', $id)->get();
 
-        foreach ($purchase as $item) {
+        // Retrieve food purchases for the supplier
+        $foodPurchases = FoodPurchase::where('supplier_id', $id)->get();
+
+        // Retrieve vaccine purchases for the supplier
+        $vaccinePurchases = VaccinePurchase::where('supplier_id', $id)->get();
+
+        // Retrieve livestock purchases for the supplier
+        $livestockPurchases = LivestockPurchase::where('supplier_id', $id)->get();
+
+        // Calculate values for each purchase type
+        foreach ($foodPurchases as $item) {
             $item->amount = SupplierPayment::where('purchase_id', $item->id)->sum('amount');
             $item->count = SupplierPayment::where('purchase_id', $item->id)->count();
             $item->due_amount = $item->total - $item->amount;
+            $item->purchase_type = 'Food Purchase';
         }
-        return view('supplier::ledger.index', compact('sup', 'purchase'));
+
+        foreach ($vaccinePurchases as $item) {
+            $item->amount = SupplierPayment::where('purchase_id', $item->id)->sum('amount');
+            $item->count = SupplierPayment::where('purchase_id', $item->id)->count();
+            $item->due_amount = $item->total - $item->amount;
+            $item->purchase_type = 'Vaccine Purchase';
+        }
+
+        foreach ($livestockPurchases as $item) {
+            $item->amount = SupplierPayment::where('purchase_id', $item->id)->sum('amount');
+            $item->count = SupplierPayment::where('purchase_id', $item->id)->count();
+            $item->due_amount = $item->total - $item->amount;
+            $item->purchase_type = 'Livestock Purchase';
+        }
+
+        // Combine all purchases into a single array
+        $allPurchases = array_merge($foodPurchases->toArray(), $vaccinePurchases->toArray(), $livestockPurchases->toArray());
+
+        // Sort the array by purchase date
+        usort($allPurchases, function ($a, $b) {
+            $dateA = array_key_exists('purchase_date', $a) ? strtotime($a['purchase_date']) : 0;
+            $dateB = array_key_exists('purchase_date', $b) ? strtotime($b['purchase_date']) : 0;
+            return $dateA - $dateB;
+        });
+
+
+        return view('supplier::ledger.index', compact('sup', 'allPurchases'));
     }
+
 
     public function CreatePayment($id)
     {
@@ -296,5 +349,29 @@ class SupplierController extends Controller
             return redirect()->back()->with($notify);
         }
     }
+
+    public function getInvoiceData($id, $type)
+    {
+        // You can use $id and $type to fetch the invoice data
+        switch ($type) {
+            case 'Food Purchase':
+                $purchase = FoodPurchase::find($id);
+                break;
+            case 'Livestock Purchase':
+                $purchase = LivestockPurchase::find($id);
+                break;
+            case 'Vaccine Purchase':
+                $purchase = VaccinePurchase::find($id);
+                break;
+            default:
+                $purchase = null;
+        }
+
+        $setting = LiveStockSetting::first();
+
+        // Pass purchase data and setting to the invoice view
+        return view('supplier::ledger.invoice', compact('purchase', 'setting'));
+    }
+
 
 }

@@ -27,6 +27,10 @@ class Sale extends Model
         'total',
     ];
 
+    protected $casts = [
+        'sale_date' => 'date',
+    ];
+
     protected static function boot()
     {
         parent::boot();

@@ -47,12 +47,8 @@
                                             <td>{{ $item->purchase_date }}</td>
                                             <td>{{ optional($item->supplier)->name }}</td>
                                             <td>
-                                                {{-- <a class="btn btn-info btn-sm"
+                                                <a class="btn btn-info btn-sm"
                                                     href="{{ route('stock.invoice', $item->id) }}">
-                                                    <i class="fas fa-file"></i>
-                                                    invoice</a> --}}
-                                                    <a class="btn btn-info btn-sm"
-                                                    href="#">
                                                     <i class="fas fa-file"></i>
                                                     invoice</a>
                                                 <a class="btn btn-warning btn-sm"

@@ -4,6 +4,7 @@ namespace Modules\Supplier\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\FoodHistory\Models\FoodPurchase;
 use Modules\LivestockPurchase\Models\LivestockPurchase;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -44,5 +45,10 @@ class SupplierPayment extends Model
     public function livestockpurchase()
     {
         return $this->belongsTo(LivestockPurchase::class);
+    }
+
+    public function foodpurchase()
+    {
+        return $this->belongsTo(FoodPurchase::class);
     }
 }

@@ -51,12 +51,13 @@ Route::group([
         Route::get('/distribute/report/{id}','FoodStockController@FoodDistributeReport')->name('distributereport');
         Route::get('/edit/report/{id}','FoodStockController@EditDistributeReport')->name('editreport');
         Route::post('/add/distribute','FoodStockController@AddDistributeFood')->name('adddistribute');
-        Route::get('/food/wasted/{id}','FoodStockController@CreateFoodwasted')->name('foodwasted');
+        Route::get('/food/wasted/{id}','FoodStockController@createFoodwasted')->name('foodwasted');
         Route::post('/add/food/wasted','FoodStockController@AddFoodwasted')->name('addfoodwasted');
         Route::get('/wasted/report/{id}','FoodStockController@FoodwastedReport')->name('wastedreport');
         Route::get('edit/wasted-report/{foodwaste_id}/{purchase_id}','FoodStockController@EditFoodwastedReport')->name('editwastereport');
         Route::post('update/wasted-report/{foodwaste_id}/{purchase_id}','FoodStockController@UpdateFoodwastedReport')->name('updatereport');
         Route::delete('delete/wasted-report/{id}','FoodStockController@DeleteFoodwastedReport')->name('deletereport');
+        Route::delete('delete/distribute-report/{id}','FoodStockController@DeleteDistributeReport')->name('distribute.destroy');
 
         //Ajax route
         Route::post('/food/purchase','FoodStockController@FoodPurchase')->name('purchase');

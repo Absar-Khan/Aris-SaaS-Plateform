@@ -153,8 +153,9 @@
                                             </td>
 
                                             <td>
-                                                <button class="btn btn-info btn-sm btn-addvariant"
-                                                    data-id="{{ $shed_assign->id }}">View Details</button>
+                                                <a href="{{ route('shed.details', $shed_assign->id) }}">
+                                                    <button class="btn btn-info btn-sm">View Details</button>
+                                                </a>
                                                 <a href="#" class="btn btn-warning btn-sm" data-toggle="modal"
                                                     data-target="#EditShedModal_{{ $shed_assign->id }}">Edit</a>
 

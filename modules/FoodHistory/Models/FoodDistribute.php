@@ -31,6 +31,6 @@ class FoodDistribute extends Model
 
     public function assignbatch()
     {
-        return $this->belongsTo(AssignBatch::class);
+        return $this->belongsTo(AssignBatch::class, 'assignbatch_id','id');
     }
 }

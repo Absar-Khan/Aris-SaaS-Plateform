@@ -52,9 +52,21 @@ class ShedController extends Controller
         }
     }
 
-    public function show($id)
+    public function details($id)
     {
-        return view('shed::show');
+        $shed_assign = ShedAssign::select('shed_id')
+            ->selectRaw('COUNT(shed_id) as shed_count')
+            ->selectRaw('SUM(CASE WHEN JSON_EXTRACT(status, "$.completed") IS NOT NULL THEN 1 ELSE 0 END) as completed_batch_count')
+            ->selectRaw('SUM(CASE WHEN status IS NULL THEN 1 ELSE 0 END) as pending_batch_count')
+            ->selectRaw('SUM(assigned_quantity) as total_assigned_quantity')
+            ->selectRaw('SUM(sale_quantity) as total_sale_quantity')
+            ->selectRaw('SUM(death_quantity) as total_death_quantity')
+            ->selectRaw('SUM(instock_quantity) as total_instock_quantity')
+            ->where('shed_id', $id)
+            ->groupBy('shed_id')
+            ->get();
+        $deaths = ShedAssign::where('shed_id', $id)->latest()->get();
+        return view('shed::details', compact('shed_assign','deaths'));
     }
 
 

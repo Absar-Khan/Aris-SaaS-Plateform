@@ -9,7 +9,9 @@ use Modules\Client\Models\Client;
 use Illuminate\Routing\Controller;
 use Modules\Shed\Models\ShedAssign;
 use Modules\LiveStock\Models\LiveStockModel;
+use Modules\Setting\Models\LiveStockSetting;
 use Modules\LivestockVariant\Models\LivestockVariant;
+use Modules\LivestockPurchase\Models\LivestockPurchase;
 
 class LivestockSaleController extends Controller
 {
@@ -228,5 +230,13 @@ class LivestockSaleController extends Controller
         $ShedAssign->increment('instock_quantity', $quantity);
 
         return back()->with('message', 'Data Deleted Successfully!');
+    }
+
+    public function invoice($id)
+
+    {
+        $saleInvoice = Sale::find($id);
+        $setting = LiveStockSetting::first();
+        return view('sale::invoice', compact('saleInvoice','setting'));
     }
 }

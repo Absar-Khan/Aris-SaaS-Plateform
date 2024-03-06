@@ -7,7 +7,6 @@ use Illuminate\Routing\Controller;
 use Modules\Setting\Models\LiveStockSetting;
 use Modules\Setting\Models\Unit;
 use Illuminate\Validation\ValidationException;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class SettingController extends Controller
 {
@@ -18,12 +17,8 @@ class SettingController extends Controller
 
     public function create()
     {
-        $setting = LiveStockSetting::firstOrFail();
-        return view('setting::Setting.create');
-        // try {
-        // } catch (ModelNotFoundException $e) {
-        //     abort(404);
-        // }
+        $setting = LiveStockSetting::first();
+        return view('setting::Setting.create', compact('setting'));
     }
 
     public function store(Request $request, $id)
@@ -39,40 +34,42 @@ class SettingController extends Controller
                 'phone' => 'required|string',
                 'login_title' => 'required|string',
                 'email' => 'required|email',
-                'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+                'image' => 'sometimes|image|mimes:jpeg,png,jpg,gif|max:2048',
             ]);
 
-            $data = LiveStockSetting::find($id);
-
-            if (!$data) {
-                throw new \Exception('Settings not found!');
-            }
-
-            $data->owner_id = session('current_restaurant_id');
-            $data->name = $request->name;
-            $data->currency = $request->currency;
-            $data->title = $request->title;
-            $data->unit = $request->unit;
-            $data->address = $request->address;
-            $data->date = $request->date;
-            $data->phone = $request->phone;
-            $data->login = $request->login_title;
-            $data->email = $request->email;
+            $data = LiveStockSetting::updateOrCreate(
+                ['id' => $id],
+                [
+                    'owner_id' => session('current_restaurant_id'),
+                    'name' => $request->name,
+                    'currency' => $request->currency,
+                    'title' => $request->title,
+                    'unit' => $request->unit,
+                    'address' => $request->address,
+                    'date' => $request->date,
+                    'phone' => $request->phone,
+                    'login' => $request->login_title,
+                    'email' => $request->email,
+                ]
+            );
 
             if ($request->hasFile('image')) {
                 $imagePath = $request->file('image')->storeAs('images', 'public');
                 $data->image = $imagePath;
+                $data->save();
             }
 
-            $data->save();
-
-            return redirect()->back()->with('success', 'Settings Updated Successfully!');
+            $notify = [
+                'message' => 'Settings Updated Successfully!',
+                'alert-type' => 'success',
+            ];
+            return redirect()->back()->with($notify);
         } catch (ValidationException $e) {
             return redirect()->back()->withErrors($e->validator)->withInput();
         } catch (\Exception $e) {
             $notify = [
                 'message' => 'Error updating settings: ' . $e->getMessage(),
-                'alert-type' => 'error'
+                'alert-type' => 'error',
             ];
             return redirect()->back()->withInput()->with($notify);
         }
