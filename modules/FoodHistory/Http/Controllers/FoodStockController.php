@@ -76,6 +76,7 @@ class FoodStockController extends Controller
     }
     public function AddDistributeFood(Request $request)
     {
+        dd($request->all());
         try {
             $request->validate([
                 'assignbatch_id' => 'required|exists:assign_batches,id',

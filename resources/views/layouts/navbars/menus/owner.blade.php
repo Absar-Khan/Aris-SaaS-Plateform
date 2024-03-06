@@ -239,8 +239,28 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">
+                    <a class="nav-link" href="{{route('report.supplier')}}">
                         <i class="fa fa-arrow-right"></i> Supplier
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('report.purchase')}}">
+                        <i class="fa fa-arrow-right"></i> Purchase
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('report.sale')}}">
+                        <i class="fa fa-arrow-right"></i> Sale
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('report.death')}}">
+                        <i class="fa fa-arrow-right"></i> Death
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('report.food')}}">
+                        <i class="fa fa-arrow-right"></i> Food
                     </a>
                 </li>
             </ul>
