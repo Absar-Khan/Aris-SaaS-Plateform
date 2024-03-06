@@ -19,6 +19,7 @@ class CreateAssignBatchesTable extends Migration
             $table->foreignId('foodlist_id')->constrained('food_lists')->cascadeOnDelete();
             $table->foreignId('shedassign_id')->constrained('assign_sheds')->cascadeOnDelete();
             $table->string('demand');
+            $table->unsignedInteger('instock_quantity')->default(0);
             $table->text('description');
             $table->timestamps();
         });
