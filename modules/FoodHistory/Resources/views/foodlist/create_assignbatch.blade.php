@@ -34,16 +34,8 @@
                                 <div class="form-group col-md-6">
                                     <label for="foodlist_id">Food Name <span class="text-danger">*</span></label>
                                     <select name="foodlist_id" class="form-control">
-                                        <option value="" selected disabled>Select</option>
-                                        <option value="{{ $food->id }}">{{ $food->name }}</option>
+                                        <option value="{{ $food->id }}" selected>{{ $food->name }}</option>
                                     </select>
-                                </div>
-
-                                <div class="form-group col-md-6">
-                                    <label class="form-control-label" for="date">Food Purchase and Distribute Unit <span
-                                            class="text-danger">*</span></label>
-                                    <input type="number" name="unit_name" id="reference" class="form-control"
-                                        placeholder="Enter selling price" value="" required>
                                 </div>
 
                                 <div class="form-group col-md-6">
@@ -57,7 +49,7 @@
                                     </select>
                                 </div>
 
-                                <div class="form-group col-md-6">
+                                <div class="form-group col-md-12">
                                     <label for="shed_id">Batch Title <span class="text-danger">*</span></label>
                                     <select name="shedassign_id" id="batch" class="form-control">
                                         <option value="" selected disabled>Select</option>

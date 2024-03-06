@@ -78,7 +78,60 @@ class FoodStockController extends Controller
     }
     public function AddDistributeFood(Request $request)
     {
-        dd($request->all());
+        try {
+            $request->validate([
+                'distribute_date' => 'required|date',
+                'batch_id.*' => 'required|exists:assign_batches,id',
+                'foodlist_id' => 'required|exists:food_lists,id',
+                'demand.*' => 'required|numeric|min:0',
+                'distribute.*' => 'required|numeric|min:0',
+                'note.*' => 'required|string',
+            ]);
+
+            $distribute_date = $request->distribute_date;
+            $foodlist_id = $request->foodlist_id;
+
+            $batch_ids = $request->batch_id;
+            $demands = $request->demand;
+            $distributes = $request->distribute;
+            $notes = $request->note;
+
+            foreach ($batch_ids as $index => $batch_id) {
+                $demand = $demands[$index];
+                $distribute = $distributes[$index];
+                $note = $notes[$index];
+
+                // Save distribution details in FoodDistribute
+                $foodDistribute = new FoodDistribute();
+                $foodDistribute->owner_id = session('current_restaurant_id');
+                $foodDistribute->assignbatch_id = $batch_id;
+                $foodDistribute->foodlist_id = $foodlist_id;
+                $foodDistribute->distribute_date = $distribute_date;
+                $foodDistribute->distribute_quantity = $distribute;
+                $foodDistribute->note = $note;
+                $foodDistribute->save();
+
+                // Update AssignBatch with remaining quantity
+                $assignBatch = AssignBatch::find($batch_id);
+                $remainingQuantity = $demand - $distribute;
+                $assignBatch->instock_quantity = $remainingQuantity;
+                $assignBatch->save();
+            }
+
+            $notify = [
+                'message' => 'Food Distributed Successfully!',
+                'alert-type' => 'success'
+            ];
+
+            return redirect()->route('stock.index')->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error distributing food: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+
+            return redirect()->route('stock.index')->with($notify);
+        }
         // try {
         //     $request->validate([
         //         'assignbatch_id' => 'required|array',
@@ -238,6 +291,50 @@ class FoodStockController extends Controller
             }
 
             $waste->delete();
+
+            $notify = [
+                'message' => 'Food Wasted Report Deleted Successfully!',
+                'alert-type' => 'success'
+            ];
+            return back()->with($notify);
+        } catch (\Exception $e) {
+            $notify = [
+                'message' => 'Error deleting food wasted report: ' . $e->getMessage(),
+                'alert-type' => 'error'
+            ];
+            return redirect()->back()->with($notify);
+        }
+    }
+
+    public function DeleteDistributeReport($foodlist_id)
+    {
+        try {
+            // Get the distribute records based on foodlist_id
+            $deleteDistribute = FoodDistribute::where('foodlist_id', $foodlist_id)->get();
+
+            // Check if any records are found
+            if ($deleteDistribute->isEmpty()) {
+                $notify = [
+                    'message' => 'Food Distribute Report not found',
+                    'alert-type' => 'error'
+                ];
+                return redirect()->back()->with($notify);
+            }
+
+            // Loop through each deleted distribute record
+            foreach ($deleteDistribute as $distribute) {
+                // Retrieve the related assign_batch record
+                $assignBatch = $distribute->assignbatch;
+
+                // Add distribute_quantity back to instock_quantity
+                $assignBatch->instock_quantity += $distribute->distribute_quantity;
+
+                // Save the updated assign_batch record
+                $assignBatch->save();
+            }
+
+            // Delete all found distribute records
+            $deleteDistribute->each->delete();
 
             $notify = [
                 'message' => 'Food Wasted Report Deleted Successfully!',

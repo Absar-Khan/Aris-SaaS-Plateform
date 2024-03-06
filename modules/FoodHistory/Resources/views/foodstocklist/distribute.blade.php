@@ -28,7 +28,6 @@
             </div>
             @if ($dataBatches)
                 @foreach ($dataBatches as $item)
-                    <input type="hidden" name="assignbatch_id" value="{{ $item->assignbatch_id }}">
                     <input type="hidden" name="batch_id[]" value="{{ $item->id }}">
                     <input type="hidden" name="foodlist_id" value="{{ optional($item->foodlist)->id }}">
                     <div class="row">
@@ -44,7 +43,7 @@
                         </div>
                         <div class="col-md-2 mb-3">
                             <label for="input3" class="form-label">Demand*</label>
-                            <input type="text" class="form-control" value="{{ $item->instock_quantity }}" readonly>
+                            <input type="text" name="demand[]" class="form-control" value="{{ $item->instock_quantity }}" readonly>
                         </div>
                         <div class="col-md-3 mb-3">
                             <label for="input3" class="form-label">Distribute*</label>

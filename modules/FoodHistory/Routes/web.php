@@ -57,6 +57,7 @@ Route::group([
         Route::get('edit/wasted-report/{foodwaste_id}/{purchase_id}','FoodStockController@EditFoodwastedReport')->name('editwastereport');
         Route::post('update/wasted-report/{foodwaste_id}/{purchase_id}','FoodStockController@UpdateFoodwastedReport')->name('updatereport');
         Route::delete('delete/wasted-report/{id}','FoodStockController@DeleteFoodwastedReport')->name('deletereport');
+        Route::delete('delete/distribute-report/{id}','FoodStockController@DeleteDistributeReport')->name('distribute.destroy');
 
         //Ajax route
         Route::post('/food/purchase','FoodStockController@FoodPurchase')->name('purchase');
