@@ -6,7 +6,12 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Client\Models\ClientPayment;
+use Modules\Expense\Models\ExpensePayment;
+use Modules\LivestockPurchase\Models\LivestockPurchase;
+use Modules\Sale\Models\Sale;
+use Modules\Shed\Models\Death;
 use Modules\Staff\Models\StaffPayment;
+use Modules\Supplier\Models\SupplierPayment;
 
 class ReportController extends Controller
 {
@@ -15,7 +20,6 @@ class ReportController extends Controller
     {
         $payment = StaffPayment::all();
         $todayreport = StaffPayment::whereDate('created_at', Carbon::now())->get();
-
             return view('report::index', compact('payment', 'todayreport'));
 
 
@@ -63,6 +67,7 @@ class ReportController extends Controller
         return response()->json($monthlyTotals);
     }
 
+    // Client Functions
     public function ClientReport()
     {
          $client=ClientPayment::with('livestocksale','client')->get();
@@ -81,5 +86,239 @@ class ReportController extends Controller
         return response()->json($client);
     }
 
+    public function ReportDateToDate(Request $request)
+    {
+        $startdate=$request->input('startdate');
+        $enddate=$request->input('enddate');
+        $payment=ClientPayment::with('client','livestocksale')->whereBetween('created_at',[$startdate,$enddate])->get();
+        return response()->json($payment);
+    }
 
+    public function YearlyReport(Request $request)
+    {
+        $year = $request->input('year');
+        $yearlyData = ClientPayment::with('client','livestocksale')
+            ->whereYear('created_at', $year)
+            ->get();
+        $monthlyTotals = [];
+        for ($month = 1; $month <= 12; $month++) {
+            $monthlyData = $yearlyData->filter(function ($item) use ($month) {
+                return Carbon::parse($item->created_at)->month == $month;
+            });
+            $receivableAmount = $monthlyData->sum('livestocksale.total');
+            $receivedAmount = $monthlyData->sum('amount');
+            $monthlyTotals[] = [
+                'month' => date('F', mktime(0, 0, 0, $month, 1)),
+                'receivable' => $receivableAmount,
+                'received' => $receivedAmount,
+            ];
+        }
+
+        return response()->json($monthlyTotals);
+    }
+
+    // Supplier Functions
+
+    public function SupplierReport()
+    {
+        $supplier=SupplierPayment::with('supplier','livestockpurchase')->get();
+        $todayreport = SupplierPayment::whereDate('created_at', Carbon::now())->get();
+        return view('report::supplierreport.index',compact('supplier','todayreport'));
+    }
+
+    public function SearchSupplier(Request $request)
+    {
+        $year = $request->input('year');
+        $month = $request->input('month');
+        $supplier = SupplierPayment::with('supplier','livestockpurchase')->whereYear('created_at', '=', $year)
+        ->whereMonth('created_at', '=', $month)
+        ->get();
+        return response()->json($supplier);
+    }
+
+    public function SupplierReportDateToDate(Request $request)
+    {
+        $startdate=$request->input('startdate');
+        $enddate=$request->input('enddate');
+        $payment=SupplierPayment::with('supplier','livestockpurchase')->whereBetween('created_at',[$startdate,$enddate])->get();
+        return response()->json($payment);
+    }
+
+    public function SupplierYearlyReport(Request $request)
+    {
+        $year = $request->input('year');
+        $yearlyData = SupplierPayment::with('supplier','livestockpurchase')
+            ->whereYear('created_at', $year)
+            ->get();
+        $monthlyTotals = [];
+        for ($month = 1; $month <= 12; $month++) {
+            $monthlyData = $yearlyData->filter(function ($item) use ($month) {
+                return Carbon::parse($item->created_at)->month == $month;
+            });
+            $receivableAmount = $monthlyData->sum('livestockpurchase.total');
+            $receivedAmount = $monthlyData->sum('amount');
+            $monthlyTotals[] = [
+                'month' => date('F', mktime(0, 0, 0, $month, 1)),
+                'receivable' => $receivableAmount,
+                'received' => $receivedAmount,
+            ];
+        }
+
+        return response()->json($monthlyTotals);
+    }
+
+    //Purchase Functions
+
+    public function PurchaseReport()
+    {
+        $livestock=LivestockPurchase::all();
+        $todayreport = LivestockPurchase::whereDate('created_at', Carbon::now())->get();
+        return view('report::purchase.index',compact('livestock','todayreport'));
+    }
+
+    public function SearchPurchase(Request $request)
+    {
+        $year = $request->input('year');
+        $month = $request->input('month');
+        $purchase = LiveStockPurchase::with('livestock')->whereYear('created_at', '=', $year)
+        ->whereMonth('created_at', '=', $month)
+        ->get();
+        return response()->json($purchase);
+    }
+
+    public function PurchaseReportDateToDate(Request $request)
+    {
+        $startdate=$request->input('startdate');
+        $enddate=$request->input('enddate');
+        $purchase=LivestockPurchase::with('livestock')->whereBetween('created_at',[$startdate,$enddate])->get();
+        return response()->json($purchase);
+    }
+
+    public function PurchaseYearlyReport(Request $request)
+    {
+        $year = $request->input('year');
+        $yearlyData = LivestockPurchase::with('livestock')
+            ->whereYear('created_at', $year)
+            ->get();
+        $monthlyTotals = [];
+        for ($month = 1; $month <= 12; $month++) {
+            $monthlyData = $yearlyData->filter(function ($item) use ($month) {
+                return Carbon::parse($item->created_at)->month == $month;
+            });
+            $receivableAmount = $monthlyData->sum('total');
+            $receivedAmount = $monthlyData->sum('quantity');
+            $monthlyTotals[] = [
+                'month' => date('F', mktime(0, 0, 0, $month, 1)),
+                'receivable' => $receivableAmount,
+                'received' => $receivedAmount,
+            ];
+        }
+
+        return response()->json($monthlyTotals);
+    }
+
+    //Sale Function
+
+    public function SaleReport()
+    {
+        $sale=Sale::all();
+        $todayreport = Sale::whereDate('created_at', Carbon::now())->get();
+        return view('report::sale.index',compact('sale','todayreport'));
+    }
+
+    public function SearchSale(Request $request)
+    {
+        $year = $request->input('year');
+        $month = $request->input('month');
+        $livestocksale = Sale::with('shed_assign.livestock')->whereYear('created_at', '=', $year)
+        ->whereMonth('created_at', '=', $month)
+        ->get();
+        return response()->json($livestocksale);
+    }
+
+    public function SaleReportDateToDate(Request $request)
+    {
+        $startdate=$request->input('startdate');
+        $enddate=$request->input('enddate');
+        $livestocksale=Sale::with('shed_assign.livestock')->whereBetween('created_at',[$startdate,$enddate])->get();
+        return response()->json($livestocksale);
+    }
+
+    public function SaleYearlyReport(Request $request)
+    {
+        $year = $request->input('year');
+        $yearlyData = Sale::with('shed_assign')
+            ->whereYear('created_at', $year)
+            ->get();
+        $monthlyTotals = [];
+        for ($month = 1; $month <= 12; $month++) {
+            $monthlyData = $yearlyData->filter(function ($item) use ($month) {
+                return Carbon::parse($item->created_at)->month == $month;
+            });
+            $receivableAmount = $monthlyData->sum('total');
+            $receivedAmount = $monthlyData->sum('quantity');
+            $monthlyTotals[] = [
+                'month' => date('F', mktime(0, 0, 0, $month, 1)),
+                'receivable' => $receivableAmount,
+                'received' => $receivedAmount,
+            ];
+        }
+
+        return response()->json($monthlyTotals);
+    }
+
+    //Death Functions
+
+    public function DeathReport()
+    {
+        $death=Death::all();
+        $todayreport = Death::whereDate('created_at', Carbon::now())->get();
+        return view('report::death.index',compact('death','todayreport'));
+    }
+
+    public function SearchDeath(Request $request)
+    {
+        $year = $request->input('year');
+        $month = $request->input('month');
+        $livestockdeath = Death::with('shed_assign.livestock')->whereYear('created_at', '=', $year)
+        ->whereMonth('created_at', '=', $month)
+        ->get();
+        return response()->json($livestockdeath);
+    }
+
+    public function DeathReportDateToDate(Request $request)
+    {
+        $startdate=$request->input('startdate');
+        $enddate=$request->input('enddate');
+        $livestockdeath=Death::with('shed_assign.livestock')->whereBetween('created_at',[$startdate,$enddate])->get();
+        return response()->json($livestockdeath);
+    }
+
+    public function DeathYearlyReport(Request $request)
+    {
+        $year = $request->input('year');
+        $yearlyData = Death::with('shed_assign')
+            ->whereYear('created_at', $year)
+            ->get();
+        $monthlyTotals = [];
+        for ($month = 1; $month <= 12; $month++) {
+            $monthlyData = $yearlyData->filter(function ($item) use ($month) {
+                return Carbon::parse($item->created_at)->month == $month;
+            });
+            $receivableAmount = $monthlyData->sum('quantity');
+            $monthlyTotals[] = [
+                'month' => date('F', mktime(0, 0, 0, $month, 1)),
+                'receivable' => $receivableAmount,
+            ];
+        }
+
+        return response()->json($monthlyTotals);
+    }
+
+    //Food Functions
+    public function FoodReport()
+    {
+
+        return view('report::foodreport.index');
+    }
 }

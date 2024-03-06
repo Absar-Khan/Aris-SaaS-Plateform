@@ -132,7 +132,6 @@
                     <table class="table text-black" id="searchResults">
                         <thead class="text-black sticky-top table-header">
                             <tr>
-                                <th scope="col">SL.No</th>
                                 <th class="col">Name</th>
                                 <th scope="col">Total Receivable Amount</th>
                                 <th scope="col">Total Received Amount</th>
@@ -142,7 +141,6 @@
                             @if($client)
                             @foreach($client as $item)
                             <tr>
-                                <td>{{$loop->iteration}}</td>
                                 <td>{{optional($item->client)->name}}</td>
                                 <td>{{optional($item->livestocksale)->total}}</td>
                                 <td>{{$item->amount}}</td>
@@ -180,22 +178,70 @@
                     <table class="table text-black" id="datatable">
                         <thead class="text sticky-top table-header">
                             <tr>
-                                <th scope="col">SL.No</th>
-                                <th scope="col">Name</th>
-                                <th scope="col">Total paid Amount</th>
+                                <th class="col">Name</th>
+                                <th scope="col">Total Receivable Amount</th>
+                                <th scope="col">Total Received Amount</th>
                             </tr>
                         </thead>
                         <tbody>
                             @if($client)
-                            @foreach ($client as $item)
-                                <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ optional($item->client)->name }}</td>
-                                    <td>{{ $item->amount }}</td>
-                                </tr>
+                            @foreach($client as $item)
+                            <tr>
+                                <td>{{optional($item->client)->name}}</td>
+                                <td>{{optional($item->livestocksale)->total}}</td>
+                                <td>{{$item->amount}}</td>
                             @endforeach
                             @endif
                             <!-- Add more rows as needed -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container mt-5">
+        <div class="row">
+
+            <div class="col-md-12">
+                <!-- Table 2 -->
+                <div style="background-color:#81b77e;">
+                    <h2 class="text-center text-white">Yearly Reports</h2>
+                </div>
+                <form id="filterForm" class="row mt-3 justify-content-center" style="padding-right:30px;">
+                    <div class="d-flex justify-content-between mb-3">
+                        <div class="w-25">
+                            <label for="yearDropdown" class="form-label text-end">Select Year:</label>
+                            <select class="form-select float-end" id="selct" style="width:400px;">
+                                @php
+                                    $currentYear = date('Y');
+                                @endphp
+                                @for ($year = $currentYear; $year >= $currentYear - 10; $year--)
+                                    <option value="{{ $year }}">{{ $year }}</option>
+                                @endfor
+                            </select>
+                        </div>
+
+                        <div class="w-25 text-end mt-4">
+                            <button type="button" class="btn btn-primary" id="searchBtn">Search</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-scrollable">
+                    <table class="table text-black" id="reportBody">
+                        <thead class="text sticky-top table-header">
+                            <tr>
+                                <th scope="col">Month</th>
+                                <th scope="col">Receivable amount</th>
+                                <th scope="col">Received Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>--</td>
+                                <td>--</td>
+                                <td>--</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -252,7 +298,7 @@
                 var enddate = $('#enddate').val();
 
                 $.ajax({
-                    url: "{{ '/report/search-datetodate' }}",
+                    url: "{{ '/report/report-datetodate' }}",
                     type: 'GET',
                     data: {
                         '_token': '{{ csrf_token() }}',
@@ -265,9 +311,9 @@
                             $.each(response, function(index, payment) {
                                 $('#datatable tbody').append(
                                     '<tr>' +
-                                    '<td>' + payment.staff.name + '</td>' +
-                                    '<td>' + payment.recieve_amount + '</td>' +
-                                    '<td>' + payment.date + '</td>' +
+                                    '<td>' + payment.client.name + '</td>' +
+                                    '<td>' + payment.livestocksale.total + '</td>' +
+                                    '<td>' + payment.amount + '</td>' +
                                     '</tr>'
                                 );
                             });
@@ -293,7 +339,7 @@
                 var selectedYear = $("#selct").val();
 
                 $.ajax({
-                    url: "/report/get-yearly-report", // Your backend endpoint
+                    url: "/report/yearly-report", // Your backend endpoint
                     type: "GET",
                     data: {
                         year: selectedYear
@@ -321,4 +367,6 @@
             }
         });
     </script>
+        @include('layouts.footers.auth')
+
 @endsection

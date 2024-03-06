@@ -29,6 +29,36 @@ Route::group([
         // Client Report
         Route::get('client-report', 'ReportController@ClientReport')->name('client');
         Route::post('/search-client-report','ReportController@SearchClient')->name('searchreport');
+        Route::get('/report-datetodate','ReportController@ReportDateToDate')->name('dtdreport');
+        Route::get('/yearly-report', 'ReportController@YearlyReport');
+
+        //Supplier Report
+        Route::get('supplier-report','ReportController@SupplierReport')->name('supplier');
+        Route::post('/search-supplier-report','ReportController@SearchSupplier')->name('supplierreport');
+        Route::get('/supplier-report-datetodate','ReportController@SupplierReportDateToDate')->name('datereport');
+        Route::get('/supplier-yearly-report', 'ReportController@SupplierYearlyReport');
+
+        //Purchase Report
+        Route::get('purchase-report','ReportController@PurchaseReport')->name('purchase');
+        Route::post('/search-purchase-report','ReportController@SearchPurchase')->name('purchasereport');
+        Route::get('/purchase-report-datetodate','ReportController@PurchaseReportDateToDate');
+        Route::get('/purchase-yearly-report', 'ReportController@PurchaseYearlyReport');
+
+        //Sale Report
+        Route::get('sale-report','ReportController@SaleReport')->name('sale');
+        Route::post('/search-sale-report','ReportController@SearchSale')->name('salereport');
+        Route::get('/sale-report-datetodate','ReportController@SaleReportDateToDate');
+        Route::get('/sale-yearly-report', 'ReportController@SaleYearlyReport');
+
+        //Death Report
+        Route::get('death-report','ReportController@DeathReport')->name('death');
+        Route::post('/search-death-report','ReportController@SearchDeath')->name('deathreport');
+        Route::get('/death-report-datetodate','ReportController@DeathReportDateToDate');
+        Route::get('/death-yearly-report', 'ReportController@DeathYearlyReport');
+
+        //Food Report
+        Route::get('food-report','ReportController@FoodReport')->name('food');
+
     });
 
 

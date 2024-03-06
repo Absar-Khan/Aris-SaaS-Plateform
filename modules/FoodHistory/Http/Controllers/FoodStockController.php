@@ -78,6 +78,7 @@ class FoodStockController extends Controller
     }
     public function AddDistributeFood(Request $request)
     {
+        dd($request->all());
         try {
             $request->validate([
                 'distribute_date' => 'required|date',

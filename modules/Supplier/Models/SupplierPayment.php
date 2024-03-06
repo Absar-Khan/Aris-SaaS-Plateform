@@ -44,7 +44,7 @@ class SupplierPayment extends Model
 
     public function livestockpurchase()
     {
-        return $this->belongsTo(LivestockPurchase::class);
+        return $this->belongsTo(LivestockPurchase::class,'purchase_id','id');
     }
 
     public function foodpurchase()
