@@ -49,14 +49,14 @@
                                 class="fas fa-plus-circle"></i>
                             Add New Vaccine
                         </a>
-                        <button class="btn btn-light"><i class="fa fa-calendar"></i>Vaccination Schedule</button>
+                        {{-- <button class="btn btn-light"><i class="fa fa-calendar"></i>Vaccination Schedule</button> --}}
                         <a href="{{ route('vaccine.routing.index') }}">
                             <button class="btn btn-warning"><i class="fas fa-spray-can"></i>Vaccine Routing</button>
                         </a>
                         <a href="{{ route('setting.unit.create') }}">
                             <button class="btn btn-success"><i class="fa fa-balance-scale"></i>Product Unit Setup</button>
                         </a>
-                        <button class="btn btn-info"><i class="fas fa-eye"></i>View Used Vaccine</button>
+                        {{-- <button class="btn btn-info"><i class="fas fa-eye"></i>View Used Vaccine</button> --}}
                     </div>
                 </div>
             </div>

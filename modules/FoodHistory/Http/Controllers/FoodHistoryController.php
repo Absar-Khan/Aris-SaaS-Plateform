@@ -153,6 +153,7 @@ class FoodHistoryController extends Controller
             $batch->foodlist_id = $validatedData['foodlist_id'];
             $batch->shedassign_id = $validatedData['shedassign_id'];
             $batch->demand = $validatedData['demand'];
+            $batch->instock_quantity = $validatedData['demand'];
             $batch->description = $validatedData['description'];
             $batch->save();
 

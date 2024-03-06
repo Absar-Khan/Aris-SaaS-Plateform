@@ -78,7 +78,6 @@ class FoodStockController extends Controller
     }
     public function AddDistributeFood(Request $request)
     {
-        dd($request->all());
         try {
             $request->validate([
                 'distribute_date' => 'required|date',
@@ -133,60 +132,6 @@ class FoodStockController extends Controller
 
             return redirect()->route('stock.index')->with($notify);
         }
-        // try {
-        //     $request->validate([
-        //         'assignbatch_id' => 'required|array',
-        //         'foodlist_id' => 'required|array',
-        //         'distribute.*' => 'required|numeric|min:0',
-        //         'note.*' => 'required|string',
-        //         'distribute_date' => 'required|date',
-        //     ]);
-
-        //     $assignbatch_ids = $request->assignbatch_id;
-        //     $foodlist_ids = $request->foodlist_id;
-        //     $distributeValues = $request->distribute;
-        //     $noteValues = $request->note;
-        //     $date = $request->distribute_date;
-
-        //     foreach ($assignbatch_ids as $index => $assignbatch_id) {
-        //         $assignbatch = AssignBatch::find($assignbatch_id);
-
-        //         // Validate that the remaining quantity is not negative
-        //         if ($distributeValues[$index] > $assignbatch->demand) {
-        //             throw new \Exception('Distribute quantity cannot be greater than demand.');
-        //         }
-
-        //         $demandQuantity = $assignbatch->demand;
-        //         $remainingQuantity = $demandQuantity - $distributeValues[$index];
-
-        //         // Update instock_quantity before saving FoodDistribute
-        //         $assignbatch->instock_quantity = $remainingQuantity;
-        //         $assignbatch->save();
-
-        //         $distribute = new FoodDistribute;
-        //         $distribute->owner_id = session('current_restaurant_id');
-        //         $distribute->assignbatch_id = $assignbatch_id;
-        //         $distribute->foodlist_id = $foodlist_ids[$index];
-        //         $distribute->distribute_quantity = $distributeValues[$index];
-        //         $distribute->distribute_date = $date;
-        //         $distribute->note = $noteValues[$index];
-        //         $distribute->save();
-        //     }
-
-        //     $notify = [
-        //         'message' => 'Food Distributed Successfully!',
-        //         'alert-type' => 'success'
-        //     ];
-
-        //     return redirect()->route('stock.index')->with($notify);
-        // } catch (\Exception $e) {
-        //     $notify = [
-        //         'message' => 'Error distributing food: ' . $e->getMessage(),
-        //         'alert-type' => 'error'
-        //     ];
-
-        //     return redirect()->route('stock.index')->with($notify);
-        // }
     }
 
 
