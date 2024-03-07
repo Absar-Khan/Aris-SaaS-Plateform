@@ -21,7 +21,7 @@ class ReportController extends Controller
     {
         $payment = StaffPayment::all();
         $todayreport = StaffPayment::whereDate('created_at', Carbon::now())->get();
-            return view('report::index', compact('payment', 'todayreport'));
+        return view('report::index', compact('payment', 'todayreport'));
 
 
     }
@@ -31,16 +31,16 @@ class ReportController extends Controller
         $year = $request->input('year');
         $month = $request->input('month');
         $staff = StaffPayment::with('staff')->whereYear('created_at', '=', $year)
-                ->whereMonth('created_at', '=', $month)
-                ->get();
+            ->whereMonth('created_at', '=', $month)
+            ->get();
         return response()->json($staff);
     }
 
     public function DateToDate(Request $request)
     {
-        $startdate=$request->input('startdate');
-        $enddate=$request->input('enddate');
-        $payment=StaffPayment::with('staff')->whereBetween('created_at',[$startdate,$enddate])->get();
+        $startdate = $request->input('startdate');
+        $enddate = $request->input('enddate');
+        $payment = StaffPayment::with('staff')->whereBetween('created_at', [$startdate, $enddate])->get();
         return response()->json($payment);
     }
 
@@ -71,9 +71,9 @@ class ReportController extends Controller
     // Client Functions
     public function ClientReport()
     {
-         $client=ClientPayment::with('livestocksale','client')->get();
-         $todayreport = ClientPayment::whereDate('created_at', Carbon::now())->get();
-         return view('report::clientreport.index',compact('client','todayreport'));
+        $client = ClientPayment::with('livestocksale', 'client')->get();
+        $todayreport = ClientPayment::whereDate('created_at', Carbon::now())->get();
+        return view('report::clientreport.index', compact('client', 'todayreport'));
     }
 
     public function SearchClient(Request $request)
@@ -81,24 +81,24 @@ class ReportController extends Controller
 
         $year = $request->input('year');
         $month = $request->input('month');
-        $client = ClientPayment::with('client','livestocksale')->whereYear('created_at', '=', $year)
-        ->whereMonth('created_at', '=', $month)
-        ->get();
+        $client = ClientPayment::with('client', 'livestocksale')->whereYear('created_at', '=', $year)
+            ->whereMonth('created_at', '=', $month)
+            ->get();
         return response()->json($client);
     }
 
     public function ReportDateToDate(Request $request)
     {
-        $startdate=$request->input('startdate');
-        $enddate=$request->input('enddate');
-        $payment=ClientPayment::with('client','livestocksale')->whereBetween('created_at',[$startdate,$enddate])->get();
+        $startdate = $request->input('startdate');
+        $enddate = $request->input('enddate');
+        $payment = ClientPayment::with('client', 'livestocksale')->whereBetween('created_at', [$startdate, $enddate])->get();
         return response()->json($payment);
     }
 
     public function YearlyReport(Request $request)
     {
         $year = $request->input('year');
-        $yearlyData = ClientPayment::with('client','livestocksale')
+        $yearlyData = ClientPayment::with('client', 'livestocksale')
             ->whereYear('created_at', $year)
             ->get();
         $monthlyTotals = [];
@@ -122,33 +122,33 @@ class ReportController extends Controller
 
     public function SupplierReport()
     {
-        $supplier=SupplierPayment::with('supplier','livestockpurchase')->get();
+        $supplier = SupplierPayment::with('supplier', 'livestockpurchase')->get();
         $todayreport = SupplierPayment::whereDate('created_at', Carbon::now())->get();
-        return view('report::supplierreport.index',compact('supplier','todayreport'));
+        return view('report::supplierreport.index', compact('supplier', 'todayreport'));
     }
 
     public function SearchSupplier(Request $request)
     {
         $year = $request->input('year');
         $month = $request->input('month');
-        $supplier = SupplierPayment::with('supplier','livestockpurchase')->whereYear('created_at', '=', $year)
-        ->whereMonth('created_at', '=', $month)
-        ->get();
+        $supplier = SupplierPayment::with('supplier', 'livestockpurchase')->whereYear('created_at', '=', $year)
+            ->whereMonth('created_at', '=', $month)
+            ->get();
         return response()->json($supplier);
     }
 
     public function SupplierReportDateToDate(Request $request)
     {
-        $startdate=$request->input('startdate');
-        $enddate=$request->input('enddate');
-        $payment=SupplierPayment::with('supplier','livestockpurchase')->whereBetween('created_at',[$startdate,$enddate])->get();
+        $startdate = $request->input('startdate');
+        $enddate = $request->input('enddate');
+        $payment = SupplierPayment::with('supplier', 'livestockpurchase')->whereBetween('created_at', [$startdate, $enddate])->get();
         return response()->json($payment);
     }
 
     public function SupplierYearlyReport(Request $request)
     {
         $year = $request->input('year');
-        $yearlyData = SupplierPayment::with('supplier','livestockpurchase')
+        $yearlyData = SupplierPayment::with('supplier', 'livestockpurchase')
             ->whereYear('created_at', $year)
             ->get();
         $monthlyTotals = [];
@@ -172,9 +172,9 @@ class ReportController extends Controller
 
     public function PurchaseReport()
     {
-        $livestock=LivestockPurchase::all();
+        $livestock = LivestockPurchase::all();
         $todayreport = LivestockPurchase::whereDate('created_at', Carbon::now())->get();
-        return view('report::purchase.index',compact('livestock','todayreport'));
+        return view('report::purchase.index', compact('livestock', 'todayreport'));
     }
 
     public function SearchPurchase(Request $request)
@@ -182,16 +182,16 @@ class ReportController extends Controller
         $year = $request->input('year');
         $month = $request->input('month');
         $purchase = LiveStockPurchase::with('livestock')->whereYear('created_at', '=', $year)
-        ->whereMonth('created_at', '=', $month)
-        ->get();
+            ->whereMonth('created_at', '=', $month)
+            ->get();
         return response()->json($purchase);
     }
 
     public function PurchaseReportDateToDate(Request $request)
     {
-        $startdate=$request->input('startdate');
-        $enddate=$request->input('enddate');
-        $purchase=LivestockPurchase::with('livestock')->whereBetween('created_at',[$startdate,$enddate])->get();
+        $startdate = $request->input('startdate');
+        $enddate = $request->input('enddate');
+        $purchase = LivestockPurchase::with('livestock')->whereBetween('created_at', [$startdate, $enddate])->get();
         return response()->json($purchase);
     }
 
@@ -222,9 +222,9 @@ class ReportController extends Controller
 
     public function SaleReport()
     {
-        $sale=Sale::all();
+        $sale = Sale::all();
         $todayreport = Sale::whereDate('created_at', Carbon::now())->get();
-        return view('report::sale.index',compact('sale','todayreport'));
+        return view('report::sale.index', compact('sale', 'todayreport'));
     }
 
     public function SearchSale(Request $request)
@@ -232,16 +232,16 @@ class ReportController extends Controller
         $year = $request->input('year');
         $month = $request->input('month');
         $livestocksale = Sale::with('shed_assign.livestock')->whereYear('created_at', '=', $year)
-        ->whereMonth('created_at', '=', $month)
-        ->get();
+            ->whereMonth('created_at', '=', $month)
+            ->get();
         return response()->json($livestocksale);
     }
 
     public function SaleReportDateToDate(Request $request)
     {
-        $startdate=$request->input('startdate');
-        $enddate=$request->input('enddate');
-        $livestocksale=Sale::with('shed_assign.livestock')->whereBetween('created_at',[$startdate,$enddate])->get();
+        $startdate = $request->input('startdate');
+        $enddate = $request->input('enddate');
+        $livestocksale = Sale::with('shed_assign.livestock')->whereBetween('created_at', [$startdate, $enddate])->get();
         return response()->json($livestocksale);
     }
 
@@ -272,9 +272,9 @@ class ReportController extends Controller
 
     public function DeathReport()
     {
-        $death=Death::all();
+        $death = Death::all();
         $todayreport = Death::whereDate('created_at', Carbon::now())->get();
-        return view('report::death.index',compact('death','todayreport'));
+        return view('report::death.index', compact('death', 'todayreport'));
     }
 
     public function SearchDeath(Request $request)
@@ -282,16 +282,16 @@ class ReportController extends Controller
         $year = $request->input('year');
         $month = $request->input('month');
         $livestockdeath = Death::with('shed_assign.livestock')->whereYear('created_at', '=', $year)
-        ->whereMonth('created_at', '=', $month)
-        ->get();
+            ->whereMonth('created_at', '=', $month)
+            ->get();
         return response()->json($livestockdeath);
     }
 
     public function DeathReportDateToDate(Request $request)
     {
-        $startdate=$request->input('startdate');
-        $enddate=$request->input('enddate');
-        $livestockdeath=Death::with('shed_assign.livestock')->whereBetween('created_at',[$startdate,$enddate])->get();
+        $startdate = $request->input('startdate');
+        $enddate = $request->input('enddate');
+        $livestockdeath = Death::with('shed_assign.livestock')->whereBetween('created_at', [$startdate, $enddate])->get();
         return response()->json($livestockdeath);
     }
 
@@ -324,10 +324,59 @@ class ReportController extends Controller
     }
 
     public function vaccineReport()
-
     {
-        $vaccines=Vaccine::latest()->paginate(10);
+        $vaccines = Vaccine::latest()->paginate(10);
         $todayreport = Vaccine::whereDate('created_at', Carbon::now())->paginate(10);
-        return view('report::vaccine.index',compact('vaccines','todayreport'));
+        return view('report::vaccine.index', compact('vaccines', 'todayreport'));
     }
+
+    public function monthWiseVaccines(Request $request)
+    {
+        $year = $request->input('year');
+        $month = $request->input('month');
+        $vaccines = Vaccine::with('purchases')->whereYear('created_at', '=', $year)
+            ->whereMonth('created_at', '=', $month)
+            ->get();
+        return response()->json($vaccines);
+    }
+
+    public function dateToDateVaccines(Request $request)
+    {
+        $startdate = $request->input('startdate');
+        $enddate = $request->input('enddate');
+        $vaccines = Vaccine::with('purchases')->whereBetween('created_at', [$startdate, $enddate])->get();
+        return response()->json($vaccines);
+    }
+
+    public function yearlyVaccines(Request $request)
+    {
+        $year = $request->input('year');
+        $yearlyData = Vaccine::with('purchases')
+            ->whereYear('created_at', $year)
+            ->get();
+        $monthlyTotals = [];
+
+        for ($month = 1; $month <= 12; $month++) {
+            $quantity = 0;
+            $total = 0;
+
+            foreach ($yearlyData as $vaccine) {
+                $monthlyData = $vaccine->purchases->filter(function ($purchase) use ($month) {
+                    return Carbon::parse($purchase->created_at)->month == $month;
+                });
+
+                // Sum quantity and total for each purchase in the current month
+                $quantity += $monthlyData->sum('quantity');
+                $total += $monthlyData->sum('total');
+            }
+
+            $monthlyTotals[] = [
+                'month' => date('F', mktime(0, 0, 0, $month, 1)),
+                'quantity' => $quantity,
+                'total' => $total,
+            ];
+        }
+        return response()->json($monthlyTotals);
+    }
+
 }

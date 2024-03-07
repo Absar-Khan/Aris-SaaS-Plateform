@@ -45,4 +45,10 @@ class Vaccine extends Model
     {
         return $this->hasMany(AssignVaccine::class, 'vaccine_id', 'id');
     }
+
+    public function purchases()
+
+    {
+        return $this->hasMany(VaccinePurchase::class, 'vaccine_id', 'id');
+    }
 }
