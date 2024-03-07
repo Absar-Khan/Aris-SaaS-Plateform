@@ -258,6 +258,11 @@
                         <i class="fa fa-arrow-right"></i> Death
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('report.vaccine')}}">
+                        <i class="fa fa-arrow-right"></i> Vaccine
+                    </a>
+                </li>
                 {{-- <li class="nav-item">
                     <a class="nav-link" href="{{route('report.food')}}">
                         <i class="fa fa-arrow-right"></i> Food
