@@ -61,6 +61,9 @@ Route::group([
 
         //Vaccine Report
         Route::get('vaccine-report','ReportController@vaccineReport')->name('vaccine');
+        Route::post('monthwise-vaccines','ReportController@monthWiseVaccines')->name('monthwise.vaccine');
+        Route::get('datetodate-vaccines','ReportController@dateToDateVaccines')->name('datetodate.vaccine');
+        Route::get('yearly-vaccines','ReportController@yearlyVaccines')->name('yearly.vaccine');
 
     });
 

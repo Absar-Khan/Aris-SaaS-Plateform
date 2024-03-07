@@ -4,7 +4,6 @@
     {{ __('Vaccine') }}
 @endsection
 <style>
-    /* Custom styling for the scrollable table */
     .table-scrollable {
         max-height: 200px;
         overflow-y: auto;
@@ -44,7 +43,7 @@
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->name }}</td>
-                                    <td>{{ $item->name }}</td>
+                                    <td>{{ $item->purchases->sum('total') }}</td>
                                     <td>{{ $item->assigned_quantity }}</td>
                                     <td>{{ $item->used_quantity }}</td>
                                     <td>{{ $item->wasted_quantity }}</td>
@@ -79,7 +78,7 @@
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->name }}</td>
-                                    <td>{{ $item->name }}</td>
+                                    <td>{{ $item->purchases->sum('total') }}</td>
                                     <td>{{ $item->assigned_quantity }}</td>
                                     <td>{{ $item->used_quantity }}</td>
                                     <td>{{ $item->wasted_quantity }}</td>
@@ -126,12 +125,12 @@
                         </div>
 
                         <div class="w-25 mt-4">
-                            <button type="button" class="btn btn-primary" id="SearchButton">Search</button>
+                            <button type="button" class="btn btn-primary" id="monthWiseSearchButton">Search</button>
                         </div>
                     </div>
                 </form>
                 <div id="example" class="table-responsive table table-striped">
-                    <table class="table align-items-center table-flush">
+                    <table class="table align-items-center table-flush" id="monthWiseSearchResults">
                         <thead class="thead-light table-header">
                             <tr>
                                 <th scope="col">SL.No</th>
@@ -140,7 +139,7 @@
                                 <th scope="col">Total Purchased(pcs)</th>
                                 <th scope="col">Total Used</th>
                                 <th scope="col">Total Wasted</th>
-                                <th scope="col">Total Wasted</th>
+                                <th scope="col">InStock</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -148,7 +147,7 @@
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->name }}</td>
-                                    <td>{{ $item->name }}</td>
+                                    <td>{{ $item->purchases->sum('total') }}</td>
                                     <td>{{ $item->assigned_quantity }}</td>
                                     <td>{{ $item->used_quantity }}</td>
                                     <td>{{ $item->wasted_quantity }}</td>
@@ -179,12 +178,12 @@
                         </div>
 
                         <div class="w-25 mt-4">
-                            <button type="button" class="btn btn-primary" id="searchbtn">Search</button>
+                            <button type="button" class="btn btn-primary" id="dateToDateReportSearch">Search</button>
                         </div>
                     </div>
                 </form>
                 <div id="example" class="table-responsive table table-striped">
-                    <table class="table align-items-center table-flush">
+                    <table class="table align-items-center table-flush" id="dateToDatesearchResults">
                         <thead class="thead-light table-header">
                             <tr>
                                 <th scope="col">SL.No</th>
@@ -201,7 +200,7 @@
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->name }}</td>
-                                    <td>{{ $item->name }}</td>
+                                    <td>{{ $item->purchases->sum('total') }}</td>
                                     <td>{{ $item->assigned_quantity }}</td>
                                     <td>{{ $item->used_quantity }}</td>
                                     <td>{{ $item->wasted_quantity }}</td>
@@ -215,6 +214,7 @@
             </div>
         </div>
     </div>
+
     <div class="container mt-5">
         <div class="row">
 
@@ -238,18 +238,18 @@
                         </div>
 
                         <div class="w-25 text-end mt-4">
-                            <button type="button" class="btn btn-primary" id="searchBtn">Search</button>
+                            <button type="button" class="btn btn-primary" id="yearlySearchBtn">Search</button>
                         </div>
                     </div>
                 </form>
 
                 <div class="table-scrollable">
-                    <table class="table text-black" id="reportBody">
+                    <table class="table text-black" id="yearlySearchResults">
                         <thead class="text sticky-top table-header">
                             <tr>
                                 <th scope="col">Month</th>
+                                <th scope="col">Quantity</th>
                                 <th scope="col">Purchase Amount</th>
-                                <th scope="col">Purchase Bill</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -270,12 +270,12 @@
 @push('js')
     <script>
         $(document).ready(function() {
-            $('#SearchButton').on('click', function() {
+            $('#monthWiseSearchButton').on('click', function() {
                 var year = $('#selectYear').val();
                 var month = $('#selectMonth').val();
 
                 $.ajax({
-                    url: '{{ route('report.salereport') }}',
+                    url: '{{ route('report.monthwise.vaccine') }}',
                     type: 'POST',
                     data: {
                         '_token': '{{ csrf_token() }}',
@@ -283,21 +283,33 @@
                         'month': month
                     },
                     success: function(response) {
-                        $('#searchResults tbody').empty();
+                        $('#monthWiseSearchResults tbody').empty();
                         if (response.length > 0) {
-                            $.each(response, function(index, livestocksale) {
-                                $('#searchResults tbody').append(
+                            $.each(response, function(index, vaccines) {
+                                var totalPurchase = '';
+
+                                // Iterate through each purchase for the current vaccine
+                                $.each(vaccines.purchases, function(purchaseIndex,
+                                    purchase) {
+                                    totalPurchase += purchase.total;
+                                });
+
+                                $('#monthWiseSearchResults tbody').append(
                                     '<tr>' +
-                                    '<td>' + livestocksale.shed_assign.livestock
-                                    .name + '</td>' +
-                                    '<td>' + livestocksale.quantity + '</td>' +
-                                    '<td>' + livestocksale.total + '</td>' +
+                                    '<td>' + vaccines.id + '</td>' +
+                                    '<td>' + vaccines.name + '</td>' +
+                                    '<td>' + totalPurchase + '</td>' +
+                                    '<td>' + vaccines.assigned_quantity + '</td>' +
+                                    '<td>' + vaccines.used_quantity + '</td>' +
+                                    '<td>' + vaccines.wasted_quantity + '</td>' +
+                                    '<td>' + vaccines.instock_quantity + '</td>' +
                                     '</tr>'
                                 );
                             });
+
                         } else {
-                            $('#searchResults tbody').append(
-                                '<tr><td colspan="3" class="text-center">No results found</td></tr>'
+                            $('#monthWiseSearchResults tbody').append(
+                                '<tr><td colspan="7" class="text-center">No results found</td></tr>'
                             );
                         }
                     },
@@ -309,12 +321,12 @@
         });
 
         $(document).ready(function() {
-            $('#searchbtn').on('click', function() {
+            $('#dateToDateReportSearch').on('click', function() {
                 var startdate = $('#startdate').val();
                 var enddate = $('#enddate').val();
 
                 $.ajax({
-                    url: "{{ '/report/sale-report-datetodate' }}",
+                    url: '{{ route('report.datetodate.vaccine') }}',
                     type: 'GET',
                     data: {
                         '_token': '{{ csrf_token() }}',
@@ -322,21 +334,33 @@
                         'enddate': enddate
                     },
                     success: function(response) {
-                        $('#datatable tbody').empty();
+                        $('#dateToDatesearchResults tbody').empty();
                         if (response.length > 0) {
-                            $.each(response, function(index, livestocksale) {
-                                $('#datatable tbody').append(
+                            $.each(response, function(index, vaccines) {
+                                var totalPurchase = '';
+
+                                // Iterate through each purchase for the current vaccine
+                                $.each(vaccines.purchases, function(purchaseIndex,
+                                    purchase) {
+                                    totalPurchase += purchase.total;
+                                });
+
+                                $('#dateToDatesearchResults tbody').append(
                                     '<tr>' +
-                                    '<td>' + livestocksale.shed_assign.livestock
-                                    .name + '</td>' +
-                                    '<td>' + livestocksale.quantity + '</td>' +
-                                    '<td>' + livestocksale.total + '</td>' +
+                                    '<td>' + vaccines.id + '</td>' +
+                                    '<td>' + vaccines.name + '</td>' +
+                                    '<td>' + totalPurchase + '</td>' +
+                                    '<td>' + vaccines.assigned_quantity + '</td>' +
+                                    '<td>' + vaccines.used_quantity + '</td>' +
+                                    '<td>' + vaccines.wasted_quantity + '</td>' +
+                                    '<td>' + vaccines.instock_quantity + '</td>' +
                                     '</tr>'
                                 );
                             });
+
                         } else {
-                            $('#datatable tbody').append(
-                                '<tr><td colspan="3" class="text-center">No results found</td></tr>'
+                            $('#dateToDatesearchResults tbody').append(
+                                '<tr><td colspan="7" class="text-center">No results found</td></tr>'
                             );
                         }
                     },
@@ -347,19 +371,16 @@
             });
         });
 
-
-        s
         ///////yearly report
 
         $(document).ready(function() {
-            $("#searchBtn").on("click", function() {
-                var selectedYear = $("#selct").val();
-
+            // Content loader function
+            function loadContent(year) {
                 $.ajax({
-                    url: "/report/sale-yearly-report", // Your backend endpoint
+                    url: '{{ route('report.yearly.vaccine') }}',
                     type: "GET",
                     data: {
-                        year: selectedYear
+                        year: year
                     },
                     success: function(data) {
                         updateTable(data);
@@ -368,19 +389,38 @@
                         console.error("Error fetching data:", error);
                     }
                 });
+            }
+
+            // Set the default year to the current year
+            var currentYear = new Date().getFullYear();
+            $("#selct").val(currentYear);
+
+            // Load content for the default year when the page loads
+            loadContent(currentYear);
+
+            // Click event for the button
+            $("#yearlySearchBtn").on("click", function() {
+                var selectedYear = $("#selct").val();
+                loadContent(selectedYear);
             });
 
             function updateTable(data) {
-                $("#reportBody").empty();
-                $.each(data, function(index, row) {
-                    $("#reportBody").append(
-                        "<tr>" +
-                        "<td>" + row.month + "</td>" +
-                        "<td>" + row.receivable + "</td>" +
-                        "<td>" + row.received + "</td>" +
-                        "</tr>"
+                $("#yearlySearchResults tbody").empty();
+                if (data.length > 0) {
+                    $.each(data, function(index, row) {
+                        $("#yearlySearchResults tbody").append(
+                            "<tr>" +
+                            "<td>" + row.month + "</td>" +
+                            "<td>" + row.quantity + "</td>" +
+                            "<td>" + row.total + "</td>" +
+                            "</tr>"
+                        );
+                    });
+                } else {
+                    $('#yearlySearchResults tbody').append(
+                        '<tr><td colspan="3" class="text-center">No results found</td></tr>'
                     );
-                });
+                }
             }
         });
     </script>
