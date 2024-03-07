@@ -59,6 +59,9 @@ Route::group([
         //Food Report
         Route::get('food-report','ReportController@FoodReport')->name('food');
 
+        //Vaccine Report
+        Route::get('vaccine-report','ReportController@vaccineReport')->name('vaccine');
+
     });
 
 

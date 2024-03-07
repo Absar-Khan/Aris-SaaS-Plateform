@@ -12,6 +12,7 @@ use Modules\Sale\Models\Sale;
 use Modules\Shed\Models\Death;
 use Modules\Staff\Models\StaffPayment;
 use Modules\Supplier\Models\SupplierPayment;
+use Modules\Vaccine\Models\Vaccine;
 
 class ReportController extends Controller
 {
@@ -320,5 +321,13 @@ class ReportController extends Controller
     {
 
         return view('report::foodreport.index');
+    }
+
+    public function vaccineReport()
+
+    {
+        $vaccines=Vaccine::latest()->paginate(10);
+        $todayreport = Vaccine::whereDate('created_at', Carbon::now())->paginate(10);
+        return view('report::vaccine.index',compact('vaccines','todayreport'));
     }
 }
