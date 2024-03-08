@@ -19,8 +19,8 @@ class ReportController extends Controller
 
     public function index()
     {
-        $payment = StaffPayment::all();
-        $todayreport = StaffPayment::whereDate('created_at', Carbon::now())->get();
+        $payment = StaffPayment::paginate(10);
+        $todayreport = StaffPayment::whereDate('created_at', Carbon::now())->paginate(10);
         return view('report::index', compact('payment', 'todayreport'));
 
 
@@ -71,8 +71,8 @@ class ReportController extends Controller
     // Client Functions
     public function ClientReport()
     {
-        $client = ClientPayment::with('livestocksale', 'client')->get();
-        $todayreport = ClientPayment::whereDate('created_at', Carbon::now())->get();
+        $client = ClientPayment::with('livestocksale', 'client')->paginate(10);
+        $todayreport = ClientPayment::whereDate('created_at', Carbon::now())->paginate(10);
         return view('report::clientreport.index', compact('client', 'todayreport'));
     }
 
@@ -122,8 +122,8 @@ class ReportController extends Controller
 
     public function SupplierReport()
     {
-        $supplier = SupplierPayment::with('supplier', 'livestockpurchase')->get();
-        $todayreport = SupplierPayment::whereDate('created_at', Carbon::now())->get();
+        $supplier = SupplierPayment::with('supplier', 'livestockpurchase')->paginate(10);
+        $todayreport = SupplierPayment::whereDate('created_at', Carbon::now())->paginate(10);
         return view('report::supplierreport.index', compact('supplier', 'todayreport'));
     }
 
@@ -172,8 +172,8 @@ class ReportController extends Controller
 
     public function PurchaseReport()
     {
-        $livestock = LivestockPurchase::all();
-        $todayreport = LivestockPurchase::whereDate('created_at', Carbon::now())->get();
+        $livestock = LivestockPurchase::paginate(10);
+        $todayreport = LivestockPurchase::whereDate('created_at', Carbon::now())->paginate(10);
         return view('report::purchase.index', compact('livestock', 'todayreport'));
     }
 
@@ -222,8 +222,8 @@ class ReportController extends Controller
 
     public function SaleReport()
     {
-        $sale = Sale::all();
-        $todayreport = Sale::whereDate('created_at', Carbon::now())->get();
+        $sale = Sale::paginate(10);
+        $todayreport = Sale::whereDate('created_at', Carbon::now())->paginate(10);
         return view('report::sale.index', compact('sale', 'todayreport'));
     }
 
@@ -272,8 +272,8 @@ class ReportController extends Controller
 
     public function DeathReport()
     {
-        $death = Death::all();
-        $todayreport = Death::whereDate('created_at', Carbon::now())->get();
+        $death = Death::paginate(10);
+        $todayreport = Death::whereDate('created_at', Carbon::now())->paginate(10);
         return view('report::death.index', compact('death', 'todayreport'));
     }
 

@@ -13,14 +13,15 @@
 @section('content')
     <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8 mt--4">
     </div>
-    <div class="mt-3 bg-primary">
-        <h2 style="padding-left:15px;" class="text-white">
-            <i class="fas fa-chart-pie"></i>
-            Sale Reports
-        </h2>
-    </div>
-    <div class="container mt-4">
-        <div class="row">
+
+    <div class="container ">
+        <div class="mt-3 bg-primary">
+            <h2 style="padding-left:15px;" class="text-white">
+                <i class="fas fa-chart-pie"></i>
+                Sale Reports
+            </h2>
+        </div>
+        <div class="row mt-4">
             <div class="col-md-6">
                 <!-- Table 1 -->
                 <div style="background-color:#47dfd5">
@@ -46,6 +47,7 @@
                             </tr>
                         @endforeach
                         </tbody>
+                        {{$todayreport->links()}}
                     </table>
                 </div>
             </div>
@@ -77,6 +79,7 @@
 
                             <!-- Add more rows as needed -->
                         </tbody>
+                        {{$sale->links()}}
                     </table>
                 </div>
             </div>
@@ -321,41 +324,59 @@
                 });
 
 
-s
+
                 ///////yearly report
 
                 $(document).ready(function() {
-                    $("#searchBtn").on("click", function() {
-                        var selectedYear = $("#selct").val();
-
-                        $.ajax({
-                            url: "/report/sale-yearly-report", // Your backend endpoint
-                            type: "GET",
-                            data: {
-                                year: selectedYear
-                            },
-                            success: function(data) {
-                                updateTable(data);
-                            },
-                            error: function(error) {
-                                console.error("Error fetching data:", error);
-                            }
-                        });
-                    });
-
-                    function updateTable(data) {
-                        $("#reportBody").empty();
-                        $.each(data, function(index, row) {
-                            $("#reportBody").append(
-                                "<tr>" +
-                                "<td>" + row.month + "</td>" +
-                                "<td>" + row.receivable + "</td>" +
-                                "<td>" + row.received + "</td>" +
-                                "</tr>"
-                            );
-                        });
+            // Content loader function
+            function loadContent(year) {
+                $.ajax({
+                    url: "/report/sale-yearly-report",
+                    type: "GET",
+                    data: {
+                        year: year
+                    },
+                    success: function(data) {
+                        updateTable(data);
+                    },
+                    error: function(error) {
+                        console.error("Error fetching data:", error);
                     }
                 });
+            }
+
+            // Set the default year to the current year
+            var currentYear = new Date().getFullYear();
+            $("#selct").val(currentYear);
+
+            // Load content for the default year when the page loads
+            loadContent(currentYear);
+
+            // Click event for the button
+            $("#searchBtn").on("click", function() {
+                var selectedYear = $("#selct").val();
+                loadContent(selectedYear);
+            });
+
+            function updateTable(data) {
+                $("#reportBody tbody").empty();
+                if (data.length > 0) {
+                    $.each(data, function(index, row) {
+                        $("#reportBody tbody").append(
+                            "<tr>" +
+                            "<td>" + row.month + "</td>" +
+                            "<td>" + row.receivable + "</td>" +
+                            "<td>" + row.received + "</td>" +
+                            "</tr>"
+                        );
+                    });
+                } else {
+                    $('#reportBody tbody').append(
+                        '<tr><td colspan="3" class="text-center">No results found</td></tr>'
+                    );
+                }
+            }
+        });
             </script>
                 @include('layouts.footers.auth')
     @endsection
