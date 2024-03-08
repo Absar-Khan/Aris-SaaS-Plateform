@@ -40,4 +40,5 @@ class LsExpenseList extends Model
     {
         return $this->belongsTo(ExpensePayment::class);
     }
+
 }
