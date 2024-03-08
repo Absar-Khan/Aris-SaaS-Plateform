@@ -44,9 +44,9 @@
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->name }}</td>
                                     <td>{{ $item->purchases->sum('total') }}</td>
-                                    <td>{{ $item->assigned_quantity }}</td>
-                                    <td>{{ $item->used_quantity }}</td>
-                                    <td>{{ $item->wasted_quantity }}</td>
+                                    <td>{{ $item->assigned_quantity->toFixed(2) }}</td>
+                                    <td>{{ $item->used_quantity->toFixed(2) }}</td>
+                                    <td>{{ $item->wasted_quantity->toFixed(2) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -286,12 +286,12 @@
                         $('#monthWiseSearchResults tbody').empty();
                         if (response.length > 0) {
                             $.each(response, function(index, vaccines) {
-                                var totalPurchase = '';
+                                var totalPurchase = 0;
 
                                 // Iterate through each purchase for the current vaccine
                                 $.each(vaccines.purchases, function(purchaseIndex,
                                     purchase) {
-                                    totalPurchase += purchase.total;
+                                    totalPurchase += parseFloat(purchase.total);
                                 });
 
                                 $('#monthWiseSearchResults tbody').append(
@@ -337,12 +337,12 @@
                         $('#dateToDatesearchResults tbody').empty();
                         if (response.length > 0) {
                             $.each(response, function(index, vaccines) {
-                                var totalPurchase = '';
+                                var totalPurchase = 0;
 
                                 // Iterate through each purchase for the current vaccine
                                 $.each(vaccines.purchases, function(purchaseIndex,
                                     purchase) {
-                                    totalPurchase += purchase.total;
+                                    totalPurchase += parseFloat(purchase.total);
                                 });
 
                                 $('#dateToDatesearchResults tbody').append(
@@ -412,7 +412,7 @@
                             "<tr>" +
                             "<td>" + row.month + "</td>" +
                             "<td>" + row.quantity + "</td>" +
-                            "<td>" + row.total + "</td>" +
+                            "<td>" + row.total.toFixed(2) + "</td>" +
                             "</tr>"
                         );
                     });

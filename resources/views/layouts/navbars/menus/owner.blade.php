@@ -263,11 +263,22 @@
                         <i class="fa fa-arrow-right"></i> Vaccine
                     </a>
                 </li>
-                {{-- <li class="nav-item">
+                <li class="nav-item">
                     <a class="nav-link" href="{{route('report.food')}}">
                         <i class="fa fa-arrow-right"></i> Food
                     </a>
-                </li> --}}
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('report.production')}}">
+                        <i class="fa fa-arrow-right"></i> Production
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('report.expense')}}">
+                        <i class="fa fa-arrow-right"></i> Other Expense
+                    </a>
+                </li>
             </ul>
         </div>
     </li>

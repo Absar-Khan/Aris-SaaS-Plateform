@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Client\Models\ClientPayment;
 use Modules\Expense\Models\ExpensePayment;
+use Modules\Expense\Models\LsExpenseList;
+use Modules\FoodHistory\Models\FoodPurchase;
 use Modules\LivestockPurchase\Models\LivestockPurchase;
 use Modules\Sale\Models\Sale;
 use Modules\Shed\Models\Death;
@@ -316,13 +318,7 @@ class ReportController extends Controller
         return response()->json($monthlyTotals);
     }
 
-    //Food Functions
-    public function FoodReport()
-    {
-
-        return view('report::foodreport.index');
-    }
-
+    // Vaccine Report
     public function vaccineReport()
     {
         $vaccines = Vaccine::latest()->paginate(10);
@@ -336,6 +332,7 @@ class ReportController extends Controller
         $month = $request->input('month');
         $vaccines = Vaccine::with('purchases')->whereYear('created_at', '=', $year)
             ->whereMonth('created_at', '=', $month)
+            ->latest()
             ->get();
         return response()->json($vaccines);
     }
@@ -344,7 +341,10 @@ class ReportController extends Controller
     {
         $startdate = $request->input('startdate');
         $enddate = $request->input('enddate');
-        $vaccines = Vaccine::with('purchases')->whereBetween('created_at', [$startdate, $enddate])->get();
+        $vaccines = Vaccine::with('purchases')
+            ->whereBetween('created_at', [$startdate, $enddate])
+            ->latest()
+            ->get();
         return response()->json($vaccines);
     }
 
@@ -374,6 +374,195 @@ class ReportController extends Controller
                 'month' => date('F', mktime(0, 0, 0, $month, 1)),
                 'quantity' => $quantity,
                 'total' => $total,
+            ];
+        }
+        return response()->json($monthlyTotals);
+    }
+
+    //Food Report
+    public function FoodReport()
+    {
+        $foods = FoodPurchase::latest()->paginate(10);
+        $todayreport = FoodPurchase::whereDate('created_at', Carbon::now())->paginate(10);
+        return view('report::foodreport.index', compact('foods', 'todayreport'));
+    }
+
+    public function monthWiseFoods(Request $request)
+    {
+        $year = $request->input('year');
+        $month = $request->input('month');
+        $foods = FoodPurchase::with('foodlist', 'distributes', 'foodwastes')->whereYear('created_at', '=', $year)
+            ->whereMonth('created_at', '=', $month)
+            ->latest()
+            ->get();
+        return response()->json($foods);
+    }
+
+    public function dateToDateFoods(Request $request)
+    {
+        $startdate = $request->input('startdate');
+        $enddate = $request->input('enddate');
+        $foods = FoodPurchase::with('foodlist', 'distributes', 'foodwastes')
+            ->whereBetween('created_at', [$startdate, $enddate])
+            ->latest()
+            ->get();
+        return response()->json($foods);
+    }
+
+    public function yearlyFoods(Request $request)
+    {
+        $year = $request->input('year');
+        $yearlyData = FoodPurchase::whereYear('created_at', $year)
+            ->get();
+        $monthlyTotals = [];
+
+        for ($month = 1; $month <= 12; $month++) {
+            $quantity = 0;
+            $total = 0;
+
+            foreach ($yearlyData as $food) {
+                $monthlyData = $food->whereMonth('created_at', $month)->first();
+
+                if ($monthlyData) {
+                    $quantity += $monthlyData->quantity;
+                    $total += $monthlyData->total;
+                }
+            }
+
+            $monthlyTotals[] = [
+                'month' => date('F', mktime(0, 0, 0, $month, 1)),
+                'quantity' => $quantity,
+                'total' => $total,
+            ];
+        }
+
+        return response()->json($monthlyTotals);
+    }
+
+    //Production Report
+    public function ProductionReport()
+    {
+        $foods = FoodPurchase::latest()->paginate(10);
+        $todayreport = FoodPurchase::whereDate('created_at', Carbon::now())->paginate(10);
+        return view('report::production.index', compact('foods', 'todayreport'));
+    }
+
+    public function monthWiseProductions(Request $request)
+    {
+        $year = $request->input('year');
+        $month = $request->input('month');
+        $foods = FoodPurchase::with('foodlist', 'distributes', 'foodwastes')->whereYear('created_at', '=', $year)
+            ->whereMonth('created_at', '=', $month)
+            ->latest()
+            ->get();
+        return response()->json($foods);
+    }
+
+    public function dateToDateProductions(Request $request)
+    {
+        $startdate = $request->input('startdate');
+        $enddate = $request->input('enddate');
+        $foods = FoodPurchase::with('foodlist', 'distributes', 'foodwastes')
+            ->whereBetween('created_at', [$startdate, $enddate])
+            ->latest()
+            ->get();
+        return response()->json($foods);
+    }
+
+    public function yearlyProductions(Request $request)
+    {
+        $year = $request->input('year');
+        $yearlyData = FoodPurchase::whereYear('created_at', $year)
+            ->get();
+        $monthlyTotals = [];
+
+        for ($month = 1; $month <= 12; $month++) {
+            $quantity = 0;
+            $total = 0;
+
+            foreach ($yearlyData as $food) {
+                $monthlyData = $food->whereMonth('created_at', $month)->first();
+
+                if ($monthlyData) {
+                    $quantity += $monthlyData->quantity;
+                    $total += $monthlyData->total;
+                }
+            }
+
+            $monthlyTotals[] = [
+                'month' => date('F', mktime(0, 0, 0, $month, 1)),
+                'quantity' => $quantity,
+                'total' => $total,
+            ];
+        }
+
+        return response()->json($monthlyTotals);
+    }
+
+    //Expense Report
+    public function ExpenseReport()
+    {
+        $countExpenses = LsExpenseList::count();
+        $totalPaidAmount = LsExpenseList::sum('paid_amount');
+        $totalDueAmount = ExpensePayment::sum('due_amount');
+
+        $countTodayExpenses = LsExpenseList::whereDate('created_at', Carbon::now())->count();
+        $TodayTotalPaidAmount = LsExpenseList::whereDate('created_at', Carbon::now())->sum('paid_amount');
+        $TodayTotalDueAmount = ExpensePayment::whereDate('created_at', Carbon::now())->sum('due_amount');
+
+        return view('report::other_expense.index', compact('countExpenses', 'totalPaidAmount', 'totalDueAmount', 'countTodayExpenses', 'TodayTotalPaidAmount', 'TodayTotalDueAmount'));
+    }
+
+
+    public function monthWiseExpenses(Request $request)
+    {
+        $year = $request->input('year');
+        $month = $request->input('month');
+
+        $countMonthlyExpenses = LsExpenseList::whereYear('created_at', '=', $year)
+            ->whereMonth('created_at', '=', $month)->count();
+        $MonthlyTotalPaidAmount = LsExpenseList::whereYear('created_at', '=', $year)
+            ->whereMonth('created_at', '=', $month)->sum('paid_amount');
+        $MonthlyTotalDueAmount = ExpensePayment::whereYear('created_at', '=', $year)
+            ->whereMonth('created_at', '=', $month)->sum('due_amount');
+        return response()->json([$countMonthlyExpenses, $MonthlyTotalPaidAmount, $MonthlyTotalDueAmount]);
+    }
+
+    public function dateToDateExpenses(Request $request)
+    {
+        $startdate = $request->input('startdate');
+        $enddate = $request->input('enddate');
+
+        $countDateToDateExpenses = LsExpenseList::whereBetween('created_at', [$startdate, $enddate])->count();
+        $dateToDateTotalPaidAmount = LsExpenseList::whereBetween('created_at', [$startdate, $enddate])->sum('paid_amount');
+        $dateToDateTotalDueAmount = ExpensePayment::whereBetween('created_at', [$startdate, $enddate])->sum('due_amount');
+        return response()->json([$countDateToDateExpenses, $dateToDateTotalPaidAmount, $dateToDateTotalDueAmount]);
+    }
+
+    public function yearlyExpenses(Request $request)
+    {
+        $year = $request->input('year');
+        $yearlyData = ExpensePayment::whereYear('created_at', $year)
+            ->get();
+        $monthlyTotals = [];
+
+        for ($month = 1; $month <= 12; $month++) {
+            $paidAmount = 0;
+            $dueAmount = 0;
+
+            foreach ($yearlyData as $expense) {
+                $monthlyData = $expense->whereMonth('created_at', $month)->first();
+
+                if ($monthlyData) {
+                    $paidAmount += $monthlyData->paid_amount;
+                    $dueAmount += $monthlyData->due_amount;
+                }
+            }
+
+            $monthlyTotals[] = [
+                'month' => date('F', mktime(0, 0, 0, $month, 1)),
+                'paidAmount' => $paidAmount,
+                'dueAmount' => $dueAmount,
             ];
         }
         return response()->json($monthlyTotals);

@@ -36,4 +36,5 @@ class ExpensePayment extends Model
     {
         return $this->hasMany(LsExpenseList::class);
     }
+
 }

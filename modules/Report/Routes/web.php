@@ -56,17 +56,28 @@ Route::group([
         Route::get('/death-report-datetodate','ReportController@DeathReportDateToDate');
         Route::get('/death-yearly-report', 'ReportController@DeathYearlyReport');
 
-        //Food Report
-        Route::get('food-report','ReportController@FoodReport')->name('food');
-
         //Vaccine Report
         Route::get('vaccine-report','ReportController@vaccineReport')->name('vaccine');
         Route::post('monthwise-vaccines','ReportController@monthWiseVaccines')->name('monthwise.vaccine');
         Route::get('datetodate-vaccines','ReportController@dateToDateVaccines')->name('datetodate.vaccine');
         Route::get('yearly-vaccines','ReportController@yearlyVaccines')->name('yearly.vaccine');
 
+        //Food Report
+        Route::get('food-report','ReportController@FoodReport')->name('food');
+        Route::post('monthwise-foods','ReportController@monthWiseFoods')->name('monthwise.food');
+        Route::get('datetodate-foods','ReportController@dateToDateFoods')->name('datetodate.food');
+        Route::get('yearly-foods','ReportController@yearlyFoods')->name('yearly.food');
+
+        //Production Report
+        Route::get('production-report','ReportController@ProductionReport')->name('production');
+        Route::post('monthwise-productions','ReportController@monthWiseProductions')->name('monthwise.production');
+        Route::get('datetodate-productions','ReportController@dateToDateProductions')->name('datetodate.production');
+        Route::get('yearly-productions','ReportController@yearlyProductions')->name('yearly.production');
+
+        //Expense Report
+        Route::get('expense-report','ReportController@ExpenseReport')->name('expense');
+        Route::post('monthwise-expenses','ReportController@monthWiseExpenses')->name('monthwise.expense');
+        Route::get('datetodate-expenses','ReportController@dateToDateExpenses')->name('datetodate.expense');
+        Route::get('yearly-expenses','ReportController@yearlyExpenses')->name('yearly.expense');
     });
-
-
-
 });
