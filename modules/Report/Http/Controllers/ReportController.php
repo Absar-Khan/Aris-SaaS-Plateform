@@ -10,6 +10,7 @@ use Modules\Expense\Models\ExpensePayment;
 use Modules\Expense\Models\LsExpenseList;
 use Modules\FoodHistory\Models\FoodPurchase;
 use Modules\LivestockPurchase\Models\LivestockPurchase;
+use Modules\Production\Models\ProductSalePurchase;
 use Modules\Sale\Models\Sale;
 use Modules\Shed\Models\Death;
 use Modules\Staff\Models\StaffPayment;
@@ -442,37 +443,38 @@ class ReportController extends Controller
     //Production Report
     public function ProductionReport()
     {
-        $foods = FoodPurchase::latest()->paginate(10);
-        $todayreport = FoodPurchase::whereDate('created_at', Carbon::now())->paginate(10);
-        return view('report::production.index', compact('foods', 'todayreport'));
+        $product = ProductSalePurchase::with(['product.productionstock','product.productionwaste','product.productioncategory'])->latest()->paginate(10);
+        $todayreport = ProductSalePurchase::with(['product.productionstock','product.productionwaste'])->whereDate('created_at', Carbon::now())->latest()->paginate(10);
+        return view('report::production.index', compact('product', 'todayreport'));
     }
 
-    public function monthWiseProductions(Request $request)
+    public function SearchProduction(Request $request)
     {
         $year = $request->input('year');
         $month = $request->input('month');
-        $foods = FoodPurchase::with('foodlist', 'distributes', 'foodwastes')->whereYear('created_at', '=', $year)
+        $productions = ProductSalePurchase::with(['product.productionstock','product.productionwaste','product.productioncategory'])->whereYear('created_at', '=', $year)
             ->whereMonth('created_at', '=', $month)
             ->latest()
             ->get();
-        return response()->json($foods);
+            // dd($productions);
+        return response()->json($productions);
     }
 
-    public function dateToDateProductions(Request $request)
+    public function ProductionReportDateToDate(Request $request)
     {
         $startdate = $request->input('startdate');
         $enddate = $request->input('enddate');
-        $foods = FoodPurchase::with('foodlist', 'distributes', 'foodwastes')
+        $productions = ProductSalePurchase::with(['product.productionstock','product.productionwaste','product.productioncategory'])
             ->whereBetween('created_at', [$startdate, $enddate])
             ->latest()
             ->get();
-        return response()->json($foods);
+        return response()->json($productions);
     }
 
-    public function yearlyProductions(Request $request)
+    public function ProductionYearlyReport(Request $request)
     {
         $year = $request->input('year');
-        $yearlyData = FoodPurchase::whereYear('created_at', $year)
+        $yearlyData = ProductSalePurchase::whereYear('created_at', $year)
             ->get();
         $monthlyTotals = [];
 
@@ -480,12 +482,12 @@ class ReportController extends Controller
             $quantity = 0;
             $total = 0;
 
-            foreach ($yearlyData as $food) {
-                $monthlyData = $food->whereMonth('created_at', $month)->first();
+            foreach ($yearlyData as $production) {
+                $monthlyData = $production->whereMonth('created_at', $month)->first();
 
                 if ($monthlyData) {
-                    $quantity += $monthlyData->quantity;
-                    $total += $monthlyData->total;
+                    $quantity = $monthlyData->sum('quantity');
+                    $total = $monthlyData->sum('total');
                 }
             }
 

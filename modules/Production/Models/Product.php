@@ -31,7 +31,7 @@ class Product extends Model
     }
     public function productioncategory()
     {
-        return $this->belongsTo(ProductionCategory::class);
+        return $this->belongsTo(ProductionCategory::class,'productioncategory_id','id');
     }
 
     public function unit()
@@ -49,5 +49,9 @@ class Product extends Model
     public function productionstock()
     {
         return $this->hasMany(ProductionStock::class);
+    }
+    public function productionwaste()
+    {
+        return $this->hasMany(ProductionWaste::class);
     }
 }

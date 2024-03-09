@@ -70,9 +70,9 @@ Route::group([
 
         //Production Report
         Route::get('production-report','ReportController@ProductionReport')->name('production');
-        Route::post('monthwise-productions','ReportController@monthWiseProductions')->name('monthwise.production');
-        Route::get('datetodate-productions','ReportController@dateToDateProductions')->name('datetodate.production');
-        Route::get('yearly-productions','ReportController@yearlyProductions')->name('yearly.production');
+        Route::post('/search-production-report','ReportController@SearchProduction')->name('productionreport');
+        Route::get('/production-report-datetodate','ReportController@ProductionReportDateToDate');
+        Route::get('/porduction-yearly-report', 'ReportController@ProductionYearlyReport');
 
         //Expense Report
         Route::get('expense-report','ReportController@ExpenseReport')->name('expense');
