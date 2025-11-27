@@ -4,7 +4,7 @@
     {{ __('Livestock') }}
 @endsection
 <style>
-    /* Custom styling for the scrollable table */
+    /* Custom styling for the scrollable able */
     .table-scrollable {
         max-height: 200px;
         overflow-y: auto;
@@ -18,7 +18,7 @@
         <div class="mt-3 bg-primary">
             <h2 style="padding-left:15px;" class="text-white">
                 <i class="fas fa-chart-pie"></i>
-                Client Reports
+                Production Reports
             </h2>
         </div>
         <div class="row mt-4">
